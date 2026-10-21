@@ -46,6 +46,10 @@ export default defineConfig({
         // Uygulama kabuğu çevrimdışıyken de açılır; skorlar localStorage'da durur.
         globPatterns: ['**/*.{js,css,html,ico,png,webmanifest,xml,txt}'],
         navigateFallback: '/index.html',
+        // Firebase Auth'un kendi sayfaları (/__/auth/handler) uygulama kabuğuyla
+        // DEĞİL, Firebase'in gerçek işleyicisiyle açılmalı. Aksi halde Google
+        // giriş popup'ı uygulamanın 404 sayfasını gösterir.
+        navigateFallbackDenylist: [/^\/__\//],
         // 'prompt' modunda skipWaiting kapalı: yeni SW, kullanıcı "Yenile"ye basana
         // kadar bekler. clientsClaim ise devreye girer girmez sayfayı devralır —
         // böylece "Yenile"den sonra controllerchange tetiklenir ve sayfa yenilenir.
