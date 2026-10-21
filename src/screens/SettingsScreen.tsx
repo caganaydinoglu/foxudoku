@@ -411,13 +411,16 @@ export function SettingsScreen({
           <div className="set-col">
         <InstallSection />
 
-        <WidgetSection
-          user={user}
-          stats={stats}
-          streak={streak}
-          freezes={freezes}
-          themeColor={settings.themeColor}
-        />
+        {/* Widget bağlantı kartı yalnızca yönetici hesabında görünür. */}
+        {isAdminAccount && (
+          <WidgetSection
+            user={user}
+            stats={stats}
+            streak={streak}
+            freezes={freezes}
+            themeColor={settings.themeColor}
+          />
+        )}
 
         <div className="center">
           <h3>{t('settings.scanFromPhone')}</h3>

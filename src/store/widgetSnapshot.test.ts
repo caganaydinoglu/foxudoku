@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import {
   buildWidgetSnapshot,
+  canUseWidget,
   clearWidgetToken,
   generateWidgetToken,
   getOrCreateWidgetToken,
@@ -8,6 +9,8 @@ import {
   peekWidgetToken,
 } from './widgetSnapshot'
 import { dayIndexToNoon, todayIndex, type GameStat } from './stats'
+import { ADMIN_EMAIL } from './admin'
+import type { AuthUser } from './firebase'
 
 function statAt(dayOffset: number, overrides: Partial<GameStat> = {}): GameStat {
   const day = todayIndex() + dayOffset
@@ -98,5 +101,18 @@ describe('widgetSnapshot', () => {
     expect(second).not.toBe(first)
     clearWidgetToken()
     expect(peekWidgetToken()).toBeNull()
+  })
+
+  it('bağlantı kartı yalnızca yönetici hesabında açıktır', () => {
+    const user = (email: string | null): AuthUser => ({
+      uid: 'uid-1',
+      displayName: null,
+      email,
+      photoUrl: null,
+    })
+    expect(canUseWidget(null)).toBe(false)
+    expect(canUseWidget(user(null))).toBe(false)
+    expect(canUseWidget(user('biri@ornek.com'))).toBe(false)
+    expect(canUseWidget(user(ADMIN_EMAIL))).toBe(true)
   })
 })

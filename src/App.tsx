@@ -28,7 +28,7 @@ import { earnForGame, loadWallet, saveWallet, type Wallet } from './store/wallet
 import { buildSyncMessage } from './domain/syncMessage'
 import { hasSuccessToday, localDayKey } from './domain/streakReminder'
 import { isPushSupported, markPushDisabled, syncPushSubscription } from './store/push'
-import { publishWidgetSnapshot, deleteWidgetSnapshot, clearWidgetToken } from './store/widgetSnapshot'
+import { publishWidgetSnapshot, deleteWidgetSnapshot, clearWidgetToken, canUseWidget, peekWidgetToken } from './store/widgetSnapshot'
 // Düellonun veri tipi (sadece tip: tembel paketi yüklemez).
 import type { DuelStatPayload } from './duel/DuelScreen'
 // Ortak çözümün veri tipi (sadece tip: tembel paketi yüklemez).
@@ -222,10 +222,18 @@ export default function App() {
   ])
 
   // ── Android ana ekran widget'ı ──────────────────────────────────────────
-  // Giriş varsa seri/hafta anlık görüntüsünü herkese açık okunabilen belgeye
-  // yaz. Widget uygulaması Google girişi yapmadan bu belgeyi okur.
+  // Kart herkese açık değil: yalnızca yönetici hesabı anlık görüntü yazar.
+  // Widget uygulaması Google girişi yapmadan bu belgeyi okur.
   useEffect(() => {
     if (!user) return
+    if (!canUseWidget(user)) {
+      // Önceki sürümden kalan herkese açık belge/token varsa temizle.
+      if (peekWidgetToken()) {
+        void deleteWidgetSnapshot()
+        clearWidgetToken()
+      }
+      return
+    }
     const timer = window.setTimeout(() => {
       void publishWidgetSnapshot({
         user,

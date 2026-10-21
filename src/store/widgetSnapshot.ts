@@ -11,6 +11,7 @@ import type { AuthUser } from './firebase'
 import type { GameStat } from './stats'
 import { dayIndexToNoon, successfulDays, todayIndex } from './stats'
 import type { AppSettings } from './settings'
+import { isAdminUser } from './admin'
 
 const TOKEN_KEY = 'foxudoku-widget-token-v1'
 const TOKEN_RE = /^[A-Za-z0-9_-]{20,40}$/
@@ -55,6 +56,14 @@ export function generateWidgetToken(): string {
   let binary = ''
   for (const byte of bytes) binary += String.fromCharCode(byte)
   return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+}
+
+/**
+ * Widget bağlantı kartı herkese açık değildir: yalnızca yönetici hesabı görür
+ * ve anlık görüntü yalnızca o hesap için yazılır.
+ */
+export function canUseWidget(user: AuthUser | null): boolean {
+  return isAdminUser(user)
 }
 
 export function peekWidgetToken(): string | null {
@@ -122,6 +131,7 @@ export async function publishWidgetSnapshot(input: {
   language: string
   themeColor: AppSettings['themeColor']
 }): Promise<boolean> {
+  if (!canUseWidget(input.user)) return false
   try {
     const { getFirestoreDb } = await import('./firebase')
     const db = await getFirestoreDb()
