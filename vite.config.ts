@@ -1,33 +1,28 @@
 import { execSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { formatVersion } from './src/domain/version'
 
 /**
  * Ayarlar ekranındaki sürüm etiketi.
  *
- * Biçim: MAJOR.MINOR.PATCH — "Sürüm 2.0.61" gibi. PATCH, depodaki toplam commit
- * sayısıdır; böylece her güncelleme (her commit + deploy) sürümü kendiliğinden
- * artırır, elle numara bump etmek gerekmez ve numara asla geri gitmez.
- * Git yoksa (ör. paketlenmiş kaynak) package.json sürümüne düşer.
+ * Biçim: tek haneli basamaklar — "Sürüm 2.6.1" gibi. Numara, depodaki commit
+ * sayısından üretilir; böylece her güncelleme (her commit + deploy) sürümü
+ * kendiliğinden artırır, elle bump gerekmez.
+ * 9.9.9 → 1.0.0.0, 9.9.9.9 → 1.0.0.00 geçişleri src/domain/version.ts'te.
+ * Git yoksa (ör. paketlenmiş kaynak) 2.0.0'a düşer.
  */
 function appVersion(): string {
-  const base = '2.0'
   try {
     const out = execSync('git rev-list --count HEAD', { stdio: ['ignore', 'pipe', 'ignore'] })
     const count = Number.parseInt(out.toString().trim(), 10)
-    if (Number.isFinite(count) && count > 0) return `${base}.${count}`
+    // İlk commit = 2.0.0, sonraki her commit bir güncelleme.
+    if (Number.isFinite(count) && count > 0) return formatVersion(count - 1)
   } catch {
     /* git yoksa aşağıdaki yedek kullanılır */
   }
-  try {
-    const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version?: string }
-    if (pkg.version) return pkg.version
-  } catch {
-    /* yoksay */
-  }
-  return `${base}.0`
+  return formatVersion(0)
 }
 
 export default defineConfig({
