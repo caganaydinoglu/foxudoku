@@ -489,7 +489,7 @@ export function SettingsScreen({
             {user ? `${user.email ?? ''} • ${t('settings.footerCloud')}` : t('settings.footerLocal')}
           </div>
           <div style={{ color: 'var(--on-surface-variant)', fontSize: 11, marginTop: 4 }}>
-            {t('settings.version', { version: __BUILD_ID__ })}
+            {t('settings.version', { version: __APP_VERSION__ })}
           </div>
         </div>
       </div>

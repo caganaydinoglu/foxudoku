@@ -1,11 +1,39 @@
+import { execSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
+/**
+ * Ayarlar ekranındaki sürüm etiketi.
+ *
+ * Biçim: MAJOR.MINOR.PATCH — "Sürüm 2.0.61" gibi. PATCH, depodaki toplam commit
+ * sayısıdır; böylece her güncelleme (her commit + deploy) sürümü kendiliğinden
+ * artırır, elle numara bump etmek gerekmez ve numara asla geri gitmez.
+ * Git yoksa (ör. paketlenmiş kaynak) package.json sürümüne düşer.
+ */
+function appVersion(): string {
+  const base = '2.0'
+  try {
+    const out = execSync('git rev-list --count HEAD', { stdio: ['ignore', 'pipe', 'ignore'] })
+    const count = Number.parseInt(out.toString().trim(), 10)
+    if (Number.isFinite(count) && count > 0) return `${base}.${count}`
+  } catch {
+    /* git yoksa aşağıdaki yedek kullanılır */
+  }
+  try {
+    const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version?: string }
+    if (pkg.version) return pkg.version
+  } catch {
+    /* yoksay */
+  }
+  return `${base}.0`
+}
+
 export default defineConfig({
-  // Ayarlar ekranındaki sürüm etiketi: telefonun hangi build'i çalıştırdığını gösterir.
+  // Sürüm etiketi derleme anında sabitlenir; telefon hangi build'i çalıştırdığını görür.
   define: {
-    __BUILD_ID__: JSON.stringify(new Date().toISOString().slice(0, 16).replace('T', ' ')),
+    __APP_VERSION__: JSON.stringify(appVersion()),
   },
   plugins: [
     react(),

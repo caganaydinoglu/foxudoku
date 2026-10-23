@@ -1,7 +1,7 @@
 {
   "name": "foxudoku-web",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "description": "FOXUDOKU web sürümü — Android uygulamasının React + Vite portu",
   "scripts": {
