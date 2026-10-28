@@ -520,6 +520,9 @@
     "intro2": "Przedmioty ze sklepu można otrzymać w prezencie lub kupić za monety.",
     "bought": "Kupiono: {{name}}.",
     "insufficient": "Za mało środków!",
+    "maxed": "Osiągnięto maksimum.",
+    "select": "Wybierz",
+    "selected": "Wybrano",
     "useNext": "Użyj następny",
     "locked": "Zablokowane",
     "unlocked": "Odblokowane",
@@ -543,67 +546,67 @@
     },
     "items": {
       "freeze": {
-        "name": "Zamrożenie (150 monet)",
+        "name": "Zamrożenie",
         "desc": "2 zamrożenia do utrzymania serii. Jeśli pominiesz dzień, uratują serię."
       },
       "shield": {
-        "name": "Tarcza (60 monet)",
+        "name": "Tarcza",
         "desc": "3 tarcze. Pozwalają na +1 błąd w rundzie (pancerz)."
       },
       "hint": {
-        "name": "Podpowiedź (40 monet)",
+        "name": "Podpowiedź",
         "desc": "Można kupić nielimitowane podpowiedzi. W rundzie masz 3 podpowiedzi."
       },
       "mult": {
-        "name": "Złota kość (100 monet)",
+        "name": "Złota kość",
         "desc": "3 kości. Mnożą wynik rundy razy 1,5."
       },
       "freehint": {
-        "name": "Darmowa podpowiedź (80 monet)",
+        "name": "Darmowa podpowiedź",
         "desc": "Darmowe podpowiedzi bez ograniczeń. Pozwalają użyć podpowiedzi bez utraty punktów."
       },
       "opener": {
-        "name": "Auto-otwieranie (50 monet)",
+        "name": "Auto-otwieranie",
         "desc": "3 sztuki. Automatycznie odkrywa jedno pole w nowej grze."
       },
       "gold": {
-        "name": "Złoty motyw (300 monet)",
+        "name": "Złoty motyw",
         "desc": "Odblokowuje motyw w złotym kolorze."
       },
       "rose": {
-        "name": "Różany motyw (300 monet)",
+        "name": "Różany motyw",
         "desc": "Odblokowuje motyw w różanym kolorze."
       },
       "ambientRain": {
-        "name": "Deszcz (150 monet)",
+        "name": "Deszcz",
         "desc": "Cichy dźwięk deszczu podczas gry."
       },
       "ambientFire": {
-        "name": "Kominek (150 monet)",
+        "name": "Kominek",
         "desc": "Cichy dźwięk kominka podczas gry."
       },
       "ambientCafe": {
-        "name": "Kawiarnia (200 monet)",
+        "name": "Kawiarnia",
         "desc": "Cichy dźwięk kawiarni podczas gry."
       },
       "ambientStorm": {
-        "name": "Burza (150 monet)",
+        "name": "Burza",
         "desc": "Cichy dźwięk burzy podczas gry."
       },
       "ambientOcean": {
-        "name": "Ocean (150 monet)",
+        "name": "Ocean",
         "desc": "Cichy dźwięk oceanu podczas gry."
       },
       "ambientForest": {
-        "name": "Las (150 monet)",
+        "name": "Las",
         "desc": "Cichy dźwięk lasu podczas gry."
       },
       "ambientLibrary": {
-        "name": "Biblioteka (100 monet)",
+        "name": "Biblioteka",
         "desc": "Cicha atmosfera podczas gry."
       },
       "ambientSnow": {
-        "name": "Śnieg (150 monet)",
+        "name": "Śnieg",
         "desc": "Cichy dźwięk śniegu podczas gry."
       }
     },

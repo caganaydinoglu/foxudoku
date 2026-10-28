@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import {
-  AMBIENT_RAIN_PRICE,
+  AMBIENT_FIRE_PRICE,
   FREEZE_PRICE,
   GOLD_PRICE,
   MAX_BUFFS,
@@ -9,12 +9,15 @@ import {
   buyAccessory,
   buyItem,
   consumeBuffs,
+  consumeFreezes,
   earnForGame,
   loadWallet,
   mergeWallets,
+  ownsAmbient,
   parseWallet,
   resolveStreak,
   saveWallet,
+  selectAmbient,
   setEquipped,
   setNextUse,
   type Wallet,
@@ -191,11 +194,19 @@ describe('buyItem', () => {
     expect(buyItem('gold').coins).toBe(0)
   })
 
-  it('çevre sesi satın alınca kilit açılır', () => {
-    saveWallet(fresh({ coins: AMBIENT_RAIN_PRICE }))
-    const w = buyItem('ambientRain')
-    expect(w.ambientRain).toBe(true)
+  it('çevre sesi satın alınca kilit açılır ve ses seçilir', () => {
+    saveWallet(fresh({ coins: AMBIENT_FIRE_PRICE }))
+    const w = buyItem('ambientFire')
+    expect(w.ambientFire).toBe(true)
+    expect(w.ambientSelected).toBe('fire')
     expect(w.coins).toBe(0)
+  })
+
+  it('yağmur her zaman ücretsiz ve varsayılan sestir', () => {
+    const w = fresh()
+    expect(ownsAmbient(w, 'rain')).toBe(true)
+    expect(w.ambientSelected).toBe('rain')
+    expect(ownsAmbient(w, 'fire')).toBe(false)
   })
 })
 
@@ -239,17 +250,89 @@ describe('setNextUse / consumeBuffs', () => {
   })
 })
 
-describe('resolveStreak', () => {
+describe('resolveStreak (saf hesap)', () => {
+  const DAY = 86_400_000
+  const daysAgo = (n: number) => {
+    const d = new Date()
+    d.setHours(12, 0, 0, 0)
+    return d.getTime() - n * DAY
+  }
+
   it('boş istatistikte seri 0', () => {
-    expect(resolveStreak([]).streak).toBe(0)
+    expect(resolveStreak([], fresh()).streak).toBe(0)
   })
 
   it('bugün kazanılan oyun seriyi 1 yapar', () => {
-    expect(resolveStreak([stat()]).streak).toBe(1)
+    expect(resolveStreak([stat()], fresh()).streak).toBe(1)
   })
 
   it('kayıp (Başarısız / sıfır skor) seriyi başlatmaz', () => {
-    expect(resolveStreak([stat({ badge: 'Başarısız', score: 0 })]).streak).toBe(0)
+    expect(resolveStreak([stat({ badge: 'Başarısız', score: 0 })], fresh()).streak).toBe(0)
+  })
+
+  it('kaçırılan günü dondurmayla kapatır ve harcanacak günü bildirir', () => {
+    const stats = [stat({ timestamp: daysAgo(3) }), stat({ timestamp: daysAgo(2) })]
+    const info = resolveStreak(stats, fresh({ freezes: 1 }))
+    expect(info.streak).toBe(3)
+    expect(info.freezes).toBe(0)
+    expect(info.pendingFreezeDays).toHaveLength(1)
+  })
+
+  it('dondurma yoksa kaçırılan günde seri durur', () => {
+    const stats = [stat({ timestamp: daysAgo(3) }), stat({ timestamp: daysAgo(2) })]
+    const info = resolveStreak(stats, fresh({ freezes: 0 }))
+    expect(info.streak).toBe(0)
+    expect(info.pendingFreezeDays).toHaveLength(0)
+  })
+
+  it('render sırasında cüzdana YAZMAZ (saf)', () => {
+    saveWallet(fresh({ freezes: 1 }))
+    const before = localStorage.getItem('foxudoku-wallet-v1')
+    const stats = [stat({ timestamp: daysAgo(3) }), stat({ timestamp: daysAgo(2) })]
+    resolveStreak(stats, loadWallet())
+    expect(localStorage.getItem('foxudoku-wallet-v1')).toBe(before)
+    expect(loadWallet().freezes).toBe(1)
+  })
+})
+
+describe('consumeFreezes', () => {
+  it('bildirilen günleri tek seferde düşer ve günlüğe yazar', () => {
+    saveWallet(fresh({ freezes: 2 }))
+    const next = consumeFreezes([100, 101])
+    expect(next.freezes).toBe(0)
+    expect(next.freezeLog).toEqual({ 100: true, 101: true })
+    expect(loadWallet().freezes).toBe(0)
+  })
+
+  it('aynı günü iki kez düşmez (idempotent)', () => {
+    saveWallet(fresh({ freezes: 1 }))
+    consumeFreezes([200])
+    const second = consumeFreezes([200])
+    expect(second.freezes).toBe(0)
+  })
+
+  it('stok yoksa hiçbir şey değişmez', () => {
+    saveWallet(fresh({ freezes: 0 }))
+    expect(consumeFreezes([300]).freezeLog).toEqual({})
+  })
+})
+
+describe('selectAmbient', () => {
+  it('sahip olunan sesi seçer', () => {
+    saveWallet(fresh({ ambientFire: true }))
+    expect(selectAmbient('fire').ambientSelected).toBe('fire')
+    expect(loadWallet().ambientSelected).toBe('fire')
+  })
+
+  it('sahip olunmayan sesi seçmez', () => {
+    saveWallet(fresh())
+    expect(selectAmbient('ocean').ambientSelected).toBe('rain')
+  })
+
+  it('geçersiz / sahip olunmayan kayıtlı seçim yağmura döner', () => {
+    expect(parseWallet({ ambientSelected: 'ocean' }).ambientSelected).toBe('rain')
+    expect(parseWallet({ ambientSelected: 'nope' }).ambientSelected).toBe('rain')
+    expect(parseWallet({ ambientSelected: 'snow', ambientSnow: true }).ambientSelected).toBe('snow')
   })
 })
 

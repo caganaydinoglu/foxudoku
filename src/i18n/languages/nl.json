@@ -520,6 +520,9 @@
     "intro2": "Items kunnen in de winkel als cadeau of met munten worden gekocht.",
     "bought": "{{name}} gekocht.",
     "insufficient": "Onvoldoende saldo!",
+    "maxed": "Maximum bereikt.",
+    "select": "Kiezen",
+    "selected": "Gekozen",
     "useNext": "Volgende gebruiken",
     "locked": "Vergrendeld",
     "unlocked": "Ontgrendeld",
@@ -543,67 +546,67 @@
     },
     "items": {
       "freeze": {
-        "name": "Bevriezing (150 munten)",
+        "name": "Bevriezing",
         "desc": "2 bevriezingen om je reeks te behouden. Als je een dag mist, redt het de reeks."
       },
       "shield": {
-        "name": "Schild (60 munten)",
+        "name": "Schild",
         "desc": "3 schilden. Staat +1 fout toe per ronde (pantser)."
       },
       "hint": {
-        "name": "Hint (40 munten)",
+        "name": "Hint",
         "desc": "Onbeperkt hints te kopen. Je hebt 3 hints per ronde."
       },
       "mult": {
-        "name": "Gouden dobbelsteen (100 munten)",
+        "name": "Gouden dobbelsteen",
         "desc": "3 dobbelstenen. Vermenigvuldigt je score in een ronde met 1,5."
       },
       "freehint": {
-        "name": "Gratis hint (80 munten)",
+        "name": "Gratis hint",
         "desc": "Onbeperkt gratis hints. Gebruik een hint zonder scoreverlies."
       },
       "opener": {
-        "name": "Automatisch openen (50 munten)",
+        "name": "Automatisch openen",
         "desc": "3 stuks. Opent in een nieuw spel automatisch één vakje."
       },
       "gold": {
-        "name": "Goudthema (300 munten)",
+        "name": "Goudthema",
         "desc": "Ontgrendelt het goudkleurige thema."
       },
       "rose": {
-        "name": "Rozenthema (300 munten)",
+        "name": "Rozenthema",
         "desc": "Ontgrendelt het rozenkleurige thema."
       },
       "ambientRain": {
-        "name": "Regen (150 munten)",
+        "name": "Regen",
         "desc": "Zacht regengeluid tijdens het spel."
       },
       "ambientFire": {
-        "name": "Open haard (150 munten)",
+        "name": "Open haard",
         "desc": "Zacht geluid van een open haard tijdens het spel."
       },
       "ambientCafe": {
-        "name": "Café (200 munten)",
+        "name": "Café",
         "desc": "Zacht cafégeluid tijdens het spel."
       },
       "ambientStorm": {
-        "name": "Storm (150 munten)",
+        "name": "Storm",
         "desc": "Zacht stormgeluid tijdens het spel."
       },
       "ambientOcean": {
-        "name": "Oceaan (150 munten)",
+        "name": "Oceaan",
         "desc": "Zacht oceaangeluid tijdens het spel."
       },
       "ambientForest": {
-        "name": "Bos (150 munten)",
+        "name": "Bos",
         "desc": "Zacht bosgeluid tijdens het spel."
       },
       "ambientLibrary": {
-        "name": "Bibliotheek (100 munten)",
+        "name": "Bibliotheek",
         "desc": "Zachte stilte tijdens het spel."
       },
       "ambientSnow": {
-        "name": "Sneeuw (150 munten)",
+        "name": "Sneeuw",
         "desc": "Zacht sneeuwgeluid tijdens het spel."
       }
     },

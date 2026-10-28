@@ -520,6 +520,9 @@
     "intro2": "Items can be bought from the shop as gifts or with coins.",
     "bought": "{{name}} purchased.",
     "insufficient": "Insufficient balance!",
+    "maxed": "Maximum reached.",
+    "select": "Select",
+    "selected": "Selected",
     "useNext": "Use next",
     "locked": "Locked",
     "unlocked": "Unlocked",
@@ -543,67 +546,67 @@
     },
     "items": {
       "freeze": {
-        "name": "Freeze (150 coins)",
+        "name": "Freeze",
         "desc": "2 freezes to keep your streak. If you miss a day, it saves the streak."
       },
       "shield": {
-        "name": "Shield (60 coins)",
+        "name": "Shield",
         "desc": "3 shields. Allows +1 mistake in a round (armor)."
       },
       "hint": {
-        "name": "Hint (40 coins)",
+        "name": "Hint",
         "desc": "Unlimited hints. You get 3 hints per round."
       },
       "mult": {
-        "name": "Golden Die (100 coins)",
+        "name": "Golden Die",
         "desc": "3 dice. Multiplies your score by 1.5 in a round."
       },
       "freehint": {
-        "name": "Free Hint (80 coins)",
+        "name": "Free Hint",
         "desc": "Unlimited free hints. Use a hint with no score loss."
       },
       "opener": {
-        "name": "Auto-Opener (50 coins)",
+        "name": "Auto-Opener",
         "desc": "3 uses. Reveals one cell automatically in a new game."
       },
       "gold": {
-        "name": "Gold Theme (300 coins)",
+        "name": "Gold Theme",
         "desc": "Unlocks the gold-colored theme."
       },
       "rose": {
-        "name": "Rose Theme (300 coins)",
+        "name": "Rose Theme",
         "desc": "Unlocks the rose-colored theme."
       },
       "ambientRain": {
-        "name": "Rain (150 coins)",
+        "name": "Rain",
         "desc": "Soft rain sound during the game."
       },
       "ambientFire": {
-        "name": "Fireplace (150 coins)",
+        "name": "Fireplace",
         "desc": "Soft fireplace sound during the game."
       },
       "ambientCafe": {
-        "name": "Café (200 coins)",
+        "name": "Café",
         "desc": "Soft café sound during the game."
       },
       "ambientStorm": {
-        "name": "Storm (150 coins)",
+        "name": "Storm",
         "desc": "Soft storm sound during the game."
       },
       "ambientOcean": {
-        "name": "Ocean (150 coins)",
+        "name": "Ocean",
         "desc": "Soft ocean sound during the game."
       },
       "ambientForest": {
-        "name": "Forest (150 coins)",
+        "name": "Forest",
         "desc": "Soft forest sound during the game."
       },
       "ambientLibrary": {
-        "name": "Library (100 coins)",
+        "name": "Library",
         "desc": "Soft quiet ambience during the game."
       },
       "ambientSnow": {
-        "name": "Snow (150 coins)",
+        "name": "Snow",
         "desc": "Soft snow sound during the game."
       }
     },

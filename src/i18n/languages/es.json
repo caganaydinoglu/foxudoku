@@ -520,6 +520,9 @@
     "intro2": "Los artículos de la tienda se pueden comprar como regalo o con monedas.",
     "bought": "{{name}} comprado.",
     "insufficient": "¡Saldo insuficiente!",
+    "maxed": "Máximo alcanzado.",
+    "select": "Elegir",
+    "selected": "Seleccionado",
     "useNext": "Usar el siguiente",
     "locked": "Bloqueado",
     "unlocked": "Desbloqueado",
@@ -543,67 +546,67 @@
     },
     "items": {
       "freeze": {
-        "name": "Congelador (150 monedas)",
+        "name": "Congelador",
         "desc": "2 congeladores para no perder tu racha. Si faltas un día, la racha se salva."
       },
       "shield": {
-        "name": "Escudo (60 monedas)",
+        "name": "Escudo",
         "desc": "3 escudos. Permite +1 error en una ronda (armadura)."
       },
       "hint": {
-        "name": "Pista (40 monedas)",
+        "name": "Pista",
         "desc": "Pistas ilimitadas. En cada ronda tienes 3 pistas."
       },
       "mult": {
-        "name": "Dado dorado (100 monedas)",
+        "name": "Dado dorado",
         "desc": "3 dados. Multiplica tu puntuación por 1,5 en una ronda."
       },
       "freehint": {
-        "name": "Pista gratis (80 monedas)",
+        "name": "Pista gratis",
         "desc": "Pistas gratis ilimitadas. Usa una pista sin perder puntos."
       },
       "opener": {
-        "name": "Apertura automática (50 monedas)",
+        "name": "Apertura automática",
         "desc": "3 usos. Abre una casilla automáticamente en una partida nueva."
       },
       "gold": {
-        "name": "Tema dorado (300 monedas)",
+        "name": "Tema dorado",
         "desc": "Desbloquea el tema de color dorado."
       },
       "rose": {
-        "name": "Tema rosa (300 monedas)",
+        "name": "Tema rosa",
         "desc": "Desbloquea el tema de color rosa."
       },
       "ambientRain": {
-        "name": "Lluvia (150 monedas)",
+        "name": "Lluvia",
         "desc": "Sonido suave de lluvia durante la partida."
       },
       "ambientFire": {
-        "name": "Chimenea (150 monedas)",
+        "name": "Chimenea",
         "desc": "Sonido suave de chimenea durante la partida."
       },
       "ambientCafe": {
-        "name": "Cafetería (200 monedas)",
+        "name": "Cafetería",
         "desc": "Sonido suave de cafetería durante la partida."
       },
       "ambientStorm": {
-        "name": "Tormenta (150 monedas)",
+        "name": "Tormenta",
         "desc": "Sonido suave de tormenta durante la partida."
       },
       "ambientOcean": {
-        "name": "Océano (150 monedas)",
+        "name": "Océano",
         "desc": "Sonido suave de océano durante la partida."
       },
       "ambientForest": {
-        "name": "Bosque (150 monedas)",
+        "name": "Bosque",
         "desc": "Sonido suave de bosque durante la partida."
       },
       "ambientLibrary": {
-        "name": "Biblioteca (100 monedas)",
+        "name": "Biblioteca",
         "desc": "Ambiente silencioso y suave durante la partida."
       },
       "ambientSnow": {
-        "name": "Nieve (150 monedas)",
+        "name": "Nieve",
         "desc": "Sonido suave de nieve durante la partida."
       }
     },

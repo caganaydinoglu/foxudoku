@@ -11,7 +11,6 @@ import {
   MULT_PRICE,
   OPENER_PRICE,
   ROSE_PRICE,
-  AMBIENT_RAIN_PRICE,
   AMBIENT_FIRE_PRICE,
   AMBIENT_CAFE_PRICE,
   AMBIENT_STORM_PRICE,
@@ -22,10 +21,12 @@ import {
   SHIELD_PRICE,
   buyAccessory,
   buyItem,
-  loadWallet,
   ownsAccessory,
+  ownsAmbient,
+  selectAmbient,
   setEquipped,
   setNextUse,
+  type AmbientKind,
   type BuffKind,
   type ShopItem,
   type Wallet,
@@ -39,28 +40,43 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
   const [msg, setMsg] = useState<string | null>(null)
   const { t } = useTranslation()
 
-  const stockOf = (item: ShopItem): number => {
-    if (item === 'freeze') return wallet.freezes
-    if (item === 'shield') return wallet.shields
-    if (item === 'hint') return wallet.hints
-    if (item === 'mult') return wallet.mults
-    if (item === 'freehint') return wallet.freeHints
-    if (item === 'opener') return wallet.openers
-    return 0
+  // Stok üst sınırda mı? (satın alma sessizce yutulduğunda doğru mesajı seçmek için)
+  const isMaxed = (item: ShopItem): boolean => {
+    if (item === 'freeze') return wallet.freezes >= MAX_FREEZES
+    if (item === 'shield') return wallet.shields >= MAX_BUFFS
+    if (item === 'hint') return wallet.hints >= MAX_BUFFS
+    if (item === 'mult') return wallet.mults >= MAX_BUFFS
+    if (item === 'freehint') return wallet.freeHints >= MAX_BUFFS
+    if (item === 'opener') return wallet.openers >= MAX_BUFFS
+    if (item === 'gold') return wallet.goldUnlocked
+    if (item === 'rose') return wallet.roseUnlocked
+    return false
   }
 
   const buy = (item: ShopItem, name: string) => {
-    const before = stockOf(item)
-    const beforeGold = wallet.goldUnlocked
-    const beforeRose = wallet.roseUnlocked
     const after = buyItem(item)
     onWallet(after)
-    const got =
-      stockOfItem(after, item) > before ||
-      after.goldUnlocked !== beforeGold ||
-      after.roseUnlocked !== beforeRose
-    setMsg(got ? t('shop.bought', { name }) : t('shop.insufficient'))
+    // Tek güvenilir işaret: para gerçekten düştü mü? (kalıcı kilitler ve sesler dahil)
+    if (after.coins < wallet.coins) setMsg(t('shop.bought', { name }))
+    else if (isMaxed(item)) setMsg(t('shop.maxed'))
+    else setMsg(t('shop.insufficient'))
   }
+
+  const chooseAmbient = (kind: AmbientKind) => {
+    onWallet(selectAmbient(kind))
+  }
+
+  // Çevre sesleri: yağmur ücretsiz varsayılan; diğerleri satın alınır ve seçilir.
+  const ambientRows: { kind: AmbientKind; icon: React.ReactNode; item: ShopItem | null; price: number }[] = [
+    { kind: 'rain', icon: <CloudRain size={26} />, item: null, price: 0 },
+    { kind: 'fire', icon: <Flame size={26} />, item: 'ambientFire', price: AMBIENT_FIRE_PRICE },
+    { kind: 'cafe', icon: <Coffee size={26} />, item: 'ambientCafe', price: AMBIENT_CAFE_PRICE },
+    { kind: 'storm', icon: <CloudLightning size={26} />, item: 'ambientStorm', price: AMBIENT_STORM_PRICE },
+    { kind: 'ocean', icon: <Waves size={26} />, item: 'ambientOcean', price: AMBIENT_OCEAN_PRICE },
+    { kind: 'forest', icon: <Trees size={26} />, item: 'ambientForest', price: AMBIENT_FOREST_PRICE },
+    { kind: 'library', icon: <BookOpen size={26} />, item: 'ambientLibrary', price: AMBIENT_LIBRARY_PRICE },
+    { kind: 'snow', icon: <Snowflake size={26} />, item: 'ambientSnow', price: AMBIENT_SNOW_PRICE },
+  ]
 
   const toggle = (kind: BuffKind) => {
     const key = { shield: wallet.useShieldNext, hint: wallet.useHintNext, mult: wallet.useMultNext, freehint: wallet.useFreeHintNext, opener: wallet.useOpenerNext }[kind]
@@ -239,100 +255,39 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
           onBuy={() => buy('rose', t('shop.buyNames.rose'))}
         />
 
-        {/* Çevre sesleri */}
-        <ShopRow
-          icon={<CloudRain size={26} />}
-          cls="cat-ambient"
-          name={t('shop.items.ambientRain.name')}
-          desc={t('shop.items.ambientRain.desc')}
-          price={AMBIENT_RAIN_PRICE}
-          owned={wallet.ambientRain ? t('shop.unlocked') : t('shop.locked')}
-          canBuy={!wallet.ambientRain && wallet.coins >= AMBIENT_RAIN_PRICE}
-          onBuy={() => buy('ambientRain', t('shop.buyNames.ambientRain'))}
-        />
-        <ShopRow
-          icon={<Flame size={26} />}
-          cls="cat-ambient"
-          name={t('shop.items.ambientFire.name')}
-          desc={t('shop.items.ambientFire.desc')}
-          price={AMBIENT_FIRE_PRICE}
-          owned={wallet.ambientFire ? t('shop.unlocked') : t('shop.locked')}
-          canBuy={!wallet.ambientFire && wallet.coins >= AMBIENT_FIRE_PRICE}
-          onBuy={() => buy('ambientFire', t('shop.buyNames.ambientFire'))}
-        />
-        <ShopRow
-          icon={<Coffee size={26} />}
-          cls="cat-ambient"
-          name={t('shop.items.ambientCafe.name')}
-          desc={t('shop.items.ambientCafe.desc')}
-          price={AMBIENT_CAFE_PRICE}
-          owned={wallet.ambientCafe ? t('shop.unlocked') : t('shop.locked')}
-          canBuy={!wallet.ambientCafe && wallet.coins >= AMBIENT_CAFE_PRICE}
-          onBuy={() => buy('ambientCafe', t('shop.buyNames.ambientCafe'))}
-        />
-        <ShopRow
-          icon={<CloudLightning size={26} />}
-          cls="cat-ambient"
-          name={t('shop.items.ambientStorm.name')}
-          desc={t('shop.items.ambientStorm.desc')}
-          price={AMBIENT_STORM_PRICE}
-          owned={wallet.ambientStorm ? t('shop.unlocked') : t('shop.locked')}
-          canBuy={!wallet.ambientStorm && wallet.coins >= AMBIENT_STORM_PRICE}
-          onBuy={() => buy('ambientStorm', t('shop.buyNames.ambientStorm'))}
-        />
-        <ShopRow
-          icon={<Waves size={26} />}
-          cls="cat-ambient"
-          name={t('shop.items.ambientOcean.name')}
-          desc={t('shop.items.ambientOcean.desc')}
-          price={AMBIENT_OCEAN_PRICE}
-          owned={wallet.ambientOcean ? t('shop.unlocked') : t('shop.locked')}
-          canBuy={!wallet.ambientOcean && wallet.coins >= AMBIENT_OCEAN_PRICE}
-          onBuy={() => buy('ambientOcean', t('shop.buyNames.ambientOcean'))}
-        />
-        <ShopRow
-          icon={<Trees size={26} />}
-          cls="cat-ambient"
-          name={t('shop.items.ambientForest.name')}
-          desc={t('shop.items.ambientForest.desc')}
-          price={AMBIENT_FOREST_PRICE}
-          owned={wallet.ambientForest ? t('shop.unlocked') : t('shop.locked')}
-          canBuy={!wallet.ambientForest && wallet.coins >= AMBIENT_FOREST_PRICE}
-          onBuy={() => buy('ambientForest', t('shop.buyNames.ambientForest'))}
-        />
-        <ShopRow
-          icon={<BookOpen size={26} />}
-          cls="cat-ambient"
-          name={t('shop.items.ambientLibrary.name')}
-          desc={t('shop.items.ambientLibrary.desc')}
-          price={AMBIENT_LIBRARY_PRICE}
-          owned={wallet.ambientLibrary ? t('shop.unlocked') : t('shop.locked')}
-          canBuy={!wallet.ambientLibrary && wallet.coins >= AMBIENT_LIBRARY_PRICE}
-          onBuy={() => buy('ambientLibrary', t('shop.buyNames.ambientLibrary'))}
-        />
-        <ShopRow
-          icon={<Snowflake size={26} />}
-          cls="cat-ambient"
-          name={t('shop.items.ambientSnow.name')}
-          desc={t('shop.items.ambientSnow.desc')}
-          price={AMBIENT_SNOW_PRICE}
-          owned={wallet.ambientSnow ? t('shop.unlocked') : t('shop.locked')}
-          canBuy={!wallet.ambientSnow && wallet.coins >= AMBIENT_SNOW_PRICE}
-          onBuy={() => buy('ambientSnow', t('shop.buyNames.ambientSnow'))}
-        />
+        {/* Çevre sesleri: yağmur ücretsiz varsayılan, diğerleri satın alınıp seçilir */}
+        {ambientRows.map(({ kind, icon, item, price }) => {
+          const owned = ownsAmbient(wallet, kind)
+          const selected = wallet.ambientSelected === kind
+          const key = `ambient${kind.charAt(0).toUpperCase()}${kind.slice(1)}`
+          return (
+            <ShopRow
+              key={kind}
+              icon={icon}
+              cls="cat-ambient"
+              name={t(`shop.items.${key}.name`)}
+              desc={t(`shop.items.${key}.desc`)}
+              price={owned ? undefined : price}
+              owned={owned ? t('shop.unlocked') : t('shop.locked')}
+              canBuy={!owned && wallet.coins >= price}
+              onBuy={item ? () => buy(item, t(`shop.buyNames.${key}`)) : undefined}
+              action={
+                owned ? (
+                  <button
+                    className={selected ? 'buy-btn worn' : 'buy-btn'}
+                    disabled={selected}
+                    onClick={() => chooseAmbient(kind)}
+                  >
+                    {selected ? t('shop.selected') : t('shop.select')}
+                  </button>
+                ) : undefined
+              }
+            />
+          )
+        })}
       </div>
     </>
   )
-}
-
-function stockOfItem(w: Wallet, item: ShopItem): number {
-  if (item === 'freeze') return w.freezes
-  if (item === 'shield') return w.shields
-  if (item === 'hint') return w.hints
-  if (item === 'mult') return w.mults
-  if (item === 'freehint') return w.freeHints
-  if (item === 'opener') return w.openers
-  return 0
 }
 
 function ShopRow({
@@ -345,16 +300,19 @@ function ShopRow({
   canBuy,
   onBuy,
   toggle,
+  action,
 }: {
   icon: React.ReactNode
   cls: string
   name: string
   desc: string
-  price: number
+  price?: number
   owned: string
-  canBuy: boolean
-  onBuy: () => void
+  canBuy?: boolean
+  onBuy?: () => void
   toggle?: React.ReactNode
+  /** Satın alma yerine gösterilecek eylem (ör. çevre sesi "Seç"). */
+  action?: React.ReactNode
 }) {
   return (
     <div className="card shop-row">
@@ -368,9 +326,12 @@ function ShopRow({
         <span style={{ fontSize: 13 }}>{desc}</span>
         {toggle}
       </div>
-      <button className="buy-btn" disabled={!canBuy} onClick={onBuy}>
-        <Coins size={14} /> {price}
-      </button>
+      {action}
+      {price !== undefined && (
+        <button className="buy-btn" disabled={!canBuy} onClick={onBuy}>
+          <Coins size={14} /> {price}
+        </button>
+      )}
     </div>
   )
 }

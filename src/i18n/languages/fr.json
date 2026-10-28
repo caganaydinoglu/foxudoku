@@ -520,6 +520,9 @@
     "intro2": "Les articles de la boutique peuvent être offerts ou achetés avec des pièces.",
     "bought": "{{name}} acheté.",
     "insufficient": "Solde insuffisant !",
+    "maxed": "Maximum atteint.",
+    "select": "Choisir",
+    "selected": "Sélectionné",
     "useNext": "Utiliser ensuite",
     "locked": "Verrouillé",
     "unlocked": "Débloqué",
@@ -543,67 +546,67 @@
     },
     "items": {
       "freeze": {
-        "name": "Gel (150 pièces)",
+        "name": "Gel",
         "desc": "2 gels pour garder ta série. Si tu manques un jour, ils la sauvent."
       },
       "shield": {
-        "name": "Bouclier (60 pièces)",
+        "name": "Bouclier",
         "desc": "3 boucliers. Autorise +1 erreur par manche (armure)."
       },
       "hint": {
-        "name": "Indice (40 pièces)",
+        "name": "Indice",
         "desc": "Indices illimités. Tu as 3 indices par manche."
       },
       "mult": {
-        "name": "Dé doré (100 pièces)",
+        "name": "Dé doré",
         "desc": "3 dés. Multiplie ton score par 1,5 dans une manche."
       },
       "freehint": {
-        "name": "Indice gratuit (80 pièces)",
+        "name": "Indice gratuit",
         "desc": "Indices gratuits illimités. Utilise un indice sans perdre de points."
       },
       "opener": {
-        "name": "Ouverture auto (50 pièces)",
+        "name": "Ouverture auto",
         "desc": "3 utilisations. Révèle automatiquement une cellule dans une nouvelle partie."
       },
       "gold": {
-        "name": "Thème Or (300 pièces)",
+        "name": "Thème Or",
         "desc": "Débloque le thème doré."
       },
       "rose": {
-        "name": "Thème Rose (300 pièces)",
+        "name": "Thème Rose",
         "desc": "Débloque le thème rose."
       },
       "ambientRain": {
-        "name": "Pluie (150 pièces)",
+        "name": "Pluie",
         "desc": "Son de pluie léger pendant la partie."
       },
       "ambientFire": {
-        "name": "Cheminée (150 pièces)",
+        "name": "Cheminée",
         "desc": "Son de cheminée léger pendant la partie."
       },
       "ambientCafe": {
-        "name": "Café (200 pièces)",
+        "name": "Café",
         "desc": "Son de café léger pendant la partie."
       },
       "ambientStorm": {
-        "name": "Orage (150 pièces)",
+        "name": "Orage",
         "desc": "Son d'orage léger pendant la partie."
       },
       "ambientOcean": {
-        "name": "Océan (150 pièces)",
+        "name": "Océan",
         "desc": "Son d'océan léger pendant la partie."
       },
       "ambientForest": {
-        "name": "Forêt (150 pièces)",
+        "name": "Forêt",
         "desc": "Son de forêt léger pendant la partie."
       },
       "ambientLibrary": {
-        "name": "Bibliothèque (100 pièces)",
+        "name": "Bibliothèque",
         "desc": "Calme léger pendant la partie."
       },
       "ambientSnow": {
-        "name": "Neige (150 pièces)",
+        "name": "Neige",
         "desc": "Son de neige léger pendant la partie."
       }
     },

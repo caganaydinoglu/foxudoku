@@ -520,6 +520,9 @@
     "intro2": "Gli articoli del negozio possono essere regalati o acquistati con le monete.",
     "bought": "{{name}} acquistato.",
     "insufficient": "Saldo insufficiente!",
+    "maxed": "Massimo raggiunto.",
+    "select": "Scegli",
+    "selected": "Selezionato",
     "useNext": "Usa al prossimo",
     "locked": "Bloccato",
     "unlocked": "Sbloccato",
@@ -543,67 +546,67 @@
     },
     "items": {
       "freeze": {
-        "name": "Gel (150 monete)",
+        "name": "Gel",
         "desc": "2 gel per mantenere la serie. Se salti un giorno, la salvano."
       },
       "shield": {
-        "name": "Scudo (60 monete)",
+        "name": "Scudo",
         "desc": "3 scudi. Consente +1 errore in un round (armatura)."
       },
       "hint": {
-        "name": "Suggerimento (40 monete)",
+        "name": "Suggerimento",
         "desc": "Suggerimenti illimitati. Hai 3 suggerimenti per round."
       },
       "mult": {
-        "name": "Dado dorato (100 monete)",
+        "name": "Dado dorato",
         "desc": "3 dadi. Moltiplica il punteggio per 1,5 in un round."
       },
       "freehint": {
-        "name": "Suggerimento gratuito (80 monete)",
+        "name": "Suggerimento gratuito",
         "desc": "Suggerimenti gratuiti illimitati. Usa un suggerimento senza perdere punti."
       },
       "opener": {
-        "name": "Apertura automatica (50 monete)",
+        "name": "Apertura automatica",
         "desc": "3 utilizzi. Rivela automaticamente una cella in una nuova partita."
       },
       "gold": {
-        "name": "Tema Oro (300 monete)",
+        "name": "Tema Oro",
         "desc": "Sblocca il tema color oro."
       },
       "rose": {
-        "name": "Tema Rosa (300 monete)",
+        "name": "Tema Rosa",
         "desc": "Sblocca il tema color rosa."
       },
       "ambientRain": {
-        "name": "Pioggia (150 monete)",
+        "name": "Pioggia",
         "desc": "Suono di pioggia leggero durante la partita."
       },
       "ambientFire": {
-        "name": "Camino (150 monete)",
+        "name": "Camino",
         "desc": "Suono di camino leggero durante la partita."
       },
       "ambientCafe": {
-        "name": "Caffè (200 monete)",
+        "name": "Caffè",
         "desc": "Suono di caffè leggero durante la partita."
       },
       "ambientStorm": {
-        "name": "Temporale (150 monete)",
+        "name": "Temporale",
         "desc": "Suono di temporale leggero durante la partita."
       },
       "ambientOcean": {
-        "name": "Oceano (150 monete)",
+        "name": "Oceano",
         "desc": "Suono di oceano leggero durante la partita."
       },
       "ambientForest": {
-        "name": "Foresta (150 monete)",
+        "name": "Foresta",
         "desc": "Suono di foresta leggero durante la partita."
       },
       "ambientLibrary": {
-        "name": "Biblioteca (100 monete)",
+        "name": "Biblioteca",
         "desc": "Quiete leggera durante la partita."
       },
       "ambientSnow": {
-        "name": "Neve (150 monete)",
+        "name": "Neve",
         "desc": "Suono di neve leggero durante la partita."
       }
     },

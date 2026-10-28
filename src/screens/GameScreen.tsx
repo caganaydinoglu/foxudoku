@@ -7,7 +7,7 @@ import type { GameApi } from '../game/useSudokuGame'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
 import { tactileFeedback } from '../store/feedback'
 import { loadSettings } from '../store/settings'
-import { startRain, startFire, startCafe } from '../store/ambient'
+import { startAmbient, type AmbientKind } from '../store/ambient'
 import { evaluateAchievements, loadSeenBadges, saveSeenBadges, type EvaluatedAchievement } from '../store/achievements'
 import { randomFact } from '../store/foxFacts'
 import type { AuthUser } from '../store/firebase'
@@ -65,6 +65,7 @@ export function GameScreen({
   coins,
   equipped,
   unlockedThemes,
+  ambient = 'rain',
   onSettingsChange,
   onSignIn,
   onNav,
@@ -75,6 +76,8 @@ export function GameScreen({
   coins: number
   equipped: Equipped
   unlockedThemes: { GOLD: boolean; ROSE: boolean }
+  /** Mağazadan seçilen ortam sesi (varsayılan: ücretsiz yağmur). */
+  ambient?: AmbientKind
   onSettingsChange: (s: AppSettings) => void
   onSignIn: () => void
   onNav: (n: Nav) => void
@@ -82,16 +85,16 @@ export function GameScreen({
   const { state, loading, streak } = game
   const { t } = useTranslation()
   const endRef = useRef<string | null>(null)
-  const ambientRef = useRef<ReturnType<typeof startRain> | null>(null)
+  const ambientRef = useRef<ReturnType<typeof startAmbient> | null>(null)
 
   useEffect(() => {
     const s = loadSettings()
     if (s.relaxationMode && s.ambientEnabled) {
       const vol = Math.max(0.02, Math.min(0.35, s.ambientVolume || 0.1))
-      ambientRef.current = startRain(vol)
+      ambientRef.current = startAmbient(ambient, vol)
     }
     return () => { ambientRef.current?.stop?.(); ambientRef.current = null }
-  }, [settings.relaxationMode, settings.ambientEnabled, settings.ambientVolume])
+  }, [settings.relaxationMode, settings.ambientEnabled, settings.ambientVolume, ambient])
   const [copied, setCopied] = useState(false)
   const [newBadges, setNewBadges] = useState<EvaluatedAchievement[]>([])
   const [fact, setFact] = useState<string | null>(null)

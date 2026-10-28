@@ -520,6 +520,9 @@
     "intro2": "Gegenstände können im Shop als Geschenk oder mit Münzen gekauft werden.",
     "bought": "{{name}} gekauft.",
     "insufficient": "Nicht genügend Guthaben!",
+    "maxed": "Maximum erreicht.",
+    "select": "Auswählen",
+    "selected": "Ausgewählt",
     "useNext": "Nächstes verwenden",
     "locked": "Gesperrt",
     "unlocked": "Freigeschaltet",
@@ -543,67 +546,67 @@
     },
     "items": {
       "freeze": {
-        "name": "Einfrieren (150 Münzen)",
+        "name": "Einfrieren",
         "desc": "2 Einfrieren, um deine Serie zu halten. Wenn du einen Tag verpasst, rettet es die Serie."
       },
       "shield": {
-        "name": "Schild (60 Münzen)",
+        "name": "Schild",
         "desc": "3 Schilder. Erlaubt +1 Fehler pro Runde (Rüstung)."
       },
       "hint": {
-        "name": "Hinweis (40 Münzen)",
+        "name": "Hinweis",
         "desc": "Unbegrenzt Hinweise kaufbar. Du hast 3 Hinweise pro Runde."
       },
       "mult": {
-        "name": "Goldener Würfel (100 Münzen)",
+        "name": "Goldener Würfel",
         "desc": "3 Würfel. Multipliziert die Punkte in einer Runde mit 1,5."
       },
       "freehint": {
-        "name": "Gratis-Hinweis (80 Münzen)",
+        "name": "Gratis-Hinweis",
         "desc": "Unbegrenzt Gratis-Hinweise. Nutze einen Hinweis ohne Punktverlust."
       },
       "opener": {
-        "name": "Auto-Öffnen (50 Münzen)",
+        "name": "Auto-Öffnen",
         "desc": "3 Stück. Öffnet in einem neuen Spiel automatisch eine Zelle."
       },
       "gold": {
-        "name": "Gold-Thema (300 Münzen)",
+        "name": "Gold-Thema",
         "desc": "Schaltet das goldfarbene Thema frei."
       },
       "rose": {
-        "name": "Rosen-Thema (300 Münzen)",
+        "name": "Rosen-Thema",
         "desc": "Schaltet das rosenfarbene Thema frei."
       },
       "ambientRain": {
-        "name": "Regen (150 Münzen)",
+        "name": "Regen",
         "desc": "Leises Regengeräusch während des Spiels."
       },
       "ambientFire": {
-        "name": "Kamin (150 Münzen)",
+        "name": "Kamin",
         "desc": "Leises Kaminfeuer-Geräusch während des Spiels."
       },
       "ambientCafe": {
-        "name": "Café (200 Münzen)",
+        "name": "Café",
         "desc": "Leises Café-Geräusch während des Spiels."
       },
       "ambientStorm": {
-        "name": "Sturm (150 Münzen)",
+        "name": "Sturm",
         "desc": "Leises Sturmgeräusch während des Spiels."
       },
       "ambientOcean": {
-        "name": "Ozean (150 Münzen)",
+        "name": "Ozean",
         "desc": "Leises Meeresgeräusch während des Spiels."
       },
       "ambientForest": {
-        "name": "Wald (150 Münzen)",
+        "name": "Wald",
         "desc": "Leises Waldgeräusch während des Spiels."
       },
       "ambientLibrary": {
-        "name": "Bibliothek (100 Münzen)",
+        "name": "Bibliothek",
         "desc": "Leise Stille während des Spiels."
       },
       "ambientSnow": {
-        "name": "Schnee (150 Münzen)",
+        "name": "Schnee",
         "desc": "Leises Schneegeräusch während des Spiels."
       }
     },

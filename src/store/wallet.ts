@@ -10,6 +10,28 @@ import {
   type AccessorySlot,
   type Equipped,
 } from '../domain/accessories'
+import { AMBIENT_KINDS, type AmbientKind } from './ambient'
+
+export type { AmbientKind }
+export { AMBIENT_KINDS }
+
+/** Ortam sesi türü → cüzdandaki "sahip olundu" alanı. */
+const AMBIENT_OWNED_KEY: Record<AmbientKind, keyof Wallet> = {
+  rain: 'ambientRain',
+  fire: 'ambientFire',
+  cafe: 'ambientCafe',
+  storm: 'ambientStorm',
+  ocean: 'ambientOcean',
+  forest: 'ambientForest',
+  library: 'ambientLibrary',
+  snow: 'ambientSnow',
+}
+
+/** Yağmur varsayılan sestir; satın alınmadan da kullanılabilir. */
+export function ownsAmbient(w: Wallet, kind: AmbientKind): boolean {
+  if (kind === 'rain') return true
+  return w[AMBIENT_OWNED_KEY[kind]] === true
+}
 
 export interface Wallet {
   coins: number
@@ -34,6 +56,8 @@ export interface Wallet {
   ambientForest: boolean
   ambientLibrary: boolean
   ambientSnow: boolean
+  /** Oyun sırasında çalınacak ortam sesi (varsayılan: yağmur, ücretsiz). */
+  ambientSelected: AmbientKind
   freezeLog: Record<string, true>
   /** Satın alınmış tilki aksesuarları (id -> true). */
   ownedAccessories: Record<string, true>
@@ -51,7 +75,6 @@ export const FREEHINT_PRICE = 80
 export const OPENER_PRICE = 50
 export const GOLD_PRICE = 300
 export const ROSE_PRICE = 300
-export const AMBIENT_RAIN_PRICE = 150
 export const AMBIENT_FIRE_PRICE = 150
 export const AMBIENT_CAFE_PRICE = 200
 export const AMBIENT_STORM_PRICE = 150
@@ -88,6 +111,7 @@ const DEFAULTS: Wallet = {
   ambientForest: false,
   ambientLibrary: false,
   ambientSnow: false,
+  ambientSelected: 'rain',
   freezeLog: {},
   ownedAccessories: {},
   equipped: emptyEquipped(),
@@ -133,7 +157,7 @@ export function parseWallet(raw: unknown): Wallet {
   const s = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) ? Math.max(0, Math.floor(x)) : 0)
   const b = (x: unknown) => x === true
   const owned = parseOwnedAccessories(v.ownedAccessories)
-  return {
+  const wallet: Wallet = {
     coins: s(v.coins),
     freezes: s(v.freezes),
     shields: s(v.shields),
@@ -156,11 +180,19 @@ export function parseWallet(raw: unknown): Wallet {
     ambientForest: b(v.ambientForest),
     ambientLibrary: b(v.ambientLibrary),
     ambientSnow: b(v.ambientSnow),
+    ambientSelected: 'rain',
     freezeLog: typeof v.freezeLog === 'object' && v.freezeLog ? { ...(v.freezeLog as Record<string, true>) } : {},
     ownedAccessories: owned,
     equipped: sanitizeEquipped(v.equipped as Partial<Record<AccessorySlot, string | null>> | undefined, owned),
     equippedUpdatedAt: s(v.equippedUpdatedAt),
   }
+  // Seçili ses yalnızca gerçekten sahip olunan bir ses olabilir.
+  const selected = v.ambientSelected
+  wallet.ambientSelected =
+    typeof selected === 'string' && AMBIENT_KINDS.includes(selected as AmbientKind) && ownsAmbient(wallet, selected as AmbientKind)
+      ? (selected as AmbientKind)
+      : 'rain'
+  return wallet
 }
 
 // İki cihazın cüzdanını birleştirir. Kural: hiçbir kazanım kaybolmaz.
@@ -198,6 +230,8 @@ export function mergeWallets(a: Wallet, b: Wallet): Wallet {
     ambientForest: a.ambientForest || b.ambientForest,
     ambientLibrary: a.ambientLibrary || b.ambientLibrary,
     ambientSnow: a.ambientSnow || b.ambientSnow,
+    // Seçim: bu cihazınki geçerliyse o, değilse diğeri, o da değilse yağmur.
+    ambientSelected: 'rain',
     freezeLog: { ...a.freezeLog, ...b.freezeLog },
     ownedAccessories,
     equipped: sanitizeEquipped(newerEquipped.equipped, ownedAccessories),
@@ -209,6 +243,11 @@ export function mergeWallets(a: Wallet, b: Wallet): Wallet {
   if (merged.mults === 0) merged.useMultNext = false
   if (merged.freeHints === 0) merged.useFreeHintNext = false
   if (merged.openers === 0) merged.useOpenerNext = false
+  merged.ambientSelected = ownsAmbient(a, a.ambientSelected)
+    ? a.ambientSelected
+    : ownsAmbient(b, b.ambientSelected)
+      ? b.ambientSelected
+      : 'rain'
   return merged
 }
 
@@ -220,7 +259,7 @@ export function earnForGame(won: boolean, score: number): Wallet {
   return w
 }
 
-export type ShopItem = 'freeze' | 'shield' | 'hint' | 'mult' | 'freehint' | 'opener' | 'gold' | 'rose' | 'ambientRain' | 'ambientFire' | 'ambientCafe' | 'ambientStorm' | 'ambientOcean' | 'ambientForest' | 'ambientLibrary' | 'ambientSnow'
+export type ShopItem = 'freeze' | 'shield' | 'hint' | 'mult' | 'freehint' | 'opener' | 'gold' | 'rose' | 'ambientFire' | 'ambientCafe' | 'ambientStorm' | 'ambientOcean' | 'ambientForest' | 'ambientLibrary' | 'ambientSnow'
 
 export function buyItem(item: ShopItem): Wallet {
   const w = loadWallet()
@@ -248,30 +287,34 @@ export function buyItem(item: ShopItem): Wallet {
   } else if (item === 'rose' && w.coins >= ROSE_PRICE && !w.roseUnlocked) {
     w.coins -= ROSE_PRICE
     w.roseUnlocked = true
-  } else if (item === 'ambientRain' && w.coins >= AMBIENT_RAIN_PRICE && !w.ambientRain) {
-    w.coins -= AMBIENT_RAIN_PRICE
-    w.ambientRain = true
   } else if (item === 'ambientFire' && w.coins >= AMBIENT_FIRE_PRICE && !w.ambientFire) {
     w.coins -= AMBIENT_FIRE_PRICE
     w.ambientFire = true
+    w.ambientSelected = 'fire'
   } else if (item === 'ambientCafe' && w.coins >= AMBIENT_CAFE_PRICE && !w.ambientCafe) {
     w.coins -= AMBIENT_CAFE_PRICE
     w.ambientCafe = true
+    w.ambientSelected = 'cafe'
   } else if (item === 'ambientStorm' && w.coins >= AMBIENT_STORM_PRICE && !w.ambientStorm) {
     w.coins -= AMBIENT_STORM_PRICE
     w.ambientStorm = true
+    w.ambientSelected = 'storm'
   } else if (item === 'ambientOcean' && w.coins >= AMBIENT_OCEAN_PRICE && !w.ambientOcean) {
     w.coins -= AMBIENT_OCEAN_PRICE
     w.ambientOcean = true
+    w.ambientSelected = 'ocean'
   } else if (item === 'ambientForest' && w.coins >= AMBIENT_FOREST_PRICE && !w.ambientForest) {
     w.coins -= AMBIENT_FOREST_PRICE
     w.ambientForest = true
+    w.ambientSelected = 'forest'
   } else if (item === 'ambientLibrary' && w.coins >= AMBIENT_LIBRARY_PRICE && !w.ambientLibrary) {
     w.coins -= AMBIENT_LIBRARY_PRICE
     w.ambientLibrary = true
+    w.ambientSelected = 'library'
   } else if (item === 'ambientSnow' && w.coins >= AMBIENT_SNOW_PRICE && !w.ambientSnow) {
     w.coins -= AMBIENT_SNOW_PRICE
     w.ambientSnow = true
+    w.ambientSelected = 'snow'
   }
   saveWallet(w)
   return w
@@ -377,18 +420,34 @@ function successfulDays(stats: GameStat[]): Set<number> {
   )
 }
 
-// Dondurma kullanan seri hesabı. Gerektikçe dondurma harcar (idempotent: aynı güne iki kez harcamaz).
-export function resolveStreak(stats: GameStat[]): { streak: number; freezes: number } {
-  const w = loadWallet()
+export interface StreakInfo {
+  streak: number
+  /** Dondurma tüketimi düşüldükten sonra kalan dondurma sayısı. */
+  freezes: number
+  /**
+   * Seriyi kurtarmak için harcanması gereken günler (en yeniden eskiye).
+   * Bu fonksiyon saf olduğu için cüzdana yazmaz; çağıran taraf
+   * `consumeFreezes()` ile tek seferde uygular.
+   */
+  pendingFreezeDays: number[]
+}
+
+/**
+ * Dondurma kullanan seri hesabı — SAF fonksiyon.
+ * Verilen istatistik ve cüzdana göre seriyi hesaplar; hiçbir yere yazmaz.
+ * Aynı girdi her zaman aynı sonucu verir (render sırasında güvenle çağrılabilir).
+ */
+export function resolveStreak(stats: GameStat[], wallet: Wallet): StreakInfo {
+  const w = wallet
   const days = successfulDays(stats)
-  if (days.size === 0) return { streak: 0, freezes: w.freezes }
+  if (days.size === 0) return { streak: 0, freezes: w.freezes, pendingFreezeDays: [] }
   const today = todayIndex()
   const minDay = Math.min(...days)
   let d = days.has(today) ? today : today - 1
   let streak = 0
   let freezes = w.freezes
-  const log = { ...w.freezeLog }
-  let changed = false
+  const log = w.freezeLog
+  const pending: number[] = []
   let guard = 0
   while (d >= minDay && guard < 400) {
     guard++
@@ -404,14 +463,43 @@ export function resolveStreak(stats: GameStat[]): { streak: number; freezes: num
     }
     if (freezes > 0) {
       freezes--
-      log[d] = true
-      changed = true
+      pending.push(d)
       streak++
       d--
       continue
     }
     break
   }
-  if (changed) saveWallet({ ...w, freezes, freezeLog: log })
-  return { streak, freezes }
+  return { streak, freezes, pendingFreezeDays: pending }
+}
+
+/**
+ * `resolveStreak`in bildirdiği günleri dondurma stoğundan düşer ve kaydeder.
+ * Aynı gün iki kez düşülmez (freezeLog) — yeniden çalıştırmak güvenlidir.
+ */
+export function consumeFreezes(days: number[]): Wallet {
+  const w = loadWallet()
+  if (days.length === 0) return w
+  const log = { ...w.freezeLog }
+  let freezes = w.freezes
+  let changed = false
+  for (const d of days) {
+    if (log[d] || freezes <= 0) continue
+    freezes--
+    log[d] = true
+    changed = true
+  }
+  if (!changed) return w
+  const next: Wallet = { ...w, freezes, freezeLog: log }
+  saveWallet(next)
+  return next
+}
+
+/** Oyun sırasında çalınacak ortam sesini seçer (yalnızca sahip olunan sesler). */
+export function selectAmbient(kind: AmbientKind): Wallet {
+  const w = loadWallet()
+  if (!ownsAmbient(w, kind) || w.ambientSelected === kind) return w
+  const next: Wallet = { ...w, ambientSelected: kind }
+  saveWallet(next)
+  return next
 }

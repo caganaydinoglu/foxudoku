@@ -24,7 +24,7 @@ import { ShopScreen } from './screens/ShopScreen'
 import { AdminScreen } from './screens/AdminScreen'
 import { Onboarding, markOnboarded, shouldShowOnboarding } from './components/Onboarding'
 import { UpdateBar } from './components/UpdateBar'
-import { earnForGame, loadWallet, saveWallet, type Wallet } from './store/wallet'
+import { consumeFreezes, earnForGame, loadWallet, saveWallet, type Wallet } from './store/wallet'
 import { buildSyncMessage } from './domain/syncMessage'
 import { hasSuccessToday, localDayKey } from './domain/streakReminder'
 import { isPushSupported, markPushDisabled, syncPushSubscription } from './store/push'
@@ -110,7 +110,13 @@ export default function App() {
     setWallet(earnForGame(s.score > 0 && s.badge !== 'Başarısız', s.score))
   }, [])
 
-  const game = useSudokuGame(handleStatSaved)
+  // Dondurma tüketimi tek yerden: oyun mantığı saf hesaplar, burada cüzdana işlenir.
+  // Böylece mağaza, seri ekranı ve widget aynı sayıyı görür.
+  const handleFreezesUsed = useCallback((days: number[]) => {
+    setWallet(consumeFreezes(days))
+  }, [])
+
+  const game = useSudokuGame(wallet, handleFreezesUsed, handleStatSaved)
 
   // Düello turu bitince: oyun geçmişine yaz, giriş varsa buluta yükle,
   // yalnızca bulmacayı gerçekten çözdüyse tilki parası ver.
@@ -389,7 +395,7 @@ export default function App() {
       )}
       <div key={nav} className="page-enter">
         {nav === 'game' && (
-          <GameScreen game={game} settings={settings} user={user} coins={wallet.coins} equipped={wallet.equipped} unlockedThemes={{ GOLD: wallet.goldUnlocked, ROSE: wallet.roseUnlocked }} onSettingsChange={handleSettingsChange} onSignIn={handleSignIn} onNav={setNav} />
+          <GameScreen game={game} settings={settings} user={user} coins={wallet.coins} equipped={wallet.equipped} unlockedThemes={{ GOLD: wallet.goldUnlocked, ROSE: wallet.roseUnlocked }} ambient={wallet.ambientSelected} onSettingsChange={handleSettingsChange} onSignIn={handleSignIn} onNav={setNav} />
         )}
         {nav === 'streak' && <StreakScreen streak={game.streak} freezes={game.freezes} coins={wallet.coins} onNav={setNav} />}
         {/* DÜELLO (izole modül) — kaldırmak için bu bloğu ve yukarıdaki lazy import'u sil. */}

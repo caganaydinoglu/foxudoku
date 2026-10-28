@@ -11,7 +11,7 @@ import {
   type SudokuCell,
 } from '../domain/sudoku'
 import { insertStat, loadStats, streakBadgeOverride, type GameStat } from '../store/stats'
-import { consumeBuffs, resolveStreak } from '../store/wallet'
+import { consumeBuffs, resolveStreak, type Wallet } from '../store/wallet'
 
 export interface PlayingState {
   gameId: number
@@ -48,7 +48,11 @@ function randomDifficulty(): Difficulty {
   return (['KOLAY', 'ORTA', 'ZOR'] as Difficulty[])[Math.floor(Math.random() * 3)]
 }
 
-export function useSudokuGame(onStatSaved?: (s: SavedStat) => void) {
+export function useSudokuGame(
+  wallet: Wallet,
+  onFreezesUsed: (days: number[]) => void,
+  onStatSaved?: (s: SavedStat) => void,
+) {
   const [state, setState] = useState<PlayingState | null>(null)
   const [loading, setLoading] = useState(true)
   const [stats, setStats] = useState<GameStat[]>(() => loadStats())
@@ -56,10 +60,19 @@ export function useSudokuGame(onStatSaved?: (s: SavedStat) => void) {
   const gameIdRef = useRef(0)
   const savedRef = useRef(onStatSaved)
   savedRef.current = onStatSaved
+  const freezesUsedRef = useRef(onFreezesUsed)
+  freezesUsedRef.current = onFreezesUsed
 
-  const streakInfo = useMemo(() => resolveStreak(stats), [stats])
+  // Saf hesap: cüzdana yazmaz. Dondurma tüketimi aşağıdaki effect'te yapılır.
+  const streakInfo = useMemo(() => resolveStreak(stats, wallet), [stats, wallet])
   const streak = streakInfo.streak
   const freezes = streakInfo.freezes
+  const pendingFreezeKey = streakInfo.pendingFreezeDays.join(',')
+
+  useEffect(() => {
+    if (!pendingFreezeKey) return
+    freezesUsedRef.current(pendingFreezeKey.split(',').map(Number))
+  }, [pendingFreezeKey])
 
   const stopTimer = () => {
     if (timerRef.current !== null) {

@@ -520,6 +520,9 @@
     "intro2": "Mağazadan öğeler hediye veya coinlerle satın alınabilir.",
     "bought": "{{name}} satın alındı.",
     "insufficient": "Yetersiz bakiye!",
+    "maxed": "Stok dolu.",
+    "select": "Seç",
+    "selected": "Seçili",
     "useNext": "Sonraki kullan",
     "locked": "Açık değil",
     "unlocked": "Açık",
@@ -543,67 +546,67 @@
     },
     "items": {
       "freeze": {
-        "name": "Dondurma (150 coin)",
+        "name": "Dondurma",
         "desc": "Serinizi kaybetmemek için 2 adet dondurma. Bir gün kaçırırsanız seriyi kurtarır."
       },
       "shield": {
-        "name": "Şerbet (60 coin)",
+        "name": "Şerbet",
         "desc": "3 adet şerbet. Bir turda +1 hataya izin verir (zırh)."
       },
       "hint": {
-        "name": "İpucu (40 coin)",
+        "name": "İpucu",
         "desc": "Sınırsız ipucu satın alınabilir. Bir turda 3 ipucu hakkınız vardır."
       },
       "mult": {
-        "name": "Altın Zar (100 coin)",
+        "name": "Altın Zar",
         "desc": "3 adet zar. Bir turda puanı 1,5 katına çıkarır."
       },
       "freehint": {
-        "name": "Bedava İpucu (80 coin)",
+        "name": "Bedava İpucu",
         "desc": "Sınırsız bedava ipucu. Puan kaybı olmadan ipucu kullanmanızı sağlar."
       },
       "opener": {
-        "name": "Otomatik Açma (50 coin)",
+        "name": "Otomatik Açma",
         "desc": "3 adet. Yeni oyunda bir hücreyi otomatik açar."
       },
       "gold": {
-        "name": "Altın Tema (300 coin)",
+        "name": "Altın Tema",
         "desc": "Altın renkli tema açılır."
       },
       "rose": {
-        "name": "Gül Tema (300 coin)",
+        "name": "Gül Tema",
         "desc": "Gül renkli tema açılır."
       },
       "ambientRain": {
-        "name": "Yağmur (150 coin)",
+        "name": "Yağmur",
         "desc": "Oyun sırasında düşük sesle yağmur sesi."
       },
       "ambientFire": {
-        "name": "Şömine (150 coin)",
+        "name": "Şömine",
         "desc": "Oyun sırasında düşük sesle şömine sesi."
       },
       "ambientCafe": {
-        "name": "Kafe (200 coin)",
+        "name": "Kafe",
         "desc": "Oyun sırasında düşük sesle kafe sesi."
       },
       "ambientStorm": {
-        "name": "Fırtına (150 coin)",
+        "name": "Fırtına",
         "desc": "Oyun sırasında düşük sesle fırtına sesi."
       },
       "ambientOcean": {
-        "name": "Okyanus (150 coin)",
+        "name": "Okyanus",
         "desc": "Oyun sırasında düşük sesle okyanus sesi."
       },
       "ambientForest": {
-        "name": "Orman (150 coin)",
+        "name": "Orman",
         "desc": "Oyun sırasında düşük sesle orman sesi."
       },
       "ambientLibrary": {
-        "name": "Kütüphane (100 coin)",
+        "name": "Kütüphane",
         "desc": "Oyun sırasında düşük sesle sessizlik."
       },
       "ambientSnow": {
-        "name": "Kar (150 coin)",
+        "name": "Kar",
         "desc": "Oyun sırasında düşük sesle kar sesi."
       }
     },
