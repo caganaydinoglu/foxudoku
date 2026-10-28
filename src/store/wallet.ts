@@ -35,6 +35,12 @@ export function ownsAmbient(w: Wallet, kind: AmbientKind): boolean {
 
 export interface Wallet {
   coins: number
+  /**
+   * Bugüne kadar mağazada harcanan toplam tilki parası. Yalnızca artar.
+   * Bulut birleştirmesinde `coins`'in "en yüksek olan kazanır" kuralı yüzünden
+   * satın almalar geri geliyordu; kazanç/harcama ayrı tutularak engellenir.
+   */
+  spent: number
   freezes: number
   shields: number
   hints: number
@@ -90,6 +96,7 @@ const UPDATED_KEY = 'foxudoku-wallet-updated-v1'
 
 const DEFAULTS: Wallet = {
   coins: 0,
+  spent: 0,
   freezes: 0,
   shields: 0,
   hints: 0,
@@ -159,6 +166,7 @@ export function parseWallet(raw: unknown): Wallet {
   const owned = parseOwnedAccessories(v.ownedAccessories)
   const wallet: Wallet = {
     coins: s(v.coins),
+    spent: s(v.spent),
     freezes: s(v.freezes),
     shields: s(v.shields),
     hints: s(v.hints),
@@ -195,20 +203,26 @@ export function parseWallet(raw: unknown): Wallet {
   return wallet
 }
 
-// İki cihazın cüzdanını birleştirir. Kural: hiçbir kazanım kaybolmaz.
-//   - para ve stoklar: en yüksek değer kazanır (max)
+// İki cihazın cüzdanını birleştirir. Kural: hiçbir kazanım kaybolmaz, hiçbir
+// harcama geri gelmez.
+//   - para: kazanılan (coins + spent) ve harcanan (spent) ayrı ayrı monoton
+//     olduğu için ikisi de max ile birleşir → coins = kazanılan - harcanan
+//   - stoklar: en yüksek değer kazanır (max)
 //   - kilitler: biri açtıysa açık kalır (OR)
 //   - dondurma kaydı: iki günlüğün birleşimi
 //   - aksesuarlar: iki cihazın sahip oldukları birleşimi (OR) — hiçbiri kaybolmaz
 //   - giysi: "son değiştiren kazanır" (equippedUpdatedAt damgası; ayarlardaki gibi)
-// Not: iki cihaz aynı parayı ayrı ayrı harcadıysa max bir miktar "fazla" gösterebilir;
-// kaybetmekten iyidir, oyun içi bir para birimi olduğu için kabul edilir.
 export function mergeWallets(a: Wallet, b: Wallet): Wallet {
   const max = (x: number, y: number) => Math.max(x, y)
+  // Harcamalar geri gelmesin: kazanç da harcama da yalnızca artan sayaçlardır.
+  const spent = max(a.spent, b.spent)
+  const earned = max(a.coins + a.spent, b.coins + b.spent)
+  const coins = Math.max(0, earned - spent)
   const ownedAccessories = { ...a.ownedAccessories, ...b.ownedAccessories }
   const newerEquipped = b.equippedUpdatedAt > a.equippedUpdatedAt ? b : a
   const merged: Wallet = {
-    coins: max(a.coins, b.coins),
+    coins,
+    spent,
     freezes: Math.min(max(a.freezes, b.freezes), MAX_FREEZES),
     shields: Math.min(max(a.shields, b.shields), MAX_BUFFS),
     hints: Math.min(max(a.hints, b.hints), MAX_BUFFS),
@@ -263,6 +277,7 @@ export type ShopItem = 'freeze' | 'shield' | 'hint' | 'mult' | 'freehint' | 'ope
 
 export function buyItem(item: ShopItem): Wallet {
   const w = loadWallet()
+  const beforeCoins = w.coins
   if (item === 'freeze' && w.coins >= FREEZE_PRICE && w.freezes < MAX_FREEZES) {
     w.coins -= FREEZE_PRICE
     w.freezes += 1
@@ -316,6 +331,8 @@ export function buyItem(item: ShopItem): Wallet {
     w.ambientSnow = true
     w.ambientSelected = 'snow'
   }
+  // Harcama toplamı: bulut birleştirmesinde paranın geri gelmesini engeller.
+  if (w.coins < beforeCoins) w.spent += beforeCoins - w.coins
   saveWallet(w)
   return w
 }
@@ -333,6 +350,7 @@ export function buyAccessory(id: string): Wallet {
   const acc = accessoryById(id)
   if (!acc || w.ownedAccessories[id] || w.coins < acc.price) return w
   w.coins -= acc.price
+  w.spent += acc.price
   w.ownedAccessories = { ...w.ownedAccessories, [id]: true }
   w.equipped = { ...w.equipped, [acc.slot]: id }
   w.equippedUpdatedAt = Date.now()

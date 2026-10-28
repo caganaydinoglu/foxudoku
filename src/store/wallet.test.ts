@@ -123,6 +123,23 @@ describe('mergeWallets (kural: hiçbir kazanım kaybolmaz)', () => {
     expect(m.useShieldNext).toBe(false)
   })
 
+  it('satın alma bulut birleştirmesinde geri gelmez', () => {
+    // Yerelde 300 harcandı; bulutta satın almadan önceki yüksek bakiye duruyor.
+    const local = fresh({ coins: 700, spent: 300, goldUnlocked: true })
+    const remote = fresh({ coins: 1000 })
+    const m = mergeWallets(local, remote)
+    expect(m.coins).toBe(700)
+    expect(m.spent).toBe(300)
+    expect(m.goldUnlocked).toBe(true)
+  })
+
+  it('eski cihazın sonradan kazandığı para korunur', () => {
+    // Yerel: 1000 kazanıldı, 150 harcandı. Bulut (eski kopya): 1000 + 50 kazanç.
+    const local = fresh({ coins: 850, spent: 150 })
+    const remote = fresh({ coins: 1050 })
+    expect(mergeWallets(local, remote).coins).toBe(900)
+  })
+
   it('boş cüzdanla birleşmek cüzdanı değiştirmez', () => {
     const a = fresh({ coins: 250, shields: 2, goldUnlocked: true, freezeLog: { 3: true } })
     expect(mergeWallets(a, fresh())).toEqual(a)
@@ -200,6 +217,7 @@ describe('buyItem', () => {
     expect(w.ambientFire).toBe(true)
     expect(w.ambientSelected).toBe('fire')
     expect(w.coins).toBe(0)
+    expect(w.spent).toBe(AMBIENT_FIRE_PRICE)
   })
 
   it('yağmur her zaman ücretsiz ve varsayılan sestir', () => {
@@ -343,6 +361,7 @@ describe('aksesuarlar: satın alma + giydirme', () => {
     expect(w.ownedAccessories.glassesRound).toBe(true)
     expect(w.equipped.glasses).toBe('glassesRound')
     expect(w.coins).toBe(100)
+    expect(w.spent).toBe(100)
     expect(w.equippedUpdatedAt).toBeGreaterThan(0)
   })
 

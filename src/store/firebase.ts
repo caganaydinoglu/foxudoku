@@ -291,7 +291,8 @@ export async function syncMeta(
   const settingsRef = doc(fb.db, 'users', user.uid, 'meta', 'settings')
   const [wSnap, sSnap] = await Promise.all([getDoc(walletRef), getDoc(settingsRef)])
 
-  // --- Cüzdan: kayıpsız birleştirme (hangi cihaz yeni olursa olsun hiçbir kazanım kaybolmaz) ---
+  // --- Cüzdan: kayıpsız birleştirme (hangi cihaz yeni olursa olsun hiçbir kazanım kaybolmaz,
+  //     hiçbir harcama da geri gelmez: kazanç/harcama sayaçları ayrı tutulur) ---
   const rawRemoteWallet = wSnap.exists() ? wSnap.data() : null
   const remoteWallet = rawRemoteWallet ? parseWallet(rawRemoteWallet) : null
   const wallet = mergeWallets(local.wallet, remoteWallet ?? local.wallet)

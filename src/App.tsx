@@ -24,7 +24,7 @@ import { ShopScreen } from './screens/ShopScreen'
 import { AdminScreen } from './screens/AdminScreen'
 import { Onboarding, markOnboarded, shouldShowOnboarding } from './components/Onboarding'
 import { UpdateBar } from './components/UpdateBar'
-import { consumeFreezes, earnForGame, loadWallet, saveWallet, type Wallet } from './store/wallet'
+import { consumeFreezes, earnForGame, loadWallet, mergeWallets, saveWallet, type Wallet } from './store/wallet'
 import { buildSyncMessage } from './domain/syncMessage'
 import { hasSuccessToday, localDayKey } from './domain/streakReminder'
 import { isPushSupported, markPushDisabled, syncPushSubscription } from './store/push'
@@ -264,8 +264,11 @@ export default function App() {
 
         // Cüzdan + ayarlar: skorlardan ayrı belgelerde tutulur.
         const meta = await syncMeta(u, { wallet: walletRef.current, settings: settingsRef.current })
-        saveWallet(meta.wallet)
-        setWallet(meta.wallet)
+        // Senkron sürerken yapılan bir satın alma varsa kaybolmasın: en güncel
+        // yerel cüzdanla bir kez daha birleştir (harcama sayacı sayesinde para geri gelmez).
+        const mergedWallet = mergeWallets(loadWallet(), meta.wallet)
+        saveWallet(mergedWallet)
+        setWallet(mergedWallet)
         const walletAdopted = meta.settingsAdopted
 
         // Kısa, dürüst mesaj: sayaç gürültüsü ve jargon yok (bkz. domain/syncMessage.ts).
