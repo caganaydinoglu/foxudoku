@@ -101,7 +101,7 @@
     "relaxationTitle": "リラックスモード",
     "relaxationSub": "タイマーを隠しますが、裏で計測は続きます。",
     "ambientTitle": "環境音",
-    "ambientSub": "プレイ中に雨／暖炉／カフェの音を小さく再生します（リラックスモードと併用）。",
+    "ambientSub": "ゲーム中は選択した環境音が小さく再生されます。",
     "ambientVolume": "音量：{{percent}}%",
     "hapticTitle": "触覚フィードバック",
     "hapticSub": "モバイルでは振動、Mac では軽いクリック音。",

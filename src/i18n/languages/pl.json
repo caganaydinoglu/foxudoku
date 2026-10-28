@@ -101,7 +101,7 @@
     "relaxationTitle": "Tryb relaksu",
     "relaxationSub": "Ukrywa czasomierz, ale liczy dalej w tle.",
     "ambientTitle": "Dźwięki otoczenia",
-    "ambientSub": "Dźwięki deszczu / kominka / kawiarni grają cicho podczas gry (z trybem relaksu).",
+    "ambientSub": "Wybrany dźwięk otoczenia gra cicho podczas gry.",
     "ambientVolume": "Głośność: {{percent}}%",
     "hapticTitle": "Informacja haptyczna",
     "hapticSub": "Wibracje na telefonie, lekkie kliknięcie na Macu.",

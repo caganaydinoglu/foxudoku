@@ -101,7 +101,7 @@
     "relaxationTitle": "Modo Relajación",
     "relaxationSub": "Oculta el tiempo, pero sigue contando en segundo plano.",
     "ambientTitle": "Sonidos ambientales",
-    "ambientSub": "Los sonidos de lluvia / chimenea / cafetería suenan suavemente durante la partida (con el Modo Relajación).",
+    "ambientSub": "El sonido ambiente elegido suena a bajo volumen durante la partida.",
     "ambientVolume": "Volumen: {{percent}}%",
     "hapticTitle": "Respuesta háptica",
     "hapticSub": "Vibración en el móvil y un clic suave en el Mac.",

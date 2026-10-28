@@ -101,7 +101,7 @@
     "relaxationTitle": "Ontspanningsmodus",
     "relaxationSub": "Verbergt de tijd, maar telt op de achtergrond door.",
     "ambientTitle": "Omgevingsgeluiden",
-    "ambientSub": "Regen / open haard / café klinken zacht tijdens het spelen (met Ontspanningsmodus).",
+    "ambientSub": "Het gekozen omgevingsgeluid speelt zacht tijdens het spel.",
     "ambientVolume": "Volume: {{percent}}%",
     "hapticTitle": "Haptische feedback",
     "hapticSub": "Trilling op mobiel, een lichte klik op de Mac.",

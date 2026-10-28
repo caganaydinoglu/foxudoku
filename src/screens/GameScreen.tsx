@@ -86,15 +86,17 @@ export function GameScreen({
   const { t } = useTranslation()
   const endRef = useRef<string | null>(null)
   const ambientRef = useRef<ReturnType<typeof startAmbient> | null>(null)
-
+  // Ortam sesi: mağazadan seçilen ses, "Çevre Sesleri" açıksa oyun sırasında çalar.
+  // Rahatlama Modu'ndan bağımsızdır (o yalnızca süreyi gizler).
+  const roundOver = !!(state?.gameWon || state?.gameLost)
   useEffect(() => {
     const s = loadSettings()
-    if (s.relaxationMode && s.ambientEnabled) {
+    if (s.ambientEnabled && !roundOver) {
       const vol = Math.max(0.02, Math.min(0.35, s.ambientVolume || 0.1))
       ambientRef.current = startAmbient(ambient, vol)
     }
     return () => { ambientRef.current?.stop?.(); ambientRef.current = null }
-  }, [settings.relaxationMode, settings.ambientEnabled, settings.ambientVolume, ambient])
+  }, [settings.ambientEnabled, settings.ambientVolume, ambient, roundOver])
   const [copied, setCopied] = useState(false)
   const [newBadges, setNewBadges] = useState<EvaluatedAchievement[]>([])
   const [fact, setFact] = useState<string | null>(null)

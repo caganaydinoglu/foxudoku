@@ -101,7 +101,7 @@
     "relaxationTitle": "Modalità relax",
     "relaxationSub": "Nasconde il cronometro, che continua a contare in background.",
     "ambientTitle": "Suoni ambientali",
-    "ambientSub": "Suoni di pioggia / camino / caffè riprodotti a volume basso durante la partita (con la modalità relax).",
+    "ambientSub": "Il suono d'ambiente scelto viene riprodotto a basso volume durante la partita.",
     "ambientVolume": "Volume: {{percent}}%",
     "hapticTitle": "Feedback tattile",
     "hapticSub": "Vibrazione su mobile, un leggero clic su Mac.",

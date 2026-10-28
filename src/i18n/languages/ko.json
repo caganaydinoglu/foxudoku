@@ -101,7 +101,7 @@
     "relaxationTitle": "릴랙스 모드",
     "relaxationSub": "타이머를 숨기지만 백그라운드에서 계속 측정해요.",
     "ambientTitle": "환경음",
-    "ambientSub": "게임 중에 비 / 벽난로 / 카페 소리를 작게 재생해요 (릴랙스 모드와 함께).",
+    "ambientSub": "게임 중 선택한 환경음이 낮은 볼륨으로 재생됩니다.",
     "ambientVolume": "볼륨: {{percent}}%",
     "hapticTitle": "햅틱 피드백",
     "hapticSub": "모바일에서는 진동, Mac에서는 가벼운 클릭 소리가 나요.",

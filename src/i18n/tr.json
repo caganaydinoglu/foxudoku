@@ -101,7 +101,7 @@
     "relaxationTitle": "Rahatlama Modu",
     "relaxationSub": "Süreyi gizle, arka planda saymaya devam eder.",
     "ambientTitle": "Çevre Sesleri",
-    "ambientSub": "Yağmur / şömine / kafe sesleri oyun sırasında düşük sesle çalar (Rahatlama Modu ile).",
+    "ambientSub": "Seçtiğin ortam sesi oyun sırasında düşük sesle çalar.",
     "ambientVolume": "Ses seviyesi: {{percent}}%",
     "hapticTitle": "Dokunsal Geri Bildirim",
     "hapticSub": "Mobilde titreşim, Mac'te hafif tıklama sesi verir.",

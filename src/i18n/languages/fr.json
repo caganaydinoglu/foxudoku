@@ -101,7 +101,7 @@
     "relaxationTitle": "Mode détente",
     "relaxationSub": "Cache le chronomètre, qui continue de compter en arrière-plan.",
     "ambientTitle": "Sons d'ambiance",
-    "ambientSub": "Sons de pluie / cheminée / café diffusés doucement pendant la partie (avec le mode détente).",
+    "ambientSub": "Le son d'ambiance choisi est diffusé à faible volume pendant la partie.",
     "ambientVolume": "Volume : {{percent}} %",
     "hapticTitle": "Retour haptique",
     "hapticSub": "Vibration sur mobile, léger clic sur Mac.",

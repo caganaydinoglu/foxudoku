@@ -101,7 +101,7 @@
     "relaxationTitle": "Modo Relaxamento",
     "relaxationSub": "Esconde o tempo, mas continua contando em segundo plano.",
     "ambientTitle": "Sons ambiente",
-    "ambientSub": "Sons de chuva / lareira / café tocam suavemente durante o jogo (com o Modo Relaxamento).",
+    "ambientSub": "O som ambiente escolhido é reproduzido em volume baixo durante o jogo.",
     "ambientVolume": "Volume: {{percent}}%",
     "hapticTitle": "Resposta tátil",
     "hapticSub": "Vibração no celular e um clique leve no Mac.",

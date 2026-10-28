@@ -101,7 +101,7 @@
     "relaxationTitle": "放松模式",
     "relaxationSub": "隐藏计时器，但仍会在后台计时。",
     "ambientTitle": "环境音",
-    "ambientSub": "游戏时以低音量播放雨声／壁炉声／咖啡馆声（需开启放松模式）。",
+    "ambientSub": "游戏中会以低音量播放所选的氛围音。",
     "ambientVolume": "音量：{{percent}}%",
     "hapticTitle": "触觉反馈",
     "hapticSub": "手机上震动，Mac 上是轻微点击声。",

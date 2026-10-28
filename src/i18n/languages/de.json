@@ -101,7 +101,7 @@
     "relaxationTitle": "Entspannungsmodus",
     "relaxationSub": "Blendet die Zeit aus, läuft aber im Hintergrund weiter.",
     "ambientTitle": "Umgebungsgeräusche",
-    "ambientSub": "Regen / Kamin / Café klingen beim Spielen leise im Hintergrund (mit Entspannungsmodus).",
+    "ambientSub": "Der gewählte Umgebungsklang wird während des Spiels leise abgespielt.",
     "ambientVolume": "Lautstärke: {{percent}}%",
     "hapticTitle": "Haptisches Feedback",
     "hapticSub": "Vibration auf dem Handy, leises Klicken auf dem Mac.",

@@ -101,7 +101,7 @@
     "relaxationTitle": "Relaxation Mode",
     "relaxationSub": "Hides the timer but keeps counting in the background.",
     "ambientTitle": "Ambient Sounds",
-    "ambientSub": "Rain / fireplace / café sounds play softly during the game (with Relaxation Mode).",
+    "ambientSub": "Your selected ambient sound plays quietly during the game.",
     "ambientVolume": "Volume: {{percent}}%",
     "hapticTitle": "Haptic Feedback",
     "hapticSub": "Vibration on mobile, a light click on Mac.",
