@@ -1062,5 +1062,20 @@
     "bannerTitle": "連続記録が危ないです",
     "bannerBody": "今日プレイしないと、{{streak}}日連続の記録がリセットされます。",
     "bannerBodyFreeze": "今日プレイしないと、フリーズが1つ使われます。{{streak}}日連続の記録を守りましょう！"
+  },
+  "daily": {
+    "title1": "今日も来てくれたね",
+    "title2": "キツネが待ってたよ",
+    "title3": "おかえりなさい、数独の時間",
+    "title4": "今日の一手はあなたのもの",
+    "title5": "連続日数が伸びて、キツネもごきげん",
+    "coinsLabel": "キツネコイン",
+    "loginStreak": "連続ログイン {{days}} 日",
+    "missedSaved": "昨日は来なかったけど、アイスが連続記録を守ったよ（{{days}} 個）。",
+    "missedReset": "昨日は来なかったので、連続ログインはリセット。今日からまた始めよう。",
+    "giftTitle": "{{day}}日目のプレゼント",
+    "giftCoins": "{{amount}} キツネコイン",
+    "nextGift": "{{days}} 日後（{{day}}日目）にプレゼント。",
+    "collect": "よし、続けよう！"
   }
 }

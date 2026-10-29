@@ -1062,5 +1062,20 @@
     "bannerTitle": "Serin tehlikede",
     "bannerBody": "Bugün oynamazsan {{streak}} günlük serin sıfırlanacak.",
     "bannerBodyFreeze": "Bugün oynamazsan 1 dondurman harcanacak. {{streak}} günlük serini koru."
+  },
+  "daily": {
+    "title1": "Bugün de buradasın",
+    "title2": "Tilki seni bekliyordu",
+    "title3": "Hoş geldin, sudoku zamanı",
+    "title4": "Günün ilk hamlesi senin",
+    "title5": "Seri büyüyor, tilki mutlu",
+    "coinsLabel": "tilki parası",
+    "loginStreak": "{{days}} günlük giriş serisi",
+    "missedSaved": "Dün uğramadın ama dondurman seriyi kurtardı ({{days}} dondurma).",
+    "missedReset": "Dün uğramadın, giriş serisi sıfırlandı. Bugün yeni bir başlangıç.",
+    "giftTitle": "{{day}}. gün hediyesi",
+    "giftCoins": "{{amount}} tilki parası",
+    "nextGift": "{{days}} gün sonra ({{day}}. günde) hediye seni bekliyor.",
+    "collect": "Harika, devam!"
   }
 }

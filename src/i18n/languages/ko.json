@@ -1062,5 +1062,20 @@
     "bannerTitle": "연속 기록이 위험합니다",
     "bannerBody": "오늘 플레이하지 않으면 {{streak}}일 연속 기록이 초기화됩니다.",
     "bannerBodyFreeze": "오늘 플레이하지 않으면 프리즈 1개가 사용됩니다. {{streak}}일 연속 기록을 지키세요!"
+  },
+  "daily": {
+    "title1": "오늘도 왔구나",
+    "title2": "여우가 기다리고 있었어",
+    "title3": "다시 오신 걸 환영해요, 스도쿠 시간",
+    "title4": "오늘의 첫 수는 당신 차례",
+    "title5": "연속 일수가 늘어나서 여우가 행복해",
+    "coinsLabel": "여우 코인",
+    "loginStreak": "연속 로그인 {{days}}일",
+    "missedSaved": "어제 안 왔지만 아이스크림이 연속 기록을 지켰어요 ({{days}}개).",
+    "missedReset": "어제 안 왔으니 연속 로그인이 초기화됐어요. 오늘 새로 시작해요.",
+    "giftTitle": "{{day}}일째 선물",
+    "giftCoins": "{{amount}} 여우 코인",
+    "nextGift": "{{days}}일 뒤({{day}}일째)에 선물이 있어요.",
+    "collect": "좋아요, 계속 가요!"
   }
 }

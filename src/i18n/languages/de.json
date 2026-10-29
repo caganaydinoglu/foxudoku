@@ -1062,5 +1062,20 @@
     "bannerTitle": "Deine Serie ist in Gefahr",
     "bannerBody": "Wenn du heute nicht spielst, wird deine {{streak}}-Tage-Serie zurückgesetzt.",
     "bannerBodyFreeze": "Wenn du heute nicht spielst, wird 1 Freeze verbraucht. Behalte deine {{streak}}-Tage-Serie!"
+  },
+  "daily": {
+    "title1": "Du bist heute wieder da",
+    "title2": "Der Fuchs hat auf dich gewartet",
+    "title3": "Willkommen zurück, Sudoku-Zeit",
+    "title4": "Der erste Zug heute gehört dir",
+    "title5": "Deine Serie wächst, der Fuchs freut sich",
+    "coinsLabel": "Fuchsmünzen",
+    "loginStreak": "{{days}} Tage Login-Serie",
+    "missedSaved": "Gestern warst du nicht da, aber dein Eis hat die Serie gerettet ({{days}} Eis).",
+    "missedReset": "Gestern warst du nicht da, die Login-Serie ist zurückgesetzt. Heute neu anfangen.",
+    "giftTitle": "Geschenk für Tag {{day}}",
+    "giftCoins": "{{amount}} Fuchsmünzen",
+    "nextGift": "In {{days}} Tagen (Tag {{day}}) wartet ein Geschenk.",
+    "collect": "Super, weiter!"
   }
 }

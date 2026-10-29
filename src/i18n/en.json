@@ -1062,5 +1062,20 @@
     "bannerTitle": "Your streak is at risk",
     "bannerBody": "If you don't play today, your {{streak}}-day streak will reset.",
     "bannerBodyFreeze": "If you don't play today, 1 freeze will be used. Keep your {{streak}}-day streak!"
+  },
+  "daily": {
+    "title1": "You're here again today",
+    "title2": "The fox was waiting for you",
+    "title3": "Welcome back, sudoku time",
+    "title4": "Today's first move is yours",
+    "title5": "Your streak is growing, the fox is happy",
+    "coinsLabel": "fox coins",
+    "loginStreak": "{{days}}-day login streak",
+    "missedSaved": "You skipped yesterday, but your freeze saved the streak ({{days}} freeze).",
+    "missedReset": "You skipped yesterday, so the login streak reset. A fresh start today.",
+    "giftTitle": "Day {{day}} gift",
+    "giftCoins": "{{amount}} fox coins",
+    "nextGift": "A gift awaits in {{days}} days (day {{day}}).",
+    "collect": "Nice, let's go!"
   }
 }

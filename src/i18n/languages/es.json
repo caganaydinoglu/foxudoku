@@ -1062,5 +1062,20 @@
     "bannerTitle": "Tu racha está en peligro",
     "bannerBody": "Si no juegas hoy, tu racha de {{streak}} días se reiniciará.",
     "bannerBodyFreeze": "Si no juegas hoy, se usará 1 congelación. ¡Mantén tu racha de {{streak}} días!"
+  },
+  "daily": {
+    "title1": "Hoy también estás aquí",
+    "title2": "El zorro te estaba esperando",
+    "title3": "Bienvenido de nuevo, hora del sudoku",
+    "title4": "El primer movimiento de hoy es tuyo",
+    "title5": "Tu racha crece, el zorro está feliz",
+    "coinsLabel": "monedas de zorro",
+    "loginStreak": "racha de {{days}} días",
+    "missedSaved": "Ayer no viniste, pero tu helado salvó la racha ({{days}} helado).",
+    "missedReset": "Ayer no viniste, así que la racha se reinició. Hoy empieza de nuevo.",
+    "giftTitle": "Regalo del día {{day}}",
+    "giftCoins": "{{amount}} monedas de zorro",
+    "nextGift": "Un regalo te espera en {{days}} días (día {{day}}).",
+    "collect": "¡Genial, vamos!"
   }
 }

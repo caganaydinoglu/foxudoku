@@ -23,6 +23,8 @@ import { BadgesScreen } from './screens/BadgesScreen'
 import { ShopScreen } from './screens/ShopScreen'
 import { AdminScreen } from './screens/AdminScreen'
 import { Onboarding, markOnboarded, shouldShowOnboarding } from './components/Onboarding'
+import { DailyRewardDialog } from './components/DailyRewardDialog'
+import { claimDailyLogin, type DailyResult } from './store/dailyLogin'
 import { UpdateBar } from './components/UpdateBar'
 import { consumeFreezes, earnForGame, loadWallet, mergeWallets, saveWallet, type Wallet } from './store/wallet'
 import { buildSyncMessage } from './domain/syncMessage'
@@ -60,6 +62,9 @@ export default function App() {
   const [syncMessage, setSyncMessage] = useState<string | null>(null)
   const [wallet, setWallet] = useState<Wallet>(() => loadWallet())
   const [showOnboard, setShowOnboard] = useState(() => shouldShowOnboarding())
+  // Günlük giriş ödülü: günde bir kez, onboarding kapandıktan sonra gösterilir.
+  const [dailyReward, setDailyReward] = useState<DailyResult | null>(null)
+  const dailyCheckedRef = useRef(false)
   const [offline, setOffline] = useState(() => !navigator.onLine)
 
   useEffect(() => {
@@ -177,6 +182,21 @@ export default function App() {
   }, [])
 
   useEffect(() => subscribeAuth(setUser), [])
+
+  // ── Günlük giriş ödülü ──────────────────────────────────────────────────
+  // Onboarding açıkken üst üste pencere açmasın; kısa bir gecikme dondurma
+  // bilgisinin (seri hesabı effect'i) yazılmasını bekler.
+  useEffect(() => {
+    if (showOnboard || dailyCheckedRef.current) return
+    dailyCheckedRef.current = true
+    const timer = window.setTimeout(() => {
+      const result = claimDailyLogin(loadWallet())
+      if (!result) return
+      setDailyReward(result)
+      setWallet(loadWallet())
+    }, 900)
+    return () => window.clearTimeout(timer)
+  }, [showOnboard])
 
   const effective = useMemo(() => {
     if (settings.themeMode === 'DARK') return 'dark'
@@ -394,6 +414,13 @@ export default function App() {
             markOnboarded()
             setShowOnboard(false)
           }}
+        />
+      )}
+      {dailyReward && !showOnboard && (
+        <DailyRewardDialog
+          result={dailyReward}
+          equipped={wallet.equipped}
+          onClose={() => setDailyReward(null)}
         />
       )}
       <div key={nav} className="page-enter">

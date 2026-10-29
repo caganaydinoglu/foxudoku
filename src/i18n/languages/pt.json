@@ -1062,5 +1062,20 @@
     "bannerTitle": "A tua sequência está em risco",
     "bannerBody": "Se não jogares hoje, a tua sequência de {{streak}} dias será reiniciada.",
     "bannerBodyFreeze": "Se não jogares hoje, será usado 1 congelamento. Mantém a tua sequência de {{streak}} dias!"
+  },
+  "daily": {
+    "title1": "Hoje também estás aqui",
+    "title2": "A raposa estava à tua espera",
+    "title3": "Bem-vindo de volta, hora do sudoku",
+    "title4": "O primeiro movimento do dia é teu",
+    "title5": "A tua sequência cresce, a raposa está feliz",
+    "coinsLabel": "moedas de raposa",
+    "loginStreak": "sequência de {{days}} dias",
+    "missedSaved": "Ontem não apareceste, mas o teu gelado salvou a sequência ({{days}} gelado).",
+    "missedReset": "Ontem não apareceste, por isso a sequência reiniciou. Hoje é um novo começo.",
+    "giftTitle": "Presente do dia {{day}}",
+    "giftCoins": "{{amount}} moedas de raposa",
+    "nextGift": "Um presente espera-te daqui a {{days}} dias (dia {{day}}).",
+    "collect": "Boa, vamos a isso!"
   }
 }

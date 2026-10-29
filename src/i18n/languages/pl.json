@@ -1062,5 +1062,20 @@
     "bannerTitle": "Twoja seria jest zagrożona",
     "bannerBody": "Jeśli dziś nie zagrasz, Twoja seria {{streak}} dni zostanie wyzerowana.",
     "bannerBodyFreeze": "Jeśli dziś nie zagrasz, zostanie użyte 1 zamrożenie. Utrzymaj serię {{streak}} dni!"
+  },
+  "daily": {
+    "title1": "Znowu tu jesteś",
+    "title2": "Lisek na ciebie czekał",
+    "title3": "Witaj ponownie, czas na sudoku",
+    "title4": "Pierwszy ruch dnia należy do ciebie",
+    "title5": "Seria rośnie, lisek się cieszy",
+    "coinsLabel": "lisie monety",
+    "loginStreak": "seria {{days}} dni logowania",
+    "missedSaved": "Wczoraj cię nie było, ale lody uratowały serię ({{days}} lody).",
+    "missedReset": "Wczoraj cię nie było, więc seria logowania się zresetowała. Dziś nowy początek.",
+    "giftTitle": "Prezent za dzień {{day}}",
+    "giftCoins": "{{amount}} lisich monet",
+    "nextGift": "Prezent czeka za {{days}} dni (dzień {{day}}).",
+    "collect": "Super, gramy dalej!"
   }
 }

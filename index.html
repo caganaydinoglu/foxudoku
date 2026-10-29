@@ -10,21 +10,27 @@
     <meta name="theme-color" content="#000000" />
     <meta
       name="description"
-      content="FOXUDOKU — Ücretsiz online Sudoku oyna. 6x6 ve 9x9 tahtalar, kolay-orta-zor seviyeler, günlük seri, skor ve rozetler. Kayıt olmadan hemen oyna."
+      content="FOXUDOKU, tilki temalı ücretsiz online Sudoku oyunu. 6x6 ve 9x9 tahtalar, kolay-orta-zor seviyeler, günlük giriş ödülü, seri takibi, rozetler ve mağaza. Kayıt olmadan tarayıcıda hemen oyna."
     />
     <meta
       name="keywords"
-      content="sudoku, online sudoku, sudoku oyna, ücretsiz sudoku, 6x6 sudoku, 9x9 sudoku, günlük sudoku, foxudoku"
+      content="foxudoku, fox sudoku, sudoku, online sudoku, sudoku oyna, ücretsiz sudoku, tilki sudoku, 6x6 sudoku, 9x9 sudoku, günlük sudoku, günlük sudoku oyunu, tarayıcıda sudoku, sudoku pwa"
     />
-    <meta name="robots" content="index, follow" />
+    <meta name="author" content="CGN" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://foxudoku.web.app/" />
+    <link rel="alternate" hreflang="tr" href="https://foxudoku.web.app/" />
+    <link rel="alternate" hreflang="en" href="https://foxudoku.web.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://foxudoku.web.app/" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="FOXUDOKU" />
+    <meta name="application-name" content="FOXUDOKU" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FOXUDOKU" />
     <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:url" content="https://foxudoku.web.app/" />
     <meta property="og:title" content="FOXUDOKU — Ücretsiz Online Sudoku" />
     <meta
@@ -32,6 +38,7 @@
       content="6x6 ve 9x9 Sudoku oyna, günlük serini koru, skorları topla, rozetleri kazan. Hemen oyna!"
     />
     <meta property="og:image" content="https://foxudoku.web.app/og-cover.png" />
+    <meta property="og:image:alt" content="FOXUDOKU — tilki temalı ücretsiz online Sudoku oyunu" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -41,10 +48,159 @@
       content="6x6 ve 9x9 Sudoku oyna, günlük serini koru, skorları topla, rozetleri kazan."
     />
     <meta name="twitter:image" content="https://foxudoku.web.app/og-cover.png" />
-    <title>FOXUDOKU - powered by CGN</title>
+    <title>FOXUDOKU — Ücretsiz Online Sudoku Oyunu</title>
+
+    <!--
+      Yapısal veri: arama motorları ve yapay zekâ özetleyicileri sitenin ne
+      olduğunu doğru anlatsın diye. Sayfada görünen metinle tutarlıdır;
+      abartılı iddia içermez.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://foxudoku.web.app/#app",
+            "name": "FOXUDOKU",
+            "alternateName": ["Foxudoku", "Fox Sudoku", "FOXUDOKU Sudoku"],
+            "url": "https://foxudoku.web.app/",
+            "description": "FOXUDOKU tilki temalı ücretsiz bir online Sudoku oyunudur. 6x6 ve 9x9 tahtalar, kolay-orta-zor zorluk seviyeleri, günlük giriş ödülü, günlük seri takibi, rozetler ve tilki giydirme mağazası sunar. Kayıt gerekmez, tarayıcıda çalışır ve telefona uygulama gibi kurulabilir.",
+            "applicationCategory": "GameApplication",
+            "applicationSubCategory": "Puzzle Game",
+            "operatingSystem": "Web, Android, iOS, macOS, Windows",
+            "browserRequirements": "Modern bir web tarayıcısı yeterli",
+            "inLanguage": ["tr", "en", "de", "es", "fr", "it", "pt", "nl", "pl", "ru", "ar", "zh", "ja", "ko"],
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "TRY",
+              "availability": "https://schema.org/InStock"
+            },
+            "featureList": [
+              "6x6 ve 9x9 Sudoku tahtaları",
+              "Kolay, orta ve zor zorluk seviyeleri",
+              "Günlük giriş ödülü ve giriş serisi",
+              "Rozetler, istatistikler ve skor takibi",
+              "Tilki giydirme ve güçlendirici mağazası",
+              "Düello ve ortak çözüm modları",
+              "14 dilde arayüz",
+              "Çevrimdışı oynanabilen PWA"
+            ],
+            "screenshot": "https://foxudoku.web.app/og-cover.png",
+            "publisher": { "@id": "https://foxudoku.web.app/#org" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://foxudoku.web.app/#org",
+            "name": "CGN",
+            "url": "https://foxudoku.web.app/",
+            "logo": "https://foxudoku.web.app/icon-512.png"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://foxudoku.web.app/#site",
+            "url": "https://foxudoku.web.app/",
+            "name": "FOXUDOKU",
+            "inLanguage": "tr",
+            "publisher": { "@id": "https://foxudoku.web.app/#org" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://foxudoku.web.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "FOXUDOKU ücretsiz mi?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Evet. FOXUDOKU tamamen ücretsizdir; üyelik veya ödeme gerekmez. Tilki parası oynayarak kazanılır ve mağazada kozmetik ile güçlendirici almak için kullanılır."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "FOXUDOKU'yu indirmem gerekiyor mu?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Hayır. Tarayıcıda açıp hemen oynayabilirsin. İstersen telefona veya bilgisayara uygulama gibi kurabilirsin; kurulduktan sonra internet olmadan da oynanır."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Hangi Sudoku boyutları var?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "6x6 ve 9x9 tahtalar vardır. Her tur kolay, orta veya zor zorlukta rastgele gelir."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Günlük giriş ödülü nasıl çalışır?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Her gün oyunu açtığında 30 tilki parası alırsın. Art arda giriş yaptığın gün sayısı 15, 30 ve 60 güne ulaştığında mağazadan rastgele bir hediye kazanırsın."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "FOXUDOKU hangi dilleri destekliyor?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Türkçe, İngilizce, Almanca, İspanyolca, Fransızca, İtalyanca, Portekizce, Hollandaca, Lehçe, Rusça, Arapça, Çince, Japonca ve Korece olmak üzere 14 dil desteklenir."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <style>
+      /* İlk boyama: JS yüklenene kadar aynı koyu temada sade bir tanıtım gösterilir. */
+      html, body { margin: 0; background: #0a0a0a; color: #e8e8e8; }
+      #seo-intro {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        max-width: 620px; margin: 0 auto; padding: 56px 24px; line-height: 1.6;
+      }
+      #seo-intro h1 { font-size: 28px; margin: 0 0 8px; color: #ff8c00; letter-spacing: .5px; }
+      #seo-intro p { margin: 0 0 14px; color: #b8b8b8; }
+      #seo-intro ul { margin: 0; padding-left: 20px; color: #b8b8b8; }
+      #seo-intro li { margin-bottom: 6px; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <!--
+      Sunucudan gelen HTML'de gerçek metin bulunması, arama motorlarının ve
+      yapay zekâ tarayıcılarının siteyi JavaScript çalıştırmadan da
+      anlayabilmesini sağlar. Uygulama açılınca bu blok kaldırılır.
+    -->
+    <div id="root">
+      <div id="seo-intro">
+        <h1>FOXUDOKU — Ücretsiz Online Sudoku</h1>
+        <p>
+          FOXUDOKU, tilki temalı ücretsiz bir online Sudoku oyunudur. Tarayıcında
+          açıp kayıt olmadan hemen oynayabilirsin. 6x6 ve 9x9 tahtalar, kolay-orta-zor
+          zorluk seviyeleri ve 14 dilde arayüz sunar.
+        </p>
+        <ul>
+          <li>Günlük giriş ödülü: her gün 30 tilki parası</li>
+          <li>15, 30 ve 60 günlük giriş serilerinde mağazadan hediye</li>
+          <li>Rozetler, istatistikler ve günlük seri takibi</li>
+          <li>Tilki giydirme, güçlendiriciler ve ortam sesleri</li>
+          <li>Telefona kurulabilir; internet olmadan da oynanır</li>
+        </ul>
+      </div>
+    </div>
+    <noscript>
+      <div style="font-family: system-ui, sans-serif; max-width: 620px; margin: 0 auto; padding: 40px 24px; color: #e8e8e8">
+        <h1 style="color: #ff8c00">FOXUDOKU — Ücretsiz Online Sudoku</h1>
+        <p>
+          Oynamak için tarayıcında JavaScript'i etkinleştirmen gerekiyor.
+          FOXUDOKU tilki temalı ücretsiz bir Sudoku oyunudur: 6x6 ve 9x9 tahtalar,
+          kolay-orta-zor seviyeler, günlük giriş ödülü ve 14 dil desteği.
+        </p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

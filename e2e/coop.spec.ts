@@ -6,6 +6,9 @@ async function twoContexts(browser: Browser) {
     localStorage.setItem('foxudoku-onboarded-v1', '1')
     localStorage.setItem('foxudoku-lang-v1', 'tr')
     localStorage.setItem('foxudoku-settings-v1', JSON.stringify({ themeColor: 'ORANGE', themeMode: 'DARK' }))
+    const now = new Date()
+    const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+    localStorage.setItem('foxudoku-daily-v1', JSON.stringify({ v: 1, lastClaimDay: iso, streak: 1, claimedMilestones: [], reportedFreezeDays: [] }))
   })
   const hostCtx = await browser.newContext()
   const guestCtx = await browser.newContext()

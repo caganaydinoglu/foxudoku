@@ -1062,5 +1062,20 @@
     "bannerTitle": "La tua serie è a rischio",
     "bannerBody": "Se non giochi oggi, la tua serie di {{streak}} giorni verrà azzerata.",
     "bannerBodyFreeze": "Se non giochi oggi, verrà usato 1 congelamento. Mantieni la tua serie di {{streak}} giorni!"
+  },
+  "daily": {
+    "title1": "Anche oggi sei qui",
+    "title2": "La volpe ti stava aspettando",
+    "title3": "Bentornato, è ora del sudoku",
+    "title4": "La prima mossa di oggi è tua",
+    "title5": "La serie cresce, la volpe è felice",
+    "coinsLabel": "monete volpe",
+    "loginStreak": "serie di {{days}} giorni",
+    "missedSaved": "Ieri non sei passato, ma il tuo gelato ha salvato la serie ({{days}} gelato).",
+    "missedReset": "Ieri non sei passato: la serie è ripartita da zero. Oggi nuovo inizio.",
+    "giftTitle": "Regalo del giorno {{day}}",
+    "giftCoins": "{{amount}} monete volpe",
+    "nextGift": "Un regalo ti aspetta tra {{days}} giorni (giorno {{day}}).",
+    "collect": "Perfetto, si continua!"
   }
 }

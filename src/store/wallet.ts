@@ -314,6 +314,53 @@ export function earnForGame(won: boolean, score: number): Wallet {
   return w
 }
 
+/**
+ * Para ekle (günlük giriş ödülü gibi kazançlar). `spent` değişmez:
+ * bulut birleşmesinde kazanç = coins + spent olduğundan para doğru birleşir.
+ */
+export function addCoins(amount: number): Wallet {
+  const w = loadWallet()
+  const n = Math.floor(amount)
+  if (!Number.isFinite(n) || n <= 0) return w
+  w.coins += n
+  saveWallet(w)
+  return w
+}
+
+/**
+ * Hediye olarak güçlendirici verir — para harcamaz, stok üst sınırını aşmaz.
+ * `spent` artmadığı için bulut birleşmesinde "satın alınmış" sayılmaz; doğru.
+ */
+export function grantBuff(kind: BuffKind, amount = 1): Wallet {
+  const w = loadWallet()
+  let left = Math.max(0, Math.floor(amount))
+  while (left > 0 && w[STOCK_KEY[kind]] < MAX_BUFFS) {
+    w[STOCK_KEY[kind]] += 1
+    left -= 1
+  }
+  saveWallet(w)
+  return w
+}
+
+/** Hediye olarak aksesuar verir (satın alınmış sayılır, giydirilmez). */
+export function grantAccessory(id: string): Wallet {
+  const w = loadWallet()
+  const acc = accessoryById(id)
+  if (!acc || w.ownedAccessories[id]) return w
+  w.ownedAccessories = { ...w.ownedAccessories, [id]: true }
+  saveWallet(w)
+  return w
+}
+
+/** Hediye olarak tema verir. */
+export function grantTheme(kind: 'gold' | 'rose'): Wallet {
+  const w = loadWallet()
+  if (kind === 'gold') w.goldUnlocked = true
+  else w.roseUnlocked = true
+  saveWallet(w)
+  return w
+}
+
 export type ShopItem = 'freeze' | 'shield' | 'hint' | 'mult' | 'freehint' | 'opener' | 'timeShield' | 'errorAbsorb' | 'revive' | 'gold' | 'rose' | 'ambientFire' | 'ambientCafe' | 'ambientStorm' | 'ambientOcean' | 'ambientForest' | 'ambientLibrary' | 'ambientSnow'
 
 export function buyItem(item: ShopItem): Wallet {

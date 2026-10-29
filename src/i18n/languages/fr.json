@@ -1062,5 +1062,20 @@
     "bannerTitle": "Ta série est en danger",
     "bannerBody": "Si tu ne joues pas aujourd'hui, ta série de {{streak}} jours sera réinitialisée.",
     "bannerBodyFreeze": "Si tu ne joues pas aujourd'hui, 1 gel sera utilisé. Garde ta série de {{streak}} jours !"
+  },
+  "daily": {
+    "title1": "Te revoilà aujourd’hui",
+    "title2": "Le renard t’attendait",
+    "title3": "Bon retour, c’est l’heure du sudoku",
+    "title4": "Le premier coup du jour est pour toi",
+    "title5": "Ta série grandit, le renard est content",
+    "coinsLabel": "pièces de renard",
+    "loginStreak": "série de {{days}} jours",
+    "missedSaved": "Tu n’es pas venu hier, mais ta glace a sauvé la série ({{days}} glace).",
+    "missedReset": "Tu n’es pas venu hier : la série est réinitialisée. Nouveau départ aujourd’hui.",
+    "giftTitle": "Cadeau du jour {{day}}",
+    "giftCoins": "{{amount}} pièces de renard",
+    "nextGift": "Un cadeau t’attend dans {{days}} jours (jour {{day}}).",
+    "collect": "Super, on continue !"
   }
 }

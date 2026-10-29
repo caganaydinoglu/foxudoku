@@ -1,0 +1,44 @@
+# FOXUDOKU
+
+> FOXUDOKU (foxudoku) tilki temalı, ücretsiz bir online Sudoku oyunudur.
+> Tarayıcıda çalışır, kayıt gerektirmez ve telefona kurulabilir (PWA).
+> Adres: https://foxudoku.web.app/
+
+## Ne sunar
+
+- 6x6 ve 9x9 Sudoku tahtaları; kolay, orta ve zor zorluk seviyeleri (her tur rastgele).
+- Günlük giriş ödülü: her gün 30 tilki parası. Giriş serisi 15, 30 ve 60 güne
+  ulaştığında mağazadan rastgele bir hediye (güçlendirici, aksesuar veya tema).
+- Rozetler, istatistikler ve günlük seri takibi; seri kaybını önleyen dondurma.
+- Tilki giydirme (şapka, gözlük, atkı, küpe, ışık halkası), güçlendiriciler ve
+  8 ortam sesi.
+- Düello ve ortak çözüm modları (oda kodu ile).
+- 14 dil: tr, en, de, es, fr, it, pt, nl, pl, ru, ar, zh, ja, ko. Arapça dâhil RTL desteği.
+- Çevrimdışı oynanabilir; service worker ile önbelleğe alınır.
+
+## Sık sorulan
+
+**Ücretsiz mi?** Evet, tamamen. Üyelik veya ödeme gerekmez. Tilki parası yalnızca
+oynayarak ve günlük girişle kazanılır.
+
+**Kayıt gerekiyor mu?** Hayır. Google ile giriş isteğe bağlıdır ve yalnızca
+cihazlar arası senkron için kullanılır; oyun yerel olarak da tam çalışır.
+
+**Reklam var mı?** Hayır.
+
+**İndirmem gerekiyor mu?** Hayır. Tarayıcıda açılır; istenirse ana ekrana
+kurulabilir ve internet olmadan oynanabilir.
+
+**Hangi cihazlarda çalışır?** Telefon, tablet ve masaüstü tarayıcılarında.
+
+## Teknik
+
+- React + TypeScript, Vite ile derlenmiş statik site (Firebase Hosting).
+- Veriler önce cihazda (localStorage) tutulur; giriş yapılırsa Firestore ile senkronlanır.
+- Android ana ekran widget'ı, giriş yapmış yönetici hesabı için seri verisini
+  token ile okur.
+
+## Kaynak
+
+- Site: https://foxudoku.web.app/
+- Yasal bilgiler: https://foxudoku.web.app/?legal=1
