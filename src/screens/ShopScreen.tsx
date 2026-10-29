@@ -194,7 +194,8 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
                         <div className="accessory-main">
                           <div className="accessory-name">
                             <b>{t(`accessories.${acc.id}.name`)}</b>
-                            <span className={`rarity rarity-${rarity}`}>{t(`shop.rarity.${rarity}`)}</span>
+                            {/* Nadirlik yalnızca satın alma kararında anlamlı; giyiliyken yerini durum etiketine bırakır. */}
+                            {!worn && <span className={`rarity rarity-${rarity}`}>{t(`shop.rarity.${rarity}`)}</span>}
                             {worn && <span className="owned-pill">{t('shop.equippedTag')}</span>}
                           </div>
                           <span className="accessory-desc">{t(`accessories.${acc.id}.desc`)}</span>

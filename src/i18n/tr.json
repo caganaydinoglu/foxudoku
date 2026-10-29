@@ -611,13 +611,13 @@
       }
     },
     "accessoryTitle": "Tilki Giydirme",
-    "accessorySub": "Tilkin şapka, gözlük, atkı, küpe ve hale takabilir. Aldıkların cüzdanında kalır.",
+    "accessorySub": "Tilkin şapka, gözlük, atkı, küpe ve ışık halkası takabilir. Aldıkların cüzdanında kalır.",
     "slot": {
       "hat": "Şapkalar",
       "glasses": "Gözlükler",
       "scarf": "Atkılar",
       "earring": "Küpeler",
-      "aura": "Haleler"
+      "aura": "Işık Halkaları"
     },
     "equip": "Giy",
     "unequip": "Çıkar",
@@ -951,19 +951,19 @@
       "desc": "Kulağında ışıldayan minik elmaslar."
     },
     "auraBubbles": {
-      "name": "Baloncuk Hale",
+      "name": "Baloncuk Halkası",
       "desc": "Etrafında yüzen hafif baloncuklar."
     },
     "auraLeaf": {
-      "name": "Yaprak Hale",
+      "name": "Yaprak Halkası",
       "desc": "Doğadan esinlenen yeşil yaprak halkası."
     },
     "auraStars": {
-      "name": "Yıldız Hale",
+      "name": "Yıldız Halkası",
       "desc": "Tilkinin arkasında dönen yıldızlar."
     },
     "auraFlame": {
-      "name": "Alev Hale",
+      "name": "Alev Halkası",
       "desc": "Arkasında sıcak bir alev halkası."
     }
   },
