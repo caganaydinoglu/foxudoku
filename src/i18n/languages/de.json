@@ -203,7 +203,11 @@
     "shareScore": "Punkte teilen",
     "shareTitle": "Mein FOXUDOKU-Ergebnis",
     "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}} Punkte, Zeit {{time}}, Hinweise {{hints}}. Spiel auch mit: https://foxudoku.web.app",
-    "shareBadge": ", Abzeichen: {{badge}}"
+    "shareBadge": ", Abzeichen: {{badge}}",
+    "timeShield": "Zeitschild aktiv: keine Punktestrafe für die ersten 60 Sekunden",
+    "errorAbsorb": "Fehlerschutz: verbleibende Fehleingaben",
+    "revive": "Zweite Chance übrig",
+    "reviveUsed": "verbraucht"
   },
   "controls": {
     "undo": "RÜCKGÄNGIG",
@@ -523,7 +527,7 @@
     "maxed": "Maximum erreicht.",
     "select": "Auswählen",
     "selected": "Ausgewählt",
-    "useNext": "Nächstes verwenden",
+    "useNext": "Im nächsten Spiel nutzen",
     "locked": "Gesperrt",
     "unlocked": "Freigeschaltet",
     "buyNames": {
@@ -542,7 +546,10 @@
       "ambientOcean": "Ozean",
       "ambientForest": "Wald",
       "ambientLibrary": "Bibliothek",
-      "ambientSnow": "Schnee"
+      "ambientSnow": "Schnee",
+      "timeShield": "Zeitschild",
+      "errorAbsorb": "Fehlerschutz",
+      "revive": "Zweite Chance"
     },
     "items": {
       "freeze": {
@@ -555,7 +562,7 @@
       },
       "hint": {
         "name": "Hinweis",
-        "desc": "Unbegrenzt Hinweise kaufbar. Du hast 3 Hinweise pro Runde."
+        "desc": "+1 Hinweis. Du startest ein neues Spiel mit 4 statt 3 Hinweisen."
       },
       "mult": {
         "name": "Goldener Würfel",
@@ -563,11 +570,11 @@
       },
       "freehint": {
         "name": "Gratis-Hinweis",
-        "desc": "Unbegrenzt Gratis-Hinweise. Nutze einen Hinweis ohne Punktverlust."
+        "desc": "1 Gratis-Hinweis. Öffnet eine Zelle ohne Hinweisverbrauch und ohne Punktverlust."
       },
       "opener": {
         "name": "Auto-Öffnen",
-        "desc": "3 Stück. Öffnet in einem neuen Spiel automatisch eine Zelle."
+        "desc": "Öffnet in einem neuen Spiel automatisch 2 Zellen – so hast du einen Vorsprung."
       },
       "gold": {
         "name": "Gold-Thema",
@@ -608,6 +615,18 @@
       "ambientSnow": {
         "name": "Schnee",
         "desc": "Leises Schneegeräusch während des Spiels."
+      },
+      "timeShield": {
+        "name": "Zeitschild",
+        "desc": "Die ersten 60 Sekunden eines neuen Spiels zählen nicht zum Punkteabzug. Zeit zum Nachdenken."
+      },
+      "errorAbsorb": {
+        "name": "Fehlerschutz",
+        "desc": "Die ersten 2 Fehleingaben einer Runde zählen nicht als Fehler."
+      },
+      "revive": {
+        "name": "Zweite Chance",
+        "desc": "Wenn du einmal verlierst, läuft die Runde weiter und dein Fehlerzähler wird zurückgesetzt."
       }
     },
     "accessoryTitle": "Fuchs zum Anziehen",

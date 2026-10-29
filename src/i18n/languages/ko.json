@@ -203,7 +203,11 @@
     "shareScore": "점수 공유",
     "shareTitle": "내 FOXUDOKU 점수",
     "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}}점, 시간 {{time}}, 힌트 {{hints}}. 너도 해봐: https://foxudoku.web.app",
-    "shareBadge": ", 배지: {{badge}}"
+    "shareBadge": ", 배지: {{badge}}",
+    "timeShield": "시간 방패 활성: 처음 60초는 감점 없음",
+    "errorAbsorb": "오류 보호: 남은 횟수",
+    "revive": "두 번째 기회",
+    "reviveUsed": "사용됨"
   },
   "controls": {
     "undo": "되돌리기",
@@ -523,7 +527,7 @@
     "maxed": "최대치에 도달했습니다.",
     "select": "선택",
     "selected": "선택됨",
-    "useNext": "다음에 사용",
+    "useNext": "다음 게임에서 사용",
     "locked": "미해금",
     "unlocked": "해금됨",
     "buyNames": {
@@ -542,7 +546,10 @@
       "ambientOcean": "바다",
       "ambientForest": "숲",
       "ambientLibrary": "도서관",
-      "ambientSnow": "눈"
+      "ambientSnow": "눈",
+      "timeShield": "시간 방패",
+      "errorAbsorb": "오류 보호",
+      "revive": "두 번째 기회"
     },
     "items": {
       "freeze": {
@@ -555,7 +562,7 @@
       },
       "hint": {
         "name": "힌트",
-        "desc": "힌트를 무제한으로 구매할 수 있어요. 한 라운드에 힌트 3번이 주어져요."
+        "desc": "힌트 +1회. 새 게임을 3회가 아닌 4회로 시작해요."
       },
       "mult": {
         "name": "황금 주사위",
@@ -563,11 +570,11 @@
       },
       "freehint": {
         "name": "무료 힌트",
-        "desc": "무료 힌트를 무제한으로. 점수 손실 없이 힌트를 쓸 수 있어요."
+        "desc": "무료 힌트 1회. 일반 힌트를 쓰지 않고 점수 손실 없이 칸을 열어요."
       },
       "opener": {
         "name": "자동 열기",
-        "desc": "3회. 새 게임에서 칸 하나를 자동으로 열어줘요."
+        "desc": "새 게임에서 칸 2개를 자동으로 열어 시작이 수월해요."
       },
       "gold": {
         "name": "골드 테마",
@@ -608,6 +615,18 @@
       "ambientSnow": {
         "name": "눈",
         "desc": "게임 중에 눈 내리는 소리를 작게 재생해요."
+      },
+      "timeShield": {
+        "name": "시간 방패",
+        "desc": "새 게임의 처음 60초는 점수 감점에 포함되지 않아요."
+      },
+      "errorAbsorb": {
+        "name": "오류 보호",
+        "desc": "라운드의 처음 2번 잘못된 입력은 실수로 세지 않아요."
+      },
+      "revive": {
+        "name": "두 번째 기회",
+        "desc": "한 번 져도 라운드가 계속되고 실수 카운트가 초기화돼요."
       }
     },
     "accessoryTitle": "여우 꾸미기",

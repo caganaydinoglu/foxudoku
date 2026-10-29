@@ -203,7 +203,11 @@
     "shareScore": "Compartilhar pontuação",
     "shareTitle": "Minha pontuação no FOXUDOKU",
     "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}} pontos, tempo {{time}}, dicas {{hints}}. Jogue também: https://foxudoku.web.app",
-    "shareBadge": ", conquista: {{badge}}"
+    "shareBadge": ", conquista: {{badge}}",
+    "timeShield": "Escudo ativo: sem penalização nos primeiros 60 segundos",
+    "errorAbsorb": "Seguro de erros: erros restantes",
+    "revive": "Segundas chances",
+    "reviveUsed": "usada"
   },
   "controls": {
     "undo": "DESFAZER",
@@ -523,7 +527,7 @@
     "maxed": "Máximo atingido.",
     "select": "Escolher",
     "selected": "Selecionado",
-    "useNext": "Usar o próximo",
+    "useNext": "Usar no próximo jogo",
     "locked": "Bloqueado",
     "unlocked": "Desbloqueado",
     "buyNames": {
@@ -542,7 +546,10 @@
       "ambientOcean": "Oceano",
       "ambientForest": "Floresta",
       "ambientLibrary": "Biblioteca",
-      "ambientSnow": "Neve"
+      "ambientSnow": "Neve",
+      "timeShield": "Escudo de tempo",
+      "errorAbsorb": "Seguro de erros",
+      "revive": "Segunda chance"
     },
     "items": {
       "freeze": {
@@ -555,7 +562,7 @@
       },
       "hint": {
         "name": "Dica",
-        "desc": "Dicas ilimitadas. Você tem 3 dicas por rodada."
+        "desc": "+1 dica. Começas uma nova partida com 4 dicas em vez de 3."
       },
       "mult": {
         "name": "Dado dourado",
@@ -563,11 +570,11 @@
       },
       "freehint": {
         "name": "Dica grátis",
-        "desc": "Dicas grátis ilimitadas. Use uma dica sem perder pontos."
+        "desc": "1 dica grátis. Revela uma célula sem gastar uma dica normal nem perder pontos."
       },
       "opener": {
         "name": "Abertura automática",
-        "desc": "3 usos. Revela uma célula automaticamente em um novo jogo."
+        "desc": "Revela 2 células automaticamente numa nova partida, para começares com vantagem."
       },
       "gold": {
         "name": "Tema dourado",
@@ -608,6 +615,18 @@
       "ambientSnow": {
         "name": "Neve",
         "desc": "Som suave de neve durante o jogo."
+      },
+      "timeShield": {
+        "name": "Escudo de tempo",
+        "desc": "Os primeiros 60 segundos de uma nova partida ficam isentos da penalização de pontos."
+      },
+      "errorAbsorb": {
+        "name": "Seguro de erros",
+        "desc": "Os primeiros 2 erros da ronda não contam."
+      },
+      "revive": {
+        "name": "Segunda chance",
+        "desc": "Se perderes uma vez, a ronda continua e o contador de erros volta a zero."
       }
     },
     "accessoryTitle": "Vestir a raposa",

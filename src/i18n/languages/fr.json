@@ -203,7 +203,11 @@
     "shareScore": "Partager le score",
     "shareTitle": "Mon score FOXUDOKU",
     "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}} points, temps {{time}}, indices {{hints}}. Joue aussi : https://foxudoku.web.app",
-    "shareBadge": ", badge : {{badge}}"
+    "shareBadge": ", badge : {{badge}}",
+    "timeShield": "Bouclier actif : aucune pénalité les 60 premières secondes",
+    "errorAbsorb": "Garde-faute : erreurs restantes",
+    "revive": "Secondes chances",
+    "reviveUsed": "utilisée"
   },
   "controls": {
     "undo": "ANNULER",
@@ -523,7 +527,7 @@
     "maxed": "Maximum atteint.",
     "select": "Choisir",
     "selected": "Sélectionné",
-    "useNext": "Utiliser ensuite",
+    "useNext": "Utiliser à la prochaine partie",
     "locked": "Verrouillé",
     "unlocked": "Débloqué",
     "buyNames": {
@@ -542,7 +546,10 @@
       "ambientOcean": "Océan",
       "ambientForest": "Forêt",
       "ambientLibrary": "Bibliothèque",
-      "ambientSnow": "Neige"
+      "ambientSnow": "Neige",
+      "timeShield": "Bouclier de temps",
+      "errorAbsorb": "Garde-faute",
+      "revive": "Seconde chance"
     },
     "items": {
       "freeze": {
@@ -555,7 +562,7 @@
       },
       "hint": {
         "name": "Indice",
-        "desc": "Indices illimités. Tu as 3 indices par manche."
+        "desc": "+1 indice. Tu commences une nouvelle partie avec 4 indices au lieu de 3."
       },
       "mult": {
         "name": "Dé doré",
@@ -563,11 +570,11 @@
       },
       "freehint": {
         "name": "Indice gratuit",
-        "desc": "Indices gratuits illimités. Utilise un indice sans perdre de points."
+        "desc": "1 indice gratuit. Révèle une cellule sans consommer d’indice normal ni perdre de points."
       },
       "opener": {
         "name": "Ouverture auto",
-        "desc": "3 utilisations. Révèle automatiquement une cellule dans une nouvelle partie."
+        "desc": "Révèle automatiquement 2 cellules dans une nouvelle partie pour démarrer avec de l’avance."
       },
       "gold": {
         "name": "Thème Or",
@@ -608,6 +615,18 @@
       "ambientSnow": {
         "name": "Neige",
         "desc": "Son de neige léger pendant la partie."
+      },
+      "timeShield": {
+        "name": "Bouclier de temps",
+        "desc": "Les 60 premières secondes d’une nouvelle partie échappent à la pénalité de score."
+      },
+      "errorAbsorb": {
+        "name": "Garde-faute",
+        "desc": "Tes 2 premières erreurs de la manche ne comptent pas."
+      },
+      "revive": {
+        "name": "Seconde chance",
+        "desc": "Si tu perds une fois, la manche continue et ton compteur d’erreurs repart à zéro."
       }
     },
     "accessoryTitle": "Habiller le renard",

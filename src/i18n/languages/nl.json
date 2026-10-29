@@ -203,7 +203,11 @@
     "shareScore": "Score delen",
     "shareTitle": "Mijn FOXUDOKU-score",
     "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}} punten, tijd {{time}}, hints {{hints}}. Speel ook mee: https://foxudoku.web.app",
-    "shareBadge": ", badge: {{badge}}"
+    "shareBadge": ", badge: {{badge}}",
+    "timeShield": "Tijdschild actief: geen puntenstraf in de eerste 60 seconden",
+    "errorAbsorb": "Foutvanger: fouten over",
+    "revive": "Tweede kansen",
+    "reviveUsed": "gebruikt"
   },
   "controls": {
     "undo": "ONGEDAAN MAKEN",
@@ -523,7 +527,7 @@
     "maxed": "Maximum bereikt.",
     "select": "Kiezen",
     "selected": "Gekozen",
-    "useNext": "Volgende gebruiken",
+    "useNext": "In volgend spel gebruiken",
     "locked": "Vergrendeld",
     "unlocked": "Ontgrendeld",
     "buyNames": {
@@ -542,7 +546,10 @@
       "ambientOcean": "Oceaan",
       "ambientForest": "Bos",
       "ambientLibrary": "Bibliotheek",
-      "ambientSnow": "Sneeuw"
+      "ambientSnow": "Sneeuw",
+      "timeShield": "Tijdschild",
+      "errorAbsorb": "Foutvanger",
+      "revive": "Tweede kans"
     },
     "items": {
       "freeze": {
@@ -555,7 +562,7 @@
       },
       "hint": {
         "name": "Hint",
-        "desc": "Onbeperkt hints te kopen. Je hebt 3 hints per ronde."
+        "desc": "+1 hint. Je start een nieuw spel met 4 hints in plaats van 3."
       },
       "mult": {
         "name": "Gouden dobbelsteen",
@@ -563,11 +570,11 @@
       },
       "freehint": {
         "name": "Gratis hint",
-        "desc": "Onbeperkt gratis hints. Gebruik een hint zonder scoreverlies."
+        "desc": "1 gratis hint. Onthult een vakje zonder een gewone hint te gebruiken of punten te verliezen."
       },
       "opener": {
         "name": "Automatisch openen",
-        "desc": "3 stuks. Opent in een nieuw spel automatisch één vakje."
+        "desc": "Onthult automatisch 2 vakjes in een nieuw spel, zodat je een voorsprong hebt."
       },
       "gold": {
         "name": "Goudthema",
@@ -608,6 +615,18 @@
       "ambientSnow": {
         "name": "Sneeuw",
         "desc": "Zacht sneeuwgeluid tijdens het spel."
+      },
+      "timeShield": {
+        "name": "Tijdschild",
+        "desc": "De eerste 60 seconden van een nieuw spel tellen niet mee voor de puntenstraf."
+      },
+      "errorAbsorb": {
+        "name": "Foutvanger",
+        "desc": "Je eerste 2 foute invoer in een ronde tellen niet als fout."
+      },
+      "revive": {
+        "name": "Tweede kans",
+        "desc": "Verlies je één keer, dan gaat de ronde door en reset je foutenteller."
       }
     },
     "accessoryTitle": "Vos aankleden",

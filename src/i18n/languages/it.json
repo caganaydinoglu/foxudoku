@@ -203,7 +203,11 @@
     "shareScore": "Condividi punteggio",
     "shareTitle": "Il mio punteggio FOXUDOKU",
     "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}} punti, tempo {{time}}, suggerimenti {{hints}}. Gioca anche tu: https://foxudoku.web.app",
-    "shareBadge": ", badge: {{badge}}"
+    "shareBadge": ", badge: {{badge}}",
+    "timeShield": "Scudo attivo: nessuna penalità nei primi 60 secondi",
+    "errorAbsorb": "Paracolpi: errori rimasti",
+    "revive": "Seconde occasioni",
+    "reviveUsed": "usata"
   },
   "controls": {
     "undo": "ANNULLA",
@@ -523,7 +527,7 @@
     "maxed": "Massimo raggiunto.",
     "select": "Scegli",
     "selected": "Selezionato",
-    "useNext": "Usa al prossimo",
+    "useNext": "Usa nella prossima partita",
     "locked": "Bloccato",
     "unlocked": "Sbloccato",
     "buyNames": {
@@ -542,7 +546,10 @@
       "ambientOcean": "Oceano",
       "ambientForest": "Foresta",
       "ambientLibrary": "Biblioteca",
-      "ambientSnow": "Neve"
+      "ambientSnow": "Neve",
+      "timeShield": "Scudo del tempo",
+      "errorAbsorb": "Paracolpi",
+      "revive": "Seconda occasione"
     },
     "items": {
       "freeze": {
@@ -555,7 +562,7 @@
       },
       "hint": {
         "name": "Suggerimento",
-        "desc": "Suggerimenti illimitati. Hai 3 suggerimenti per round."
+        "desc": "+1 suggerimento. Inizi una nuova partita con 4 suggerimenti invece di 3."
       },
       "mult": {
         "name": "Dado dorato",
@@ -563,11 +570,11 @@
       },
       "freehint": {
         "name": "Suggerimento gratuito",
-        "desc": "Suggerimenti gratuiti illimitati. Usa un suggerimento senza perdere punti."
+        "desc": "1 suggerimento gratuito. Rivela una cella senza consumare un suggerimento normale né perdere punti."
       },
       "opener": {
         "name": "Apertura automatica",
-        "desc": "3 utilizzi. Rivela automaticamente una cella in una nuova partita."
+        "desc": "Rivela automaticamente 2 celle in una nuova partita, così parti avvantaggiato."
       },
       "gold": {
         "name": "Tema Oro",
@@ -608,6 +615,18 @@
       "ambientSnow": {
         "name": "Neve",
         "desc": "Suono di neve leggero durante la partita."
+      },
+      "timeShield": {
+        "name": "Scudo del tempo",
+        "desc": "I primi 60 secondi di una nuova partita non contano nella penalità di punteggio."
+      },
+      "errorAbsorb": {
+        "name": "Paracolpi",
+        "desc": "I primi 2 errori del round non vengono contati."
+      },
+      "revive": {
+        "name": "Seconda occasione",
+        "desc": "Se perdi una volta, il round continua e il contatore degli errori si azzera."
       }
     },
     "accessoryTitle": "Vesti la volpe",

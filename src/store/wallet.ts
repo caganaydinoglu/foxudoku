@@ -47,11 +47,20 @@ export interface Wallet {
   mults: number
   freeHints: number
   openers: number
+  /** Zaman kalkanı: turun ilk 60 saniyesi skor cezasından muaf. */
+  timeShields: number
+  /** Hata emniyeti: tur içinde ilk 2 yanlış giriş hata sayılmaz. */
+  errorAbsorbs: number
+  /** İkinci şans: bir kez kaybedince oyun devam eder. */
+  revives: number
   useShieldNext: boolean
   useHintNext: boolean
   useMultNext: boolean
   useFreeHintNext: boolean
   useOpenerNext: boolean
+  useTimeShieldNext: boolean
+  useErrorAbsorbNext: boolean
+  useReviveNext: boolean
   goldUnlocked: boolean
   roseUnlocked: boolean
   ambientRain: boolean
@@ -88,8 +97,19 @@ export const AMBIENT_OCEAN_PRICE = 150
 export const AMBIENT_FOREST_PRICE = 150
 export const AMBIENT_LIBRARY_PRICE = 100
 export const AMBIENT_SNOW_PRICE = 150
+export const TIME_SHIELD_PRICE = 140
+export const ERROR_ABSORB_PRICE = 120
+export const REVIVE_PRICE = 300
+
 export const MAX_FREEZES = 2
 export const MAX_BUFFS = 3
+
+/** Otomatik Açma'nın tur başına açtığı hücre sayısı. */
+export const OPENER_CELLS = 2
+/** Hata Emniyeti'nin tur başına yuttuğu yanlış giriş sayısı. */
+export const ERROR_ABSORB_USES = 2
+/** Zaman Kalkanı'nın skor cezasından muaf tuttuğu süre (saniye). */
+export const TIME_SHIELD_SECONDS = 60
 
 const KEY = 'foxudoku-wallet-v1'
 const UPDATED_KEY = 'foxudoku-wallet-updated-v1'
@@ -103,11 +123,17 @@ const DEFAULTS: Wallet = {
   mults: 0,
   freeHints: 0,
   openers: 0,
+  timeShields: 0,
+  errorAbsorbs: 0,
+  revives: 0,
   useShieldNext: false,
   useHintNext: false,
   useMultNext: false,
   useFreeHintNext: false,
   useOpenerNext: false,
+  useTimeShieldNext: false,
+  useErrorAbsorbNext: false,
+  useReviveNext: false,
   goldUnlocked: false,
   roseUnlocked: false,
   ambientRain: false,
@@ -173,11 +199,17 @@ export function parseWallet(raw: unknown): Wallet {
     mults: s(v.mults),
     freeHints: s(v.freeHints),
     openers: s(v.openers),
+    timeShields: s(v.timeShields),
+    errorAbsorbs: s(v.errorAbsorbs),
+    revives: s(v.revives),
     useShieldNext: b(v.useShieldNext),
     useHintNext: b(v.useHintNext),
     useMultNext: b(v.useMultNext),
     useFreeHintNext: b(v.useFreeHintNext),
     useOpenerNext: b(v.useOpenerNext),
+    useTimeShieldNext: b(v.useTimeShieldNext),
+    useErrorAbsorbNext: b(v.useErrorAbsorbNext),
+    useReviveNext: b(v.useReviveNext),
     goldUnlocked: b(v.goldUnlocked),
     roseUnlocked: b(v.roseUnlocked),
     ambientRain: b(v.ambientRain),
@@ -229,11 +261,17 @@ export function mergeWallets(a: Wallet, b: Wallet): Wallet {
     mults: Math.min(max(a.mults, b.mults), MAX_BUFFS),
     freeHints: Math.min(max(a.freeHints, b.freeHints), MAX_BUFFS),
     openers: Math.min(max(a.openers, b.openers), MAX_BUFFS),
+    timeShields: Math.min(max(a.timeShields, b.timeShields), MAX_BUFFS),
+    errorAbsorbs: Math.min(max(a.errorAbsorbs, b.errorAbsorbs), MAX_BUFFS),
+    revives: Math.min(max(a.revives, b.revives), MAX_BUFFS),
     useShieldNext: a.useShieldNext || b.useShieldNext,
     useHintNext: a.useHintNext || b.useHintNext,
     useMultNext: a.useMultNext || b.useMultNext,
     useFreeHintNext: a.useFreeHintNext || b.useFreeHintNext,
     useOpenerNext: a.useOpenerNext || b.useOpenerNext,
+    useTimeShieldNext: a.useTimeShieldNext || b.useTimeShieldNext,
+    useErrorAbsorbNext: a.useErrorAbsorbNext || b.useErrorAbsorbNext,
+    useReviveNext: a.useReviveNext || b.useReviveNext,
     goldUnlocked: a.goldUnlocked || b.goldUnlocked,
     roseUnlocked: a.roseUnlocked || b.roseUnlocked,
     ambientRain: a.ambientRain || b.ambientRain,
@@ -257,6 +295,9 @@ export function mergeWallets(a: Wallet, b: Wallet): Wallet {
   if (merged.mults === 0) merged.useMultNext = false
   if (merged.freeHints === 0) merged.useFreeHintNext = false
   if (merged.openers === 0) merged.useOpenerNext = false
+  if (merged.timeShields === 0) merged.useTimeShieldNext = false
+  if (merged.errorAbsorbs === 0) merged.useErrorAbsorbNext = false
+  if (merged.revives === 0) merged.useReviveNext = false
   merged.ambientSelected = ownsAmbient(a, a.ambientSelected)
     ? a.ambientSelected
     : ownsAmbient(b, b.ambientSelected)
@@ -273,7 +314,7 @@ export function earnForGame(won: boolean, score: number): Wallet {
   return w
 }
 
-export type ShopItem = 'freeze' | 'shield' | 'hint' | 'mult' | 'freehint' | 'opener' | 'gold' | 'rose' | 'ambientFire' | 'ambientCafe' | 'ambientStorm' | 'ambientOcean' | 'ambientForest' | 'ambientLibrary' | 'ambientSnow'
+export type ShopItem = 'freeze' | 'shield' | 'hint' | 'mult' | 'freehint' | 'opener' | 'timeShield' | 'errorAbsorb' | 'revive' | 'gold' | 'rose' | 'ambientFire' | 'ambientCafe' | 'ambientStorm' | 'ambientOcean' | 'ambientForest' | 'ambientLibrary' | 'ambientSnow'
 
 export function buyItem(item: ShopItem): Wallet {
   const w = loadWallet()
@@ -296,6 +337,15 @@ export function buyItem(item: ShopItem): Wallet {
   } else if (item === 'opener' && w.coins >= OPENER_PRICE && w.openers < MAX_BUFFS) {
     w.coins -= OPENER_PRICE
     w.openers += 1
+  } else if (item === 'timeShield' && w.coins >= TIME_SHIELD_PRICE && w.timeShields < MAX_BUFFS) {
+    w.coins -= TIME_SHIELD_PRICE
+    w.timeShields += 1
+  } else if (item === 'errorAbsorb' && w.coins >= ERROR_ABSORB_PRICE && w.errorAbsorbs < MAX_BUFFS) {
+    w.coins -= ERROR_ABSORB_PRICE
+    w.errorAbsorbs += 1
+  } else if (item === 'revive' && w.coins >= REVIVE_PRICE && w.revives < MAX_BUFFS) {
+    w.coins -= REVIVE_PRICE
+    w.revives += 1
   } else if (item === 'gold' && w.coins >= GOLD_PRICE && !w.goldUnlocked) {
     w.coins -= GOLD_PRICE
     w.goldUnlocked = true
@@ -372,22 +422,28 @@ export function setEquipped(slot: AccessorySlot, id: string | null): Wallet {
   return w
 }
 
-export type BuffKind = 'shield' | 'hint' | 'mult' | 'freehint' | 'opener'
+export type BuffKind = 'shield' | 'hint' | 'mult' | 'freehint' | 'opener' | 'timeShield' | 'errorAbsorb' | 'revive'
 
-const NEXT_KEY: Record<BuffKind, 'useShieldNext' | 'useHintNext' | 'useMultNext' | 'useFreeHintNext' | 'useOpenerNext'> = {
+const NEXT_KEY: Record<BuffKind, 'useShieldNext' | 'useHintNext' | 'useMultNext' | 'useFreeHintNext' | 'useOpenerNext' | 'useTimeShieldNext' | 'useErrorAbsorbNext' | 'useReviveNext'> = {
   shield: 'useShieldNext',
   hint: 'useHintNext',
   mult: 'useMultNext',
   freehint: 'useFreeHintNext',
   opener: 'useOpenerNext',
+  timeShield: 'useTimeShieldNext',
+  errorAbsorb: 'useErrorAbsorbNext',
+  revive: 'useReviveNext',
 }
 
-const STOCK_KEY: Record<BuffKind, 'shields' | 'hints' | 'mults' | 'freeHints' | 'openers'> = {
+const STOCK_KEY: Record<BuffKind, 'shields' | 'hints' | 'mults' | 'freeHints' | 'openers' | 'timeShields' | 'errorAbsorbs' | 'revives'> = {
   shield: 'shields',
   hint: 'hints',
   mult: 'mults',
   freehint: 'freeHints',
   opener: 'openers',
+  timeShield: 'timeShields',
+  errorAbsorb: 'errorAbsorbs',
+  revive: 'revives',
 }
 
 export function setNextUse(kind: BuffKind, value: boolean): Wallet {
@@ -398,19 +454,38 @@ export function setNextUse(kind: BuffKind, value: boolean): Wallet {
 }
 
 // Sonraki oyun için kuşanmış güçlendirmeleri harca
-export function consumeBuffs(): {
+export interface RoundBuffs {
   mistakeLimit: number
   hintsStart: number
   scoreMult: number
   freeHints: number
   opener: boolean
-} {
+  /** Turun ilk 60 saniyesi skor cezasından muaf mı? */
+  timeShield: boolean
+  /** Bu turda hata sayılmayacak yanlış giriş sayısı. */
+  errorAbsorb: number
+  /** Bu turda kaç kez "ikinci şans" var. */
+  revives: number
+}
+
+/**
+ * Tur başına güçlendirmeleri harcar.
+ * `consume = false` iken hiçbir şey harcamaz, yalnızca varsayılanları döner
+ * (uygulama açılışında kendi kendine kurulan tur için kullanılır).
+ */
+export function consumeBuffs(consume = true): RoundBuffs {
+  if (!consume) {
+    return { mistakeLimit: 3, hintsStart: 3, scoreMult: 1, freeHints: 0, opener: false, timeShield: false, errorAbsorb: 0, revives: 0 }
+  }
   const w = loadWallet()
   let mistakeLimit = 3
   let hintsStart = 3
   let scoreMult = 1
   let freeHints = 0
   let opener = false
+  let timeShield = false
+  let errorAbsorb = 0
+  let revives = 0
   let changed = false
   const take = (kind: BuffKind) => {
     if (w[NEXT_KEY[kind]] && w[STOCK_KEY[kind]] > 0) {
@@ -426,8 +501,11 @@ export function consumeBuffs(): {
   if (take('mult')) scoreMult = 1.5
   if (take('freehint')) freeHints = 1
   if (take('opener')) opener = true
+  if (take('timeShield')) timeShield = true
+  if (take('errorAbsorb')) errorAbsorb = ERROR_ABSORB_USES
+  if (take('revive')) revives = 1
   if (changed) saveWallet(w)
-  return { mistakeLimit, hintsStart, scoreMult, freeHints, opener }
+  return { mistakeLimit, hintsStart, scoreMult, freeHints, opener, timeShield, errorAbsorb, revives }
 }
 
 function successfulDays(stats: GameStat[]): Set<number> {

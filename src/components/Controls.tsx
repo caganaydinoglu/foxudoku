@@ -41,6 +41,7 @@ export function ActionBar({
   canErase,
   hints,
   hintsTotal,
+  freeHints = 0,
   onUndo,
   onErase,
   onHint,
@@ -49,6 +50,8 @@ export function ActionBar({
   canErase: boolean
   hints: number
   hintsTotal: number
+  /** Elde kalan ücretsiz ipucu sayısı; normal hak bitse de buton açık kalır. */
+  freeHints?: number
   onUndo: () => void
   onErase: () => void
   onHint: () => void
@@ -64,7 +67,7 @@ export function ActionBar({
         <Eraser size={22} />
         {t('controls.erase')}
       </button>
-      <button className="action-btn primary" disabled={hints <= 0} onClick={onHint}>
+      <button className="action-btn primary" disabled={hints <= 0 && freeHints <= 0} onClick={onHint}>
         <span className="dots">
           {Array.from({ length: hintsTotal }, (_, i) => (
             <span key={i} className={i < hints ? 'dot on' : 'dot'} />

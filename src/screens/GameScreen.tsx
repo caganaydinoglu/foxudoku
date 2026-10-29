@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import confetti from 'canvas-confetti'
-import { BarChart3, Check, Coins, Flame, Gift, Handshake, Medal, Plus, Settings as SettingsIcon, Share2, Shield, Star, Swords, Timer, Trophy, Users, X, Zap } from 'lucide-react'
+import { BarChart3, Check, Coins, Flame, Gift, Handshake, Hourglass, LifeBuoy, Medal, Plus, Settings as SettingsIcon, Share2, Shield, ShieldCheck, Star, Swords, Timer, Trophy, Users, X, Zap } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
 import type { GameApi } from '../game/useSudokuGame'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
@@ -478,6 +478,21 @@ export function GameScreen({
                 <Gift size={13} />
               </span>
             )}
+            {state.timeShield && (
+              <span className="meta-item t" title={t('game.timeShield')}>
+                <Hourglass size={13} />
+              </span>
+            )}
+            {state.errorAbsorb > 0 && (
+              <span className="meta-item t" title={t('game.errorAbsorb')}>
+                <ShieldCheck size={13} /> {state.errorAbsorb}
+              </span>
+            )}
+            {(state.revives > 0 || state.reviveUsed) && (
+              <span className="meta-item t" title={t('game.revive')}>
+                <LifeBuoy size={13} /> {state.reviveUsed ? t('game.reviveUsed') : '×' + state.revives}
+              </span>
+            )}
           </div>
 
           <div className="game-layout">
@@ -512,6 +527,7 @@ export function GameScreen({
                 canErase={state.selectedRow !== -1}
                 hints={state.hintsRemaining}
                 hintsTotal={state.hintsTotal}
+                freeHints={state.freeHints}
                 onUndo={() => {
                   tactileFeedback(settings.vibrationEnabled, 'tap')
                   game.undo()

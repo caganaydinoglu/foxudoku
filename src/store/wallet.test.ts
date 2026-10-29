@@ -6,6 +6,10 @@ import {
   MAX_BUFFS,
   MAX_FREEZES,
   SHIELD_PRICE,
+  ERROR_ABSORB_PRICE,
+  REVIVE_PRICE,
+  TIME_SHIELD_PRICE,
+  ERROR_ABSORB_USES,
   buyAccessory,
   buyItem,
   consumeBuffs,
@@ -248,12 +252,91 @@ describe('setNextUse / consumeBuffs', () => {
       scoreMult: 1.5,
       freeHints: 1,
       opener: true,
+      timeShield: false,
+      errorAbsorb: 0,
+      revives: 0,
     })
 
     const w = loadWallet()
     expect(w.shields).toBe(0)
     expect(w.useShieldNext).toBe(false)
     expect(w.hints).toBe(0)
+  })
+
+  it('yeni güçlendirmeler bayraklanır ve tur başında tüketilir', () => {
+    saveWallet(fresh({ timeShields: 2, errorAbsorbs: 2, revives: 1 }))
+    setNextUse('timeShield', true)
+    setNextUse('errorAbsorb', true)
+    setNextUse('revive', true)
+    const b = consumeBuffs()
+    expect(b.timeShield).toBe(true)
+    expect(b.errorAbsorb).toBe(ERROR_ABSORB_USES)
+    expect(b.revives).toBe(1)
+    const w = loadWallet()
+    expect(w.timeShields).toBe(1)
+    expect(w.errorAbsorbs).toBe(1)
+    expect(w.revives).toBe(0)
+    expect(w.useTimeShieldNext).toBe(false)
+    expect(w.useErrorAbsorbNext).toBe(false)
+    expect(w.useReviveNext).toBe(false)
+  })
+
+  it('consume=false iken hiçbir şey harcanmaz (açılış turu)', () => {
+    saveWallet(fresh({ shields: 2, timeShields: 2, revives: 2, useShieldNext: true, useTimeShieldNext: true, useReviveNext: true }))
+    const b = consumeBuffs(false)
+    expect(b).toEqual({
+      mistakeLimit: 3,
+      hintsStart: 3,
+      scoreMult: 1,
+      freeHints: 0,
+      opener: false,
+      timeShield: false,
+      errorAbsorb: 0,
+      revives: 0,
+    })
+    const w = loadWallet()
+    expect(w.shields).toBe(2)
+    expect(w.timeShields).toBe(2)
+    expect(w.revives).toBe(2)
+    expect(w.useShieldNext).toBe(true)
+    expect(w.useTimeShieldNext).toBe(true)
+    expect(w.useReviveNext).toBe(true)
+  })
+
+  it('yeni güçlendirmelerin satın alımı: para düşer, stok artar, üst sınır korunur', () => {
+    saveWallet(fresh({ coins: 2000 }))
+    const a = buyItem('timeShield')
+    expect(a.timeShields).toBe(1)
+    expect(a.coins).toBe(2000 - TIME_SHIELD_PRICE)
+    const b = buyItem('errorAbsorb')
+    expect(b.errorAbsorbs).toBe(1)
+    expect(b.coins).toBe(2000 - TIME_SHIELD_PRICE - ERROR_ABSORB_PRICE)
+    const c = buyItem('revive')
+    expect(c.revives).toBe(1)
+    expect(c.coins).toBe(2000 - TIME_SHIELD_PRICE - ERROR_ABSORB_PRICE - REVIVE_PRICE)
+    // stok üst sınırı aşılmaz
+    saveWallet(fresh({ coins: 100000, revives: MAX_BUFFS }))
+    expect(buyItem('revive').revives).toBe(MAX_BUFFS)
+    // para yetmezse hiçbir şey değişmez
+    saveWallet(fresh({ coins: 0 }))
+    const broke = buyItem('revive')
+    expect(broke.revives).toBe(0)
+    expect(broke.coins).toBe(0)
+  })
+
+  it('yeni güçlendirmeler bulut birleşmesinde kaybolmaz ve stok üst sınırına kırpılır', () => {
+    const a = fresh({ timeShields: 2, errorAbsorbs: 1, revives: 1 })
+    const b = fresh({ timeShields: 1, errorAbsorbs: 3, revives: 0 })
+    const m = mergeWallets(a, b)
+    expect(m.timeShields).toBe(2)
+    expect(m.errorAbsorbs).toBe(3)
+    expect(m.revives).toBe(1)
+    // stok ikisinde de yoksa bayrak temizlenir
+    const armedNoStock = fresh({ revives: 0, useReviveNext: true })
+    expect(mergeWallets(armedNoStock, fresh()).useReviveNext).toBe(false)
+    // stok varsa bayrak korunur (birleşme stoğu max ile alır)
+    const armed = fresh({ revives: 1, useReviveNext: true })
+    expect(mergeWallets(armed, fresh({ revives: 0 })).useReviveNext).toBe(true)
   })
 
   it('güçlendirme yoksa varsayılanlar döner', () => {
@@ -264,6 +347,9 @@ describe('setNextUse / consumeBuffs', () => {
       scoreMult: 1,
       freeHints: 0,
       opener: false,
+      timeShield: false,
+      errorAbsorb: 0,
+      revives: 0,
     })
   })
 })

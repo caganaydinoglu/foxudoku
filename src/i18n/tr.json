@@ -203,7 +203,11 @@
     "shareScore": "Skoru Paylaş",
     "shareTitle": "FOXUDOKU skorum",
     "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}} puan, süre {{time}}, ipucu {{hints}}. Sen de oyna: https://foxudoku.web.app",
-    "shareBadge": ", rozet: {{badge}}"
+    "shareBadge": ", rozet: {{badge}}",
+    "timeShield": "Zaman kalkanı etkin: ilk 60 saniye skor cezası yok",
+    "errorAbsorb": "Hata emniyeti: kalan yanlış hakkı",
+    "revive": "İkinci şans hakkı",
+    "reviveUsed": "kullanıldı"
   },
   "controls": {
     "undo": "GERİ AL",
@@ -523,7 +527,7 @@
     "maxed": "Stok dolu.",
     "select": "Seç",
     "selected": "Seçili",
-    "useNext": "Sonraki kullan",
+    "useNext": "Sonraki oyunda kullan",
     "locked": "Açık değil",
     "unlocked": "Açık",
     "buyNames": {
@@ -542,7 +546,10 @@
       "ambientOcean": "Okyanus",
       "ambientForest": "Orman",
       "ambientLibrary": "Kütüphane",
-      "ambientSnow": "Kar"
+      "ambientSnow": "Kar",
+      "timeShield": "Zaman Kalkanı",
+      "errorAbsorb": "Hata Emniyeti",
+      "revive": "İkinci Şans"
     },
     "items": {
       "freeze": {
@@ -555,7 +562,7 @@
       },
       "hint": {
         "name": "İpucu",
-        "desc": "Sınırsız ipucu satın alınabilir. Bir turda 3 ipucu hakkınız vardır."
+        "desc": "+1 ipucu hakkı. Satın aldığında yeni oyunda 3 yerine 4 ipucu hakkın olur."
       },
       "mult": {
         "name": "Altın Zar",
@@ -563,11 +570,11 @@
       },
       "freehint": {
         "name": "Bedava İpucu",
-        "desc": "Sınırsız bedava ipucu. Puan kaybı olmadan ipucu kullanmanızı sağlar."
+        "desc": "1 adet bedava ipucu. Normal hakka dokunmadan, puan kaybı olmadan ipucu açar."
       },
       "opener": {
         "name": "Otomatik Açma",
-        "desc": "3 adet. Yeni oyunda bir hücreyi otomatik açar."
+        "desc": "Yeni oyunda 2 hücreyi otomatik açar. Böylece tahtaya daha hızlı başlarsın."
       },
       "gold": {
         "name": "Altın Tema",
@@ -608,6 +615,18 @@
       "ambientSnow": {
         "name": "Kar",
         "desc": "Oyun sırasında düşük sesle kar sesi."
+      },
+      "timeShield": {
+        "name": "Zaman Kalkanı",
+        "desc": "Yeni oyunun ilk 60 saniyesi skor cezasından sayılmaz. Düşünmek için rahat zaman."
+      },
+      "errorAbsorb": {
+        "name": "Hata Emniyeti",
+        "desc": "Tur içindeki ilk 2 yanlış girişin hata sayılmaz. Sayaç boşa gitmez."
+      },
+      "revive": {
+        "name": "İkinci Şans",
+        "desc": "Bir kez kaybetsen bile tur devam eder ve hata sayacın sıfırlanır."
       }
     },
     "accessoryTitle": "Tilki Giydirme",

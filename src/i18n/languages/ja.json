@@ -203,7 +203,11 @@
     "shareScore": "スコアを共有",
     "shareTitle": "FOXUDOKU のスコア",
     "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}} 点、タイム {{time}}、ヒント {{hints}}。あなたも遊んでみて：https://foxudoku.web.app",
-    "shareBadge": "、バッジ：{{badge}}"
+    "shareBadge": "、バッジ：{{badge}}",
+    "timeShield": "タイムシールド有効：最初の60秒は減点なし",
+    "errorAbsorb": "エラーガード：残り回数",
+    "revive": "セカンドチャンス",
+    "reviveUsed": "使用済み"
   },
   "controls": {
     "undo": "元に戻す",
@@ -523,7 +527,7 @@
     "maxed": "上限に達しました。",
     "select": "選択",
     "selected": "選択中",
-    "useNext": "次に使う",
+    "useNext": "次のゲームで使う",
     "locked": "未解放",
     "unlocked": "解放済み",
     "buyNames": {
@@ -542,7 +546,10 @@
       "ambientOcean": "海",
       "ambientForest": "森",
       "ambientLibrary": "図書館",
-      "ambientSnow": "雪"
+      "ambientSnow": "雪",
+      "timeShield": "タイムシールド",
+      "errorAbsorb": "エラーガード",
+      "revive": "セカンドチャンス"
     },
     "items": {
       "freeze": {
@@ -555,7 +562,7 @@
       },
       "hint": {
         "name": "ヒント",
-        "desc": "ヒントは何度でも購入できます。1ラウンドにヒント3回分があります。"
+        "desc": "ヒント+1回。新しいゲームは3回ではなく4回から始まります。"
       },
       "mult": {
         "name": "黄金のサイコロ",
@@ -563,11 +570,11 @@
       },
       "freehint": {
         "name": "無料ヒント",
-        "desc": "無料ヒントが使い放題。スコアを失わずにヒントを使えます。"
+        "desc": "無料ヒント1回。通常のヒントを消費せず、スコアも失わずにマスを開きます。"
       },
       "opener": {
         "name": "自動オープン",
-        "desc": "3回分。新しいゲームでマスを1つ自動で開きます。"
+        "desc": "新しいゲームでマスを2つ自動で開き、有利に始められます。"
       },
       "gold": {
         "name": "ゴールドテーマ",
@@ -608,6 +615,18 @@
       "ambientSnow": {
         "name": "雪",
         "desc": "プレイ中に小さく雪の音が流れます。"
+      },
+      "timeShield": {
+        "name": "タイムシールド",
+        "desc": "新しいゲームの最初の60秒はスコア減点の対象外です。"
+      },
+      "errorAbsorb": {
+        "name": "エラーガード",
+        "desc": "ラウンド最初の2回の誤入力はミスに数えられません。"
+      },
+      "revive": {
+        "name": "セカンドチャンス",
+        "desc": "一度負けてもラウンドは続き、ミスカウントがリセットされます。"
       }
     },
     "accessoryTitle": "きつねの着せ替え",

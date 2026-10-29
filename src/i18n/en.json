@@ -203,7 +203,11 @@
     "shareScore": "Share Score",
     "shareTitle": "My FOXUDOKU score",
     "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}} points, time {{time}}, hints {{hints}}. Play too: https://foxudoku.web.app",
-    "shareBadge": ", badge: {{badge}}"
+    "shareBadge": ", badge: {{badge}}",
+    "timeShield": "Time shield active: no score penalty for the first 60 seconds",
+    "errorAbsorb": "Error guard: wrong entries left",
+    "revive": "Second chance left",
+    "reviveUsed": "used"
   },
   "controls": {
     "undo": "UNDO",
@@ -523,7 +527,7 @@
     "maxed": "Maximum reached.",
     "select": "Select",
     "selected": "Selected",
-    "useNext": "Use next",
+    "useNext": "Use in next game",
     "locked": "Locked",
     "unlocked": "Unlocked",
     "buyNames": {
@@ -542,7 +546,10 @@
       "ambientOcean": "Ocean",
       "ambientForest": "Forest",
       "ambientLibrary": "Library",
-      "ambientSnow": "Snow"
+      "ambientSnow": "Snow",
+      "timeShield": "Time Shield",
+      "errorAbsorb": "Error Guard",
+      "revive": "Second Chance"
     },
     "items": {
       "freeze": {
@@ -555,7 +562,7 @@
       },
       "hint": {
         "name": "Hint",
-        "desc": "Unlimited hints. You get 3 hints per round."
+        "desc": "+1 hint charge. You start a new game with 4 hints instead of 3."
       },
       "mult": {
         "name": "Golden Die",
@@ -563,11 +570,11 @@
       },
       "freehint": {
         "name": "Free Hint",
-        "desc": "Unlimited free hints. Use a hint with no score loss."
+        "desc": "1 free hint. Reveals a cell without using a normal charge or losing score."
       },
       "opener": {
         "name": "Auto-Opener",
-        "desc": "3 uses. Reveals one cell automatically in a new game."
+        "desc": "Reveals 2 cells automatically in a new game, so you get a head start."
       },
       "gold": {
         "name": "Gold Theme",
@@ -608,6 +615,18 @@
       "ambientSnow": {
         "name": "Snow",
         "desc": "Soft snow sound during the game."
+      },
+      "timeShield": {
+        "name": "Time Shield",
+        "desc": "The first 60 seconds of a new game are exempt from the score penalty. Time to think."
+      },
+      "errorAbsorb": {
+        "name": "Error Guard",
+        "desc": "Your first 2 wrong entries in a round are not counted as mistakes."
+      },
+      "revive": {
+        "name": "Second Chance",
+        "desc": "If you lose once, the round continues and your mistake counter resets."
       }
     },
     "accessoryTitle": "Fox Dress-Up",

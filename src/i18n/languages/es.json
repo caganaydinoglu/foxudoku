@@ -203,7 +203,11 @@
     "shareScore": "Compartir puntuación",
     "shareTitle": "Mi puntuación de FOXUDOKU",
     "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}} puntos, tiempo {{time}}, pistas {{hints}}. Juega tú también: https://foxudoku.web.app",
-    "shareBadge": ", insignia: {{badge}}"
+    "shareBadge": ", insignia: {{badge}}",
+    "timeShield": "Escudo de tiempo activo: sin penalización los primeros 60 segundos",
+    "errorAbsorb": "Seguro de errores: fallos restantes",
+    "revive": "Segundas oportunidades",
+    "reviveUsed": "usada"
   },
   "controls": {
     "undo": "DESHACER",
@@ -523,7 +527,7 @@
     "maxed": "Máximo alcanzado.",
     "select": "Elegir",
     "selected": "Seleccionado",
-    "useNext": "Usar el siguiente",
+    "useNext": "Usar en la próxima partida",
     "locked": "Bloqueado",
     "unlocked": "Desbloqueado",
     "buyNames": {
@@ -542,7 +546,10 @@
       "ambientOcean": "Océano",
       "ambientForest": "Bosque",
       "ambientLibrary": "Biblioteca",
-      "ambientSnow": "Nieve"
+      "ambientSnow": "Nieve",
+      "timeShield": "Escudo de tiempo",
+      "errorAbsorb": "Seguro de errores",
+      "revive": "Segunda oportunidad"
     },
     "items": {
       "freeze": {
@@ -555,7 +562,7 @@
       },
       "hint": {
         "name": "Pista",
-        "desc": "Pistas ilimitadas. En cada ronda tienes 3 pistas."
+        "desc": "+1 pista. Empiezas una partida nueva con 4 pistas en vez de 3."
       },
       "mult": {
         "name": "Dado dorado",
@@ -563,11 +570,11 @@
       },
       "freehint": {
         "name": "Pista gratis",
-        "desc": "Pistas gratis ilimitadas. Usa una pista sin perder puntos."
+        "desc": "1 pista gratis. Revela una casilla sin gastar una pista normal ni perder puntos."
       },
       "opener": {
         "name": "Apertura automática",
-        "desc": "3 usos. Abre una casilla automáticamente en una partida nueva."
+        "desc": "Revela 2 casillas automáticamente en una partida nueva para que empieces con ventaja."
       },
       "gold": {
         "name": "Tema dorado",
@@ -608,6 +615,18 @@
       "ambientSnow": {
         "name": "Nieve",
         "desc": "Sonido suave de nieve durante la partida."
+      },
+      "timeShield": {
+        "name": "Escudo de tiempo",
+        "desc": "Los primeros 60 segundos de una partida nueva no cuentan para la penalización de puntos."
+      },
+      "errorAbsorb": {
+        "name": "Seguro de errores",
+        "desc": "Tus 2 primeros fallos de la ronda no cuentan como errores."
+      },
+      "revive": {
+        "name": "Segunda oportunidad",
+        "desc": "Si pierdes una vez, la ronda continúa y tu contador de errores se reinicia."
       }
     },
     "accessoryTitle": "Vestir al zorro",

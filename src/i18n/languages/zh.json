@@ -203,7 +203,11 @@
     "shareScore": "分享分数",
     "shareTitle": "我的 FOXUDOKU 分数",
     "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}} 分，用时 {{time}}，提示 {{hints}} 次。你也来玩：https://foxudoku.web.app",
-    "shareBadge": "，徽章：{{badge}}"
+    "shareBadge": "，徽章：{{badge}}",
+    "timeShield": "时间护盾生效：前 60 秒不扣分",
+    "errorAbsorb": "错误护罩：剩余免错次数",
+    "revive": "第二次机会",
+    "reviveUsed": "已使用"
   },
   "controls": {
     "undo": "撤销",
@@ -523,7 +527,7 @@
     "maxed": "已达上限。",
     "select": "选择",
     "selected": "已选择",
-    "useNext": "下次使用",
+    "useNext": "下一局使用",
     "locked": "未解锁",
     "unlocked": "已解锁",
     "buyNames": {
@@ -542,7 +546,10 @@
       "ambientOcean": "海洋",
       "ambientForest": "森林",
       "ambientLibrary": "图书馆",
-      "ambientSnow": "雪"
+      "ambientSnow": "雪",
+      "timeShield": "时间护盾",
+      "errorAbsorb": "错误护罩",
+      "revive": "第二次机会"
     },
     "items": {
       "freeze": {
@@ -555,7 +562,7 @@
       },
       "hint": {
         "name": "提示",
-        "desc": "可以无限次购买。每回合有 3 次提示机会。"
+        "desc": "+1 次提示。新游戏以 4 次提示开始（原本 3 次）。"
       },
       "mult": {
         "name": "黄金骰子",
@@ -563,11 +570,11 @@
       },
       "freehint": {
         "name": "免费提示",
-        "desc": "无限次免费提示。使用提示不会扣分。"
+        "desc": "1 次免费提示。不消耗普通提示次数，也不扣分。"
       },
       "opener": {
         "name": "自动开启",
-        "desc": "3 次。新游戏时会自动揭开一个格子。"
+        "desc": "新游戏时自动揭开 2 个格子，让你开局更轻松。"
       },
       "gold": {
         "name": "金色主题",
@@ -608,6 +615,18 @@
       "ambientSnow": {
         "name": "雪",
         "desc": "游戏时以低音量播放下雪声。"
+      },
+      "timeShield": {
+        "name": "时间护盾",
+        "desc": "新游戏的前 60 秒不计入扣分。"
+      },
+      "errorAbsorb": {
+        "name": "错误护罩",
+        "desc": "本局前 2 次错误输入不计为失误。"
+      },
+      "revive": {
+        "name": "第二次机会",
+        "desc": "即使输了一次，本局仍会继续，失误计数归零。"
       }
     },
     "accessoryTitle": "狐狸装扮",

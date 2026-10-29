@@ -11,7 +11,7 @@ import {
   type SudokuCell,
 } from '../domain/sudoku'
 import { insertStat, loadStats, streakBadgeOverride, type GameStat } from '../store/stats'
-import { consumeBuffs, resolveStreak, type Wallet } from '../store/wallet'
+import { consumeBuffs, OPENER_CELLS, TIME_SHIELD_SECONDS, resolveStreak, type Wallet } from '../store/wallet'
 
 export interface PlayingState {
   gameId: number
@@ -26,6 +26,14 @@ export interface PlayingState {
   mistakeLimit: number
   scoreMult: number
   freeHints: number
+  /** Turun ilk TIME_SHIELD_SECONDS saniyesi skor cezasından muaf. */
+  timeShield: boolean
+  /** Kalan "hata sayılmayan yanlış giriş" hakkı. */
+  errorAbsorb: number
+  /** Kalan "ikinci şans" sayısı. */
+  revives: number
+  /** Bu turda ikinci şans kullanıldı mı? (arayüzde bilgi amaçlı) */
+  reviveUsed: boolean
   timeElapsed: number
   gameWon: boolean
   gameLost: boolean
@@ -39,6 +47,11 @@ export interface PlayingState {
 
 /** Buluta yüklenecek bitmiş oyun kaydı (local id'siz). */
 export type SavedStat = Omit<GameStat, 'id'>
+
+/** Zaman Kalkanı açıksa skor hesabında ilk TIME_SHIELD_SECONDS saniye sayılmaz. */
+function scoringTime(s: { timeElapsed: number; timeShield: boolean }): number {
+  return s.timeShield ? Math.max(0, s.timeElapsed - TIME_SHIELD_SECONDS) : s.timeElapsed
+}
 
 function randomSize(): number {
   return Math.random() < 0.5 ? 6 : 9
@@ -89,7 +102,10 @@ export function useSudokuGame(
   }, [])
 
   // Android'deki gibi: her yeni oyun rastgele boyut + rastgele zorluk
-  const startNewGame = useCallback(() => {
+  const startNewGame = useCallback((options?: { consumeArmed?: boolean }) => {
+    // Uygulama açılışında kendi kendine kurulan tur kuşanılmış güçlendirmeleri
+    // HARCAMAZ: kullanıcı bir tur başlatmadığı hâlde harcanmaları sürpriz olurdu.
+    const consumeArmed = options?.consumeArmed !== false
     setLoading(true)
     stopTimer()
     // Üretim bir kare donmasın diye bir sonraki tick'te yap
@@ -98,7 +114,7 @@ export function useSudokuGame(
       const difficulty = randomDifficulty()
       const { puzzle, solution } = generateSudoku(size, difficulty)
       gameIdRef.current += 1
-      const buffs = consumeBuffs()
+      const buffs = consumeBuffs(consumeArmed)
       if (buffs.opener) {
         // Açılış hediyesi: rastgele 2 boş hücreyi çözümlü aç
         const empties: [number, number][] = []
@@ -111,7 +127,7 @@ export function useSudokuGame(
           const j = Math.floor(Math.random() * (i + 1))
           ;[empties[i], empties[j]] = [empties[j], empties[i]]
         }
-        for (const [r, c] of empties.slice(0, 2)) {
+        for (const [r, c] of empties.slice(0, OPENER_CELLS)) {
           puzzle[r][c].value = solution[r][c].value
         }
       }
@@ -128,6 +144,10 @@ export function useSudokuGame(
         mistakeLimit: buffs.mistakeLimit,
         scoreMult: buffs.scoreMult,
         freeHints: buffs.freeHints,
+        timeShield: buffs.timeShield,
+        errorAbsorb: buffs.errorAbsorb,
+        revives: buffs.revives,
+        reviveUsed: false,
         timeElapsed: 0,
         gameWon: false,
         gameLost: false,
@@ -144,7 +164,7 @@ export function useSudokuGame(
   }, [startTimer])
 
   useEffect(() => {
-    startNewGame()
+    startNewGame({ consumeArmed: false })
     return stopTimer
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -189,8 +209,32 @@ export function useSudokuGame(
       if (num !== correct) {
         const next = cloneGrid(s.board)
         next[s.selectedRow][s.selectedCol].value = num
+        // Hata Emniyeti: bu hata sayılmaz (hücre yine işaretlenir, oyuncu düzeltebilir).
+        if (s.errorAbsorb > 0) {
+          return {
+            ...s,
+            board: next,
+            errorAbsorb: s.errorAbsorb - 1,
+            errorRow: s.selectedRow,
+            errorCol: s.selectedCol,
+            history: [...s.history, cloneGrid(s.board)],
+          }
+        }
         const mistakes = s.mistakes + 1
         if (mistakes >= s.mistakeLimit) {
+          // İkinci Şans: bir kez kaybedince tur devam eder, hata sayacı sıfırlanır.
+          if (s.revives > 0) {
+            return {
+              ...s,
+              board: next,
+              mistakes: 0,
+              revives: s.revives - 1,
+              reviveUsed: true,
+              errorRow: s.selectedRow,
+              errorCol: s.selectedCol,
+              history: [...s.history, cloneGrid(s.board)],
+            }
+          }
           const penalty = loseScore(s.gridSize, s.difficulty)
           const lost: PlayingState = {
             ...s,
@@ -229,8 +273,9 @@ export function useSudokuGame(
         return { ...s, board: next, errorRow: -1, errorCol: -1, history: [...s.history, cloneGrid(s.board)] }
       }
       const hintsUsed = s.hintsTotal - s.hintsRemaining
-      const score = Math.round(winScore(s.gridSize, s.difficulty, s.timeElapsed, hintsUsed) * s.scoreMult)
-      let badge = winBadge(s.timeElapsed, hintsUsed, s.difficulty)
+      const scoreTime = scoringTime(s)
+      const score = Math.round(winScore(s.gridSize, s.difficulty, scoreTime, hintsUsed) * s.scoreMult)
+      let badge = winBadge(scoreTime, hintsUsed, s.difficulty)
       const override = streakBadgeOverride(loadStats())
       if (override) badge = override
       persistFinished({
@@ -265,8 +310,9 @@ export function useSudokuGame(
         return { ...s, board: next, hintsRemaining, freeHints, errorRow: -1, errorCol: -1, history: [...s.history, cloneGrid(s.board)] }
       }
       const hintsUsed = s.hintsTotal - hintsRemaining
-      const score = Math.round(winScore(s.gridSize, s.difficulty, s.timeElapsed, hintsUsed) * s.scoreMult)
-      let badge = winBadge(s.timeElapsed, hintsUsed, s.difficulty)
+      const scoreTime = scoringTime(s)
+      const score = Math.round(winScore(s.gridSize, s.difficulty, scoreTime, hintsUsed) * s.scoreMult)
+      let badge = winBadge(scoreTime, hintsUsed, s.difficulty)
       const override = streakBadgeOverride(loadStats())
       if (override) badge = override
       persistFinished({

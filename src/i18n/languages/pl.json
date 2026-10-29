@@ -203,7 +203,11 @@
     "shareScore": "Udostępnij wynik",
     "shareTitle": "Mój wynik FOXUDOKU",
     "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}} punktów, czas {{time}}, podpowiedzi {{hints}}. Zagraj też: https://foxudoku.web.app",
-    "shareBadge": ", odznaka: {{badge}}"
+    "shareBadge": ", odznaka: {{badge}}",
+    "timeShield": "Tarcza czasu aktywna: brak kary przez pierwsze 60 sekund",
+    "errorAbsorb": "Osłona błędów: pozostałe błędne wpisy",
+    "revive": "Drugie szanse",
+    "reviveUsed": "zużyta"
   },
   "controls": {
     "undo": "COFNIJ",
@@ -523,7 +527,7 @@
     "maxed": "Osiągnięto maksimum.",
     "select": "Wybierz",
     "selected": "Wybrano",
-    "useNext": "Użyj następny",
+    "useNext": "Użyj w następnej grze",
     "locked": "Zablokowane",
     "unlocked": "Odblokowane",
     "buyNames": {
@@ -542,7 +546,10 @@
       "ambientOcean": "Ocean",
       "ambientForest": "Las",
       "ambientLibrary": "Biblioteka",
-      "ambientSnow": "Śnieg"
+      "ambientSnow": "Śnieg",
+      "timeShield": "Tarcza czasu",
+      "errorAbsorb": "Osłona błędów",
+      "revive": "Druga szansa"
     },
     "items": {
       "freeze": {
@@ -555,7 +562,7 @@
       },
       "hint": {
         "name": "Podpowiedź",
-        "desc": "Można kupić nielimitowane podpowiedzi. W rundzie masz 3 podpowiedzi."
+        "desc": "+1 podpowiedź. Nową grę zaczynasz z 4 podpowiedziami zamiast 3."
       },
       "mult": {
         "name": "Złota kość",
@@ -563,11 +570,11 @@
       },
       "freehint": {
         "name": "Darmowa podpowiedź",
-        "desc": "Darmowe podpowiedzi bez ograniczeń. Pozwalają użyć podpowiedzi bez utraty punktów."
+        "desc": "1 darmowa podpowiedź. Odkrywa pole bez zużywania zwykłej podpowiedzi i bez utraty punktów."
       },
       "opener": {
         "name": "Auto-otwieranie",
-        "desc": "3 sztuki. Automatycznie odkrywa jedno pole w nowej grze."
+        "desc": "Automatycznie odkrywa 2 pola w nowej grze, dając ci przewagę na starcie."
       },
       "gold": {
         "name": "Złoty motyw",
@@ -608,6 +615,18 @@
       "ambientSnow": {
         "name": "Śnieg",
         "desc": "Cichy dźwięk śniegu podczas gry."
+      },
+      "timeShield": {
+        "name": "Tarcza czasu",
+        "desc": "Pierwsze 60 sekund nowej gry nie liczy się do kary punktowej."
+      },
+      "errorAbsorb": {
+        "name": "Osłona błędów",
+        "desc": "Pierwsze 2 błędne wpisy w rundzie nie są liczone jako błędy."
+      },
+      "revive": {
+        "name": "Druga szansa",
+        "desc": "Jeśli raz przegrasz, runda trwa dalej, a licznik błędów się zeruje."
       }
     },
     "accessoryTitle": "Ubieranie lisa",

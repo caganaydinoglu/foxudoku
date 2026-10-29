@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, BookOpen, CloudLightning, CloudRain, Coffee, Coins, Eye, Flame, Gift, Lightbulb, Palette, Shield, Shirt, Snowflake, Sparkles, Trees, Volume2, Waves, Zap } from 'lucide-react'
+import { ArrowLeft, BookOpen, CloudLightning, CloudRain, Coffee, Coins, Eye, Flame, Gift, Hourglass, Lightbulb, LifeBuoy, Palette, Shield, ShieldCheck, Shirt, Snowflake, Sparkles, Trees, Volume2, Waves, Zap } from 'lucide-react'
 import {
   FREEHINT_PRICE,
   FREEZE_PRICE,
@@ -10,6 +10,9 @@ import {
   MAX_FREEZES,
   MULT_PRICE,
   OPENER_PRICE,
+  ERROR_ABSORB_PRICE,
+  REVIVE_PRICE,
+  TIME_SHIELD_PRICE,
   ROSE_PRICE,
   AMBIENT_FIRE_PRICE,
   AMBIENT_CAFE_PRICE,
@@ -63,6 +66,9 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
     if (item === 'mult') return wallet.mults >= MAX_BUFFS
     if (item === 'freehint') return wallet.freeHints >= MAX_BUFFS
     if (item === 'opener') return wallet.openers >= MAX_BUFFS
+    if (item === 'timeShield') return wallet.timeShields >= MAX_BUFFS
+    if (item === 'errorAbsorb') return wallet.errorAbsorbs >= MAX_BUFFS
+    if (item === 'revive') return wallet.revives >= MAX_BUFFS
     if (item === 'gold') return wallet.goldUnlocked
     if (item === 'rose') return wallet.roseUnlocked
     return false
@@ -94,7 +100,16 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
   ]
 
   const toggle = (kind: BuffKind) => {
-    const key = { shield: wallet.useShieldNext, hint: wallet.useHintNext, mult: wallet.useMultNext, freehint: wallet.useFreeHintNext, opener: wallet.useOpenerNext }[kind]
+    const key = {
+      shield: wallet.useShieldNext,
+      hint: wallet.useHintNext,
+      mult: wallet.useMultNext,
+      freehint: wallet.useFreeHintNext,
+      opener: wallet.useOpenerNext,
+      timeShield: wallet.useTimeShieldNext,
+      errorAbsorb: wallet.useErrorAbsorbNext,
+      revive: wallet.useReviveNext,
+    }[kind]
     onWallet(setNextUse(kind, !key))
   }
 
@@ -289,6 +304,42 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
               canBuy={wallet.coins >= OPENER_PRICE && wallet.openers < MAX_BUFFS}
               onBuy={() => buy('opener', t('shop.buyNames.opener'))}
               toggle={wallet.openers > 0 ? <ToggleMini label={t('shop.useNext')} checked={wallet.useOpenerNext} onChange={() => toggle('opener')} /> : undefined}
+            />
+
+            <ShopRow
+              icon={<Hourglass size={26} />}
+              cls="cat-hiz"
+              name={t('shop.items.timeShield.name')}
+              desc={t('shop.items.timeShield.desc')}
+              price={TIME_SHIELD_PRICE}
+              owned={`${wallet.timeShields}/${MAX_BUFFS}`}
+              canBuy={wallet.coins >= TIME_SHIELD_PRICE && wallet.timeShields < MAX_BUFFS}
+              onBuy={() => buy('timeShield', t('shop.buyNames.timeShield'))}
+              toggle={wallet.timeShields > 0 ? <ToggleMini label={t('shop.useNext')} checked={wallet.useTimeShieldNext} onChange={() => toggle('timeShield')} /> : undefined}
+            />
+
+            <ShopRow
+              icon={<ShieldCheck size={26} />}
+              cls="cat-zorluk"
+              name={t('shop.items.errorAbsorb.name')}
+              desc={t('shop.items.errorAbsorb.desc')}
+              price={ERROR_ABSORB_PRICE}
+              owned={`${wallet.errorAbsorbs}/${MAX_BUFFS}`}
+              canBuy={wallet.coins >= ERROR_ABSORB_PRICE && wallet.errorAbsorbs < MAX_BUFFS}
+              onBuy={() => buy('errorAbsorb', t('shop.buyNames.errorAbsorb'))}
+              toggle={wallet.errorAbsorbs > 0 ? <ToggleMini label={t('shop.useNext')} checked={wallet.useErrorAbsorbNext} onChange={() => toggle('errorAbsorb')} /> : undefined}
+            />
+
+            <ShopRow
+              icon={<LifeBuoy size={26} />}
+              cls="cat-ustalik"
+              name={t('shop.items.revive.name')}
+              desc={t('shop.items.revive.desc')}
+              price={REVIVE_PRICE}
+              owned={`${wallet.revives}/${MAX_BUFFS}`}
+              canBuy={wallet.coins >= REVIVE_PRICE && wallet.revives < MAX_BUFFS}
+              onBuy={() => buy('revive', t('shop.buyNames.revive'))}
+              toggle={wallet.revives > 0 ? <ToggleMini label={t('shop.useNext')} checked={wallet.useReviveNext} onChange={() => toggle('revive')} /> : undefined}
             />
           </>
         )}
