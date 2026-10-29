@@ -611,15 +611,30 @@
       }
     },
     "accessoryTitle": "여우 꾸미기",
-    "accessorySub": "여우에게 모자, 안경, 목도리를. 산 것은 지갑에 그대로 남습니다.",
+    "accessorySub": "여우는 모자, 안경, 목도리, 귀걸이, 오라를 착용할 수 있어요. 구매한 아이템은 지갑에 남습니다.",
     "slot": {
       "hat": "모자",
       "glasses": "안경",
-      "scarf": "목도리"
+      "scarf": "목도리",
+      "earring": "귀걸이",
+      "aura": "오라"
     },
     "equip": "착용",
     "unequip": "벗기",
-    "equippedTag": "착용 중"
+    "equippedTag": "착용 중",
+    "tabs": {
+      "outfits": "꾸미기",
+      "boosters": "부스터",
+      "themes": "테마",
+      "ambience": "사운드"
+    },
+    "rarity": {
+      "common": "일반",
+      "rare": "희귀",
+      "epic": "에픽"
+    },
+    "collection": "컬렉션 {{owned}}/{{total}}",
+    "heroEmpty": "민여우 — 꾸며 주세요!"
   },
   "errors": {
     "generic": "문제가 발생했어요.",
@@ -894,6 +909,62 @@
     "scarfTeal": {
       "name": "청록 목도리",
       "desc": "부드럽고 시원한 색으로 목을 감쌉니다."
+    },
+    "hatCap": {
+      "name": "야구 모자",
+      "desc": "햇살 좋은 날 잘 어울리는 멋진 모자."
+    },
+    "hatBeanie": {
+      "name": "니트 비니",
+      "desc": "겨울 내내 여우를 따뜻하게 지켜 주는 부드러운 비니."
+    },
+    "hatWizard": {
+      "name": "마법사 모자",
+      "desc": "스도쿠 마법을 부리는 이들을 위한 뾰족한 모자."
+    },
+    "glassesMonocle": {
+      "name": "모노클",
+      "desc": "가는 체인이 달린 외알 안경, 아주 우아해요."
+    },
+    "glassesHeart": {
+      "name": "하트 안경",
+      "desc": "분홍 하트 모양 프레임, 정말 귀여워요."
+    },
+    "scarfStriped": {
+      "name": "줄무늬 목도리",
+      "desc": "알록달록한 줄무늬의 발랄한 목도리."
+    },
+    "scarfGold": {
+      "name": "골드 목도리",
+      "desc": "반짝이는 골드 톤의 고급스러운 목도리."
+    },
+    "earringHoop": {
+      "name": "링 귀걸이",
+      "desc": "귀에서 흔들리는 반짝이는 골드 링."
+    },
+    "earringStar": {
+      "name": "별 귀걸이",
+      "desc": "작은 별들이 여우의 귀를 장식해요."
+    },
+    "earringDiamond": {
+      "name": "다이아 귀걸이",
+      "desc": "귀에서 반짝이는 작은 다이아몬드."
+    },
+    "auraBubbles": {
+      "name": "방울 오라",
+      "desc": "가벼운 방울들이 주변을 떠다녀요."
+    },
+    "auraLeaf": {
+      "name": "나뭇잎 오라",
+      "desc": "자연에서 영감을 받은 초록 잎 화환."
+    },
+    "auraStars": {
+      "name": "별 오라",
+      "desc": "여우 뒤로 별들이 맴돌아요."
+    },
+    "auraFlame": {
+      "name": "불꽃 오라",
+      "desc": "여우 뒤로 따뜻한 불꽃 고리가."
     }
   },
   "legal": {

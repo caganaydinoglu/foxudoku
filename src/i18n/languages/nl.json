@@ -611,15 +611,30 @@
       }
     },
     "accessoryTitle": "Vos aankleden",
-    "accessorySub": "Kleed je vos aan met hoeden, brillen en sjaals. Wat je koopt, blijft in je portemonnee.",
+    "accessorySub": "Je vos kan hoeden, brillen, sjaals, oorbellen en aura’s dragen. Wat je koopt blijft in je portemonnee.",
     "slot": {
       "hat": "Hoeden",
       "glasses": "Brillen",
-      "scarf": "Sjaals"
+      "scarf": "Sjaals",
+      "earring": "Oorbellen",
+      "aura": "Aura’s"
     },
     "equip": "Aandoen",
     "unequip": "Uitdoen",
-    "equippedTag": "Gedragen"
+    "equippedTag": "Gedragen",
+    "tabs": {
+      "outfits": "Outfits",
+      "boosters": "Boosters",
+      "themes": "Thema’s",
+      "ambience": "Geluiden"
+    },
+    "rarity": {
+      "common": "Gewoon",
+      "rare": "Zeldzaam",
+      "epic": "Legendarisch"
+    },
+    "collection": "Collectie {{owned}}/{{total}}",
+    "heroEmpty": "Een kale vos — kleed hem aan!"
   },
   "errors": {
     "generic": "Er ging iets mis.",
@@ -894,6 +909,62 @@
     "scarfTeal": {
       "name": "Turquoise sjaal",
       "desc": "Een zachte, koele kleur om de nek."
+    },
+    "hatCap": {
+      "name": "Pet",
+      "desc": "Een stoere pet voor zonnige dagen."
+    },
+    "hatBeanie": {
+      "name": "Wollen muts",
+      "desc": "Een zachte muts die je vos de hele winter warm houdt."
+    },
+    "hatWizard": {
+      "name": "Tovenaarshoed",
+      "desc": "Een puntige hoed voor wie sudokutovers uitspreekt."
+    },
+    "glassesMonocle": {
+      "name": "Monocle",
+      "desc": "Eén glas met een fijn kettinkje, heel verfijnd."
+    },
+    "glassesHeart": {
+      "name": "Hartjesbril",
+      "desc": "Een schattig roze montuur in hartvorm."
+    },
+    "scarfStriped": {
+      "name": "Gestreepte sjaal",
+      "desc": "Een vrolijke sjaal met kleurige strepen."
+    },
+    "scarfGold": {
+      "name": "Gouden sjaal",
+      "desc": "Een luxe sjaal in glinsterende goudtinten."
+    },
+    "earringHoop": {
+      "name": "Creolen",
+      "desc": "Glanzende gouden ringen die aan de oren bungelen."
+    },
+    "earringStar": {
+      "name": "Sterretjes",
+      "desc": "Kleine sterren versieren de oren van je vos."
+    },
+    "earringDiamond": {
+      "name": "Diamantjes",
+      "desc": "Kleine diamanten die aan het oor fonkelen."
+    },
+    "auraBubbles": {
+      "name": "Bellen-aura",
+      "desc": "Licht bellen zweven in het rond."
+    },
+    "auraLeaf": {
+      "name": "Bladeren-aura",
+      "desc": "Een groene krans van bladeren, geïnspireerd op de natuur."
+    },
+    "auraStars": {
+      "name": "Sterren-aura",
+      "desc": "Sterren draaien achter je vos."
+    },
+    "auraFlame": {
+      "name": "Vlammen-aura",
+      "desc": "Een warme vuurring achter je vos."
     }
   },
   "legal": {

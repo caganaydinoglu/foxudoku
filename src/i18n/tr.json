@@ -611,15 +611,30 @@
       }
     },
     "accessoryTitle": "Tilki Giydirme",
-    "accessorySub": "Tilkin şapka, gözlük ve atkı takabilir. Aldıkların cüzdanında kalır.",
+    "accessorySub": "Tilkin şapka, gözlük, atkı, küpe ve hale takabilir. Aldıkların cüzdanında kalır.",
     "slot": {
       "hat": "Şapkalar",
       "glasses": "Gözlükler",
-      "scarf": "Atkılar"
+      "scarf": "Atkılar",
+      "earring": "Küpeler",
+      "aura": "Haleler"
     },
     "equip": "Giy",
     "unequip": "Çıkar",
-    "equippedTag": "Giyili"
+    "equippedTag": "Giyili",
+    "tabs": {
+      "outfits": "Giydirme",
+      "boosters": "Güçlendirici",
+      "themes": "Temalar",
+      "ambience": "Sesler"
+    },
+    "rarity": {
+      "common": "Yaygın",
+      "rare": "Nadir",
+      "epic": "Efsanevi"
+    },
+    "collection": "Koleksiyon {{owned}}/{{total}}",
+    "heroEmpty": "Sade tilki — bir şeyler tak!"
   },
   "errors": {
     "generic": "Bir şeyler ters gitti.",
@@ -894,6 +909,62 @@
     "scarfTeal": {
       "name": "Turkuaz Atkı",
       "desc": "Boynunu saran yumuşak, serin bir renk."
+    },
+    "hatCap": {
+      "name": "Kep",
+      "desc": "Güneşli günlerde havalı bir kep."
+    },
+    "hatBeanie": {
+      "name": "Örgü Bere",
+      "desc": "Kışın bile tilkini sıcak tutan yumuşak bere."
+    },
+    "hatWizard": {
+      "name": "Büyücü Şapkası",
+      "desc": "Sudoku büyüsü yapmak isteyenler için sivri şapka."
+    },
+    "glassesMonocle": {
+      "name": "Monokl",
+      "desc": "Tek camlı, asil bir monokl ve ince zinciri."
+    },
+    "glassesHeart": {
+      "name": "Kalp Gözlük",
+      "desc": "Pembe kalp çerçeveli, sevimli gözlük."
+    },
+    "scarfStriped": {
+      "name": "Çizgili Atkı",
+      "desc": "Renkli çizgileriyle neşeli bir atkı."
+    },
+    "scarfGold": {
+      "name": "Altın Atkı",
+      "desc": "Işıltılı altın tonlarında lüks bir atkı."
+    },
+    "earringHoop": {
+      "name": "Halka Küpe",
+      "desc": "Kulaklarında sallanan parlak altın halkalar."
+    },
+    "earringStar": {
+      "name": "Yıldız Küpe",
+      "desc": "Küçük yıldızlar tilkinin kulaklarını süslüyor."
+    },
+    "earringDiamond": {
+      "name": "Elmas Küpe",
+      "desc": "Kulağında ışıldayan minik elmaslar."
+    },
+    "auraBubbles": {
+      "name": "Baloncuk Hale",
+      "desc": "Etrafında yüzen hafif baloncuklar."
+    },
+    "auraLeaf": {
+      "name": "Yaprak Hale",
+      "desc": "Doğadan esinlenen yeşil yaprak halkası."
+    },
+    "auraStars": {
+      "name": "Yıldız Hale",
+      "desc": "Tilkinin arkasında dönen yıldızlar."
+    },
+    "auraFlame": {
+      "name": "Alev Hale",
+      "desc": "Arkasında sıcak bir alev halkası."
     }
   },
   "legal": {

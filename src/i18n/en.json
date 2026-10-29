@@ -611,15 +611,30 @@
       }
     },
     "accessoryTitle": "Fox Dress-Up",
-    "accessorySub": "Dress your fox with hats, glasses and scarves. Anything you buy stays in your wallet.",
+    "accessorySub": "Your fox can wear hats, glasses, scarves, earrings and auras. Everything you buy stays in your wallet.",
     "slot": {
       "hat": "Hats",
       "glasses": "Glasses",
-      "scarf": "Scarves"
+      "scarf": "Scarves",
+      "earring": "Earrings",
+      "aura": "Auras"
     },
     "equip": "Wear",
     "unequip": "Take off",
-    "equippedTag": "Worn"
+    "equippedTag": "Worn",
+    "tabs": {
+      "outfits": "Outfits",
+      "boosters": "Boosters",
+      "themes": "Themes",
+      "ambience": "Sounds"
+    },
+    "rarity": {
+      "common": "Common",
+      "rare": "Rare",
+      "epic": "Epic"
+    },
+    "collection": "Collection {{owned}}/{{total}}",
+    "heroEmpty": "A plain fox — dress it up!"
   },
   "errors": {
     "generic": "Something went wrong.",
@@ -894,6 +909,62 @@
     "scarfTeal": {
       "name": "Teal Scarf",
       "desc": "A soft, cool colour wrapped around the neck."
+    },
+    "hatCap": {
+      "name": "Baseball Cap",
+      "desc": "A cool cap for sunny days."
+    },
+    "hatBeanie": {
+      "name": "Knit Beanie",
+      "desc": "A soft beanie that keeps your fox warm all winter."
+    },
+    "hatWizard": {
+      "name": "Wizard Hat",
+      "desc": "A pointy hat for those who cast sudoku spells."
+    },
+    "glassesMonocle": {
+      "name": "Monocle",
+      "desc": "A single lens with a fine chain — very refined."
+    },
+    "glassesHeart": {
+      "name": "Heart Glasses",
+      "desc": "Cute pink heart-shaped frames."
+    },
+    "scarfStriped": {
+      "name": "Striped Scarf",
+      "desc": "A cheerful scarf with colourful stripes."
+    },
+    "scarfGold": {
+      "name": "Golden Scarf",
+      "desc": "A luxurious scarf in shimmering gold tones."
+    },
+    "earringHoop": {
+      "name": "Hoop Earrings",
+      "desc": "Shiny gold hoops swinging from the ears."
+    },
+    "earringStar": {
+      "name": "Star Studs",
+      "desc": "Tiny stars decorating your fox’s ears."
+    },
+    "earringDiamond": {
+      "name": "Diamond Studs",
+      "desc": "Little diamonds sparkling on the ear."
+    },
+    "auraBubbles": {
+      "name": "Bubble Aura",
+      "desc": "Light bubbles drifting all around."
+    },
+    "auraLeaf": {
+      "name": "Leaf Aura",
+      "desc": "A green ring of leaves inspired by nature."
+    },
+    "auraStars": {
+      "name": "Star Aura",
+      "desc": "Stars orbiting behind your fox."
+    },
+    "auraFlame": {
+      "name": "Flame Aura",
+      "desc": "A warm ring of fire behind your fox."
     }
   },
   "legal": {

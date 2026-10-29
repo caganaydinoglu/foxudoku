@@ -611,15 +611,30 @@
       }
     },
     "accessoryTitle": "Vestir a raposa",
-    "accessorySub": "Veste a tua raposa com chapéus, óculos e cachecóis. Tudo o que compras fica na tua carteira.",
+    "accessorySub": "A tua raposa pode usar chapéus, óculos, cachecóis, brincos e auras. Tudo o que compras fica na tua carteira.",
     "slot": {
       "hat": "Chapéus",
       "glasses": "Óculos",
-      "scarf": "Cachecóis"
+      "scarf": "Cachecóis",
+      "earring": "Brincos",
+      "aura": "Auras"
     },
     "equip": "Vestir",
     "unequip": "Tirar",
-    "equippedTag": "Em uso"
+    "equippedTag": "Em uso",
+    "tabs": {
+      "outfits": "Trajes",
+      "boosters": "Melhorias",
+      "themes": "Temas",
+      "ambience": "Sons"
+    },
+    "rarity": {
+      "common": "Comum",
+      "rare": "Raro",
+      "epic": "Épico"
+    },
+    "collection": "Coleção {{owned}}/{{total}}",
+    "heroEmpty": "Uma raposa simples — veste-a!"
   },
   "errors": {
     "generic": "Algo deu errado.",
@@ -894,6 +909,62 @@
     "scarfTeal": {
       "name": "Cachecol turquesa",
       "desc": "Uma cor suave e fresca à volta do pescoço."
+    },
+    "hatCap": {
+      "name": "Boné",
+      "desc": "Um boné estiloso para os dias de sol."
+    },
+    "hatBeanie": {
+      "name": "Gorro de lã",
+      "desc": "Um gorro macio que mantém a tua raposa quente todo o inverno."
+    },
+    "hatWizard": {
+      "name": "Chapéu de mago",
+      "desc": "Um chapéu pontiagudo para quem lança feitiços de sudoku."
+    },
+    "glassesMonocle": {
+      "name": "Monóculo",
+      "desc": "Uma só lente com uma corrente fina, muito elegante."
+    },
+    "glassesHeart": {
+      "name": "Óculos de coração",
+      "desc": "Armação rosa em forma de coração, muito fofa."
+    },
+    "scarfStriped": {
+      "name": "Cachecol às riscas",
+      "desc": "Um cachecol alegre com riscas coloridas."
+    },
+    "scarfGold": {
+      "name": "Cachecol dourado",
+      "desc": "Um cachecol luxuoso em tons dourados brilhantes."
+    },
+    "earringHoop": {
+      "name": "Argolas",
+      "desc": "Argolas douradas brilhantes a balançar nas orelhas."
+    },
+    "earringStar": {
+      "name": "Brincos estrela",
+      "desc": "Pequenas estrelas decoram as orelhas da tua raposa."
+    },
+    "earringDiamond": {
+      "name": "Brincos de diamante",
+      "desc": "Pequenos diamantes a brilhar na orelha."
+    },
+    "auraBubbles": {
+      "name": "Aura de bolhas",
+      "desc": "Bolhas leves a flutuar ao redor."
+    },
+    "auraLeaf": {
+      "name": "Aura de folhas",
+      "desc": "Um anel verde de folhas inspirado na natureza."
+    },
+    "auraStars": {
+      "name": "Aura de estrelas",
+      "desc": "Estrelas a girar atrás da tua raposa."
+    },
+    "auraFlame": {
+      "name": "Aura de chamas",
+      "desc": "Um anel de fogo quente atrás da tua raposa."
     }
   },
   "legal": {

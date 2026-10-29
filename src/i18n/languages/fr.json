@@ -611,15 +611,30 @@
       }
     },
     "accessoryTitle": "Habiller le renard",
-    "accessorySub": "Habille ton renard de chapeaux, lunettes et écharpes. Tout achat reste dans ton porte-monnaie.",
+    "accessorySub": "Ton renard peut porter chapeaux, lunettes, écharpes, boucles d’oreilles et auras. Tes achats restent dans ton portefeuille.",
     "slot": {
       "hat": "Chapeaux",
       "glasses": "Lunettes",
-      "scarf": "Écharpes"
+      "scarf": "Écharpes",
+      "earring": "Boucles d’oreilles",
+      "aura": "Auras"
     },
     "equip": "Mettre",
     "unequip": "Retirer",
-    "equippedTag": "Porté"
+    "equippedTag": "Porté",
+    "tabs": {
+      "outfits": "Tenues",
+      "boosters": "Bonus",
+      "themes": "Thèmes",
+      "ambience": "Sons"
+    },
+    "rarity": {
+      "common": "Commun",
+      "rare": "Rare",
+      "epic": "Épique"
+    },
+    "collection": "Collection {{owned}}/{{total}}",
+    "heroEmpty": "Un renard tout simple — habille-le !"
   },
   "errors": {
     "generic": "Quelque chose s'est mal passé.",
@@ -894,6 +909,62 @@
     "scarfTeal": {
       "name": "Écharpe turquoise",
       "desc": "Une couleur douce et fraîche autour de son cou."
+    },
+    "hatCap": {
+      "name": "Casquette",
+      "desc": "Une casquette branchée pour les jours ensoleillés."
+    },
+    "hatBeanie": {
+      "name": "Bonnet en laine",
+      "desc": "Un bonnet doux qui garde ton renard au chaud tout l’hiver."
+    },
+    "hatWizard": {
+      "name": "Chapeau de sorcier",
+      "desc": "Un chapeau pointu pour ceux qui lancent des sorts de sudoku."
+    },
+    "glassesMonocle": {
+      "name": "Monocle",
+      "desc": "Un seul verre avec une fine chaîne, très raffiné."
+    },
+    "glassesHeart": {
+      "name": "Lunettes cœur",
+      "desc": "Une monture rose en forme de cœur, toute mignonne."
+    },
+    "scarfStriped": {
+      "name": "Écharpe rayée",
+      "desc": "Une écharpe joyeuse aux rayures colorées."
+    },
+    "scarfGold": {
+      "name": "Écharpe dorée",
+      "desc": "Une écharpe luxueuse aux tons dorés scintillants."
+    },
+    "earringHoop": {
+      "name": "Créoles",
+      "desc": "Des anneaux dorés brillants qui pendent aux oreilles."
+    },
+    "earringStar": {
+      "name": "Puces étoile",
+      "desc": "De petites étoiles décorent les oreilles de ton renard."
+    },
+    "earringDiamond": {
+      "name": "Puces diamant",
+      "desc": "De petits diamants qui scintillent à l’oreille."
+    },
+    "auraBubbles": {
+      "name": "Aura de bulles",
+      "desc": "De légères bulles flottent tout autour."
+    },
+    "auraLeaf": {
+      "name": "Aura de feuilles",
+      "desc": "Un anneau vert de feuilles inspiré de la nature."
+    },
+    "auraStars": {
+      "name": "Aura d’étoiles",
+      "desc": "Des étoiles tournent derrière ton renard."
+    },
+    "auraFlame": {
+      "name": "Aura de flammes",
+      "desc": "Un chaud anneau de feu derrière ton renard."
     }
   },
   "legal": {

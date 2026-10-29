@@ -6,7 +6,8 @@ import type { AccessorySlot } from '../domain/accessories'
  *
  * Orijinal tilki çizimi (aşağıdaki yollar) KORUNMUŞTUR; yalnızca isimli
  * katmanlara ayrıldı ve üstüne aksesuar slotları eklendi:
- *   gövde/kafa -> kulak içi -> beyaz burun-boyun -> burun -> gözler -> aksesuarlar
+ *   aura (arkada) -> gövde/kafa -> kulak içi -> beyaz burun-boyun -> burun
+ *   -> gözler -> atkı -> küpe -> şapka -> gözlük
  */
 export function FoxLogo({
   size = 32,
@@ -19,9 +20,17 @@ export function FoxLogo({
   const hat = equipped?.hat ?? null
   const glasses = equipped?.glasses ?? null
   const scarf = equipped?.scarf ?? null
+  const earring = equipped?.earring ?? null
+  const aura = equipped?.aura ?? null
 
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="Fox logo">
+      {/* Hale / arka plan ışığı — tilkinin arkasında kalır */}
+      {aura && (
+        <g className="fox-slot fox-slot-aura">
+          <AccessoryArt id={aura} />
+        </g>
+      )}
       {/* Gövde + kafa */}
       <g className="fox-body">
         <path fill="#CC7000" d="M 50,88 L 15,50 L 5,15 L 38,32 L 50,40 L 62,32 L 95,15 L 85,50 Z" />
@@ -36,10 +45,15 @@ export function FoxLogo({
           <path fill="#1A1A1A" d="M 32,54 Q 38,50 42,55 Q 38,54 32,54 Z M 68,54 Q 62,50 58,55 Q 62,54 68,54 Z" />
         </g>
       </g>
-      {/* Aksesuar katmanları (boyun -> kafa -> gözler sırasıyla üstte) */}
+      {/* Aksesuar katmanları (boyun -> kulak -> kafa -> gözler sırasıyla üstte) */}
       {scarf && (
         <g className="fox-slot fox-slot-neck">
           <AccessoryArt id={scarf} />
+        </g>
+      )}
+      {earring && (
+        <g className="fox-slot fox-slot-ear">
+          <AccessoryArt id={earring} />
         </g>
       )}
       {hat && (

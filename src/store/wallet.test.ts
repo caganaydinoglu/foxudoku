@@ -394,7 +394,7 @@ describe('aksesuarlar: satın alma + giydirme', () => {
       equipped: { hat: 'hatParty', glasses: 'glassesSun' },
     })
     expect(w.ownedAccessories).toEqual({ hatParty: true })
-    expect(w.equipped).toEqual({ hat: 'hatParty', glasses: null, scarf: null })
+    expect(w.equipped).toEqual({ hat: 'hatParty', glasses: null, scarf: null, earring: null, aura: null })
   })
 })
 
@@ -407,12 +407,12 @@ describe('mergeWallets — aksesuarlar', () => {
   it('giyside son değiştiren kazanır (iki yönde de aynı sonuç)', () => {
     const older = fresh({
       ownedAccessories: { hatParty: true, hatCrown: true },
-      equipped: { hat: 'hatParty', glasses: null, scarf: null },
+      equipped: { hat: 'hatParty', glasses: null, scarf: null, earring: null, aura: null },
       equippedUpdatedAt: 100,
     })
     const newer = fresh({
       ownedAccessories: { hatParty: true, hatCrown: true },
-      equipped: { hat: 'hatCrown', glasses: null, scarf: null },
+      equipped: { hat: 'hatCrown', glasses: null, scarf: null, earring: null, aura: null },
       equippedUpdatedAt: 200,
     })
     expect(mergeWallets(older, newer).equipped.hat).toBe('hatCrown')
@@ -420,7 +420,7 @@ describe('mergeWallets — aksesuarlar', () => {
   })
 
   it('elde olmayan aksesuar birleşme sonrası takılı kalmaz', () => {
-    const a = fresh({ equipped: { hat: 'hatCrown', glasses: null, scarf: null }, equippedUpdatedAt: 500 })
+    const a = fresh({ equipped: { hat: 'hatCrown', glasses: null, scarf: null, earring: null, aura: null }, equippedUpdatedAt: 500 })
     expect(mergeWallets(a, fresh()).equipped.hat).toBe(null)
   })
 
@@ -428,7 +428,7 @@ describe('mergeWallets — aksesuarlar', () => {
     const a = fresh({
       coins: 10,
       ownedAccessories: { scarfTeal: true },
-      equipped: { hat: null, glasses: null, scarf: 'scarfTeal' },
+      equipped: { hat: null, glasses: null, scarf: 'scarfTeal', earring: null, aura: null },
       equippedUpdatedAt: 42,
     })
     expect(mergeWallets(a, fresh())).toEqual(a)

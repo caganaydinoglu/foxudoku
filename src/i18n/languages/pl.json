@@ -611,15 +611,30 @@
       }
     },
     "accessoryTitle": "Ubieranie lisa",
-    "accessorySub": "Ubierz swojego lisa w czapki, okulary i szaliki. Wszystko, co kupisz, zostaje w portfelu.",
+    "accessorySub": "Twój lisek może nosić czapki, okulary, szaliki, kolczyki i aury. Zakupy zostają w portfelu.",
     "slot": {
       "hat": "Czapki",
       "glasses": "Okulary",
-      "scarf": "Szaliki"
+      "scarf": "Szaliki",
+      "earring": "Kolczyki",
+      "aura": "Aury"
     },
     "equip": "Załóż",
     "unequip": "Zdejmij",
-    "equippedTag": "Założone"
+    "equippedTag": "Założone",
+    "tabs": {
+      "outfits": "Stroje",
+      "boosters": "Ulepszenia",
+      "themes": "Motywy",
+      "ambience": "Dźwięki"
+    },
+    "rarity": {
+      "common": "Zwykły",
+      "rare": "Rzadki",
+      "epic": "Legendarny"
+    },
+    "collection": "Kolekcja {{owned}}/{{total}}",
+    "heroEmpty": "Zwykły lisek — ubierz go!"
   },
   "errors": {
     "generic": "Coś poszło nie tak.",
@@ -894,6 +909,62 @@
     "scarfTeal": {
       "name": "Turkusowy szalik",
       "desc": "Miękki, chłodny kolor okalający szyję."
+    },
+    "hatCap": {
+      "name": "Bejsbolówka",
+      "desc": "Fajna czapka z daszkiem na słoneczne dni."
+    },
+    "hatBeanie": {
+      "name": "Czapka z dzianiny",
+      "desc": "Miękka czapka, która ogrzewa liska przez całą zimę."
+    },
+    "hatWizard": {
+      "name": "Kapelusz czarodzieja",
+      "desc": "Spiczasty kapelusz dla tych, którzy rzucają zaklęcia sudoku."
+    },
+    "glassesMonocle": {
+      "name": "Monokl",
+      "desc": "Jedna soczewka z cienkim łańcuszkiem – bardzo elegancko."
+    },
+    "glassesHeart": {
+      "name": "Okulary w serca",
+      "desc": "Urocze różowe oprawki w kształcie serca."
+    },
+    "scarfStriped": {
+      "name": "Szalik w paski",
+      "desc": "Wesoły szalik w kolorowe paski."
+    },
+    "scarfGold": {
+      "name": "Złoty szalik",
+      "desc": "Luksusowy szalik w lśniących złotych odcieniach."
+    },
+    "earringHoop": {
+      "name": "Koła",
+      "desc": "Lśniące złote kółka kołyszące się przy uszach."
+    },
+    "earringStar": {
+      "name": "Kolczyki gwiazdki",
+      "desc": "Małe gwiazdki zdobią uszy twojego liska."
+    },
+    "earringDiamond": {
+      "name": "Kolczyki z diamentem",
+      "desc": "Małe diamenty błyszczące przy uchu."
+    },
+    "auraBubbles": {
+      "name": "Aura baniek",
+      "desc": "Lekkie bańki unoszące się wokół."
+    },
+    "auraLeaf": {
+      "name": "Aura liści",
+      "desc": "Zielony wieniec z liści inspirowany naturą."
+    },
+    "auraStars": {
+      "name": "Aura gwiazd",
+      "desc": "Gwiazdy krążące za twoim liskiem."
+    },
+    "auraFlame": {
+      "name": "Aura ognia",
+      "desc": "Ciepły pierścień ognia za twoim liskiem."
     }
   },
   "legal": {

@@ -611,15 +611,30 @@
       }
     },
     "accessoryTitle": "Vestir al zorro",
-    "accessorySub": "Viste a tu zorro con sombreros, gafas y bufandas. Todo lo que compres se queda en tu monedero.",
+    "accessorySub": "Tu zorro puede llevar sombreros, gafas, bufandas, pendientes y auras. Todo lo que compres se queda en tu cartera.",
     "slot": {
       "hat": "Sombreros",
       "glasses": "Gafas",
-      "scarf": "Bufandas"
+      "scarf": "Bufandas",
+      "earring": "Pendientes",
+      "aura": "Auras"
     },
     "equip": "Poner",
     "unequip": "Quitar",
-    "equippedTag": "Puesto"
+    "equippedTag": "Puesto",
+    "tabs": {
+      "outfits": "Vestuario",
+      "boosters": "Mejoras",
+      "themes": "Temas",
+      "ambience": "Sonidos"
+    },
+    "rarity": {
+      "common": "Común",
+      "rare": "Raro",
+      "epic": "Épico"
+    },
+    "collection": "Colección {{owned}}/{{total}}",
+    "heroEmpty": "Un zorro sencillo: ¡vístelo!"
   },
   "errors": {
     "generic": "Algo salió mal.",
@@ -894,6 +909,62 @@
     "scarfTeal": {
       "name": "Bufanda turquesa",
       "desc": "Un color suave y fresco alrededor del cuello."
+    },
+    "hatCap": {
+      "name": "Gorra",
+      "desc": "Una gorra con estilo para los días de sol."
+    },
+    "hatBeanie": {
+      "name": "Gorro de lana",
+      "desc": "Un gorro suave que mantiene abrigado a tu zorro todo el invierno."
+    },
+    "hatWizard": {
+      "name": "Sombrero de mago",
+      "desc": "Un sombrero puntiagudo para quienes lanzan hechizos de sudoku."
+    },
+    "glassesMonocle": {
+      "name": "Monóculo",
+      "desc": "Una sola lente con cadena fina, muy elegante."
+    },
+    "glassesHeart": {
+      "name": "Gafas de corazón",
+      "desc": "Montura rosa con forma de corazón, muy mona."
+    },
+    "scarfStriped": {
+      "name": "Bufanda de rayas",
+      "desc": "Una bufanda alegre con rayas de colores."
+    },
+    "scarfGold": {
+      "name": "Bufanda dorada",
+      "desc": "Una bufanda lujosa en tonos dorados brillantes."
+    },
+    "earringHoop": {
+      "name": "Aros",
+      "desc": "Aros dorados brillantes que cuelgan de las orejas."
+    },
+    "earringStar": {
+      "name": "Pendientes de estrella",
+      "desc": "Pequeñas estrellas adornan las orejas de tu zorro."
+    },
+    "earringDiamond": {
+      "name": "Pendientes de diamante",
+      "desc": "Pequeños diamantes que brillan en la oreja."
+    },
+    "auraBubbles": {
+      "name": "Aura de burbujas",
+      "desc": "Burbujas ligeras flotando a su alrededor."
+    },
+    "auraLeaf": {
+      "name": "Aura de hojas",
+      "desc": "Un anillo verde de hojas inspirado en la naturaleza."
+    },
+    "auraStars": {
+      "name": "Aura de estrellas",
+      "desc": "Estrellas que giran detrás de tu zorro."
+    },
+    "auraFlame": {
+      "name": "Aura de llamas",
+      "desc": "Un cálido anillo de fuego detrás de tu zorro."
     }
   },
   "legal": {

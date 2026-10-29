@@ -611,15 +611,30 @@
       }
     },
     "accessoryTitle": "狐狸装扮",
-    "accessorySub": "给你的狐狸戴上帽子、眼镜和围巾。买下的一切都会留在钱包里。",
+    "accessorySub": "狐狸可以戴帽子、眼镜、围巾、耳饰和光环。购买的东西都会留在钱包里。",
     "slot": {
       "hat": "帽子",
       "glasses": "眼镜",
-      "scarf": "围巾"
+      "scarf": "围巾",
+      "earring": "耳饰",
+      "aura": "光环"
     },
     "equip": "戴上",
     "unequip": "摘下",
-    "equippedTag": "已戴上"
+    "equippedTag": "已戴上",
+    "tabs": {
+      "outfits": "装扮",
+      "boosters": "道具",
+      "themes": "主题",
+      "ambience": "音效"
+    },
+    "rarity": {
+      "common": "普通",
+      "rare": "稀有",
+      "epic": "史诗"
+    },
+    "collection": "收藏 {{owned}}/{{total}}",
+    "heroEmpty": "朴素的狐狸——给它打扮一下吧！"
   },
   "errors": {
     "generic": "出了点问题。",
@@ -894,6 +909,62 @@
     "scarfTeal": {
       "name": "青绿围巾",
       "desc": "柔软清爽的颜色，环绕脖颈。"
+    },
+    "hatCap": {
+      "name": "棒球帽",
+      "desc": "晴天里戴上很帅气的棒球帽。"
+    },
+    "hatBeanie": {
+      "name": "针织毛线帽",
+      "desc": "柔软的毛线帽，让狐狸整个冬天都暖暖的。"
+    },
+    "hatWizard": {
+      "name": "巫师帽",
+      "desc": "给施展数独魔法的人准备的一顶尖顶帽。"
+    },
+    "glassesMonocle": {
+      "name": "单片眼镜",
+      "desc": "单片镜片配细链，很有绅士风度。"
+    },
+    "glassesHeart": {
+      "name": "爱心眼镜",
+      "desc": "粉色的爱心镜框，非常可爱。"
+    },
+    "scarfStriped": {
+      "name": "条纹围巾",
+      "desc": "色彩缤纷的条纹围巾，活泼又好看。"
+    },
+    "scarfGold": {
+      "name": "金色围巾",
+      "desc": "闪闪发光的金色奢华围巾。"
+    },
+    "earringHoop": {
+      "name": "圆环耳饰",
+      "desc": "在耳边轻晃的闪亮金环。"
+    },
+    "earringStar": {
+      "name": "星星耳钉",
+      "desc": "小星星点缀着狐狸的耳朵。"
+    },
+    "earringDiamond": {
+      "name": "钻石耳钉",
+      "desc": "耳边闪烁的小钻石。"
+    },
+    "auraBubbles": {
+      "name": "泡泡光环",
+      "desc": "轻盈的泡泡在四周飘浮。"
+    },
+    "auraLeaf": {
+      "name": "树叶光环",
+      "desc": "灵感来自大自然的绿色树叶花环。"
+    },
+    "auraStars": {
+      "name": "星光光环",
+      "desc": "星星在狐狸身后旋转。"
+    },
+    "auraFlame": {
+      "name": "火焰光环",
+      "desc": "狐狸身后温暖的火环。"
     }
   },
   "legal": {

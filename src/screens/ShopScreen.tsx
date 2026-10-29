@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, BookOpen, CloudLightning, CloudRain, Coffee, Coins, Eye, Flame, Gift, Lightbulb, Palette, Shield, Snowflake, Trees, Waves, Zap } from 'lucide-react'
+import { ArrowLeft, BookOpen, CloudLightning, CloudRain, Coffee, Coins, Eye, Flame, Gift, Lightbulb, Palette, Shield, Shirt, Snowflake, Sparkles, Trees, Volume2, Waves, Zap } from 'lucide-react'
 import {
   FREEHINT_PRICE,
   FREEZE_PRICE,
@@ -31,13 +31,28 @@ import {
   type ShopItem,
   type Wallet,
 } from '../store/wallet'
-import { ACCESSORY_SLOTS, accessoriesBySlot, type Accessory } from '../domain/accessories'
+import {
+  ACCESSORIES,
+  ACCESSORY_SLOTS,
+  accessoryRarity,
+  accessoriesBySlot,
+  type Accessory,
+} from '../domain/accessories'
 import { FoxLogo } from '../components/FoxLogo'
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop'
+type ShopTab = 'outfits' | 'boosters' | 'themes' | 'ambience'
+
+const TABS: { id: ShopTab; icon: React.ReactNode }[] = [
+  { id: 'outfits', icon: <Shirt size={16} /> },
+  { id: 'boosters', icon: <Sparkles size={16} /> },
+  { id: 'themes', icon: <Palette size={16} /> },
+  { id: 'ambience', icon: <Volume2 size={16} /> },
+]
 
 export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWallet: (w: Wallet) => void; onNav: (n: Nav) => void }) {
   const [msg, setMsg] = useState<string | null>(null)
+  const [tab, setTab] = useState<ShopTab>('outfits')
   const { t } = useTranslation()
 
   // Stok üst sınırda mı? (satın alma sessizce yutulduğunda doğru mesajı seçmek için)
@@ -95,6 +110,17 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
     onWallet(setEquipped(acc.slot, worn ? null : acc.id))
   }
 
+  // Vitrin: koleksiyon ilerlemesi ve takılı parçaların adları.
+  const ownedCount = useMemo(
+    () => ACCESSORIES.filter((a) => ownsAccessory(wallet, a.id)).length,
+    [wallet],
+  )
+  const ownedPct = Math.round((ownedCount / ACCESSORIES.length) * 100)
+  const wornNames = ACCESSORY_SLOTS
+    .map((slot) => wallet.equipped[slot])
+    .filter((id): id is string => !!id)
+    .map((id) => t(`accessories.${id}.name`))
+
   return (
     <>
       <header className="topbar">
@@ -110,181 +136,222 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
       </header>
 
       <div className="page">
-        <div className="card" style={{ textAlign: 'left' }}>
-          {t('shop.intro1Prefix')}{t('shop.intro1Suffix')}
-          {t('shop.intro2')}
-          {msg && <div className="sync-msg">{msg}</div>}
-        </div>
-
-        {/* Tilki giydirme — tilkinin kendi çizimi değişmez, üstüne katman eklenir */}
-        <div className="center" style={{ marginTop: 8 }}>
-          <h3>{t('shop.accessoryTitle')}</h3>
-        </div>
-        <div className="card" style={{ textAlign: 'center' }}>
-          <div className="accessory-stage">
-            <FoxLogo size={132} equipped={wallet.equipped} />
+        {/* Vitrin: tilki, koleksiyon ilerlemesi ve takılı parçalar */}
+        <div className="shop-hero">
+          <div className="shop-hero-glow" aria-hidden />
+          <div className="shop-hero-fox">
+            <FoxLogo size={148} equipped={wallet.equipped} />
           </div>
-          <div style={{ fontSize: 13, color: 'var(--on-surface-variant)' }}>{t('shop.accessorySub')}</div>
+          <div className="shop-hero-info">
+            <div className="shop-hero-title">{t('shop.accessoryTitle')}</div>
+            <div className="shop-hero-count">{t('shop.collection', { owned: ownedCount, total: ACCESSORIES.length })}</div>
+            <div className="shop-progress" role="progressbar" aria-valuenow={ownedPct} aria-valuemin={0} aria-valuemax={100}>
+              <span style={{ width: `${ownedPct}%` }} />
+            </div>
+            <div className="shop-hero-worn">{wornNames.length ? wornNames.join(' · ') : t('shop.heroEmpty')}</div>
+          </div>
+        </div>
+        <div className="shop-hero-sub">{t('shop.accessorySub')}</div>
+
+        {msg && <div className="sync-msg">{msg}</div>}
+
+        {/* Kategori sekmeleri */}
+        <div className="shop-tabs" role="tablist">
+          {TABS.map(({ id, icon }) => (
+            <button
+              key={id}
+              role="tab"
+              aria-selected={tab === id}
+              className={tab === id ? 'shop-tab on' : 'shop-tab'}
+              onClick={() => { setTab(id); setMsg(null) }}
+            >
+              {icon}
+              {t(`shop.tabs.${id}`)}
+            </button>
+          ))}
         </div>
 
-        {ACCESSORY_SLOTS.map((slot) => (
-          <div key={slot}>
-            <div className="slot-head">{t(`shop.slot.${slot}`)}</div>
-            {accessoriesBySlot(slot).map((acc) => {
-              const owned = ownsAccessory(wallet, acc.id)
-              const worn = wallet.equipped[acc.slot] === acc.id
+        {tab === 'outfits' && (
+          <>
+            {ACCESSORY_SLOTS.map((slot) => {
+              const items = accessoriesBySlot(slot)
+              const ownedHere = items.filter((a) => ownsAccessory(wallet, a.id)).length
               return (
-                <div className="card shop-row accessory-row" key={acc.id}>
-                  <div className="accessory-thumb">
-                    <FoxLogo size={40} equipped={{ [acc.slot]: acc.id }} />
+                <section key={slot} className="slot-section">
+                  <div className="slot-head">
+                    <span>{t(`shop.slot.${slot}`)}</span>
+                    <span className="slot-count">{ownedHere}/{items.length}</span>
                   </div>
-                  <div style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>
-                    <b style={{ color: 'var(--on-bg)', display: 'block' }}>
-                      {t(`accessories.${acc.id}.name`)}
-                      {(!owned || worn) && (
-                        <span className="owned-pill">{worn ? t('shop.equippedTag') : t('shop.locked')}</span>
-                      )}
-                    </b>
-                    <span style={{ fontSize: 13 }}>{t(`accessories.${acc.id}.desc`)}</span>
-                  </div>
-                  {owned ? (
-                    <button className={worn ? 'buy-btn worn' : 'buy-btn'} onClick={() => wearAcc(acc)}>
-                      {worn ? t('shop.unequip') : t('shop.equip')}
-                    </button>
-                  ) : (
-                    <button className="buy-btn" disabled={wallet.coins < acc.price} onClick={() => buyAcc(acc)}>
-                      <Coins size={14} /> {acc.price}
-                    </button>
-                  )}
-                </div>
+                  {items.map((acc) => {
+                    const owned = ownsAccessory(wallet, acc.id)
+                    const worn = wallet.equipped[acc.slot] === acc.id
+                    const rarity = accessoryRarity(acc)
+                    return (
+                      <div className={worn ? 'card shop-row accessory-row worn' : 'card shop-row accessory-row'} key={acc.id}>
+                        <div className="accessory-thumb">
+                          <FoxLogo size={46} equipped={{ [acc.slot]: acc.id }} />
+                        </div>
+                        <div className="accessory-main">
+                          <div className="accessory-name">
+                            <b>{t(`accessories.${acc.id}.name`)}</b>
+                            <span className={`rarity rarity-${rarity}`}>{t(`shop.rarity.${rarity}`)}</span>
+                            {worn && <span className="owned-pill">{t('shop.equippedTag')}</span>}
+                          </div>
+                          <span className="accessory-desc">{t(`accessories.${acc.id}.desc`)}</span>
+                        </div>
+                        {owned ? (
+                          <button className={worn ? 'buy-btn worn' : 'buy-btn'} onClick={() => wearAcc(acc)}>
+                            {worn ? t('shop.unequip') : t('shop.equip')}
+                          </button>
+                        ) : (
+                          <button className="buy-btn" disabled={wallet.coins < acc.price} onClick={() => buyAcc(acc)}>
+                            <Coins size={14} /> {acc.price}
+                          </button>
+                        )}
+                      </div>
+                    )
+                  })}
+                </section>
               )
             })}
-          </div>
-        ))}
+          </>
+        )}
 
-        <ShopRow
-          icon={<Snowflake size={26} />}
-          cls="cat-hiz"
-          name={t('shop.items.freeze.name')}
-          desc={t('shop.items.freeze.desc')}
-          price={FREEZE_PRICE}
-          owned={`${wallet.freezes}/${MAX_FREEZES}`}
-          canBuy={wallet.coins >= FREEZE_PRICE && wallet.freezes < MAX_FREEZES}
-          onBuy={() => buy('freeze', t('shop.buyNames.freeze'))}
-        />
-
-        <ShopRow
-          icon={<Shield size={26} />}
-          cls="cat-zorluk"
-          name={t('shop.items.shield.name')}
-          desc={t('shop.items.shield.desc')}
-          price={SHIELD_PRICE}
-          owned={`${wallet.shields}/${MAX_BUFFS}`}
-          canBuy={wallet.coins >= SHIELD_PRICE && wallet.shields < MAX_BUFFS}
-          onBuy={() => buy('shield', t('shop.buyNames.shield'))}
-          toggle={wallet.shields > 0 ? <ToggleMini label={t('shop.useNext')} checked={wallet.useShieldNext} onChange={() => toggle('shield')} /> : undefined}
-        />
-
-        <ShopRow
-          icon={<Lightbulb size={26} />}
-          cls="cat-skor"
-          name={t('shop.items.hint.name')}
-          desc={t('shop.items.hint.desc')}
-          price={HINT_PRICE}
-          owned={`${wallet.hints}/${MAX_BUFFS}`}
-          canBuy={wallet.coins >= HINT_PRICE && wallet.hints < MAX_BUFFS}
-          onBuy={() => buy('hint', t('shop.buyNames.hint'))}
-          toggle={wallet.hints > 0 ? <ToggleMini label={t('shop.useNext')} checked={wallet.useHintNext} onChange={() => toggle('hint')} /> : undefined}
-        />
-
-        <ShopRow
-          icon={<Zap size={26} />}
-          cls="cat-skor"
-          name={t('shop.items.mult.name')}
-          desc={t('shop.items.mult.desc')}
-          price={MULT_PRICE}
-          owned={`${wallet.mults}/${MAX_BUFFS}`}
-          canBuy={wallet.coins >= MULT_PRICE && wallet.mults < MAX_BUFFS}
-          onBuy={() => buy('mult', t('shop.buyNames.mult'))}
-          toggle={wallet.mults > 0 ? <ToggleMini label={t('shop.useNext')} checked={wallet.useMultNext} onChange={() => toggle('mult')} /> : undefined}
-        />
-
-        <ShopRow
-          icon={<Gift size={26} />}
-          cls="cat-ustalik"
-          name={t('shop.items.freehint.name')}
-          desc={t('shop.items.freehint.desc')}
-          price={FREEHINT_PRICE}
-          owned={`${wallet.freeHints}/${MAX_BUFFS}`}
-          canBuy={wallet.coins >= FREEHINT_PRICE && wallet.freeHints < MAX_BUFFS}
-          onBuy={() => buy('freehint', t('shop.buyNames.freehint'))}
-          toggle={wallet.freeHints > 0 ? <ToggleMini label={t('shop.useNext')} checked={wallet.useFreeHintNext} onChange={() => toggle('freehint')} /> : undefined}
-        />
-
-        <ShopRow
-          icon={<Eye size={26} />}
-          cls="cat-oyun"
-          name={t('shop.items.opener.name')}
-          desc={t('shop.items.opener.desc')}
-          price={OPENER_PRICE}
-          owned={`${wallet.openers}/${MAX_BUFFS}`}
-          canBuy={wallet.coins >= OPENER_PRICE && wallet.openers < MAX_BUFFS}
-          onBuy={() => buy('opener', t('shop.buyNames.opener'))}
-          toggle={wallet.openers > 0 ? <ToggleMini label={t('shop.useNext')} checked={wallet.useOpenerNext} onChange={() => toggle('opener')} /> : undefined}
-        />
-
-        <ShopRow
-          icon={<Palette size={26} />}
-          cls="cat-skor"
-          name={t('shop.items.gold.name')}
-          desc={t('shop.items.gold.desc')}
-          price={GOLD_PRICE}
-          owned={wallet.goldUnlocked ? t('shop.unlocked') : t('shop.locked')}
-          canBuy={!wallet.goldUnlocked && wallet.coins >= GOLD_PRICE}
-          onBuy={() => buy('gold', t('shop.buyNames.gold'))}
-        />
-
-        <ShopRow
-          icon={<Palette size={26} />}
-          cls="cat-rozet"
-          name={t('shop.items.rose.name')}
-          desc={t('shop.items.rose.desc')}
-          price={ROSE_PRICE}
-          owned={wallet.roseUnlocked ? t('shop.unlocked') : t('shop.locked')}
-          canBuy={!wallet.roseUnlocked && wallet.coins >= ROSE_PRICE}
-          onBuy={() => buy('rose', t('shop.buyNames.rose'))}
-        />
-
-        {/* Çevre sesleri: yağmur ücretsiz varsayılan, diğerleri satın alınıp seçilir */}
-        {ambientRows.map(({ kind, icon, item, price }) => {
-          const owned = ownsAmbient(wallet, kind)
-          const selected = wallet.ambientSelected === kind
-          const key = `ambient${kind.charAt(0).toUpperCase()}${kind.slice(1)}`
-          return (
+        {tab === 'boosters' && (
+          <>
             <ShopRow
-              key={kind}
-              icon={icon}
-              cls="cat-ambient"
-              name={t(`shop.items.${key}.name`)}
-              desc={t(`shop.items.${key}.desc`)}
-              price={owned ? undefined : price}
-              owned={owned ? t('shop.unlocked') : t('shop.locked')}
-              canBuy={!owned && wallet.coins >= price}
-              onBuy={item ? () => buy(item, t(`shop.buyNames.${key}`)) : undefined}
-              action={
-                owned ? (
-                  <button
-                    className={selected ? 'buy-btn worn' : 'buy-btn'}
-                    disabled={selected}
-                    onClick={() => chooseAmbient(kind)}
-                  >
-                    {selected ? t('shop.selected') : t('shop.select')}
-                  </button>
-                ) : undefined
-              }
+              icon={<Snowflake size={26} />}
+              cls="cat-hiz"
+              name={t('shop.items.freeze.name')}
+              desc={t('shop.items.freeze.desc')}
+              price={FREEZE_PRICE}
+              owned={`${wallet.freezes}/${MAX_FREEZES}`}
+              canBuy={wallet.coins >= FREEZE_PRICE && wallet.freezes < MAX_FREEZES}
+              onBuy={() => buy('freeze', t('shop.buyNames.freeze'))}
             />
-          )
-        })}
+
+            <ShopRow
+              icon={<Shield size={26} />}
+              cls="cat-zorluk"
+              name={t('shop.items.shield.name')}
+              desc={t('shop.items.shield.desc')}
+              price={SHIELD_PRICE}
+              owned={`${wallet.shields}/${MAX_BUFFS}`}
+              canBuy={wallet.coins >= SHIELD_PRICE && wallet.shields < MAX_BUFFS}
+              onBuy={() => buy('shield', t('shop.buyNames.shield'))}
+              toggle={wallet.shields > 0 ? <ToggleMini label={t('shop.useNext')} checked={wallet.useShieldNext} onChange={() => toggle('shield')} /> : undefined}
+            />
+
+            <ShopRow
+              icon={<Lightbulb size={26} />}
+              cls="cat-skor"
+              name={t('shop.items.hint.name')}
+              desc={t('shop.items.hint.desc')}
+              price={HINT_PRICE}
+              owned={`${wallet.hints}/${MAX_BUFFS}`}
+              canBuy={wallet.coins >= HINT_PRICE && wallet.hints < MAX_BUFFS}
+              onBuy={() => buy('hint', t('shop.buyNames.hint'))}
+              toggle={wallet.hints > 0 ? <ToggleMini label={t('shop.useNext')} checked={wallet.useHintNext} onChange={() => toggle('hint')} /> : undefined}
+            />
+
+            <ShopRow
+              icon={<Zap size={26} />}
+              cls="cat-skor"
+              name={t('shop.items.mult.name')}
+              desc={t('shop.items.mult.desc')}
+              price={MULT_PRICE}
+              owned={`${wallet.mults}/${MAX_BUFFS}`}
+              canBuy={wallet.coins >= MULT_PRICE && wallet.mults < MAX_BUFFS}
+              onBuy={() => buy('mult', t('shop.buyNames.mult'))}
+              toggle={wallet.mults > 0 ? <ToggleMini label={t('shop.useNext')} checked={wallet.useMultNext} onChange={() => toggle('mult')} /> : undefined}
+            />
+
+            <ShopRow
+              icon={<Gift size={26} />}
+              cls="cat-ustalik"
+              name={t('shop.items.freehint.name')}
+              desc={t('shop.items.freehint.desc')}
+              price={FREEHINT_PRICE}
+              owned={`${wallet.freeHints}/${MAX_BUFFS}`}
+              canBuy={wallet.coins >= FREEHINT_PRICE && wallet.freeHints < MAX_BUFFS}
+              onBuy={() => buy('freehint', t('shop.buyNames.freehint'))}
+              toggle={wallet.freeHints > 0 ? <ToggleMini label={t('shop.useNext')} checked={wallet.useFreeHintNext} onChange={() => toggle('freehint')} /> : undefined}
+            />
+
+            <ShopRow
+              icon={<Eye size={26} />}
+              cls="cat-oyun"
+              name={t('shop.items.opener.name')}
+              desc={t('shop.items.opener.desc')}
+              price={OPENER_PRICE}
+              owned={`${wallet.openers}/${MAX_BUFFS}`}
+              canBuy={wallet.coins >= OPENER_PRICE && wallet.openers < MAX_BUFFS}
+              onBuy={() => buy('opener', t('shop.buyNames.opener'))}
+              toggle={wallet.openers > 0 ? <ToggleMini label={t('shop.useNext')} checked={wallet.useOpenerNext} onChange={() => toggle('opener')} /> : undefined}
+            />
+          </>
+        )}
+
+        {tab === 'themes' && (
+          <>
+            <ShopRow
+              icon={<Palette size={26} />}
+              cls="cat-skor"
+              name={t('shop.items.gold.name')}
+              desc={t('shop.items.gold.desc')}
+              price={GOLD_PRICE}
+              owned={wallet.goldUnlocked ? t('shop.unlocked') : t('shop.locked')}
+              canBuy={!wallet.goldUnlocked && wallet.coins >= GOLD_PRICE}
+              onBuy={() => buy('gold', t('shop.buyNames.gold'))}
+            />
+
+            <ShopRow
+              icon={<Palette size={26} />}
+              cls="cat-rozet"
+              name={t('shop.items.rose.name')}
+              desc={t('shop.items.rose.desc')}
+              price={ROSE_PRICE}
+              owned={wallet.roseUnlocked ? t('shop.unlocked') : t('shop.locked')}
+              canBuy={!wallet.roseUnlocked && wallet.coins >= ROSE_PRICE}
+              onBuy={() => buy('rose', t('shop.buyNames.rose'))}
+            />
+          </>
+        )}
+
+        {tab === 'ambience' && (
+          <>
+            {/* Çevre sesleri: yağmur ücretsiz varsayılan, diğerleri satın alınıp seçilir */}
+            {ambientRows.map(({ kind, icon, item, price }) => {
+              const owned = ownsAmbient(wallet, kind)
+              const selected = wallet.ambientSelected === kind
+              const key = `ambient${kind.charAt(0).toUpperCase()}${kind.slice(1)}`
+              return (
+                <ShopRow
+                  key={kind}
+                  icon={icon}
+                  cls="cat-ambient"
+                  name={t(`shop.items.${key}.name`)}
+                  desc={t(`shop.items.${key}.desc`)}
+                  price={owned ? undefined : price}
+                  owned={owned ? t('shop.unlocked') : t('shop.locked')}
+                  canBuy={!owned && wallet.coins >= price}
+                  onBuy={item ? () => buy(item, t(`shop.buyNames.${key}`)) : undefined}
+                  action={
+                    owned ? (
+                      <button
+                        className={selected ? 'buy-btn worn' : 'buy-btn'}
+                        disabled={selected}
+                        onClick={() => chooseAmbient(kind)}
+                      >
+                        {selected ? t('shop.selected') : t('shop.select')}
+                      </button>
+                    ) : undefined
+                  }
+                />
+              )
+            })}
+          </>
+        )}
       </div>
     </>
   )

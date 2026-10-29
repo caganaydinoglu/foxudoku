@@ -611,15 +611,30 @@
       }
     },
     "accessoryTitle": "Vesti la volpe",
-    "accessorySub": "Vesti la volpe con cappelli, occhiali e sciarpe. Tutto ciò che compri resta nel tuo portafoglio.",
+    "accessorySub": "La tua volpe può indossare cappelli, occhiali, sciarpe, orecchini e aure. Gli acquisti restano nel portafoglio.",
     "slot": {
       "hat": "Cappelli",
       "glasses": "Occhiali",
-      "scarf": "Sciarpe"
+      "scarf": "Sciarpe",
+      "earring": "Orecchini",
+      "aura": "Aure"
     },
     "equip": "Indossa",
     "unequip": "Togli",
-    "equippedTag": "Indossato"
+    "equippedTag": "Indossato",
+    "tabs": {
+      "outfits": "Vestiti",
+      "boosters": "Potenziamenti",
+      "themes": "Temi",
+      "ambience": "Suoni"
+    },
+    "rarity": {
+      "common": "Comune",
+      "rare": "Raro",
+      "epic": "Epico"
+    },
+    "collection": "Collezione {{owned}}/{{total}}",
+    "heroEmpty": "Una volpe semplice: vestila!"
   },
   "errors": {
     "generic": "Qualcosa è andato storto.",
@@ -894,6 +909,62 @@
     "scarfTeal": {
       "name": "Sciarpa turchese",
       "desc": "Un colore morbido e fresco attorno al collo."
+    },
+    "hatCap": {
+      "name": "Cappellino",
+      "desc": "Un cappellino alla moda per le giornate di sole."
+    },
+    "hatBeanie": {
+      "name": "Berretto di lana",
+      "desc": "Un berretto morbido che tiene al caldo la tua volpe tutto l’inverno."
+    },
+    "hatWizard": {
+      "name": "Cappello da mago",
+      "desc": "Un cappello a punta per chi lancia incantesimi di sudoku."
+    },
+    "glassesMonocle": {
+      "name": "Monocolo",
+      "desc": "Una sola lente con una catenella sottile, molto raffinato."
+    },
+    "glassesHeart": {
+      "name": "Occhiali a cuore",
+      "desc": "Montatura rosa a forma di cuore, molto carina."
+    },
+    "scarfStriped": {
+      "name": "Sciarpa a righe",
+      "desc": "Una sciarpa allegra con righe colorate."
+    },
+    "scarfGold": {
+      "name": "Sciarpa dorata",
+      "desc": "Una sciarpa lussuosa dai toni dorati scintillanti."
+    },
+    "earringHoop": {
+      "name": "Orecchini a cerchio",
+      "desc": "Cerchi dorati e lucenti che oscillano dalle orecchie."
+    },
+    "earringStar": {
+      "name": "Orecchini stella",
+      "desc": "Piccole stelle decorano le orecchie della tua volpe."
+    },
+    "earringDiamond": {
+      "name": "Orecchini diamante",
+      "desc": "Piccoli diamanti che brillano sull’orecchio."
+    },
+    "auraBubbles": {
+      "name": "Aura di bolle",
+      "desc": "Leggere bolle che fluttuano intorno."
+    },
+    "auraLeaf": {
+      "name": "Aura di foglie",
+      "desc": "Un anello verde di foglie ispirato alla natura."
+    },
+    "auraStars": {
+      "name": "Aura di stelle",
+      "desc": "Stelle che ruotano dietro la tua volpe."
+    },
+    "auraFlame": {
+      "name": "Aura di fiamme",
+      "desc": "Un caldo anello di fuoco dietro la tua volpe."
     }
   },
   "legal": {

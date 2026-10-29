@@ -6,7 +6,9 @@ import {
   ACCESSORY_SLOTS,
   accessoryById,
   accessoriesBySlot,
+  accessoryRarity,
   emptyEquipped,
+  rarityOf,
   sanitizeEquipped,
 } from './accessories'
 
@@ -21,7 +23,7 @@ describe('aksesuar kataloğu', () => {
   })
 
   it('slotlar sabittir ve her slotta en az bir aksesuar var', () => {
-    expect(ACCESSORY_SLOTS).toEqual(['hat', 'glasses', 'scarf'])
+    expect(ACCESSORY_SLOTS).toEqual(['hat', 'glasses', 'scarf', 'earring', 'aura'])
     for (const slot of ACCESSORY_SLOTS) {
       expect(accessoriesBySlot(slot).length).toBeGreaterThan(0)
     }
@@ -41,6 +43,23 @@ describe('aksesuar kataloğu', () => {
   })
 })
 
+describe('nadirlik', () => {
+  it('fiyattan türetilir: 150 altı yaygın, 300 altı nadir, üstü efsanevi', () => {
+    expect(rarityOf(90)).toBe('common')
+    expect(rarityOf(149)).toBe('common')
+    expect(rarityOf(150)).toBe('rare')
+    expect(rarityOf(299)).toBe('rare')
+    expect(rarityOf(300)).toBe('epic')
+    expect(rarityOf(400)).toBe('epic')
+  })
+
+  it('her aksesuarın nadirliği fiyatıyla tutarlı', () => {
+    for (const a of ACCESSORIES) {
+      expect(accessoryRarity(a), a.id).toBe(rarityOf(a.price))
+    }
+  })
+})
+
 describe('sanitizeEquipped', () => {
   const owned = { hatParty: true as const, glassesSun: true as const }
 
@@ -49,6 +68,8 @@ describe('sanitizeEquipped', () => {
       hat: 'hatParty',
       glasses: null,
       scarf: null,
+      earring: null,
+      aura: null,
     })
   })
 
@@ -58,6 +79,17 @@ describe('sanitizeEquipped', () => {
 
   it('boş girdide hepsi null', () => {
     expect(sanitizeEquipped(undefined, {})).toEqual(emptyEquipped())
+  })
+
+  it('yeni slotlar (küpe, hale) da doğrulanır', () => {
+    const ownedNew = { earringStar: true as const, auraFlame: true as const }
+    expect(sanitizeEquipped({ earring: 'earringStar', aura: 'auraFlame' }, ownedNew)).toEqual({
+      hat: null, glasses: null, scarf: null, earring: 'earringStar', aura: 'auraFlame',
+    })
+    // sahip olunmayan yeni slot takılı kalmaz
+    expect(sanitizeEquipped({ earring: 'earringDiamond', aura: 'auraStars' }, ownedNew)).toEqual(emptyEquipped())
+    // slot uyuşmazlığı reddedilir
+    expect(sanitizeEquipped({ aura: 'earringStar' }, ownedNew).aura).toBe(null)
   })
 })
 

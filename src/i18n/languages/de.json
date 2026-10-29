@@ -611,15 +611,30 @@
       }
     },
     "accessoryTitle": "Fuchs zum Anziehen",
-    "accessorySub": "Zieh deinem Fuchs Hüte, Brillen und Schals an. Was du kaufst, bleibt in deinem Portemonnaie.",
+    "accessorySub": "Dein Fuchs kann Hüte, Brillen, Schals, Ohrringe und Auren tragen. Gekauftes bleibt in deiner Geldbörse.",
     "slot": {
       "hat": "Hüte",
       "glasses": "Brillen",
-      "scarf": "Schals"
+      "scarf": "Schals",
+      "earring": "Ohrringe",
+      "aura": "Auren"
     },
     "equip": "Anziehen",
     "unequip": "Ausziehen",
-    "equippedTag": "Getragen"
+    "equippedTag": "Getragen",
+    "tabs": {
+      "outfits": "Kleidung",
+      "boosters": "Booster",
+      "themes": "Designs",
+      "ambience": "Klänge"
+    },
+    "rarity": {
+      "common": "Gewöhnlich",
+      "rare": "Selten",
+      "epic": "Legendär"
+    },
+    "collection": "Sammlung {{owned}}/{{total}}",
+    "heroEmpty": "Ein schlichter Fuchs — zieh ihn an!"
   },
   "errors": {
     "generic": "Etwas ist schiefgelaufen.",
@@ -894,6 +909,62 @@
     "scarfTeal": {
       "name": "Türkiser Schal",
       "desc": "Eine weiche, kühle Farbe um den Hals."
+    },
+    "hatCap": {
+      "name": "Cap",
+      "desc": "Eine coole Kappe für sonnige Tage."
+    },
+    "hatBeanie": {
+      "name": "Strickmütze",
+      "desc": "Eine weiche Mütze, die deinen Fuchs den ganzen Winter warm hält."
+    },
+    "hatWizard": {
+      "name": "Zauberhut",
+      "desc": "Ein spitzer Hut für alle, die Sudoku-Zauber wirken."
+    },
+    "glassesMonocle": {
+      "name": "Monokel",
+      "desc": "Eine Linse mit feiner Kette – sehr vornehm."
+    },
+    "glassesHeart": {
+      "name": "Herzbrille",
+      "desc": "Süße rosa Brillenfassung in Herzform."
+    },
+    "scarfStriped": {
+      "name": "Gestreifter Schal",
+      "desc": "Ein fröhlicher Schal mit bunten Streifen."
+    },
+    "scarfGold": {
+      "name": "Goldener Schal",
+      "desc": "Ein luxuriöser Schal in schimmernden Goldtönen."
+    },
+    "earringHoop": {
+      "name": "Creolen",
+      "desc": "Glänzende Goldringe, die an den Ohren baumeln."
+    },
+    "earringStar": {
+      "name": "Stern-Ohrringe",
+      "desc": "Kleine Sterne schmücken die Ohren deines Fuchses."
+    },
+    "earringDiamond": {
+      "name": "Diamant-Ohrringe",
+      "desc": "Kleine Diamanten, die am Ohr funkeln."
+    },
+    "auraBubbles": {
+      "name": "Blasen-Aura",
+      "desc": "Leichte Blasen schweben um ihn herum."
+    },
+    "auraLeaf": {
+      "name": "Blätter-Aura",
+      "desc": "Ein grüner Blätterkranz, von der Natur inspiriert."
+    },
+    "auraStars": {
+      "name": "Sternen-Aura",
+      "desc": "Sterne kreisen hinter deinem Fuchs."
+    },
+    "auraFlame": {
+      "name": "Flammen-Aura",
+      "desc": "Ein warmer Feuerring hinter deinem Fuchs."
     }
   },
   "legal": {

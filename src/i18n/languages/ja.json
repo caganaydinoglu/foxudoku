@@ -611,15 +611,30 @@
       }
     },
     "accessoryTitle": "きつねの着せ替え",
-    "accessorySub": "きつねに帽子・めがね・マフラーを。買ったものはさいふに残ります。",
+    "accessorySub": "キツネは帽子・メガネ・マフラー・ピアス・オーラを身につけられます。買ったものはウォレットに残ります。",
     "slot": {
       "hat": "ぼうし",
       "glasses": "めがね",
-      "scarf": "マフラー"
+      "scarf": "マフラー",
+      "earring": "ピアス",
+      "aura": "オーラ"
     },
     "equip": "つける",
     "unequip": "はずす",
-    "equippedTag": "装着中"
+    "equippedTag": "装着中",
+    "tabs": {
+      "outfits": "着せ替え",
+      "boosters": "ブースト",
+      "themes": "テーマ",
+      "ambience": "サウンド"
+    },
+    "rarity": {
+      "common": "ノーマル",
+      "rare": "レア",
+      "epic": "エピック"
+    },
+    "collection": "コレクション {{owned}}/{{total}}",
+    "heroEmpty": "そのままのキツネ — おしゃれさせよう！"
   },
   "errors": {
     "generic": "問題が発生しました。",
@@ -894,6 +909,62 @@
     "scarfTeal": {
       "name": "青緑のマフラー",
       "desc": "やわらかく涼しげな色で首もとを包みます。"
+    },
+    "hatCap": {
+      "name": "キャップ",
+      "desc": "晴れた日に似合うクールなキャップ。"
+    },
+    "hatBeanie": {
+      "name": "ニット帽",
+      "desc": "冬の間ずっとキツネを暖かく保つ柔らかいニット帽。"
+    },
+    "hatWizard": {
+      "name": "魔法使いの帽子",
+      "desc": "数独の魔法をかける人向けのとがった帽子。"
+    },
+    "glassesMonocle": {
+      "name": "モノクル",
+      "desc": "細いチェーン付きの片眼鏡。とても上品。"
+    },
+    "glassesHeart": {
+      "name": "ハートのメガネ",
+      "desc": "ピンクのハート型フレームでとても可愛い。"
+    },
+    "scarfStriped": {
+      "name": "ストライプのマフラー",
+      "desc": "カラフルな縞模様の楽しいマフラー。"
+    },
+    "scarfGold": {
+      "name": "ゴールドのマフラー",
+      "desc": "きらめくゴールドトーンのラグジュアリーなマフラー。"
+    },
+    "earringHoop": {
+      "name": "フープピアス",
+      "desc": "耳元で揺れる輝くゴールドのフープ。"
+    },
+    "earringStar": {
+      "name": "スターピアス",
+      "desc": "小さな星がキツネの耳を飾ります。"
+    },
+    "earringDiamond": {
+      "name": "ダイヤピアス",
+      "desc": "耳元で輝く小さなダイヤモンド。"
+    },
+    "auraBubbles": {
+      "name": "泡のオーラ",
+      "desc": "軽やかな泡が周りを漂います。"
+    },
+    "auraLeaf": {
+      "name": "葉のオーラ",
+      "desc": "自然から着想を得た緑の葉の輪。"
+    },
+    "auraStars": {
+      "name": "星のオーラ",
+      "desc": "キツネの後ろで星が回ります。"
+    },
+    "auraFlame": {
+      "name": "炎のオーラ",
+      "desc": "キツネの後ろに暖かな炎の輪。"
     }
   },
   "legal": {
