@@ -342,6 +342,67 @@ body::before {
   background: #fff; transition: left .15s;
 }
 .switch.on::after { left: 25px; }
+
+/* ── Ses seviyesi kaydırıcısı (Çevre Sesleri) ─────────────────────────────── */
+.volume-control { padding: 2px 0 10px 28px; }
+.volume-label {
+  display: block; font-size: 12px; font-weight: 700;
+  color: var(--on-surface-variant); margin-bottom: 6px;
+}
+.volume-slider {
+  -webkit-appearance: none; appearance: none;
+  display: block; width: 100%; height: 28px; margin: 0;
+  background: transparent; cursor: pointer; touch-action: pan-y;
+}
+.volume-slider:focus { outline: none; }
+.volume-slider:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 999px; }
+
+/* WebKit / Blink */
+.volume-slider::-webkit-slider-runnable-track {
+  height: 10px; border-radius: 999px;
+  background:
+    linear-gradient(to right,
+      var(--primary) 0 var(--pct, 0%),
+      transparent var(--pct, 0%) 100%),
+    var(--secondary-btn);
+  box-shadow: inset 0 0 0 1px var(--border-soft);
+}
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 22px; height: 22px; margin-top: -6px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--primary);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .38);
+  transition: transform .14s ease, box-shadow .14s ease;
+}
+.volume-slider:hover::-webkit-slider-thumb { transform: scale(1.08); }
+.volume-slider:active::-webkit-slider-thumb {
+  transform: scale(1.15); box-shadow: 0 3px 14px rgba(0, 0, 0, .45);
+}
+
+/* Firefox */
+.volume-slider::-moz-range-track {
+  height: 10px; border-radius: 999px; background: var(--secondary-btn);
+  box-shadow: inset 0 0 0 1px var(--border-soft);
+}
+.volume-slider::-moz-range-progress { height: 10px; border-radius: 999px; background: var(--primary); }
+.volume-slider::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--primary);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .38);
+}
+
+/* RTL: dolgu sağdan başlar */
+[dir="rtl"] .volume-control { padding-left: 0; padding-right: 28px; }
+[dir="rtl"] .volume-slider::-webkit-slider-runnable-track {
+  background:
+    linear-gradient(to left,
+      var(--primary) 0 var(--pct, 0%),
+      transparent var(--pct, 0%) 100%),
+    var(--secondary-btn);
+}
+@media (prefers-reduced-motion: reduce) {
+  .volume-slider::-webkit-slider-thumb { transition: none; }
+}
 .credits { text-align: center; padding: 16px 0; }
 .credits b { color: var(--primary); }
 
@@ -976,11 +1037,31 @@ kbd {
 .shop-hero-sub { text-align: center; font-size: 12px; color: var(--on-surface-variant); margin: 0 8px 12px; line-height: 1.45; }
 
 /* Kategori sekmeleri */
-.shop-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 12px; scrollbar-width: none; }
+.shop-tabs {
+  display: flex; gap: 5px; flex-wrap: nowrap;
+  justify-content: center;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scrollbar-width: none; padding: 2px 2px 12px;
+}
 .shop-tabs::-webkit-scrollbar { display: none; }
+.shop-tabs .shop-tab { flex: 0 0 auto; }
+/* Kaydırma sırasında kenarların kırpılmaması için içeride nefes payı. */
+.shop-tabs > .shop-tab:first-child { scroll-margin-inline-start: 4px; }
+.shop-tabs > .shop-tab:last-child { scroll-margin-inline-end: 4px; }
+
+/* Dar ekranda dört sekme tek satıra sığmıyor: simetrik 2x2 ortalı düzen. */
+@media (max-width: 400px) {
+  .shop-tabs {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px; width: 100%; max-width: 360px; margin-inline: auto;
+    flex-wrap: nowrap; overflow-x: visible;
+  }
+  .shop-tab { justify-content: center; width: 100%; }
+}
 .shop-tab {
-  display: inline-flex; align-items: center; gap: 6px; flex: none; border: 0; cursor: pointer;
-  border-radius: 999px; padding: 9px 14px; font-size: 13px; font-weight: 800;
+  display: inline-flex; align-items: center; gap: 5px; flex: none; border: 0; cursor: pointer;
+  border-radius: 999px; padding: 9px 10px; font-size: 12px; font-weight: 800;
+  white-space: nowrap; letter-spacing: -.1px;
   background: var(--secondary-btn); color: var(--on-surface-variant);
   transition: background .18s ease, color .18s ease, transform .12s ease;
 }

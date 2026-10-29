@@ -328,11 +328,21 @@ export function SettingsScreen({
           onChange={(v) => set('ambientEnabled', v)}
         />
         {settings.ambientEnabled && (
-          <div style={{ padding: '4px 0 8px 28px' }}>
-            <label style={{ fontSize: 13, color: 'var(--on-surface-variant)' }}>{t('settings.ambientVolume', { percent: Math.round(settings.ambientVolume * 100) })}</label>
-            <input type="range" min={0.02} max={0.35} step={0.01} value={settings.ambientVolume}
+          <div className="volume-control">
+            <label htmlFor="ambient-volume" className="volume-label">
+              {t('settings.ambientVolume', { percent: Math.round(settings.ambientVolume * 100) })}
+            </label>
+            <input
+              id="ambient-volume"
+              className="volume-slider"
+              type="range"
+              min={0.02}
+              max={0.35}
+              step={0.01}
+              value={settings.ambientVolume}
               onChange={(e) => set('ambientVolume', parseFloat(e.target.value))}
-              style={{ width: '100%', marginTop: 4 }} />
+              style={{ ['--pct' as string]: `${Math.round(((settings.ambientVolume - 0.02) / (0.35 - 0.02)) * 100)}%` }}
+            />
           </div>
         )}
         <Toggle
