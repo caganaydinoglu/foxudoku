@@ -37,6 +37,12 @@ export function initPwaUpdate(): void {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') checkForUpdate()
   })
+  // Açılışta hemen bir kez bak (kullanıcı sekmeyi hiç değiştirmese de şerit çıksın),
+  // sonra dakikada bir yokla. Böylece eski sürümde takılı kalmak zorlaşır.
+  window.setTimeout(() => checkForUpdate(), 3000)
+  window.setInterval(() => {
+    if (document.visibilityState === 'visible') checkForUpdate()
+  }, 60_000)
 }
 
 /** Yeni sürüm bekliyor mu? (bileşen ilk render'ı için) */

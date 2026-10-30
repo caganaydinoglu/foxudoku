@@ -17,6 +17,15 @@ import { useCallback, useEffect, useState } from 'react'
  */
 const cache = new Map<string, boolean>()
 
+/**
+ * Google hesabında profil fotoğrafı yoksa Firebase, Google'ın **genel silüet**
+ * görselini döndürür. O görsel yüklenir (kırık değildir) ama kişisel değildir;
+ * uygulamanın kendi stilinde baş harf göstermek daha iyi durur.
+ */
+export function isDefaultAvatar(url: string): boolean {
+  return /(?:\/a\/default|default-user|\/default-?user)/i.test(url)
+}
+
 /** Testler için: önbelleği temizler. */
 export function resetPhotoCache(): void {
   cache.clear()
@@ -30,11 +39,18 @@ export interface PhotoState {
 }
 
 export function usePhotoUrl(url: string | null | undefined): PhotoState {
-  const [failed, setFailed] = useState<boolean>(() => (url ? cache.get(url) === false : false))
+  const [failed, setFailed] = useState<boolean>(() =>
+    url ? cache.get(url) === false || isDefaultAvatar(url) : false,
+  )
 
   useEffect(() => {
     if (!url) {
       setFailed(false)
+      return
+    }
+    // Genel silüet: yoklama yapmaya gerek yok, doğrudan baş harfe düş.
+    if (isDefaultAvatar(url)) {
+      setFailed(true)
       return
     }
     const cached = cache.get(url)

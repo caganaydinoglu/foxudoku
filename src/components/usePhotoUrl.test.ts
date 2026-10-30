@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { initialOf } from './usePhotoUrl'
+import { initialOf, isDefaultAvatar } from './usePhotoUrl'
+
+describe('isDefaultAvatar', () => {
+  it('Google genel silüetini tanır (kişisel fotoğraf değil)', () => {
+    expect(isDefaultAvatar('https://lh3.googleusercontent.com/a/default-user=s96-c')).toBe(true)
+    expect(isDefaultAvatar('https://lh3.googleusercontent.com/a/default-user')).toBe(true)
+    expect(isDefaultAvatar('https://lh3.googleusercontent.com/a/AAcHTtdabc=s96-c')).toBe(false)
+  })
+})
 
 describe('initialOf', () => {
   it('görünen adın ilk harfini büyük harfe çevirir', () => {
