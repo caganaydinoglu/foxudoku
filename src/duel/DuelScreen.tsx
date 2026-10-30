@@ -56,7 +56,7 @@ import {
   type DuelRoom,
 } from './room'
 
-type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel'
+type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel' | 'lessons'
 
 /** Tur bitince anasayfaya (App) bildirilen özet — geçmişe/istatistiğe bu yazılır. */
 export interface DuelStatPayload {

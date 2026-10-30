@@ -230,6 +230,32 @@ export function AccessoryArt({ id }: { id: string }) {
         </g>
       )
 
+    // ── Öğretmen kıyafetleri (yalnızca eğitmen derslerinde kullanılır;
+    //    mağaza kataloğunda YOK, satın alınamaz) ────────────────────────────
+    case 'hatMortarboard':
+      return (
+        <g>
+          {/* Kep: eğik kare tabla + püskül */}
+          <path d="M 50,10 L 84,26 L 50,42 L 16,26 Z" fill="#2B2F3A" />
+          <path d="M 50,10 L 84,26 L 50,42 Z" fill="#3A4050" />
+          <path d="M 32,33 L 32,41 Q 50,49 68,41 L 68,33 L 50,42 Z" fill="#22262F" />
+          <path d="M 78,30 L 78,46" stroke="#F4C542" strokeWidth="1.8" strokeLinecap="round" />
+          <circle cx="78" cy="48" r="2.4" fill="#F4C542" />
+          <path d="M 50,10 L 84,26" stroke="#4A5163" strokeWidth="1" />
+        </g>
+      )
+    case 'scarfBowtie':
+      return (
+        <g>
+          {/* Papyon: boyun bölgesinde */}
+          <path d="M 47,86 L 33,79 L 33,93 Z" fill="#C0392B" />
+          <path d="M 53,86 L 67,79 L 67,93 Z" fill="#C0392B" />
+          <path d="M 47,86 L 34,80 L 34,86 Z" fill="#A5281B" />
+          <path d="M 53,86 L 66,80 L 66,86 Z" fill="#A5281B" />
+          <rect x="46" y="82.5" width="8" height="7" rx="2.4" fill="#E74C3C" />
+        </g>
+      )
+
     // ── Küpeler (kulak uçları) ─────────────────────────────────────────────
     case 'earringHoop':
       return (

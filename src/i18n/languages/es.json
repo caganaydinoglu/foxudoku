@@ -207,7 +207,8 @@
     "timeShield": "Escudo de tiempo activo: sin penalización los primeros 60 segundos",
     "errorAbsorb": "Seguro de errores: fallos restantes",
     "revive": "Segundas oportunidades",
-    "reviveUsed": "usada"
+    "reviveUsed": "usada",
+    "lessonsButton": "Tutor"
   },
   "controls": {
     "undo": "DESHACER",
@@ -1083,5 +1084,172 @@
     "body": "foxudoku.web.app no funciona bien en esta red. Cambiando a la dirección alternativa del mismo juego; tu progreso se conserva.",
     "switching": "Cambiando en {{seconds}} s…",
     "stay": "Quedarme aquí"
+  },
+  "lessons": {
+    "title": "Tutor",
+    "coachName": "Profesor Zorro",
+    "coachIntro": "Te enseñaré sudoku desde cero. 50 lecciones, a tu ritmo.",
+    "completedOf": "{{done}}/{{total}} lecciones completadas",
+    "loginHint": "Inicia sesión para guardar tu progreso en la nube.",
+    "locked": "Bloqueada",
+    "lockedNotice": "Termina primero la lección anterior.",
+    "doneNotice": "¡Lección completada!",
+    "lessonNo": "Lección {{n}}",
+    "stepOf": "Paso {{n}}/{{total}}",
+    "next": "Continuar",
+    "finish": "Terminar",
+    "correct": "¡Correcto!",
+    "tryAgain": "Inténtalo otra vez",
+    "focusCell": "Céntrate en la casilla resaltada.",
+    "highlighted": "Las casillas resaltadas muestran el patrón.",
+    "finished": "{{name}} completado. ¡Buen trabajo!",
+    "chapter": {
+      "1": "Fundamentos",
+      "2": "Candidatos únicos",
+      "3": "Bloqueos",
+      "4": "Parejas y tríos",
+      "5": "Peces",
+      "6": "Alas",
+      "7": "Avanzado",
+      "8": "Maestría"
+    },
+    "tech": {
+      "rules": {
+        "name": "Reglas",
+        "desc": "Cada dígito aparece una sola vez en fila, columna y caja."
+      },
+      "rowsCols": {
+        "name": "Filas y columnas",
+        "desc": "Un dígito de una fila no puede repetirse en su columna."
+      },
+      "boxes": {
+        "name": "Cajas",
+        "desc": "Tampoco se repite ningún dígito en las cajas de borde grueso."
+      },
+      "fullHouse": {
+        "name": "Última casilla",
+        "desc": "Si en una fila solo queda una casilla vacía, ahí va el dígito que falta."
+      },
+      "scan": {
+        "name": "Escanear por dígito",
+        "desc": "Elige un dígito y recorre las cajas: ¿dónde puede ir?"
+      },
+      "pencilMarks": {
+        "name": "Marcas de lápiz",
+        "desc": "Escribe los candidatos pequeños en cada casilla y elimina."
+      },
+      "nakedSingle": {
+        "name": "Candidato único",
+        "desc": "Si en una casilla queda un solo candidato, esa es la respuesta."
+      },
+      "hiddenSingle": {
+        "name": "Candidato oculto",
+        "desc": "Si un dígito solo cabe en una casilla de una unidad, va ahí."
+      },
+      "pointing": {
+        "name": "Pointing",
+        "desc": "Si un dígito se limita a una línea dentro de una caja, limpia el resto de la línea."
+      },
+      "claiming": {
+        "name": "Claiming",
+        "desc": "Si un dígito se limita a una caja dentro de una línea, limpia el resto de la caja."
+      },
+      "nakedPair": {
+        "name": "Pareja desnuda",
+        "desc": "Dos casillas con los mismos dos candidatos poseen esos dígitos."
+      },
+      "hiddenPair": {
+        "name": "Pareja oculta",
+        "desc": "Si dos dígitos solo caben en las mismas dos casillas, los demás candidatos salen."
+      },
+      "nakedTriple": {
+        "name": "Trío desnudo",
+        "desc": "Tres casillas con tres candidatos en total poseen esos dígitos."
+      },
+      "hiddenTriple": {
+        "name": "Trío oculto",
+        "desc": "Si tres dígitos solo caben en tres casillas, los extras salen."
+      },
+      "nakedQuad": {
+        "name": "Cuádruple desnudo",
+        "desc": "Cuatro casillas con cuatro candidatos eliminan esos dígitos de la unidad."
+      },
+      "singleDigitVision": {
+        "name": "Visión de un dígito",
+        "desc": "Mira solo los 7: dónde están y dónde podrían ir."
+      },
+      "xWing": {
+        "name": "X-Wing",
+        "desc": "Un dígito fijado a dos columnas en dos filas limpia el resto de las columnas."
+      },
+      "swordfish": {
+        "name": "Swordfish",
+        "desc": "Un X-Wing extendido a tres filas y tres columnas."
+      },
+      "jellyfish": {
+        "name": "Jellyfish",
+        "desc": "El mismo patrón con cuatro filas y cuatro columnas."
+      },
+      "finnedXWing": {
+        "name": "X-Wing con aleta",
+        "desc": "Un X-Wing con un ala que entra en una caja."
+      },
+      "xyWing": {
+        "name": "XY-Wing",
+        "desc": "Un pivote de dos candidatos y dos alas eliminan su dígito común."
+      },
+      "xyzWing": {
+        "name": "XYZ-Wing",
+        "desc": "Pivote de tres candidatos; el dígito que ven las tres casillas se elimina."
+      },
+      "wWing": {
+        "name": "W-Wing",
+        "desc": "Dos parejas idénticas unidas por un enlace fuerte."
+      },
+      "skyscraper": {
+        "name": "Skyscraper",
+        "desc": "Dos rascacielos: dos filas, dos columnas, una eliminación."
+      },
+      "twoStringKite": {
+        "name": "Two-String Kite",
+        "desc": "Una cometa hecha con dos cajas y una línea."
+      },
+      "uniqueRectangle": {
+        "name": "Rectángulo único",
+        "desc": "Regla de solución única: dos candidatos no llenan cuatro esquinas."
+      },
+      "bug": {
+        "name": "BUG",
+        "desc": "Si casi todas las casillas tienen dos candidatos, la única con tres resuelve."
+      },
+      "coloring": {
+        "name": "Colorear",
+        "desc": "Marca un dígito en dos colores y busca la contradicción."
+      },
+      "chains": {
+        "name": "Cadenas",
+        "desc": "Sigue enlaces fuertes y débiles para eliminar."
+      },
+      "practice": {
+        "name": "Práctica",
+        "desc": "Usa todo lo aprendido a la vez."
+      },
+      "checkpoint": {
+        "name": "Control",
+        "desc": "Pon a prueba lo aprendido en este capítulo."
+      },
+      "graduation": {
+        "name": "Graduación",
+        "desc": "Ya sabes sudoku. El zorro está orgulloso de ti."
+      }
+    },
+    "steps": {
+      "intro": "Hoy vamos a aprender {{name}}.",
+      "look": "Mira las casillas resaltadas del tablero.",
+      "yourTurn": "Tu turno: coloca el dígito correcto en la casilla resaltada.",
+      "whichDigit": "¿Qué dígito se puede eliminar en este patrón?",
+      "done": "¡Genial! Ya puedes encontrarlo tú solo."
+    },
+    "repeat": "Práctica {{n}}"
   }
 }

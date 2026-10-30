@@ -20,14 +20,20 @@ interface Props {
   peerCol?: number
   /** Ortak çözüm: arkadaşın rengi */
   peerColor?: string
+  /**
+   * Eğitmen dersleri: vurgulanacak hücreler (öğretilen desen).
+   * Tahtayı kilitlemez; yalnızca görsel işaret koyar.
+   */
+  highlight?: [number, number][]
 }
 
-export function BoardView({ board, selectedRow, selectedCol, errorRow, errorCol, hideError, won, onCell, ownerColor, peerRow, peerCol, peerColor }: Props) {
+export function BoardView({ board, selectedRow, selectedCol, errorRow, errorCol, hideError, won, onCell, ownerColor, peerRow, peerCol, peerColor, highlight }: Props) {
   const { t } = useTranslation()
   const size = board.length
   const { boxWidth, boxHeight } = boxDims(size)
   const showError = !hideError && errorRow >= 0
   const showPeer = peerColor !== undefined && peerRow !== undefined && peerCol !== undefined
+  const hl = highlight && highlight.length > 0 ? new Set(highlight.map(([hr, hc]) => `${hr},${hc}`)) : null
 
   return (
     <div className={won ? 'board won' : 'board'}>
@@ -42,6 +48,7 @@ export function BoardView({ board, selectedRow, selectedCol, errorRow, errorCol,
                 const isSel = r === selectedRow && c === selectedCol
                 const isErr = showError && r === errorRow && c === errorCol
                 const isPeer = showPeer && r === peerRow && c === peerCol
+                const isHl = !!hl && hl.has(`${r},${c}`)
                 const owner = ownerColor ? ownerColor(r, c) : null
                 const corner =
                   r === 0 && c === 0
@@ -58,7 +65,7 @@ export function BoardView({ board, selectedRow, selectedCol, errorRow, errorCol,
                 return (
                   <div key={c} style={{ display: 'contents' }}>
                     <button
-                      className={`cell deal${corner}${alt ? ' alt' : ''}${isSel ? ' selected' : ''}${isErr ? ' error-cell' : ''}${isPeer ? ' peer' : ''}`}
+                      className={`cell deal${corner}${alt ? ' alt' : ''}${isSel ? ' selected' : ''}${isErr ? ' error-cell' : ''}${isPeer ? ' peer' : ''}${isHl ? ' hl' : ''}`}
                       style={{
                         animationDelay: `${(r * size + c) * 10}ms`,
                         ...(isPeer && peerColor ? { boxShadow: `inset 0 0 0 2px ${peerColor}` } : {}),

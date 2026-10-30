@@ -17,7 +17,7 @@ import { ACHIEVEMENTS, evaluateAchievements } from '../store/achievements'
 import i18n from '../i18n'
 import { difficultyLabel, isFailedRating, ratingLabel } from '../i18n/labels'
 
-type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges'
+type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'lessons'
 
 const locale = () => i18n.resolvedLanguage || i18n.language || 'tr'
 

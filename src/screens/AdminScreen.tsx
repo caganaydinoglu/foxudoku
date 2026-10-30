@@ -47,7 +47,7 @@ import {
   type AdminLogEntry,
 } from '../store/admin'
 
-type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'admin'
+type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'admin' | 'lessons'
 
 const FEATURE_LABEL_KEYS: Record<keyof FeatureFlags, string> = {
   duelEnabled: 'admin.features.labels.duel',

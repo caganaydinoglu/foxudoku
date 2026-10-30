@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import confetti from 'canvas-confetti'
-import { BarChart3, Check, Coins, Flame, Gift, Handshake, Hourglass, LifeBuoy, Medal, Plus, Settings as SettingsIcon, Share2, Shield, ShieldCheck, Star, Swords, Timer, Trophy, Users, X, Zap } from 'lucide-react'
+import { BarChart3, Check, Coins, Flame, Gift, GraduationCap, Handshake, Hourglass, LifeBuoy, Medal, Plus, Settings as SettingsIcon, Share2, Shield, ShieldCheck, Star, Swords, Timer, Trophy, Users, X, Zap } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
 import type { GameApi } from '../game/useSudokuGame'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
@@ -22,7 +22,7 @@ import { difficultyLabel, isFailedRating, ratingLabel } from '../i18n/labels'
 import i18n from '../i18n'
 
 // DÜELLO ve ORTAK ÇÖZÜM modülleri izole: bu rotalar App.tsx'te ayrı paket olarak yüklenir.
-type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel' | 'coop'
+type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel' | 'coop' | 'lessons'
 
 const THEME_HEX = {
   ORANGE: '#FF8C00',
@@ -386,6 +386,17 @@ export function GameScreen({
                 >
                   <Handshake size={17} /> {t('game.coopButton')}
                 </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setModesOpen(false)
+                    tactileFeedback(settings.vibrationEnabled, 'tap')
+                    onNav('lessons')
+                  }}
+                >
+                  <GraduationCap size={17} /> {t('game.lessonsButton')}
+                </button>
               </div>
             )}
           </div>
@@ -571,6 +582,18 @@ export function GameScreen({
                 title={t('game.coopTitle')}
               >
                 <Handshake size={17} /> {t('game.coopButton')}
+              </button>
+
+              {/* EĞİTMEN — ortak çözümün altında, 50 derslik yol haritası. */}
+              <button
+                className="duel-entry coach-entry"
+                onClick={() => {
+                  tactileFeedback(settings.vibrationEnabled, 'tap')
+                  onNav('lessons')
+                }}
+                title={t('lessons.title')}
+              >
+                <GraduationCap size={17} /> {t('game.lessonsButton')}
               </button>
             </div>
           </div>

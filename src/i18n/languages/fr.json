@@ -207,7 +207,8 @@
     "timeShield": "Bouclier actif : aucune pénalité les 60 premières secondes",
     "errorAbsorb": "Garde-faute : erreurs restantes",
     "revive": "Secondes chances",
-    "reviveUsed": "utilisée"
+    "reviveUsed": "utilisée",
+    "lessonsButton": "Tuteur"
   },
   "controls": {
     "undo": "ANNULER",
@@ -1083,5 +1084,172 @@
     "body": "foxudoku.web.app ne fonctionne pas correctement sur ce réseau. Passage à l’adresse alternative du même jeu ; ta progression est conservée.",
     "switching": "Redirection dans {{seconds}} s…",
     "stay": "Rester ici"
+  },
+  "lessons": {
+    "title": "Tuteur",
+    "coachName": "Professeur Renard",
+    "coachIntro": "Je t’apprends le sudoku depuis zéro. 50 leçons, à ton rythme.",
+    "completedOf": "{{done}}/{{total}} leçons terminées",
+    "loginHint": "Connecte-toi pour sauvegarder ta progression dans le cloud.",
+    "locked": "Verrouillée",
+    "lockedNotice": "Termine d’abord la leçon précédente.",
+    "doneNotice": "Leçon terminée !",
+    "lessonNo": "Leçon {{n}}",
+    "stepOf": "Étape {{n}}/{{total}}",
+    "next": "Continuer",
+    "finish": "Terminer",
+    "correct": "Correct !",
+    "tryAgain": "Réessaie",
+    "focusCell": "Concentre-toi sur la case surlignée.",
+    "highlighted": "Les cases surlignées montrent le motif.",
+    "finished": "{{name}} terminé. Beau travail !",
+    "chapter": {
+      "1": "Bases",
+      "2": "Candidats uniques",
+      "3": "Verrouillages",
+      "4": "Paires et triplés",
+      "5": "Poissons",
+      "6": "Ailes",
+      "7": "Avancé",
+      "8": "Maîtrise"
+    },
+    "tech": {
+      "rules": {
+        "name": "Règles",
+        "desc": "Chaque chiffre apparaît une seule fois par ligne, colonne et bloc."
+      },
+      "rowsCols": {
+        "name": "Lignes et colonnes",
+        "desc": "Un chiffre d'une ligne ne peut pas revenir dans sa colonne."
+      },
+      "boxes": {
+        "name": "Blocs",
+        "desc": "Aucun chiffre ne se répète non plus dans les blocs à bord épais."
+      },
+      "fullHouse": {
+        "name": "Dernière case",
+        "desc": "S'il ne reste qu'une case vide dans une ligne, le chiffre manquant y va."
+      },
+      "scan": {
+        "name": "Balayage par chiffre",
+        "desc": "Choisis un chiffre et parcours les blocs : où peut-il aller ?"
+      },
+      "pencilMarks": {
+        "name": "Marques au crayon",
+        "desc": "Écris les candidats en petit dans les cases vides, puis élimine."
+      },
+      "nakedSingle": {
+        "name": "Candidat unique",
+        "desc": "S'il ne reste qu'un candidat dans une case, c'est la réponse."
+      },
+      "hiddenSingle": {
+        "name": "Candidat caché",
+        "desc": "Si un chiffre n'a plus qu'une case dans une unité, il y va."
+      },
+      "pointing": {
+        "name": "Pointing",
+        "desc": "Si un chiffre est limité à une ligne dans un bloc, nettoie le reste de la ligne."
+      },
+      "claiming": {
+        "name": "Claiming",
+        "desc": "Si un chiffre est limité à un bloc dans une ligne, nettoie le reste du bloc."
+      },
+      "nakedPair": {
+        "name": "Paire nue",
+        "desc": "Deux cases avec les mêmes deux candidats possèdent ces chiffres."
+      },
+      "hiddenPair": {
+        "name": "Paire cachée",
+        "desc": "Si deux chiffres ne tiennent que dans deux cases, les autres candidats partent."
+      },
+      "nakedTriple": {
+        "name": "Triplet nu",
+        "desc": "Trois cases totalisant trois candidats possèdent ces chiffres."
+      },
+      "hiddenTriple": {
+        "name": "Triplet caché",
+        "desc": "Si trois chiffres ne tiennent que dans trois cases, le surplus part."
+      },
+      "nakedQuad": {
+        "name": "Quadruplet nu",
+        "desc": "Quatre cases à quatre candidats retirent ces chiffres de l'unité."
+      },
+      "singleDigitVision": {
+        "name": "Vision d'un chiffre",
+        "desc": "Ne vois que les 7 : où ils sont, où ils pourraient être."
+      },
+      "xWing": {
+        "name": "X-Wing",
+        "desc": "Un chiffre fixé à deux colonnes sur deux lignes nettoie le reste des colonnes."
+      },
+      "swordfish": {
+        "name": "Swordfish",
+        "desc": "Un X-Wing étendu à trois lignes et trois colonnes."
+      },
+      "jellyfish": {
+        "name": "Jellyfish",
+        "desc": "Le même motif avec quatre lignes et quatre colonnes."
+      },
+      "finnedXWing": {
+        "name": "X-Wing à ailette",
+        "desc": "Un X-Wing dont une branche déborde dans un bloc."
+      },
+      "xyWing": {
+        "name": "XY-Wing",
+        "desc": "Un pivot à deux candidats et deux ailes éliminent leur chiffre commun."
+      },
+      "xyzWing": {
+        "name": "XYZ-Wing",
+        "desc": "Pivot à trois candidats ; le chiffre vu par les trois cases est éliminé."
+      },
+      "wWing": {
+        "name": "W-Wing",
+        "desc": "Deux paires identiques reliées par un lien fort."
+      },
+      "skyscraper": {
+        "name": "Skyscraper",
+        "desc": "Deux gratte-ciel : deux lignes, deux colonnes, une élimination."
+      },
+      "twoStringKite": {
+        "name": "Two-String Kite",
+        "desc": "Un cerf-volant fait de deux blocs et d'une ligne."
+      },
+      "uniqueRectangle": {
+        "name": "Rectangle unique",
+        "desc": "Règle de solution unique : deux candidats ne remplissent pas quatre coins."
+      },
+      "bug": {
+        "name": "BUG",
+        "desc": "Si presque toutes les cases ont deux candidats, la seule à trois résout."
+      },
+      "coloring": {
+        "name": "Coloriage",
+        "desc": "Marque un chiffre en deux couleurs et trouve la contradiction."
+      },
+      "chains": {
+        "name": "Chaînes",
+        "desc": "Suis les liens forts et faibles pour éliminer."
+      },
+      "practice": {
+        "name": "Entraînement",
+        "desc": "Utilise tout ce que tu as appris ensemble."
+      },
+      "checkpoint": {
+        "name": "Contrôle",
+        "desc": "Teste ce que tu as appris dans ce chapitre."
+      },
+      "graduation": {
+        "name": "Diplôme",
+        "desc": "Tu maîtrises le sudoku. Le renard est fier de toi."
+      }
+    },
+    "steps": {
+      "intro": "Aujourd'hui, nous allons apprendre {{name}}.",
+      "look": "Regarde les cases surlignées sur la grille.",
+      "yourTurn": "À toi : place le bon chiffre dans la case surlignée.",
+      "whichDigit": "Quel chiffre peut être éliminé ici ?",
+      "done": "Bravo ! Tu sauras le repérer seul maintenant."
+    },
+    "repeat": "Entraînement {{n}}"
   }
 }

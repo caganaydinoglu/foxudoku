@@ -207,7 +207,8 @@
     "timeShield": "Escudo ativo: sem penalização nos primeiros 60 segundos",
     "errorAbsorb": "Seguro de erros: erros restantes",
     "revive": "Segundas chances",
-    "reviveUsed": "usada"
+    "reviveUsed": "usada",
+    "lessonsButton": "Tutor"
   },
   "controls": {
     "undo": "DESFAZER",
@@ -1083,5 +1084,172 @@
     "body": "O foxudoku.web.app não está a funcionar bem nesta rede. A mudar para o endereço alternativo do mesmo jogo; o teu progresso é mantido.",
     "switching": "A mudar em {{seconds}} s…",
     "stay": "Ficar aqui"
+  },
+  "lessons": {
+    "title": "Tutor",
+    "coachName": "Professor Raposa",
+    "coachIntro": "Ensino-te sudoku do zero. 50 lições, ao teu ritmo.",
+    "completedOf": "{{done}}/{{total}} lições concluídas",
+    "loginHint": "Inicia sessão para guardar o progresso na nuvem.",
+    "locked": "Bloqueada",
+    "lockedNotice": "Termina primeiro a lição anterior.",
+    "doneNotice": "Lição concluída!",
+    "lessonNo": "Lição {{n}}",
+    "stepOf": "Passo {{n}}/{{total}}",
+    "next": "Continuar",
+    "finish": "Terminar",
+    "correct": "Correto!",
+    "tryAgain": "Tenta outra vez",
+    "focusCell": "Foca-te na célula destacada.",
+    "highlighted": "As células destacadas mostram o padrão.",
+    "finished": "{{name}} concluído. Bom trabalho!",
+    "chapter": {
+      "1": "Bases",
+      "2": "Candidatos únicos",
+      "3": "Bloqueios",
+      "4": "Pares e trios",
+      "5": "Peixes",
+      "6": "Asas",
+      "7": "Avançado",
+      "8": "Mestria"
+    },
+    "tech": {
+      "rules": {
+        "name": "Regras",
+        "desc": "Cada dígito aparece uma só vez por linha, coluna e caixa."
+      },
+      "rowsCols": {
+        "name": "Linhas e colunas",
+        "desc": "Um dígito de uma linha não pode repetir-se na sua coluna."
+      },
+      "boxes": {
+        "name": "Caixas",
+        "desc": "Nenhum dígito se repete também nas caixas de contorno grosso."
+      },
+      "fullHouse": {
+        "name": "Última célula",
+        "desc": "Se numa linha só resta uma célula vazia, vai lá o dígito em falta."
+      },
+      "scan": {
+        "name": "Varrer por dígito",
+        "desc": "Escolhe um dígito e percorre as caixas: onde pode ir?"
+      },
+      "pencilMarks": {
+        "name": "Marcas a lápis",
+        "desc": "Escreve os candidatos pequenos nas células vazias e elimina."
+      },
+      "nakedSingle": {
+        "name": "Candidato único",
+        "desc": "Se numa célula resta um só candidato, é a resposta."
+      },
+      "hiddenSingle": {
+        "name": "Candidato oculto",
+        "desc": "Se um dígito só tem um lugar numa unidade, vai para lá."
+      },
+      "pointing": {
+        "name": "Pointing",
+        "desc": "Se um dígito está limitado a uma linha dentro de uma caixa, limpa o resto da linha."
+      },
+      "claiming": {
+        "name": "Claiming",
+        "desc": "Se um dígito está limitado a uma caixa dentro de uma linha, limpa o resto da caixa."
+      },
+      "nakedPair": {
+        "name": "Par nu",
+        "desc": "Duas células com os mesmos dois candidatos possuem esses dígitos."
+      },
+      "hiddenPair": {
+        "name": "Par oculto",
+        "desc": "Se dois dígitos só cabem nas mesmas duas células, os outros candidatos saem."
+      },
+      "nakedTriple": {
+        "name": "Trio nu",
+        "desc": "Três células com três candidatos no total possuem esses dígitos."
+      },
+      "hiddenTriple": {
+        "name": "Trio oculto",
+        "desc": "Se três dígitos só cabem em três células, o excesso sai."
+      },
+      "nakedQuad": {
+        "name": "Quádruplo nu",
+        "desc": "Quatro células com quatro candidatos removem esses dígitos da unidade."
+      },
+      "singleDigitVision": {
+        "name": "Visão de um dígito",
+        "desc": "Vê só os 7: onde estão e onde poderiam estar."
+      },
+      "xWing": {
+        "name": "X-Wing",
+        "desc": "Um dígito preso a duas colunas em duas linhas limpa o resto das colunas."
+      },
+      "swordfish": {
+        "name": "Swordfish",
+        "desc": "Um X-Wing estendido a três linhas e três colunas."
+      },
+      "jellyfish": {
+        "name": "Jellyfish",
+        "desc": "O mesmo padrão com quatro linhas e quatro colunas."
+      },
+      "finnedXWing": {
+        "name": "X-Wing com barbatana",
+        "desc": "Um X-Wing com uma asa que entra numa caixa."
+      },
+      "xyWing": {
+        "name": "XY-Wing",
+        "desc": "Um pivô de dois candidatos e duas asas eliminam o dígito comum."
+      },
+      "xyzWing": {
+        "name": "XYZ-Wing",
+        "desc": "Pivô de três candidatos; o dígito visto pelas três células é eliminado."
+      },
+      "wWing": {
+        "name": "W-Wing",
+        "desc": "Dois pares iguais ligados por uma ligação forte."
+      },
+      "skyscraper": {
+        "name": "Skyscraper",
+        "desc": "Dois arranha-céus: duas linhas, duas colunas, uma eliminação."
+      },
+      "twoStringKite": {
+        "name": "Two-String Kite",
+        "desc": "Um papagaio feito de duas caixas e uma linha."
+      },
+      "uniqueRectangle": {
+        "name": "Retângulo único",
+        "desc": "Regra da solução única: dois candidatos não enchem quatro cantos."
+      },
+      "bug": {
+        "name": "BUG",
+        "desc": "Se quase todas as células têm dois candidatos, a única com três resolve."
+      },
+      "coloring": {
+        "name": "Coloração",
+        "desc": "Marca um dígito em duas cores e encontra a contradição."
+      },
+      "chains": {
+        "name": "Cadeias",
+        "desc": "Segue ligações fortes e fracas para eliminar."
+      },
+      "practice": {
+        "name": "Prática",
+        "desc": "Usa tudo o que aprendeste em conjunto."
+      },
+      "checkpoint": {
+        "name": "Controlo",
+        "desc": "Testa o que aprendeste neste capítulo."
+      },
+      "graduation": {
+        "name": "Diploma",
+        "desc": "Já sabes sudoku. A raposa está orgulhosa de ti."
+      }
+    },
+    "steps": {
+      "intro": "Hoje vamos aprender {{name}}.",
+      "look": "Olha para as células destacadas no tabuleiro.",
+      "yourTurn": "É a tua vez: coloca o dígito certo na célula destacada.",
+      "whichDigit": "Que dígito pode ser eliminado neste padrão?",
+      "done": "Boa! Agora vais conseguir encontrá-lo sozinho."
+    },
+    "repeat": "Prática {{n}}"
   }
 }

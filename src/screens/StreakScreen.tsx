@@ -1,7 +1,7 @@
 import { ArrowLeft, BarChart3, Coins, Flame } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop'
+type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'lessons'
 
 export function StreakScreen({ streak, freezes, coins, onNav }: { streak: number; freezes: number; coins: number; onNav: (n: Nav) => void }) {
   const { t } = useTranslation()

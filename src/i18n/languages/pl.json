@@ -207,7 +207,8 @@
     "timeShield": "Tarcza czasu aktywna: brak kary przez pierwsze 60 sekund",
     "errorAbsorb": "Osłona błędów: pozostałe błędne wpisy",
     "revive": "Drugie szanse",
-    "reviveUsed": "zużyta"
+    "reviveUsed": "zużyta",
+    "lessonsButton": "Nauczyciel"
   },
   "controls": {
     "undo": "COFNIJ",
@@ -1083,5 +1084,172 @@
     "body": "foxudoku.web.app nie działa poprawnie w tej sieci. Następuje przejście na alternatywny adres tej samej gry; Twoje postępy zostaną zachowane.",
     "switching": "Przełączenie za {{seconds}} s…",
     "stay": "Zostań tutaj"
+  },
+  "lessons": {
+    "title": "Nauczyciel",
+    "coachName": "Profesor Lis",
+    "coachIntro": "Nauczę cię sudoku od zera. 50 lekcji, we własnym tempie.",
+    "completedOf": "Ukończono {{done}}/{{total}} lekcji",
+    "loginHint": "Zaloguj się, aby zapisać postęp w chmurze.",
+    "locked": "Zablokowana",
+    "lockedNotice": "Najpierw ukończ poprzednią lekcję.",
+    "doneNotice": "Lekcja ukończona!",
+    "lessonNo": "Lekcja {{n}}",
+    "stepOf": "Krok {{n}}/{{total}}",
+    "next": "Dalej",
+    "finish": "Zakończ",
+    "correct": "Dobrze!",
+    "tryAgain": "Spróbuj ponownie",
+    "focusCell": "Skup się na podświetlonej komórce.",
+    "highlighted": "Podświetlone komórki pokazują wzór.",
+    "finished": "{{name}} ukończone. Świetna robota!",
+    "chapter": {
+      "1": "Podstawy",
+      "2": "Pojedyncze",
+      "3": "Blokady",
+      "4": "Pary i trójki",
+      "5": "Ryby",
+      "6": "Skrzydła",
+      "7": "Zaawansowane",
+      "8": "Mistrzostwo"
+    },
+    "tech": {
+      "rules": {
+        "name": "Zasady",
+        "desc": "Każda cyfra występuje raz w wierszu, kolumnie i bloku."
+      },
+      "rowsCols": {
+        "name": "Wiersze i kolumny",
+        "desc": "Cyfra z wiersza nie może powtórzyć się w jego kolumnie."
+      },
+      "boxes": {
+        "name": "Bloki",
+        "desc": "W blokach o grubej ramce też żadna cyfra się nie powtarza."
+      },
+      "fullHouse": {
+        "name": "Ostatnie pole",
+        "desc": "Jeśli w wierszu zostało jedno puste pole, trafia tam brakująca cyfra."
+      },
+      "scan": {
+        "name": "Skanowanie po cyfrze",
+        "desc": "Wybierz jedną cyfrę i przejrzyj bloki: gdzie może trafić?"
+      },
+      "pencilMarks": {
+        "name": "Ołówkowe notatki",
+        "desc": "Zapisuj małe kandydatów w pustych polach, potem je usuwaj."
+      },
+      "nakedSingle": {
+        "name": "Samotny kandydat",
+        "desc": "Jeśli w polu został jeden kandydat, to jest odpowiedź."
+      },
+      "hiddenSingle": {
+        "name": "Ukryty kandydat",
+        "desc": "Jeśli cyfra ma w jednostce tylko jedno miejsce, tam trafia."
+      },
+      "pointing": {
+        "name": "Pointing",
+        "desc": "Jeśli cyfra w bloku ogranicza się do jednej linii, wyczyść resztę linii."
+      },
+      "claiming": {
+        "name": "Claiming",
+        "desc": "Jeśli cyfra w linii ogranicza się do jednego bloku, wyczyść resztę bloku."
+      },
+      "nakedPair": {
+        "name": "Naga para",
+        "desc": "Dwa pola z tymi samymi dwoma kandydatami posiadają te cyfry."
+      },
+      "hiddenPair": {
+        "name": "Ukryta para",
+        "desc": "Jeśli dwie cyfry mieszczą się tylko w tych samych dwóch polach, inne kandydatury odpadają."
+      },
+      "nakedTriple": {
+        "name": "Naga trójka",
+        "desc": "Trzy pola o łącznie trzech kandydatach posiadają te cyfry."
+      },
+      "hiddenTriple": {
+        "name": "Ukryta trójka",
+        "desc": "Jeśli trzy cyfry mieszczą się tylko w trzech polach, nadmiar odpada."
+      },
+      "nakedQuad": {
+        "name": "Naga czwórka",
+        "desc": "Cztery pola o czterech kandydatach usuwają te cyfry z jednostki."
+      },
+      "singleDigitVision": {
+        "name": "Widzenie jednej cyfry",
+        "desc": "Patrz tylko na siódemki: gdzie są, gdzie mogą być."
+      },
+      "xWing": {
+        "name": "X-Wing",
+        "desc": "Cyfra zamknięta w dwóch kolumnach na dwóch wierszach czyści resztę kolumn."
+      },
+      "swordfish": {
+        "name": "Swordfish",
+        "desc": "X-Wing rozszerzony na trzy wiersze i trzy kolumny."
+      },
+      "jellyfish": {
+        "name": "Jellyfish",
+        "desc": "Ten sam wzór z czterema wierszami i czterema kolumnami."
+      },
+      "finnedXWing": {
+        "name": "X-Wing ze skrzydełkiem",
+        "desc": "X-Wing, którego jedno ramię wystaje do bloku."
+      },
+      "xyWing": {
+        "name": "XY-Wing",
+        "desc": "Pivot z dwoma kandydatami i dwa skrzydła usuwają wspólną cyfrę."
+      },
+      "xyzWing": {
+        "name": "XYZ-Wing",
+        "desc": "Pivot z trzema kandydatami; cyfra widziana przez wszystkie trzy pola odpada."
+      },
+      "wWing": {
+        "name": "W-Wing",
+        "desc": "Dwie identyczne pary połączone jednym silnym ogniwem."
+      },
+      "skyscraper": {
+        "name": "Skyscraper",
+        "desc": "Dwa drapacze chmur: dwa wiersze, dwie kolumny, jedno usunięcie."
+      },
+      "twoStringKite": {
+        "name": "Two-String Kite",
+        "desc": "Latawiec z dwóch bloków i jednej linii."
+      },
+      "uniqueRectangle": {
+        "name": "Prostokąt unikalny",
+        "desc": "Zasada jednego rozwiązania: dwie cyfry nie wypełnią czterech rogów."
+      },
+      "bug": {
+        "name": "BUG",
+        "desc": "Gdy prawie wszystkie pola mają dwóch kandydatów, jedyne z trzema rozstrzyga."
+      },
+      "coloring": {
+        "name": "Kolorowanie",
+        "desc": "Zaznacz jedną cyfrę dwoma kolorami i znajdź sprzeczność."
+      },
+      "chains": {
+        "name": "Łańcuchy",
+        "desc": "Podążaj silnymi i słabymi ogniwami, by usuwać."
+      },
+      "practice": {
+        "name": "Trening",
+        "desc": "Użyj razem wszystkiego, czego się nauczyłeś."
+      },
+      "checkpoint": {
+        "name": "Sprawdzian",
+        "desc": "Sprawdź, czego nauczyłeś się w tym rozdziale."
+      },
+      "graduation": {
+        "name": "Dyplom",
+        "desc": "Znasz już sudoku. Lisek jest z ciebie dumny."
+      }
+    },
+    "steps": {
+      "intro": "Dzisiaj nauczymy się {{name}}.",
+      "look": "Spójrz na podświetlone pola planszy.",
+      "yourTurn": "Twoja kolej: wpisz właściwą cyfrę w podświetlone pole.",
+      "whichDigit": "Którą cyfrę można tu usunąć?",
+      "done": "Świetnie! Teraz znajdziesz to sam."
+    },
+    "repeat": "Trening {{n}}"
   }
 }

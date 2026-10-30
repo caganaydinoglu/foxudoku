@@ -207,7 +207,8 @@
     "timeShield": "Scudo attivo: nessuna penalità nei primi 60 secondi",
     "errorAbsorb": "Paracolpi: errori rimasti",
     "revive": "Seconde occasioni",
-    "reviveUsed": "usata"
+    "reviveUsed": "usata",
+    "lessonsButton": "Tutor"
   },
   "controls": {
     "undo": "ANNULLA",
@@ -1083,5 +1084,172 @@
     "body": "foxudoku.web.app non funziona bene su questa rete. Passaggio all’indirizzo alternativo dello stesso gioco; i tuoi progressi restano.",
     "switching": "Passaggio tra {{seconds}} s…",
     "stay": "Resta qui"
+  },
+  "lessons": {
+    "title": "Tutor",
+    "coachName": "Professor Volpe",
+    "coachIntro": "Ti insegno il sudoku da zero. 50 lezioni, al tuo ritmo.",
+    "completedOf": "{{done}}/{{total}} lezioni completate",
+    "loginHint": "Accedi per salvare i progressi nel cloud.",
+    "locked": "Bloccata",
+    "lockedNotice": "Completa prima la lezione precedente.",
+    "doneNotice": "Lezione completata!",
+    "lessonNo": "Lezione {{n}}",
+    "stepOf": "Passo {{n}}/{{total}}",
+    "next": "Continua",
+    "finish": "Fine",
+    "correct": "Giusto!",
+    "tryAgain": "Riprova",
+    "focusCell": "Concentrati sulla cella evidenziata.",
+    "highlighted": "Le celle evidenziate mostrano lo schema.",
+    "finished": "{{name}} completato. Ottimo lavoro!",
+    "chapter": {
+      "1": "Basi",
+      "2": "Candidati singoli",
+      "3": "Blocchi",
+      "4": "Coppie e terzine",
+      "5": "Pesci",
+      "6": "Ali",
+      "7": "Avanzato",
+      "8": "Maestria"
+    },
+    "tech": {
+      "rules": {
+        "name": "Regole",
+        "desc": "Ogni cifra compare una sola volta in riga, colonna e riquadro."
+      },
+      "rowsCols": {
+        "name": "Righe e colonne",
+        "desc": "Una cifra di una riga non può ripetersi nella sua colonna."
+      },
+      "boxes": {
+        "name": "Riquadri",
+        "desc": "Nessuna cifra si ripete nemmeno nei riquadri dal bordo spesso."
+      },
+      "fullHouse": {
+        "name": "Ultima cella",
+        "desc": "Se in una riga resta una sola cella vuota, ci va la cifra mancante."
+      },
+      "scan": {
+        "name": "Scansione per cifra",
+        "desc": "Scegli una cifra e percorri i riquadri: dove può andare?"
+      },
+      "pencilMarks": {
+        "name": "Segni a matita",
+        "desc": "Scrivi i candidati in piccolo nelle celle vuote, poi elimina."
+      },
+      "nakedSingle": {
+        "name": "Candidato unico",
+        "desc": "Se in una cella resta un solo candidato, è la risposta."
+      },
+      "hiddenSingle": {
+        "name": "Candidato nascosto",
+        "desc": "Se una cifra ha un solo posto in un'unità, va lì."
+      },
+      "pointing": {
+        "name": "Pointing",
+        "desc": "Se una cifra è confinata a una linea dentro un riquadro, pulisci il resto della linea."
+      },
+      "claiming": {
+        "name": "Claiming",
+        "desc": "Se una cifra è confinata a un riquadro dentro una linea, pulisci il resto del riquadro."
+      },
+      "nakedPair": {
+        "name": "Coppia nuda",
+        "desc": "Due celle con gli stessi due candidati possiedono quelle cifre."
+      },
+      "hiddenPair": {
+        "name": "Coppia nascosta",
+        "desc": "Se due cifre stanno solo in due celle, gli altri candidati escono."
+      },
+      "nakedTriple": {
+        "name": "Terzina nuda",
+        "desc": "Tre celle con tre candidati in totale possiedono quelle cifre."
+      },
+      "hiddenTriple": {
+        "name": "Terzina nascosta",
+        "desc": "Se tre cifre stanno solo in tre celle, l'eccesso esce."
+      },
+      "nakedQuad": {
+        "name": "Quadrupla nuda",
+        "desc": "Quattro celle con quattro candidati tolgono quelle cifre dall'unità."
+      },
+      "singleDigitVision": {
+        "name": "Visione di una cifra",
+        "desc": "Guarda solo i 7: dove sono, dove potrebbero andare."
+      },
+      "xWing": {
+        "name": "X-Wing",
+        "desc": "Una cifra fissata a due colonne su due righe pulisce il resto delle colonne."
+      },
+      "swordfish": {
+        "name": "Swordfish",
+        "desc": "Un X-Wing esteso a tre righe e tre colonne."
+      },
+      "jellyfish": {
+        "name": "Jellyfish",
+        "desc": "Lo stesso schema con quattro righe e quattro colonne."
+      },
+      "finnedXWing": {
+        "name": "X-Wing con pinna",
+        "desc": "Un X-Wing con un ramo che sborda in un riquadro."
+      },
+      "xyWing": {
+        "name": "XY-Wing",
+        "desc": "Un perno a due candidati e due ali eliminano la cifra comune."
+      },
+      "xyzWing": {
+        "name": "XYZ-Wing",
+        "desc": "Perno a tre candidati; la cifra vista da tutte e tre le celle è eliminata."
+      },
+      "wWing": {
+        "name": "W-Wing",
+        "desc": "Due coppie identiche unite da un legame forte."
+      },
+      "skyscraper": {
+        "name": "Skyscraper",
+        "desc": "Due grattacieli: due righe, due colonne, una eliminazione."
+      },
+      "twoStringKite": {
+        "name": "Two-String Kite",
+        "desc": "Un aquilone fatto di due riquadri e una linea."
+      },
+      "uniqueRectangle": {
+        "name": "Rettangolo unico",
+        "desc": "Regola della soluzione unica: due candidati non riempiono quattro angoli."
+      },
+      "bug": {
+        "name": "BUG",
+        "desc": "Se quasi tutte le celle hanno due candidati, l'unica con tre risolve."
+      },
+      "coloring": {
+        "name": "Colorazione",
+        "desc": "Segna una cifra con due colori e trova la contraddizione."
+      },
+      "chains": {
+        "name": "Catene",
+        "desc": "Segui legami forti e deboli per eliminare."
+      },
+      "practice": {
+        "name": "Esercizio",
+        "desc": "Usa insieme tutto ciò che hai imparato."
+      },
+      "checkpoint": {
+        "name": "Verifica",
+        "desc": "Metti alla prova ciò che hai imparato in questo capitolo."
+      },
+      "graduation": {
+        "name": "Diploma",
+        "desc": "Ora sai il sudoku. La volpe è fiera di te."
+      }
+    },
+    "steps": {
+      "intro": "Oggi impariamo {{name}}.",
+      "look": "Guarda le celle evidenziate sulla griglia.",
+      "yourTurn": "Tocca a te: metti la cifra giusta nella cella evidenziata.",
+      "whichDigit": "Quale cifra si può eliminare in questo schema?",
+      "done": "Ottimo! Ora saprai trovarlo da solo."
+    },
+    "repeat": "Esercizio {{n}}"
   }
 }

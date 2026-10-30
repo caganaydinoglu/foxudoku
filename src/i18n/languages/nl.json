@@ -207,7 +207,8 @@
     "timeShield": "Tijdschild actief: geen puntenstraf in de eerste 60 seconden",
     "errorAbsorb": "Foutvanger: fouten over",
     "revive": "Tweede kansen",
-    "reviveUsed": "gebruikt"
+    "reviveUsed": "gebruikt",
+    "lessonsButton": "Coach"
   },
   "controls": {
     "undo": "ONGEDAAN MAKEN",
@@ -1083,5 +1084,172 @@
     "body": "foxudoku.web.app werkt niet goed op dit netwerk. Je gaat naar het alternatieve adres van hetzelfde spel; je voortgang blijft bewaard.",
     "switching": "Overschakelen over {{seconds}} s…",
     "stay": "Hier blijven"
+  },
+  "lessons": {
+    "title": "Coach",
+    "coachName": "Professor Vos",
+    "coachIntro": "Ik leer je sudoku vanaf nul. 50 lessen, in je eigen tempo.",
+    "completedOf": "{{done}}/{{total}} lessen voltooid",
+    "loginHint": "Log in om je voortgang in de cloud op te slaan.",
+    "locked": "Vergrendeld",
+    "lockedNotice": "Maak eerst de vorige les af.",
+    "doneNotice": "Les voltooid!",
+    "lessonNo": "Les {{n}}",
+    "stepOf": "Stap {{n}}/{{total}}",
+    "next": "Doorgaan",
+    "finish": "Klaar",
+    "correct": "Goed!",
+    "tryAgain": "Probeer opnieuw",
+    "focusCell": "Focus op het gemarkeerde vakje.",
+    "highlighted": "De gemarkeerde vakjes tonen het patroon.",
+    "finished": "{{name}} voltooid. Goed gedaan!",
+    "chapter": {
+      "1": "Basis",
+      "2": "Enkele kandidaten",
+      "3": "Blokkades",
+      "4": "Paren en triples",
+      "5": "Vissen",
+      "6": "Vleugels",
+      "7": "Gevorderd",
+      "8": "Meesterschap"
+    },
+    "tech": {
+      "rules": {
+        "name": "Regels",
+        "desc": "Elk cijfer komt één keer voor per rij, kolom en blok."
+      },
+      "rowsCols": {
+        "name": "Rijen en kolommen",
+        "desc": "Een cijfer uit een rij mag niet terugkomen in die kolom."
+      },
+      "boxes": {
+        "name": "Blokken",
+        "desc": "Ook in de dikke blokken herhaalt geen cijfer zich."
+      },
+      "fullHouse": {
+        "name": "Laatste vakje",
+        "desc": "Is er in een rij nog één leeg vakje, dan gaat het ontbrekende cijfer daar."
+      },
+      "scan": {
+        "name": "Scannen per cijfer",
+        "desc": "Kies een cijfer en loop de blokken af: waar kan het?"
+      },
+      "pencilMarks": {
+        "name": "Potloodstreepjes",
+        "desc": "Schrijf kandidaten klein in lege vakjes en streep weg."
+      },
+      "nakedSingle": {
+        "name": "Naakte enkelvoud",
+        "desc": "Blijft er één kandidaat over in een vakje, dan is dat het antwoord."
+      },
+      "hiddenSingle": {
+        "name": "Verborgen enkelvoud",
+        "desc": "Heeft een cijfer nog maar één plek in een eenheid, dan gaat het daar."
+      },
+      "pointing": {
+        "name": "Pointing",
+        "desc": "Zit een cijfer in een blok vast op één lijn, ruim de rest van die lijn op."
+      },
+      "claiming": {
+        "name": "Claiming",
+        "desc": "Zit een cijfer in een lijn vast op één blok, ruim de rest van dat blok op."
+      },
+      "nakedPair": {
+        "name": "Naakt paar",
+        "desc": "Twee vakjes met dezelfde twee kandidaten bezitten die cijfers."
+      },
+      "hiddenPair": {
+        "name": "Verborgen paar",
+        "desc": "Passen twee cijfers alleen in dezelfde twee vakjes, dan wijken andere kandidaten."
+      },
+      "nakedTriple": {
+        "name": "Naakte triple",
+        "desc": "Drie vakjes met samen drie kandidaten bezitten die cijfers."
+      },
+      "hiddenTriple": {
+        "name": "Verborgen triple",
+        "desc": "Passen drie cijfers alleen in drie vakjes, dan wijkt de rest."
+      },
+      "nakedQuad": {
+        "name": "Naakte quad",
+        "desc": "Vier vakjes met vier kandidaten halen die cijfers uit de eenheid."
+      },
+      "singleDigitVision": {
+        "name": "Cijferzicht",
+        "desc": "Zie alleen de 7en: waar staan ze, waar kunnen ze staan."
+      },
+      "xWing": {
+        "name": "X-Wing",
+        "desc": "Een cijfer vast op twee kolommen over twee rijen ruimt de rest van de kolommen op."
+      },
+      "swordfish": {
+        "name": "Swordfish",
+        "desc": "Een X-Wing over drie rijen en drie kolommen."
+      },
+      "jellyfish": {
+        "name": "Jellyfish",
+        "desc": "Hetzelfde patroon met vier rijen en vier kolommen."
+      },
+      "finnedXWing": {
+        "name": "X-Wing met vin",
+        "desc": "Een X-Wing waarvan één tak in een blok steekt."
+      },
+      "xyWing": {
+        "name": "XY-Wing",
+        "desc": "Een pivot met twee kandidaten en twee vleugels wissen hun gedeelde cijfer."
+      },
+      "xyzWing": {
+        "name": "XYZ-Wing",
+        "desc": "Pivot met drie kandidaten; het cijfer dat alle drie zien, valt weg."
+      },
+      "wWing": {
+        "name": "W-Wing",
+        "desc": "Twee gelijke paren verbonden door één sterke schakel."
+      },
+      "skyscraper": {
+        "name": "Skyscraper",
+        "desc": "Twee wolkenkrabbers: twee rijen, twee kolommen, één eliminatie."
+      },
+      "twoStringKite": {
+        "name": "Two-String Kite",
+        "desc": "Een vlieger van twee blokken en één lijn."
+      },
+      "uniqueRectangle": {
+        "name": "Unieke rechthoek",
+        "desc": "Regel van één oplossing: twee kandidaten vullen nooit vier hoeken."
+      },
+      "bug": {
+        "name": "BUG",
+        "desc": "Hebben bijna alle vakjes twee kandidaten, dan lost het enige met drie het op."
+      },
+      "coloring": {
+        "name": "Kleuren",
+        "desc": "Markeer één cijfer in twee kleuren en vind de tegenspraak."
+      },
+      "chains": {
+        "name": "Kettingen",
+        "desc": "Volg sterke en zwakke schakels om te elimineren."
+      },
+      "practice": {
+        "name": "Oefening",
+        "desc": "Gebruik alles wat je hebt geleerd samen."
+      },
+      "checkpoint": {
+        "name": "Controle",
+        "desc": "Test wat je in dit hoofdstuk leerde."
+      },
+      "graduation": {
+        "name": "Diploma",
+        "desc": "Je kent sudoku nu. De vos is trots op je."
+      }
+    },
+    "steps": {
+      "intro": "Vandaag leren we {{name}}.",
+      "look": "Kijk naar de gemarkeerde vakjes op het bord.",
+      "yourTurn": "Jij bent aan de beurt: zet het juiste cijfer in het gemarkeerde vakje.",
+      "whichDigit": "Welk cijfer kan hier weg?",
+      "done": "Top! Dit vind je nu zelf."
+    },
+    "repeat": "Oefening {{n}}"
   }
 }

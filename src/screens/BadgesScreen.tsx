@@ -9,7 +9,7 @@ import {
 } from '../store/achievements'
 import type { GameStat } from '../store/stats'
 
-type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges'
+type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'lessons'
 
 export function BadgesScreen({ stats, onNav }: { stats: GameStat[]; onNav: (n: Nav) => void }) {
   const [cat, setCat] = useState<CategoryKey | 'all'>('all')

@@ -21,7 +21,7 @@ import {
   subscribeToPush,
 } from '../store/push'
 
-type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'admin' | 'legal'
+type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'admin' | 'legal' | 'lessons'
 
 const COLORS: { id: ThemeColor; hex: string; price?: number; key?: 'GOLD' | 'ROSE' }[] = [
   { id: 'ORANGE', hex: '#FF8C00' },

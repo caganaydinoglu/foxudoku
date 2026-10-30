@@ -1453,3 +1453,162 @@ kbd {
 }
 .net-dialog p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; color: var(--on-surface-variant); }
 .net-dialog .net-hint { font-size: 12px; color: var(--primary); font-weight: 700; margin-bottom: 14px; }
+
+/* ── Eğitmen (dersler) ─────────────────────────────────────────────────────── */
+.coach-score {
+  display: inline-flex; align-items: center; gap: 5px; font-weight: 900; font-size: 13px;
+  color: #ffd60a; background: color-mix(in srgb, #ffd60a 14%, transparent);
+  border-radius: 999px; padding: 5px 12px;
+}
+.coach-score .coach-total { opacity: .6; font-weight: 700; }
+[data-effective='light'] .coach-score { color: #a97e00; }
+
+.lessons-page { gap: 16px; }
+.coach-hero {
+  position: relative; overflow: hidden; border-radius: 20px; padding: 14px 16px;
+  display: flex; align-items: center; gap: 14px;
+  border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent);
+  background:
+    radial-gradient(120% 90% at 20% 0%, color-mix(in srgb, var(--primary) 18%, transparent) 0%, transparent 70%),
+    var(--surface);
+}
+.coach-glow {
+  position: absolute; inset: -60% auto auto -10%; width: 220px; height: 220px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--primary) 30%, transparent) 0%, transparent 68%);
+  pointer-events: none;
+}
+.coach-hero-text { position: relative; min-width: 0; text-align: left; }
+.coach-name { font-weight: 900; color: var(--on-bg); font-size: 15px; }
+.coach-line { font-size: 12.5px; color: var(--on-surface-variant); line-height: 1.45; margin-top: 2px; }
+
+.coach-progress { display: flex; flex-direction: column; gap: 6px; }
+.coach-bar { height: 8px; border-radius: 999px; background: var(--secondary-btn); overflow: hidden; }
+.coach-bar > span {
+  display: block; height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 45%, #FFD54A));
+  transition: width .35s ease;
+}
+.coach-meta {
+  display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  font-size: 12px; color: var(--on-surface-variant);
+}
+.coach-sync { color: var(--primary); font-weight: 700; }
+
+.chapter { display: flex; flex-direction: column; gap: 8px; }
+.chapter-head { display: flex; align-items: center; gap: 8px; }
+.chapter-badge {
+  width: 24px; height: 24px; border-radius: 8px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 900;
+  background: var(--secondary-btn); color: var(--on-surface-variant);
+}
+.ch-1 .chapter-badge { background: color-mix(in srgb, #4CAF50 26%, transparent); color: #4CAF50; }
+.ch-2 .chapter-badge { background: color-mix(in srgb, #2196F3 26%, transparent); color: #2196F3; }
+.ch-3 .chapter-badge { background: color-mix(in srgb, #FF9800 26%, transparent); color: #FF9800; }
+.ch-4 .chapter-badge { background: color-mix(in srgb, #9C27B0 26%, transparent); color: #9C27B0; }
+.ch-5 .chapter-badge { background: color-mix(in srgb, #00BCD4 26%, transparent); color: #00BCD4; }
+.ch-6 .chapter-badge { background: color-mix(in srgb, #E91E63 26%, transparent); color: #E91E63; }
+.ch-7 .chapter-badge { background: color-mix(in srgb, #F44336 26%, transparent); color: #F44336; }
+.ch-8 .chapter-badge { background: color-mix(in srgb, #FFC107 26%, transparent); color: #FFC107; }
+.chapter-name { flex: 1; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--on-surface-variant); }
+.chapter-count { font-size: 11px; font-weight: 800; color: var(--on-surface-variant); opacity: .8; }
+
+.lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.lesson-tile {
+  position: relative; text-align: left; cursor: pointer; border: 0;
+  border-radius: 12px; padding: 9px 10px 8px; min-height: 62px;
+  display: flex; flex-direction: column; gap: 3px; justify-content: space-between;
+  background: var(--surface); color: var(--on-surface-variant);
+  box-shadow: inset 0 0 0 1px var(--border-soft);
+  transition: transform .12s ease, box-shadow .16s ease;
+}
+.lesson-tile:active { transform: scale(.98); }
+.lesson-tile:hover:not(.locked) { box-shadow: inset 0 0 0 1px var(--primary); }
+.lesson-tile.current { box-shadow: inset 0 0 0 1.5px var(--primary); }
+.lesson-tile.done { background: color-mix(in srgb, var(--primary) 9%, var(--surface)); }
+.lesson-tile.locked { opacity: .45; cursor: default; }
+.lt-num { font-size: 10px; font-weight: 900; color: var(--primary); letter-spacing: .05em; }
+.lt-name { font-size: 11.5px; font-weight: 700; color: var(--on-bg); line-height: 1.25; }
+.lt-lock { position: absolute; right: 8px; top: 8px; opacity: .7; }
+.lt-stars { display: flex; gap: 1px; }
+.lt-stars .star, .lesson-stars .star { color: var(--border-soft); }
+.lt-stars .star.filled, .lesson-stars .star.filled { color: #FFC93C; fill: #FFC93C; }
+
+/* Ders oynatıcı */
+.lesson-page { gap: 12px; }
+.lesson-subtitle { font-size: 11.5px; color: var(--on-surface-variant); font-weight: 700; }
+.lesson-steps { display: flex; gap: 4px; }
+.lesson-steps .ls { width: 6px; height: 6px; border-radius: 50%; background: var(--secondary-btn); }
+.lesson-steps .ls.on { background: var(--primary); transform: scale(1.35); }
+.lesson-steps .ls.done { background: color-mix(in srgb, var(--primary) 55%, transparent); }
+
+.lesson-stage { display: flex; align-items: flex-end; gap: 8px; }
+.lesson-fox { flex: none; filter: drop-shadow(0 6px 14px rgba(0,0,0,.3)); }
+.lesson-fox svg { display: block; }
+
+.speech { position: relative; flex: 1; min-width: 0; }
+.speech-body {
+  background: var(--surface); border-radius: 14px; padding: 11px 13px;
+  font-size: 13.5px; line-height: 1.5; color: var(--on-bg); text-align: left;
+  box-shadow: inset 0 0 0 1px var(--border-soft);
+  min-height: 54px;
+}
+.speech-tail-left .speech-body::before {
+  content: ''; position: absolute; left: -6px; bottom: 16px;
+  width: 12px; height: 12px; background: var(--surface);
+  transform: rotate(45deg);
+  box-shadow: inset 1px -1px 0 0 var(--border-soft);
+}
+.lesson-legend { margin-top: 6px; font-size: 11.5px; color: var(--primary); font-weight: 700; }
+
+.lesson-board { max-width: 420px; width: 100%; margin: 0 auto; }
+/* Ders vurgusu: çerçeve değil, dolgu. Desen "işaretlenmiş hücreler" gibi okunur
+   ve tahta çizgilerini bastırmaz. */
+.cell.hl { background: color-mix(in srgb, var(--primary) 16%, transparent); }
+.cell.hl .v-fixed, .cell.hl .v-user { color: var(--primary); font-weight: 800; }
+.cell.hl.selected { background: color-mix(in srgb, var(--primary) 26%, transparent); }
+
+.lesson-pad { max-width: 420px; width: 100%; margin: 0 auto; }
+.lesson-pad.pad6 .pad-row { grid-template-columns: repeat(6, 1fr); }
+
+.lesson-options { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; max-width: 420px; margin: 0 auto; width: 100%; }
+.lesson-opt {
+  flex: 1 1 60px; height: 48px; border-radius: 12px; border: 0; cursor: pointer;
+  font-size: 19px; font-weight: 900;
+  background: var(--secondary-btn); color: var(--on-bg);
+  box-shadow: inset 0 0 0 1px var(--border-soft);
+}
+.lesson-opt:active { transform: scale(.97); }
+.lesson-opt.ok { background: color-mix(in srgb, #4CAF50 26%, transparent); color: #4CAF50; box-shadow: inset 0 0 0 1.5px #4CAF50; }
+.lesson-opt.bad { background: color-mix(in srgb, var(--error) 20%, transparent); color: var(--error); box-shadow: inset 0 0 0 1.5px var(--error); }
+
+.lesson-feedback { min-height: 20px; text-align: center; }
+.lesson-feedback .lf { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; color: var(--on-surface-variant); }
+.lesson-feedback .lf.ok { color: #4CAF50; }
+.lesson-feedback .lf.bad { color: var(--error); }
+
+.lesson-continue { margin-top: 0; }
+.lesson-finish { text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.lesson-finish p { margin: 0; font-size: 13px; color: var(--on-surface-variant); }
+.lesson-stars { display: flex; gap: 6px; }
+
+/* Eğitmen girişi — ortak çözümün altında, biraz daha vurgulu */
+.coach-entry {
+  background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 32%, transparent);
+}
+.coach-entry:hover { box-shadow: inset 0 0 0 1px var(--primary); }
+[dir="rtl"] .speech-tail-left .speech-body::before { left: auto; right: -6px; }
+[dir="rtl"] .speech-body, [dir="rtl"] .lesson-tile { text-align: right; }
+.lt-var {
+  display: inline-block; margin-left: 4px; padding: 0 4px; border-radius: 5px;
+  font-size: 9px; font-weight: 900; vertical-align: 1px;
+  background: var(--secondary-btn); color: var(--on-surface-variant);
+}
+[dir="rtl"] .lt-var { margin-left: 0; margin-right: 4px; }
+
+/* Ders ekranı dikeyde ortalanır: içerik az olduğunda altta boşluk kalmasın. */
+.lesson-page { justify-content: flex-start; }
+@media (min-height: 780px) {
+  .lesson-page { justify-content: center; padding-bottom: 24px; }
+}

@@ -207,7 +207,8 @@
     "timeShield": "Zeitschild aktiv: keine Punktestrafe für die ersten 60 Sekunden",
     "errorAbsorb": "Fehlerschutz: verbleibende Fehleingaben",
     "revive": "Zweite Chance übrig",
-    "reviveUsed": "verbraucht"
+    "reviveUsed": "verbraucht",
+    "lessonsButton": "Trainer"
   },
   "controls": {
     "undo": "RÜCKGÄNGIG",
@@ -1083,5 +1084,172 @@
     "body": "foxudoku.web.app funktioniert in diesem Netz nicht richtig. Du wirst zur Alternativadresse desselben Spiels weitergeleitet – dein Fortschritt bleibt erhalten.",
     "switching": "Weiterleitung in {{seconds}} s …",
     "stay": "Hier bleiben"
+  },
+  "lessons": {
+    "title": "Trainer",
+    "coachName": "Professor Fuchs",
+    "coachIntro": "Ich bringe dir Sudoku von Grund auf bei. 50 Lektionen, in deinem Tempo.",
+    "completedOf": "{{done}}/{{total}} Lektionen fertig",
+    "loginHint": "Melde dich an, um deinen Fortschritt in der Cloud zu sichern.",
+    "locked": "Gesperrt",
+    "lockedNotice": "Schließe zuerst die vorherige Lektion ab.",
+    "doneNotice": "Lektion abgeschlossen!",
+    "lessonNo": "Lektion {{n}}",
+    "stepOf": "Schritt {{n}}/{{total}}",
+    "next": "Weiter",
+    "finish": "Fertig",
+    "correct": "Richtig!",
+    "tryAgain": "Versuch es nochmal",
+    "focusCell": "Konzentriere dich auf die markierte Zelle.",
+    "highlighted": "Die markierten Zellen zeigen das Muster.",
+    "finished": "{{name}} geschafft. Tolle Arbeit!",
+    "chapter": {
+      "1": "Grundlagen",
+      "2": "Einzelkandidaten",
+      "3": "Sperren",
+      "4": "Paare und Triples",
+      "5": "Fische",
+      "6": "Flügel",
+      "7": "Fortgeschritten",
+      "8": "Meisterschaft"
+    },
+    "tech": {
+      "rules": {
+        "name": "Regeln",
+        "desc": "Jede Zahl kommt in jeder Zeile, Spalte und Box genau einmal vor."
+      },
+      "rowsCols": {
+        "name": "Zeilen und Spalten",
+        "desc": "Eine Zahl darf sich in Zeile und Spalte nicht wiederholen."
+      },
+      "boxes": {
+        "name": "Boxen",
+        "desc": "Auch in den dick umrandeten Boxen wiederholt sich keine Zahl."
+      },
+      "fullHouse": {
+        "name": "Letzte Zelle",
+        "desc": "Bleibt in einer Zeile nur eine Zelle leer, gehört die fehlende Zahl dorthin."
+      },
+      "scan": {
+        "name": "Nach Ziffer suchen",
+        "desc": "Wähle eine Ziffer und prüfe Box für Box: Wohin kann sie?"
+      },
+      "pencilMarks": {
+        "name": "Bleistiftnotizen",
+        "desc": "Schreibe mögliche Kandidaten klein in leere Zellen und streiche sie."
+      },
+      "nakedSingle": {
+        "name": "Nackter Single",
+        "desc": "Bleibt in einer Zelle nur ein Kandidat, ist das die Antwort."
+      },
+      "hiddenSingle": {
+        "name": "Versteckter Single",
+        "desc": "Hat eine Ziffer nur noch einen Platz in einer Einheit, gehört sie dorthin."
+      },
+      "pointing": {
+        "name": "Pointing",
+        "desc": "Ist eine Ziffer in einer Box auf eine Linie begrenzt, räume den Rest der Linie."
+      },
+      "claiming": {
+        "name": "Claiming",
+        "desc": "Ist eine Ziffer in einer Linie auf eine Box begrenzt, räume den Rest der Box."
+      },
+      "nakedPair": {
+        "name": "Nacktes Paar",
+        "desc": "Zwei Zellen mit denselben zwei Kandidaten besitzen diese zwei Ziffern."
+      },
+      "hiddenPair": {
+        "name": "Verstecktes Paar",
+        "desc": "Passen zwei Ziffern nur in dieselben zwei Zellen, weichen andere Kandidaten."
+      },
+      "nakedTriple": {
+        "name": "Nacktes Tripel",
+        "desc": "Drei Zellen mit insgesamt drei Kandidaten besitzen diese Ziffern."
+      },
+      "hiddenTriple": {
+        "name": "Verstecktes Tripel",
+        "desc": "Passen drei Ziffern nur in drei Zellen, weichen dort die Extras."
+      },
+      "nakedQuad": {
+        "name": "Nacktes Quad",
+        "desc": "Vier Zellen mit vier Kandidaten entfernen diese Ziffern aus der Einheit."
+      },
+      "singleDigitVision": {
+        "name": "Ziffernsicht",
+        "desc": "Sieh nur die 7en: Wo stehen sie, wo könnten sie stehen?"
+      },
+      "xWing": {
+        "name": "X-Wing",
+        "desc": "Eine Ziffer auf zwei Spalten über zwei Zeilen sperrt den Rest der Spalten."
+      },
+      "swordfish": {
+        "name": "Swordfish",
+        "desc": "X-Wing über drei Zeilen und drei Spalten."
+      },
+      "jellyfish": {
+        "name": "Jellyfish",
+        "desc": "Dasselbe Muster mit vier Zeilen und vier Spalten."
+      },
+      "finnedXWing": {
+        "name": "Finned X-Wing",
+        "desc": "Ein X-Wing, dessen Flügel in eine Box ragt."
+      },
+      "xyWing": {
+        "name": "XY-Wing",
+        "desc": "Ein bivalenter Drehpunkt und zwei Flügel streichen ihre gemeinsame Ziffer."
+      },
+      "xyzWing": {
+        "name": "XYZ-Wing",
+        "desc": "Ein trivalenter Drehpunkt; die von allen drei gesehene Ziffer entfällt."
+      },
+      "wWing": {
+        "name": "W-Wing",
+        "desc": "Zwei gleiche Paare, verbunden durch ein starkes Glied."
+      },
+      "skyscraper": {
+        "name": "Skyscraper",
+        "desc": "Zwei Wolkenkratzer: zwei Zeilen, zwei Spalten, eine Streichung."
+      },
+      "twoStringKite": {
+        "name": "Two-String Kite",
+        "desc": "Ein Drachen aus zwei Boxen und einer Linie."
+      },
+      "uniqueRectangle": {
+        "name": "Eindeutigkeit",
+        "desc": "Ein-Lösung-Regel: zwei Kandidaten füllen nie vier Ecken."
+      },
+      "bug": {
+        "name": "BUG",
+        "desc": "Sind fast alle Zellen bivalent, löst die einzige trivalente Zelle."
+      },
+      "coloring": {
+        "name": "Färben",
+        "desc": "Markiere eine Ziffer in zwei Farben und finde den Widerspruch."
+      },
+      "chains": {
+        "name": "Ketten",
+        "desc": "Folge starken und schwachen Gliedern für Streichungen."
+      },
+      "practice": {
+        "name": "Übung",
+        "desc": "Nutze alles Gelernte zusammen."
+      },
+      "checkpoint": {
+        "name": "Zwischenprüfung",
+        "desc": "Prüfe, was du in diesem Kapitel gelernt hast."
+      },
+      "graduation": {
+        "name": "Abschluss",
+        "desc": "Du beherrschst Sudoku. Der Fuchs ist stolz auf dich."
+      }
+    },
+    "steps": {
+      "intro": "Heute lernen wir {{name}}.",
+      "look": "Schau dir die markierten Zellen auf dem Brett an.",
+      "yourTurn": "Du bist dran: setze die richtige Ziffer in die markierte Zelle.",
+      "whichDigit": "Welche Ziffer lässt sich hier streichen?",
+      "done": "Super! Das findest du jetzt selbst."
+    },
+    "repeat": "Übung {{n}}"
   }
 }

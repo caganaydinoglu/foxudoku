@@ -43,7 +43,7 @@ import {
 } from '../domain/accessories'
 import { FoxLogo } from '../components/FoxLogo'
 
-type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop'
+type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'lessons'
 type ShopTab = 'outfits' | 'boosters' | 'themes' | 'ambience'
 
 const TABS: { id: ShopTab; icon: React.ReactNode }[] = [

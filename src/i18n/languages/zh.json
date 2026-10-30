@@ -207,7 +207,8 @@
     "timeShield": "时间护盾生效：前 60 秒不扣分",
     "errorAbsorb": "错误护罩：剩余免错次数",
     "revive": "第二次机会",
-    "reviveUsed": "已使用"
+    "reviveUsed": "已使用",
+    "lessonsButton": "导师"
   },
   "controls": {
     "undo": "撤销",
@@ -1083,5 +1084,172 @@
     "body": "foxudoku.web.app 在此网络下运行不正常。即将切换到同一游戏的备用地址，你的进度会保留。",
     "switching": "{{seconds}} 秒后切换…",
     "stay": "留在这里"
+  },
+  "lessons": {
+    "title": "导师",
+    "coachName": "狐狸教授",
+    "coachIntro": "我从零开始教你数独。50 节课，按你的节奏。",
+    "completedOf": "已完成 {{done}}/{{total}} 节课",
+    "loginHint": "登录即可将进度备份到云端。",
+    "locked": "未解锁",
+    "lockedNotice": "请先完成上一节课。",
+    "doneNotice": "课程完成！",
+    "lessonNo": "第 {{n}} 课",
+    "stepOf": "第 {{n}}/{{total}} 步",
+    "next": "继续",
+    "finish": "完成",
+    "correct": "正确！",
+    "tryAgain": "再试一次",
+    "focusCell": "请专注于高亮的格子。",
+    "highlighted": "高亮的格子显示了模式。",
+    "finished": "{{name}} 完成，做得好！",
+    "chapter": {
+      "1": "基础",
+      "2": "唯一候选",
+      "3": "锁定",
+      "4": "数对与三数组",
+      "5": "鱼",
+      "6": "翼",
+      "7": "进阶",
+      "8": "精通"
+    },
+    "tech": {
+      "rules": {
+        "name": "规则",
+        "desc": "每个数字在每行、每列、每宫只出现一次。"
+      },
+      "rowsCols": {
+        "name": "行与列",
+        "desc": "一行中的数字不能在其所在列重复。"
+      },
+      "boxes": {
+        "name": "宫",
+        "desc": "在粗线框出的宫内也不能重复任何数字。"
+      },
+      "fullHouse": {
+        "name": "最后一格",
+        "desc": "一行只剩一个空格时，缺的数字就填在那里。"
+      },
+      "scan": {
+        "name": "按数字扫描",
+        "desc": "选定一个数字，逐宫扫过：它可以放在哪里？"
+      },
+      "pencilMarks": {
+        "name": "铅笔标记",
+        "desc": "把候选数字写小在空格里，然后逐一排除。"
+      },
+      "nakedSingle": {
+        "name": "唯一候选",
+        "desc": "一格只剩一个候选数字时，那就是答案。"
+      },
+      "hiddenSingle": {
+        "name": "隐性唯一",
+        "desc": "一个数字在某个单元只剩一个位置，就填在那里。"
+      },
+      "pointing": {
+        "name": "指向",
+        "desc": "数字在宫内被限制在一行时，清除该行其余位置。"
+      },
+      "claiming": {
+        "name": "占据",
+        "desc": "数字在一行内被限制在一宫时，清除该宫其余位置。"
+      },
+      "nakedPair": {
+        "name": "显性数对",
+        "desc": "两格只有相同的两个候选，它们就占据了这两个数字。"
+      },
+      "hiddenPair": {
+        "name": "隐性数对",
+        "desc": "若两个数字只能进同两格，其余候选就要清除。"
+      },
+      "nakedTriple": {
+        "name": "显性三数组",
+        "desc": "三格合计只有三个候选，它们就占据这些数字。"
+      },
+      "hiddenTriple": {
+        "name": "隐性三数组",
+        "desc": "若三个数字只能进三格，多余的候选要清除。"
+      },
+      "nakedQuad": {
+        "name": "显性四数组",
+        "desc": "四格合计四个候选，就从单元中清除这些数字。"
+      },
+      "singleDigitVision": {
+        "name": "单数字视角",
+        "desc": "只看 7：它们在哪里，还能放在哪里。"
+      },
+      "xWing": {
+        "name": "X-Wing",
+        "desc": "数字被锁定在两行两列，清除这两列其余位置。"
+      },
+      "swordfish": {
+        "name": "剑鱼",
+        "desc": "X-Wing 扩展到三行三列。"
+      },
+      "jellyfish": {
+        "name": "水母",
+        "desc": "同样的模式扩展到四行四列。"
+      },
+      "finnedXWing": {
+        "name": "带鳍 X-Wing",
+        "desc": "一侧延伸进宫的 X-Wing。"
+      },
+      "xyWing": {
+        "name": "XY-Wing",
+        "desc": "一个双候选枢轴加两个翼，清除共同数字。"
+      },
+      "xyzWing": {
+        "name": "XYZ-Wing",
+        "desc": "三候选枢轴；三格都能看到的数字被清除。"
+      },
+      "wWing": {
+        "name": "W-Wing",
+        "desc": "两个相同数对由一条强链接相连。"
+      },
+      "skyscraper": {
+        "name": "摩天楼",
+        "desc": "两行两列，只清一个数字。"
+      },
+      "twoStringKite": {
+        "name": "双线风筝",
+        "desc": "由两宫加一条线构成的风筝。"
+      },
+      "uniqueRectangle": {
+        "name": "唯一矩形",
+        "desc": "唯一解规则：两个候选不能占满四个角。"
+      },
+      "bug": {
+        "name": "BUG",
+        "desc": "几乎所有格都是双候选时，唯一的三候选格给出答案。"
+      },
+      "coloring": {
+        "name": "着色",
+        "desc": "用两种颜色标记一个数字，找出矛盾。"
+      },
+      "chains": {
+        "name": "链",
+        "desc": "沿强链接与弱链接推理并排除。"
+      },
+      "practice": {
+        "name": "练习",
+        "desc": "把学到的一切合起来使用。"
+      },
+      "checkpoint": {
+        "name": "检查点",
+        "desc": "检验本章所学。"
+      },
+      "graduation": {
+        "name": "毕业",
+        "desc": "你已经掌握数独。狐狸为你骄傲。"
+      }
+    },
+    "steps": {
+      "intro": "今天我们学习{{name}}。",
+      "look": "看看棋盘上高亮的格子。",
+      "yourTurn": "轮到你了：在高亮格中填入正确的数字。",
+      "whichDigit": "这个模式能排除哪个数字？",
+      "done": "很好！现在你可以自己找到了。"
+    },
+    "repeat": "练习 {{n}}"
   }
 }

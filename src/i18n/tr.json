@@ -207,7 +207,8 @@
     "timeShield": "Zaman kalkanı etkin: ilk 60 saniye skor cezası yok",
     "errorAbsorb": "Hata emniyeti: kalan yanlış hakkı",
     "revive": "İkinci şans hakkı",
-    "reviveUsed": "kullanıldı"
+    "reviveUsed": "kullanıldı",
+    "lessonsButton": "Eğitmen"
   },
   "controls": {
     "undo": "GERİ AL",
@@ -1083,5 +1084,172 @@
     "body": "foxudoku.web.app bu ağda düzgün çalışmıyor. Aynı oyunun alternatif adresine geçiliyor; ilerlemen korunacak.",
     "switching": "{{seconds}} saniye içinde geçiliyor…",
     "stay": "Burada kal"
+  },
+  "lessons": {
+    "title": "Eğitmen",
+    "coachName": "Profesör Tilk",
+    "coachIntro": "Sudokuyu sıfırdan öğreteceğim. 50 ders, kendi hızında.",
+    "completedOf": "{{done}}/{{total}} ders tamamlandı",
+    "loginHint": "Giriş yaparsan ilerleme buluta yedeklenir.",
+    "locked": "Kilitli",
+    "lockedNotice": "Önce önceki dersi bitir.",
+    "doneNotice": "Ders tamamlandı!",
+    "lessonNo": "Ders {{n}}",
+    "stepOf": "Adım {{n}}/{{total}}",
+    "next": "Devam",
+    "finish": "Bitir",
+    "correct": "Doğru!",
+    "tryAgain": "Tekrar dene",
+    "focusCell": "Vurgulanan hücreye odaklan.",
+    "highlighted": "Vurgulanan hücreler deseni gösteriyor.",
+    "finished": "{{name}} tamamlandı. Harika iş!",
+    "chapter": {
+      "1": "Temeller",
+      "2": "Tekiller",
+      "3": "Kilitleme",
+      "4": "Çiftler ve Üçlüler",
+      "5": "Balıklar",
+      "6": "Kanatlar",
+      "7": "İleri Teknikler",
+      "8": "Ustalık"
+    },
+    "tech": {
+      "rules": {
+        "name": "Kurallar",
+        "desc": "Her satır, sütun ve kutuda her rakam yalnızca bir kez geçer."
+      },
+      "rowsCols": {
+        "name": "Satır ve Sütun",
+        "desc": "Bir satırdaki rakam, aynı sütunda tekrar edemez."
+      },
+      "boxes": {
+        "name": "Kutular",
+        "desc": "Kalın çizgili kutularda da hiçbir rakam tekrarlanmaz."
+      },
+      "fullHouse": {
+        "name": "Son Kalan Hücre",
+        "desc": "Bir satırda tek boş hücre kaldıysa, oraya eksik rakam gider."
+      },
+      "scan": {
+        "name": "Rakamla Tarama",
+        "desc": "Bir rakamı seç, kutudan kutuya tara: nereye girebilir?"
+      },
+      "pencilMarks": {
+        "name": "Kalem İzleri",
+        "desc": "Her boş hücreye olası adayları küçük yaz. Sonra ele."
+      },
+      "nakedSingle": {
+        "name": "Çıplak Tekil",
+        "desc": "Bir hücrede tek aday kaldıysa, cevap odur."
+      },
+      "hiddenSingle": {
+        "name": "Gizli Tekil",
+        "desc": "Bir rakamın bir birimde tek yeri kaldıysa, oraya gider."
+      },
+      "pointing": {
+        "name": "Kutu-Satır Kilidi",
+        "desc": "Kutuda bir rakam tek satıra sıkıştıysa, o satırın dışını temizle."
+      },
+      "claiming": {
+        "name": "Satır-Kutu Kilidi",
+        "desc": "Satırda bir rakam tek kutuya sıkıştıysa, o kutunun dışını temizle."
+      },
+      "nakedPair": {
+        "name": "Çıplak Çift",
+        "desc": "Aynı iki adayı taşıyan iki hücre, o iki rakamı sahiplenir."
+      },
+      "hiddenPair": {
+        "name": "Gizli Çift",
+        "desc": "İki rakam yalnızca aynı iki hücreye girebiliyorsa, diğer adaylar gider."
+      },
+      "nakedTriple": {
+        "name": "Çıplak Üçlü",
+        "desc": "Üç hücre toplam üç aday taşıyorsa, o üç rakam onlarındır."
+      },
+      "hiddenTriple": {
+        "name": "Gizli Üçlü",
+        "desc": "Üç rakam yalnızca aynı üç hücreye girebiliyorsa, oradaki fazlalıklar gider."
+      },
+      "nakedQuad": {
+        "name": "Çıplak Dörtlü",
+        "desc": "Dört hücre toplam dört aday taşıyorsa, birimden o rakamlar temizlenir."
+      },
+      "singleDigitVision": {
+        "name": "Tek Rakam Görüşü",
+        "desc": "Tahtada yalnızca 7’leri gör: nerede var, nerede olabilir?"
+      },
+      "xWing": {
+        "name": "X-Wing",
+        "desc": "İki satırda iki sütuna kilitlenen rakam, o sütunların kalanını temizler."
+      },
+      "swordfish": {
+        "name": "Swordfish",
+        "desc": "X-Wing’in üç satır ve üç sütunlu hâli."
+      },
+      "jellyfish": {
+        "name": "Jellyfish",
+        "desc": "Aynı desen dört satır ve dört sütunla."
+      },
+      "finnedXWing": {
+        "name": "Finned X-Wing",
+        "desc": "Bir kanadı kutuya taşan X-Wing."
+      },
+      "xyWing": {
+        "name": "XY-Wing",
+        "desc": "İki adaylı bir pivot ve iki kanat, ortak rakamı eler."
+      },
+      "xyzWing": {
+        "name": "XYZ-Wing",
+        "desc": "Üç adaylı pivot; üç hücrenin de gördüğü ortak rakam elenir."
+      },
+      "wWing": {
+        "name": "W-Wing",
+        "desc": "İki özdeş çift, bir güçlü bağla birleşir."
+      },
+      "skyscraper": {
+        "name": "Skyscraper",
+        "desc": "İki gökdelen: iki satır, iki sütun, tek eleme."
+      },
+      "twoStringKite": {
+        "name": "Two-String Kite",
+        "desc": "İki kutu ve bir satır/sütunla kurulan uçurtma."
+      },
+      "uniqueRectangle": {
+        "name": "Benzersizlik",
+        "desc": "Tek çözüm kuralı: aynı iki aday dört köşede kalamaz."
+      },
+      "bug": {
+        "name": "BUG",
+        "desc": "Neredeyse her hücre iki adaylıysa, tek üç adaylı hücre çözümü verir."
+      },
+      "coloring": {
+        "name": "Boyama",
+        "desc": "Tek rakamı iki renkle işaretle, çelişkiyi bul."
+      },
+      "chains": {
+        "name": "Zincirler",
+        "desc": "Güçlü ve zayıf bağları takip ederek eleme yap."
+      },
+      "practice": {
+        "name": "Pratik",
+        "desc": "Bugüne kadar öğrendiklerini bir arada kullan."
+      },
+      "checkpoint": {
+        "name": "Ara Sınav",
+        "desc": "Bu bölümde öğrendiklerini sına."
+      },
+      "graduation": {
+        "name": "Mezuniyet",
+        "desc": "Artık sudokuyu biliyorsun. Tilki seninle gurur duyuyor."
+      }
+    },
+    "steps": {
+      "intro": "Bugün {{name}} öğreneceğiz.",
+      "look": "Tahtadaki vurgulanan hücrelere bak.",
+      "yourTurn": "Şimdi sıra sende: vurgulanan hücreye doğru rakamı yaz.",
+      "whichDigit": "Bu desende hangi rakam elenir?",
+      "done": "Harika! Bunu artık kendin bulabilirsin."
+    },
+    "repeat": "Uygulama {{n}}"
   }
 }

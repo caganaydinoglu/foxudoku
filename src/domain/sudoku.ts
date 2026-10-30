@@ -18,6 +18,7 @@ export function cloneGrid(grid: SudokuCell[][]): SudokuCell[][] {
 
 export function boxDims(size: number): { boxWidth: number; boxHeight: number } {
   if (size === 9) return { boxWidth: 3, boxHeight: 3 }
+  if (size === 4) return { boxWidth: 2, boxHeight: 2 } // 4x4 (eğitmen dersleri)
   return { boxWidth: 3, boxHeight: 2 } // 6x6
 }
 
@@ -90,6 +91,11 @@ export function removeCountFor(size: number, difficulty: Difficulty, rng: Rng = 
     if (difficulty === 'KOLAY') return rand(30, 40)
     if (difficulty === 'ORTA') return rand(41, 50)
     return rand(51, 60)
+  }
+  if (size === 4) {
+    if (difficulty === 'KOLAY') return rand(4, 5)
+    if (difficulty === 'ORTA') return rand(6, 7)
+    return rand(8, 9)
   }
   if (difficulty === 'KOLAY') return rand(10, 14)
   if (difficulty === 'ORTA') return rand(15, 17)

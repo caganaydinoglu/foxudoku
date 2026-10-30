@@ -24,10 +24,14 @@ import { ShopScreen } from './screens/ShopScreen'
 import { AdminScreen } from './screens/AdminScreen'
 import { Onboarding, markOnboarded, shouldShowOnboarding } from './components/Onboarding'
 import { DailyRewardDialog } from './components/DailyRewardDialog'
+import { LessonsScreen } from './screens/LessonsScreen'
 import { NetworkNotice } from './components/NetworkNotice'
 import { maybeSwitchToFallback, optToStay, isPrimaryHost } from './store/domainFallback'
 import { claimDailyLogin, mergeDailyIntoLocal, type DailyResult } from './store/dailyLogin'
 import { pullDailyState, pushDailyState } from './store/dailyCloud'
+import { loadProgress } from './store/lessons'
+import { pullLessons, pushLessons } from './store/lessonsCloud'
+import type { LessonProgress } from './domain/lessons/types'
 import { UpdateBar } from './components/UpdateBar'
 import { consumeFreezes, earnForGame, loadWallet, mergeWallets, saveWallet, type Wallet } from './store/wallet'
 import { buildSyncMessage } from './domain/syncMessage'
@@ -47,7 +51,7 @@ const CoopScreen = lazy(() => import('./coop/CoopScreen'))
 const LegalScreen = lazy(() => import('./screens/LegalScreen').then((m) => ({ default: m.LegalScreen })))
 const NotFoundScreen = lazy(() => import('./screens/NotFoundScreen').then((m) => ({ default: m.NotFoundScreen })))
 
-type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel' | 'coop' | 'admin' | 'legal'
+type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel' | 'coop' | 'admin' | 'legal' | 'lessons'
 
 export default function App() {
   const { t } = useTranslation()
@@ -70,6 +74,10 @@ export default function App() {
   const dailyCheckedRef = useRef<string | null>(null)
   // Kurumsal ağda ana alan adı sağlıksızsa bilgilendirme + otomatik geçiş.
   const [netSwitching, setNetSwitching] = useState(false)
+  // Eğitmen ilerlemesi: para kazandırmadığı için giriş yapmamış oyuncu da ilerler;
+  // giriş yapılırsa buluta yedeklenir ve cihazlar arası birleştirilir.
+  const [lessonProgress, setLessonProgress] = useState<LessonProgress>(() => loadProgress())
+  const lessonsSyncedRef = useRef<string | null>(null)
   const netCheckedRef = useRef(false)
   const [offline, setOffline] = useState(() => !navigator.onLine)
 
@@ -230,6 +238,34 @@ export default function App() {
       window.clearTimeout(timer)
     }
   }, [showOnboard, userUid])
+
+  // ── Eğitmen ilerlemesini buluttan çek ────────────────────────────────────
+  useEffect(() => {
+    if (!user || lessonsSyncedRef.current === user.uid) return
+    lessonsSyncedRef.current = user.uid
+    const account = { uid: user.uid } as AuthUser
+    let cancelled = false
+    void (async () => {
+      try {
+        const merged = await pullLessons(account)
+        if (!cancelled) setLessonProgress(merged)
+      } catch {
+        /* ağ yoksa yerel ilerleme geçerli */
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [user])
+
+  // İlerleme değişince (ders bitince) buluta yaz.
+  const handleLessonProgress = useCallback(
+    (p: LessonProgress) => {
+      setLessonProgress(p)
+      if (user) void pushLessons({ uid: user.uid } as AuthUser)
+    },
+    [user],
+  )
 
   // ── Ağ / alan adı sağlığı ───────────────────────────────────────────────
   // Ana alan adı "açılıyor ama varlıkları gelmiyor" durumundaysa (kurumsal
@@ -480,6 +516,14 @@ export default function App() {
       <div key={nav} className="page-enter">
         {nav === 'game' && (
           <GameScreen game={game} settings={settings} user={user} coins={wallet.coins} equipped={wallet.equipped} unlockedThemes={{ GOLD: wallet.goldUnlocked, ROSE: wallet.roseUnlocked }} ambient={wallet.ambientSelected} onSettingsChange={handleSettingsChange} onSignIn={handleSignIn} onNav={setNav} />
+        )}
+        {nav === 'lessons' && (
+          <LessonsScreen
+            progress={lessonProgress}
+            onProgress={handleLessonProgress}
+            onNav={setNav}
+            signedIn={!!user}
+          />
         )}
         {nav === 'streak' && <StreakScreen streak={game.streak} freezes={game.freezes} coins={wallet.coins} onNav={setNav} />}
         {/* DÜELLO (izole modül) — kaldırmak için bu bloğu ve yukarıdaki lazy import'u sil. */}

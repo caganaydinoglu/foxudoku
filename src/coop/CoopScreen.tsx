@@ -59,7 +59,7 @@ import {
   watchCoopRoom,
 } from './coopRoom'
 
-type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel' | 'coop'
+type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel' | 'coop' | 'lessons'
 
 /** Oyun bitince anasayfaya (App) bildirilen özet — geçmişe/istatistiğe bu yazılır. */
 export interface CoopStatPayload {

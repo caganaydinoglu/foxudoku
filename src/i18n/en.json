@@ -207,7 +207,8 @@
     "timeShield": "Time shield active: no score penalty for the first 60 seconds",
     "errorAbsorb": "Error guard: wrong entries left",
     "revive": "Second chance left",
-    "reviveUsed": "used"
+    "reviveUsed": "used",
+    "lessonsButton": "Tutor"
   },
   "controls": {
     "undo": "UNDO",
@@ -1083,5 +1084,172 @@
     "body": "foxudoku.web.app isn't working properly on this network. Switching to the alternative address of the same game — your progress is kept.",
     "switching": "Switching in {{seconds}}s…",
     "stay": "Stay here"
+  },
+  "lessons": {
+    "title": "Tutor",
+    "coachName": "Professor Fox",
+    "coachIntro": "I will teach you sudoku from scratch. 50 lessons, at your pace.",
+    "completedOf": "{{done}}/{{total}} lessons completed",
+    "loginHint": "Sign in to back up your progress to the cloud.",
+    "locked": "Locked",
+    "lockedNotice": "Finish the previous lesson first.",
+    "doneNotice": "Lesson complete!",
+    "lessonNo": "Lesson {{n}}",
+    "stepOf": "Step {{n}}/{{total}}",
+    "next": "Continue",
+    "finish": "Finish",
+    "correct": "Correct!",
+    "tryAgain": "Try again",
+    "focusCell": "Focus on the highlighted cell.",
+    "highlighted": "The highlighted cells show the pattern.",
+    "finished": "{{name}} complete. Great work!",
+    "chapter": {
+      "1": "Foundations",
+      "2": "Singles",
+      "3": "Locking",
+      "4": "Pairs and Triples",
+      "5": "Fish",
+      "6": "Wings",
+      "7": "Advanced",
+      "8": "Mastery"
+    },
+    "tech": {
+      "rules": {
+        "name": "The Rules",
+        "desc": "Every row, column and box contains each digit exactly once."
+      },
+      "rowsCols": {
+        "name": "Rows and Columns",
+        "desc": "A digit in a row cannot repeat in the same column."
+      },
+      "boxes": {
+        "name": "Boxes",
+        "desc": "No digit repeats inside the thick-lined boxes either."
+      },
+      "fullHouse": {
+        "name": "Last Cell",
+        "desc": "When a row has one empty cell left, the missing digit goes there."
+      },
+      "scan": {
+        "name": "Scanning by Digit",
+        "desc": "Pick one digit and sweep the boxes: where can it go?"
+      },
+      "pencilMarks": {
+        "name": "Pencil Marks",
+        "desc": "Write the possible candidates small in each empty cell, then eliminate."
+      },
+      "nakedSingle": {
+        "name": "Naked Single",
+        "desc": "If only one candidate remains in a cell, that is the answer."
+      },
+      "hiddenSingle": {
+        "name": "Hidden Single",
+        "desc": "If a digit has only one home left in a unit, it goes there."
+      },
+      "pointing": {
+        "name": "Pointing",
+        "desc": "If a digit is confined to one line inside a box, clear the rest of that line."
+      },
+      "claiming": {
+        "name": "Claiming",
+        "desc": "If a digit is confined to one box inside a line, clear the rest of that box."
+      },
+      "nakedPair": {
+        "name": "Naked Pair",
+        "desc": "Two cells holding the same two candidates own those two digits."
+      },
+      "hiddenPair": {
+        "name": "Hidden Pair",
+        "desc": "If two digits fit only the same two cells, other candidates leave."
+      },
+      "nakedTriple": {
+        "name": "Naked Triple",
+        "desc": "Three cells sharing three candidates in total own those digits."
+      },
+      "hiddenTriple": {
+        "name": "Hidden Triple",
+        "desc": "If three digits fit only three cells, extra candidates leave those cells."
+      },
+      "nakedQuad": {
+        "name": "Naked Quad",
+        "desc": "Four cells sharing four candidates clear those digits from the unit."
+      },
+      "singleDigitVision": {
+        "name": "Single-Digit Vision",
+        "desc": "See only the 7s on the board: where they are, where they could be."
+      },
+      "xWing": {
+        "name": "X-Wing",
+        "desc": "A digit locked to two columns across two rows clears the rest of those columns."
+      },
+      "swordfish": {
+        "name": "Swordfish",
+        "desc": "X-Wing extended across three rows and three columns."
+      },
+      "jellyfish": {
+        "name": "Jellyfish",
+        "desc": "The same pattern with four rows and four columns."
+      },
+      "finnedXWing": {
+        "name": "Finned X-Wing",
+        "desc": "An X-Wing with one branch spilling into a box."
+      },
+      "xyWing": {
+        "name": "XY-Wing",
+        "desc": "A bivalue pivot and two wings eliminate their shared digit."
+      },
+      "xyzWing": {
+        "name": "XYZ-Wing",
+        "desc": "A trivalue pivot; the digit seen by all three cells is eliminated."
+      },
+      "wWing": {
+        "name": "W-Wing",
+        "desc": "Two identical pairs joined by one strong link."
+      },
+      "skyscraper": {
+        "name": "Skyscraper",
+        "desc": "Two skyscrapers: two rows, two columns, one elimination."
+      },
+      "twoStringKite": {
+        "name": "Two-String Kite",
+        "desc": "A kite built from two boxes and one line."
+      },
+      "uniqueRectangle": {
+        "name": "Unique Rectangle",
+        "desc": "The single-solution rule: two candidates cannot fill four corners."
+      },
+      "bug": {
+        "name": "BUG",
+        "desc": "When nearly every cell is bivalue, the single trivalue cell resolves it."
+      },
+      "coloring": {
+        "name": "Coloring",
+        "desc": "Mark one digit in two colours and find the contradiction."
+      },
+      "chains": {
+        "name": "Chains",
+        "desc": "Follow strong and weak links to make eliminations."
+      },
+      "practice": {
+        "name": "Practice",
+        "desc": "Use everything you have learned so far together."
+      },
+      "checkpoint": {
+        "name": "Checkpoint",
+        "desc": "Test what you learned in this chapter."
+      },
+      "graduation": {
+        "name": "Graduation",
+        "desc": "You know sudoku now. The fox is proud of you."
+      }
+    },
+    "steps": {
+      "intro": "Today we will learn {{name}}.",
+      "look": "Look at the highlighted cells on the board.",
+      "yourTurn": "Your turn: place the right digit in the highlighted cell.",
+      "whichDigit": "Which digit can be eliminated in this pattern?",
+      "done": "Great! You can spot this on your own now."
+    },
+    "repeat": "Practice {{n}}"
   }
 }
