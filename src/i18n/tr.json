@@ -1077,5 +1077,11 @@
     "giftCoins": "{{amount}} tilki parası",
     "nextGift": "{{days}} gün sonra ({{day}}. günde) hediye seni bekliyor.",
     "collect": "Harika, devam!"
+  },
+  "net": {
+    "title": "Bu ağda ana adres sorunlu",
+    "body": "foxudoku.web.app bu ağda düzgün çalışmıyor. Aynı oyunun alternatif adresine geçiliyor; ilerlemen korunacak.",
+    "switching": "{{seconds}} saniye içinde geçiliyor…",
+    "stay": "Burada kal"
   }
 }

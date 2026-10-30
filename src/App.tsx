@@ -24,7 +24,10 @@ import { ShopScreen } from './screens/ShopScreen'
 import { AdminScreen } from './screens/AdminScreen'
 import { Onboarding, markOnboarded, shouldShowOnboarding } from './components/Onboarding'
 import { DailyRewardDialog } from './components/DailyRewardDialog'
-import { claimDailyLogin, type DailyResult } from './store/dailyLogin'
+import { NetworkNotice } from './components/NetworkNotice'
+import { maybeSwitchToFallback, optToStay, isPrimaryHost } from './store/domainFallback'
+import { claimDailyLogin, mergeDailyIntoLocal, type DailyResult } from './store/dailyLogin'
+import { pullDailyState, pushDailyState } from './store/dailyCloud'
 import { UpdateBar } from './components/UpdateBar'
 import { consumeFreezes, earnForGame, loadWallet, mergeWallets, saveWallet, type Wallet } from './store/wallet'
 import { buildSyncMessage } from './domain/syncMessage'
@@ -64,7 +67,10 @@ export default function App() {
   const [showOnboard, setShowOnboard] = useState(() => shouldShowOnboarding())
   // Günlük giriş ödülü: günde bir kez, onboarding kapandıktan sonra gösterilir.
   const [dailyReward, setDailyReward] = useState<DailyResult | null>(null)
-  const dailyCheckedRef = useRef(false)
+  const dailyCheckedRef = useRef<string | null>(null)
+  // Kurumsal ağda ana alan adı sağlıksızsa bilgilendirme + otomatik geçiş.
+  const [netSwitching, setNetSwitching] = useState(false)
+  const netCheckedRef = useRef(false)
   const [offline, setOffline] = useState(() => !navigator.onLine)
 
   useEffect(() => {
@@ -183,20 +189,60 @@ export default function App() {
 
   useEffect(() => subscribeAuth(setUser), [])
 
-  // ── Günlük giriş ödülü ──────────────────────────────────────────────────
-  // Onboarding açıkken üst üste pencere açmasın; kısa bir gecikme dondurma
-  // bilgisinin (seri hesabı effect'i) yazılmasını bekler.
+  // ── Günlük giriş ödülü (yalnızca Google ile giriş yapmış oyuncular) ─────
+  //
+  // Gerekçe: ödül kalıcı bir hesaba bağlı olmalı. Yerel (giriş yapmamış)
+  // oyuncu tarayıcı verisini silerek her gün sınırsız para toplayabilirdi;
+  // ayrıca iki alan adı (web.app / firebaseapp.com) iki ayrı cüzdan demek.
+  //
+  // Akış: buluttaki durumu çek ve birleştir → bugünün ödülünü al → buluta yaz.
+  // Böylece aynı hesap iki cihazda/alan adında aynı gün ikinci kez alamaz.
+  // Bağımlılık olarak `user` nesnesi DEĞİL, `uid` (ilkel) kullanılır: Auth
+  // katmanı aynı kullanıcı için yeni bir nesne yayınladığında effect yeniden
+  // çalışıp iptal edilirse ödül verilir ama pencere açılmaz (sessiz ödül).
+  const userUid = user?.uid ?? null
   useEffect(() => {
-    if (showOnboard || dailyCheckedRef.current) return
-    dailyCheckedRef.current = true
+    if (showOnboard || !userUid) return
+    if (dailyCheckedRef.current === userUid) return
+    dailyCheckedRef.current = userUid
+    const account = { uid: userUid } as AuthUser
+    let cancelled = false
     const timer = window.setTimeout(() => {
-      const result = claimDailyLogin(loadWallet())
-      if (!result) return
-      setDailyReward(result)
-      setWallet(loadWallet())
+      void (async () => {
+        try {
+          const remote = await pullDailyState(account)
+          if (cancelled) return
+          mergeDailyIntoLocal(remote)
+          const result = claimDailyLogin(loadWallet())
+          if (result) {
+            // Pencere, ödül verildiyse HER ZAMAN gösterilir (iptal edilmez).
+            setDailyReward(result)
+            setWallet(loadWallet())
+          }
+          await pushDailyState(account)
+        } catch {
+          /* ağ yoksa sessizce geç: ödül bir sonraki oturumda alınır */
+        }
+      })()
     }, 900)
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+    }
+  }, [showOnboard, userUid])
+
+  // ── Ağ / alan adı sağlığı ───────────────────────────────────────────────
+  // Ana alan adı "açılıyor ama varlıkları gelmiyor" durumundaysa (kurumsal
+  // filtre) alternatif alan adına geçilir. Tamamen engellenmiş bir alan adında
+  // sayfa hiç yüklenmediği için bu kontrol çalışamaz (bkz. docs/ağ-geçişi.md).
+  useEffect(() => {
+    if (!isPrimaryHost() || netCheckedRef.current) return
+    netCheckedRef.current = true
+    const timer = window.setTimeout(() => {
+      void maybeSwitchToFallback(() => setNetSwitching(true)).catch(() => {})
+    }, 2500)
     return () => window.clearTimeout(timer)
-  }, [showOnboard])
+  }, [])
 
   const effective = useMemo(() => {
     if (settings.themeMode === 'DARK') return 'dark'
@@ -413,6 +459,14 @@ export default function App() {
           onDone={() => {
             markOnboarded()
             setShowOnboard(false)
+          }}
+        />
+      )}
+      {netSwitching && (
+        <NetworkNotice
+          onStay={() => {
+            optToStay()
+            setNetSwitching(false)
           }}
         />
       )}

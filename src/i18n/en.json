@@ -1077,5 +1077,11 @@
     "giftCoins": "{{amount}} fox coins",
     "nextGift": "A gift awaits in {{days}} days (day {{day}}).",
     "collect": "Nice, let's go!"
+  },
+  "net": {
+    "title": "Main address has trouble on this network",
+    "body": "foxudoku.web.app isn't working properly on this network. Switching to the alternative address of the same game — your progress is kept.",
+    "switching": "Switching in {{seconds}}s…",
+    "stay": "Stay here"
   }
 }

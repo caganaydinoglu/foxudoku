@@ -1077,5 +1077,11 @@
     "giftCoins": "{{amount}} monete volpe",
     "nextGift": "Un regalo ti aspetta tra {{days}} giorni (giorno {{day}}).",
     "collect": "Perfetto, si continua!"
+  },
+  "net": {
+    "title": "L’indirizzo principale non funziona su questa rete",
+    "body": "foxudoku.web.app non funziona bene su questa rete. Passaggio all’indirizzo alternativo dello stesso gioco; i tuoi progressi restano.",
+    "switching": "Passaggio tra {{seconds}} s…",
+    "stay": "Resta qui"
   }
 }

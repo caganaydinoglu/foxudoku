@@ -1077,5 +1077,11 @@
     "giftCoins": "{{amount}} monedas de zorro",
     "nextGift": "Un regalo te espera en {{days}} días (día {{day}}).",
     "collect": "¡Genial, vamos!"
+  },
+  "net": {
+    "title": "La dirección principal falla en esta red",
+    "body": "foxudoku.web.app no funciona bien en esta red. Cambiando a la dirección alternativa del mismo juego; tu progreso se conserva.",
+    "switching": "Cambiando en {{seconds}} s…",
+    "stay": "Quedarme aquí"
   }
 }

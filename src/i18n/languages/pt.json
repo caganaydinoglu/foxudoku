@@ -1077,5 +1077,11 @@
     "giftCoins": "{{amount}} moedas de raposa",
     "nextGift": "Um presente espera-te daqui a {{days}} dias (dia {{day}}).",
     "collect": "Boa, vamos a isso!"
+  },
+  "net": {
+    "title": "O endereço principal tem problemas nesta rede",
+    "body": "O foxudoku.web.app não está a funcionar bem nesta rede. A mudar para o endereço alternativo do mesmo jogo; o teu progresso é mantido.",
+    "switching": "A mudar em {{seconds}} s…",
+    "stay": "Ficar aqui"
   }
 }

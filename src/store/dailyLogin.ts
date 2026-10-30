@@ -28,7 +28,7 @@ export type Milestone = (typeof MILESTONES)[number]
 /** Seriyi kaçırdıktan sonra "dün geleydin" bilgisini göstermek için pencere. */
 const FREEZE_LOOKBACK_DAYS = 3
 
-interface DailyState {
+export interface DailyState {
   v: 1
   /** Son ödül alınan yerel gün (YYYY-MM-DD) ya da null. */
   lastClaimDay: string | null
@@ -40,7 +40,7 @@ interface DailyState {
   reportedFreezeDays: number[]
 }
 
-const emptyState = (): DailyState => ({
+export const emptyState = (): DailyState => ({
   v: 1,
   lastClaimDay: null,
   streak: 0,
@@ -67,12 +67,46 @@ export function loadDailyState(): DailyState {
   }
 }
 
-function saveDailyState(s: DailyState) {
+export function saveDailyState(s: DailyState) {
   try {
     localStorage.setItem(KEY, JSON.stringify(s))
   } catch {
     /* depolama kapalıysa ödül bu oturumda yaşar */
   }
+}
+
+/**
+ * İki günlük giriş durumunu birleştirir (cihazlar arası / alan adları arası).
+ *
+ * Kural: **hiçbir ödül iki kez alınmaz, hiçbir gün kaybolmaz.**
+ *  - `lastClaimDay`: daha ileri tarih kazanır (bugün alındıysa diğer cihaz da alınmış sayar)
+ *  - eşit tarihte: daha yüksek seri kazanır
+ *  - `claimedMilestones` ve `reportedFreezeDays`: birleşim (tekrar hediye vermemek için)
+ * Seri alanı tek bir kaynaktan gelir; birleşimde "hangisi daha ileriyse" mantığı
+ * yeterlidir çünkü seri yalnızca art arda günlerde artar.
+ */
+export function mergeDailyStates(a: DailyState, b: DailyState): DailyState {
+  const dayA = a.lastClaimDay ?? ''
+  const dayB = b.lastClaimDay ?? ''
+  let base: DailyState
+  if (dayA > dayB) base = a
+  else if (dayB > dayA) base = b
+  else base = a.streak >= b.streak ? a : b
+  const union = (x: number[], y: number[]) => [...new Set([...x, ...y])].sort((m, n) => m - n)
+  return {
+    v: 1,
+    lastClaimDay: base.lastClaimDay,
+    streak: base.streak,
+    claimedMilestones: union(a.claimedMilestones, b.claimedMilestones),
+    reportedFreezeDays: union(a.reportedFreezeDays, b.reportedFreezeDays).slice(-30),
+  }
+}
+
+/** Yerel durumu verilen uzak durumla birleştirip kaydeder ve sonucu döner. */
+export function mergeDailyIntoLocal(remote: DailyState): DailyState {
+  const merged = mergeDailyStates(loadDailyState(), remote)
+  saveDailyState(merged)
+  return merged
 }
 
 /** Yerel takvim günü → YYYY-MM-DD (uygulamanın geri kalanıyla aynı gün sınırı). */

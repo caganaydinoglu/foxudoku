@@ -1077,5 +1077,11 @@
     "giftCoins": "{{amount}} 狐狸币",
     "nextGift": "{{days}} 天后（第 {{day}} 天）有礼物。",
     "collect": "太好了，继续！"
+  },
+  "net": {
+    "title": "主地址在此网络下无法正常使用",
+    "body": "foxudoku.web.app 在此网络下运行不正常。即将切换到同一游戏的备用地址，你的进度会保留。",
+    "switching": "{{seconds}} 秒后切换…",
+    "stay": "留在这里"
   }
 }

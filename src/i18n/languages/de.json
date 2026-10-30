@@ -1077,5 +1077,11 @@
     "giftCoins": "{{amount}} Fuchsmünzen",
     "nextGift": "In {{days}} Tagen (Tag {{day}}) wartet ein Geschenk.",
     "collect": "Super, weiter!"
+  },
+  "net": {
+    "title": "Hauptadresse hat in diesem Netz Probleme",
+    "body": "foxudoku.web.app funktioniert in diesem Netz nicht richtig. Du wirst zur Alternativadresse desselben Spiels weitergeleitet – dein Fortschritt bleibt erhalten.",
+    "switching": "Weiterleitung in {{seconds}} s …",
+    "stay": "Hier bleiben"
   }
 }

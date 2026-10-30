@@ -4,7 +4,9 @@ import {
   MILESTONES,
   claimDailyLogin,
   isoDay,
+  emptyState,
   loadDailyState,
+  mergeDailyStates,
   pickGift,
 } from './dailyLogin'
 import { loadWallet, parseWallet, saveWallet } from './wallet'
@@ -134,6 +136,23 @@ describe('günlük giriş ödülü', () => {
     saveWallet(freshWallet())
     const r = claimDailyLogin(loadWallet(), at(0))!
     expect(r.nextGiftIn).toBe(14)
+  })
+
+  it('iki cihazın durumu birleşirken çift ödül oluşmaz', () => {
+    const a = { ...emptyState(), lastClaimDay: '2026-10-30', streak: 7, claimedMilestones: [15] }
+    const b = { ...emptyState(), lastClaimDay: '2026-10-29', streak: 6, claimedMilestones: [15] }
+    const m = mergeDailyStates(a, b)
+    // daha ileri tarih kazanır → bugün alınmış sayılır, ikinci kez ödül yok
+    expect(m.lastClaimDay).toBe('2026-10-30')
+    expect(m.streak).toBe(7)
+    // aynı gün ise daha yüksek seri kazanır
+    const sameDay = mergeDailyStates(
+      { ...emptyState(), lastClaimDay: '2026-10-30', streak: 3 },
+      { ...emptyState(), lastClaimDay: '2026-10-30', streak: 9 },
+    )
+    expect(sameDay.streak).toBe(9)
+    // eşikler birleşir: aynı hediye iki kez verilmez
+    expect(m.claimedMilestones).toEqual([15])
   })
 
   it('durum kalıcıdır ve bozuk veriye dayanıklıdır', () => {

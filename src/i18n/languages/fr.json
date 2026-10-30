@@ -1077,5 +1077,11 @@
     "giftCoins": "{{amount}} pièces de renard",
     "nextGift": "Un cadeau t’attend dans {{days}} jours (jour {{day}}).",
     "collect": "Super, on continue !"
+  },
+  "net": {
+    "title": "L’adresse principale pose problème sur ce réseau",
+    "body": "foxudoku.web.app ne fonctionne pas correctement sur ce réseau. Passage à l’adresse alternative du même jeu ; ta progression est conservée.",
+    "switching": "Redirection dans {{seconds}} s…",
+    "stay": "Rester ici"
   }
 }

@@ -1077,5 +1077,11 @@
     "giftCoins": "{{amount}} vossenmunten",
     "nextGift": "Over {{days}} dagen (dag {{day}}) wacht een cadeau.",
     "collect": "Top, ga zo door!"
+  },
+  "net": {
+    "title": "Hoofdadres werkt niet goed op dit netwerk",
+    "body": "foxudoku.web.app werkt niet goed op dit netwerk. Je gaat naar het alternatieve adres van hetzelfde spel; je voortgang blijft bewaard.",
+    "switching": "Overschakelen over {{seconds}} s…",
+    "stay": "Hier blijven"
   }
 }

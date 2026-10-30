@@ -1077,5 +1077,11 @@
     "giftCoins": "{{amount}} lisich monet",
     "nextGift": "Prezent czeka za {{days}} dni (dzień {{day}}).",
     "collect": "Super, gramy dalej!"
+  },
+  "net": {
+    "title": "Główny adres nie działa w tej sieci",
+    "body": "foxudoku.web.app nie działa poprawnie w tej sieci. Następuje przejście na alternatywny adres tej samej gry; Twoje postępy zostaną zachowane.",
+    "switching": "Przełączenie za {{seconds}} s…",
+    "stay": "Zostań tutaj"
   }
 }

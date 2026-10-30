@@ -3,13 +3,27 @@ import { createRoot } from 'react-dom/client'
 import App from './App'
 import './i18n'
 import { initPwaUpdate } from './store/pwaUpdate'
+import { importHandoffFromHash } from './store/domainFallback'
 
 // Yeni sürüm bekletildiğinde App'in "Yenile" şeridini gösterebilmesi için
 // service worker kaydını React'ten önce başlat.
 initPwaUpdate()
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+// İlerleme taşıma: başka bir alan adından geçildiyse URL hash'inde taşınan
+// veriyi React açılmadan ÖNCE yerelle birleştir. App'in useState başlatıcıları
+// localStorage'ı okuduğu için sıra önemli.
+async function boot() {
+  try {
+    await importHandoffFromHash()
+  } catch {
+    /* taşıma başarısızsa normal açılışa devam */
+  }
+  document.documentElement.dataset.booted = '1'
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+}
+
+void boot()
