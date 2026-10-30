@@ -15,6 +15,7 @@ import { BoardView } from '../components/BoardView'
 import { StreakReminderBanner } from '../components/StreakReminderBanner'
 import { ActionBar, NumberPad } from '../components/Controls'
 import { FoxLogo } from '../components/FoxLogo'
+import { usePhotoUrl, initialOf } from '../components/usePhotoUrl'
 import type { Equipped } from '../domain/accessories'
 import { GoogleLogo } from '../components/GoogleLogo'
 import { difficultyLabel, isFailedRating, ratingLabel } from '../i18n/labels'
@@ -83,6 +84,8 @@ export function GameScreen({
   onNav: (n: Nav) => void
 }) {
   const { state, loading, streak } = game
+  // Profil fotoğrafı engelli ağlarda yüklenmeyebilir: baş harfe düşeriz.
+  const avatar = usePhotoUrl(user?.photoUrl)
   const { t } = useTranslation()
   const endRef = useRef<string | null>(null)
   const ambientRef = useRef<ReturnType<typeof startAmbient> | null>(null)
@@ -393,10 +396,10 @@ export function GameScreen({
               title={user.displayName ?? t('game.myAccount')}
               style={{ overflow: 'hidden', padding: 0 }}
             >
-              {user.photoUrl ? (
-                <img src={user.photoUrl} alt="" width={32} height={32} style={{ display: 'block' }} />
+              {avatar.src ? (
+                <img src={avatar.src} alt="" width={32} height={32} style={{ display: 'block' }} onError={avatar.markFailed} />
               ) : (
-                (user.displayName?.slice(0, 1) ?? 'U').toUpperCase()
+                initialOf(user.displayName)
               )}
             </button>
           ) : (

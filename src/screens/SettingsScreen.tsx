@@ -8,6 +8,7 @@ import { GOLD_PRICE, ROSE_PRICE } from '../store/wallet'
 import { isFirebaseConfigured, type AuthUser } from '../store/firebase'
 import { GoogleLogo } from '../components/GoogleLogo'
 import { TestLoginDialog } from '../components/TestLoginDialog'
+import { usePhotoUrl, initialOf } from '../components/usePhotoUrl'
 import { WidgetSection } from '../components/WidgetSection'
 import { clearStats, type GameStat } from '../store/stats'
 import { snapReminderTime } from '../domain/streakReminder'
@@ -66,6 +67,8 @@ export function SettingsScreen({
   stats: GameStat[]
   lastSuccessDay: string | null
 }) {
+  // Profil fotoğrafı engelli ağlarda yüklenmeyebilir: baş harfe düşeriz.
+  const avatar = usePhotoUrl(user?.photoUrl)
   const [showDelete, setShowDelete] = useState(false)
   const [lang, setLang] = useState<LangCode>(() => getStoredLang())
   const [showAdminGate, setShowAdminGate] = useState(false)
@@ -228,10 +231,10 @@ export function SettingsScreen({
               <>
                 <div className="acct-row">
                   <div className="avatar-lg">
-                    {user.photoUrl ? (
-                      <img src={user.photoUrl} alt="" width={52} height={52} style={{ display: 'block', borderRadius: '50%' }} />
+                    {avatar.src ? (
+                      <img src={avatar.src} alt="" width={52} height={52} style={{ display: 'block', borderRadius: '50%' }} onError={avatar.markFailed} />
                     ) : (
-                      (user.displayName?.slice(0, 1) ?? 'U').toUpperCase()
+                      initialOf(user.displayName)
                     )}
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>

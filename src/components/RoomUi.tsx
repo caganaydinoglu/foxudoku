@@ -8,6 +8,7 @@
 import { useTranslation } from 'react-i18next'
 import { AlertTriangle, Check, Copy, Crown, Loader2, Share2, Swords, Trophy, Users, WifiOff } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
+import { usePhotoUrl } from './usePhotoUrl'
 import { DIFFS, RANDOM, SIZES, type DiffChoice, type SizeChoice } from '../domain/roomSetup'
 
 export type RoomVariant = 'duel' | 'coop'
@@ -46,10 +47,12 @@ export function PlayerChip({
 }) {
   const { t } = useTranslation()
   const pct = Math.max(0, Math.min(100, Math.round(progress * 100)))
+  // Rakibin fotoğrafı da Google CDN'inden gelir; engelli ağda baş harfe düşer.
+  const photo = usePhotoUrl(player?.photo)
   return (
     <div className={me ? 'duel-chip me' : 'duel-chip'}>
-      <div className="duel-avatar" style={player?.photo ? { backgroundImage: `url(${player.photo})` } : undefined}>
-        {!player?.photo && (player?.name.slice(0, 1).toUpperCase() ?? '?')}
+      <div className="duel-avatar" style={photo.src ? { backgroundImage: `url(${photo.src})` } : undefined}>
+        {!photo.src && (player?.name.slice(0, 1).toUpperCase() ?? '?')}
         {me && <span className="duel-me-dot" />}
       </div>
       <div className="duel-chip-body">
