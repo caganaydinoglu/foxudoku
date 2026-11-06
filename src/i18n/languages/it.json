@@ -159,7 +159,11 @@
     "streakReminderUnsupported": "Questo browser o dispositivo non supporta le notifiche.",
     "streakReminderIosHint": "Su iPhone, aggiungi prima l'app alla schermata Home per le notifiche.",
     "streakReminderError": "Impossibile configurare le notifiche. Riprova.",
-    "streakReminderSettingUp": "Configurazione delle notifiche… (può richiedere qualche secondo)"
+    "streakReminderSettingUp": "Configurazione delle notifiche… (può richiedere qualche secondo)",
+    "photoRefresh": "La mia foto profilo non appare — aggiorna",
+    "photoChecking": "Controllo del tuo account Google…",
+    "photoFound": "Foto trovata, ricarico…",
+    "photoNone": "Il tuo account Google non ha una foto profilo. Puoi aggiungerla su myaccount.google.com."
   },
   "game": {
     "title": "FOXUDOKU",

@@ -159,7 +159,11 @@
     "streakReminderUnsupported": "此浏览器或设备不支持通知。",
     "streakReminderIosHint": "在 iPhone 上，请先将应用添加到主屏幕以接收通知。",
     "streakReminderError": "无法设置通知。请重试。",
-    "streakReminderSettingUp": "正在设置通知…（可能需要几秒钟）"
+    "streakReminderSettingUp": "正在设置通知…（可能需要几秒钟）",
+    "photoRefresh": "我的头像没有显示 — 刷新",
+    "photoChecking": "正在检查你的 Google 账号…",
+    "photoFound": "找到头像，正在重新加载…",
+    "photoNone": "你的 Google 账号没有设置头像。可以在 myaccount.google.com 添加。"
   },
   "game": {
     "title": "FOXUDOKU",

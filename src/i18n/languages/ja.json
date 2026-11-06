@@ -159,7 +159,11 @@
     "streakReminderUnsupported": "このブラウザまたは端末は通知に対応していません。",
     "streakReminderIosHint": "iPhoneでは、先にアプリをホーム画面に追加してください。",
     "streakReminderError": "通知を設定できませんでした。もう一度お試しください。",
-    "streakReminderSettingUp": "通知を設定しています…（数秒かかる場合があります）"
+    "streakReminderSettingUp": "通知を設定しています…（数秒かかる場合があります）",
+    "photoRefresh": "プロフィール写真が表示されない — 更新",
+    "photoChecking": "Google アカウントを確認中…",
+    "photoFound": "写真が見つかりました。再読み込みします…",
+    "photoNone": "Google アカウントにプロフィール写真がありません。myaccount.google.com で追加できます。"
   },
   "game": {
     "title": "FOXUDOKU",

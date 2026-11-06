@@ -159,7 +159,11 @@
     "streakReminderUnsupported": "Deze browser of dit apparaat ondersteunt geen meldingen.",
     "streakReminderIosHint": "Voeg de app op iPhone eerst toe aan het beginscherm voor meldingen.",
     "streakReminderError": "Meldingen konden niet worden ingesteld. Probeer het opnieuw.",
-    "streakReminderSettingUp": "Meldingen worden ingesteld… (kan een paar seconden duren)"
+    "streakReminderSettingUp": "Meldingen worden ingesteld… (kan een paar seconden duren)",
+    "photoRefresh": "Mijn profielfoto verschijnt niet — vernieuwen",
+    "photoChecking": "Je Google-account wordt gecontroleerd…",
+    "photoFound": "Foto gevonden, pagina wordt herladen…",
+    "photoNone": "Je Google-account heeft geen profielfoto. Je kunt er een toevoegen op myaccount.google.com."
   },
   "game": {
     "title": "FOXUDOKU",

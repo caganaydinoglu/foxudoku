@@ -159,7 +159,11 @@
     "streakReminderUnsupported": "Bu tarayıcı veya cihaz bildirimleri desteklemiyor.",
     "streakReminderIosHint": "iPhone'da bildirim için önce Safari'de 'Ana Ekrana Ekle' yapmalısın.",
     "streakReminderError": "Bildirim kurulamadı. Tekrar deneyin.",
-    "streakReminderSettingUp": "Bildirim kuruluyor… (birkaç saniye sürebilir)"
+    "streakReminderSettingUp": "Bildirim kuruluyor… (birkaç saniye sürebilir)",
+    "photoRefresh": "Profil fotoğrafım görünmüyor — yenile",
+    "photoChecking": "Google hesabın kontrol ediliyor…",
+    "photoFound": "Fotoğraf bulundu, sayfa yenileniyor…",
+    "photoNone": "Google hesabında profil fotoğrafı görünmüyor. myaccount.google.com adresinden ekleyebilirsin."
   },
   "game": {
     "title": "FOXUDOKU",

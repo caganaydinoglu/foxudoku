@@ -48,7 +48,7 @@ export function PlayerChip({
   const { t } = useTranslation()
   const pct = Math.max(0, Math.min(100, Math.round(progress * 100)))
   // Rakibin fotoğrafı da Google CDN'inden gelir; engelli ağda baş harfe düşer.
-  const photo = usePhotoUrl(player?.photo)
+  const photo = usePhotoUrl(player?.photo, player?.uid)
   return (
     <div className={me ? 'duel-chip me' : 'duel-chip'}>
       <div className="duel-avatar" style={photo.src ? { backgroundImage: `url(${photo.src})` } : undefined}>

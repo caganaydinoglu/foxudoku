@@ -159,7 +159,11 @@
     "streakReminderUnsupported": "Ta przeglądarka lub urządzenie nie obsługuje powiadomień.",
     "streakReminderIosHint": "Na iPhone dodaj najpierw aplikację do ekranu początkowego, aby otrzymywać powiadomienia.",
     "streakReminderError": "Nie udało się skonfigurować powiadomień. Spróbuj ponownie.",
-    "streakReminderSettingUp": "Konfigurowanie powiadomień… (może potrwać kilka sekund)"
+    "streakReminderSettingUp": "Konfigurowanie powiadomień… (może potrwać kilka sekund)",
+    "photoRefresh": "Moje zdjęcie profilowe się nie pokazuje — odśwież",
+    "photoChecking": "Sprawdzam Twoje konto Google…",
+    "photoFound": "Znaleziono zdjęcie, przeładowuję…",
+    "photoNone": "Twoje konto Google nie ma zdjęcia profilowego. Możesz je dodać na myaccount.google.com."
   },
   "game": {
     "title": "FOXUDOKU",

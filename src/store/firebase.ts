@@ -79,6 +79,30 @@ export function toAuthUser(u: User): AuthUser {  return {
   }
 }
 
+/**
+ * Firebase profil alanlarını (özellikle photoURL) sunucudan tazeler.
+ *
+ * Neden gerekli? Firebase oturumu cihazda önbelleklenir. Kullanıcı Google
+ * hesabına fotoğraf eklediyse (ya da değiştirdiyse) `user.photoURL` eski değeri
+ * taşımaya devam eder — uygulama profil fotoğrafı hiç yokmuş gibi davranır.
+ * `reload()` yeni değeri getirir.
+ *
+ * Sessizce başarısız olur: ağ yoksa önbellekteki değer kullanılmaya devam eder.
+ */
+export async function refreshAuthProfile(): Promise<AuthUser | null> {
+  const fb = await getFirebase()
+  if (!fb) return null
+  try {
+    const { reload } = await import('firebase/auth')
+    const current = fb.auth.currentUser
+    if (!current) return null
+    await reload(current)
+    return toAuthUser(fb.auth.currentUser ?? current)
+  } catch {
+    return null
+  }
+}
+
 export function subscribeAuth(cb: (u: AuthUser | null) => void): () => void {
   if (!isFirebaseConfigured) return () => {}
   let unsub: (() => void) | null = null
@@ -88,7 +112,18 @@ export function subscribeAuth(cb: (u: AuthUser | null) => void): () => void {
     if (!fb || cancelled) return
     const { onAuthStateChanged } = await import('firebase/auth')
     if (cancelled) return
-    unsub = onAuthStateChanged(fb.auth, (u) => cb(u ? toAuthUser(u) : null))
+    unsub = onAuthStateChanged(fb.auth, (u) => {
+      if (!u) {
+        cb(null)
+        return
+      }
+      // Önce önbellekteki değerle hemen çiz, sonra sunucudan tazele:
+      // fotoğraf sonradan eklenmişse kısa süre içinde görünür.
+      cb(toAuthUser(u))
+      void refreshAuthProfile().then((fresh) => {
+        if (fresh && !cancelled) cb(fresh)
+      })
+    })
   })()
   return () => {
     cancelled = true

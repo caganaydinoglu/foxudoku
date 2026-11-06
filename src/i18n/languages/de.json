@@ -159,7 +159,11 @@
     "streakReminderUnsupported": "Dieser Browser oder dieses Gerät unterstützt keine Benachrichtigungen.",
     "streakReminderIosHint": "Füge die App auf dem iPhone zuerst zum Home-Bildschirm hinzu.",
     "streakReminderError": "Benachrichtigungen konnten nicht eingerichtet werden. Bitte versuche es erneut.",
-    "streakReminderSettingUp": "Benachrichtigungen werden eingerichtet… (kann einige Sekunden dauern)"
+    "streakReminderSettingUp": "Benachrichtigungen werden eingerichtet… (kann einige Sekunden dauern)",
+    "photoRefresh": "Mein Profilbild wird nicht angezeigt – aktualisieren",
+    "photoChecking": "Google-Konto wird geprüft …",
+    "photoFound": "Foto gefunden, Seite wird neu geladen …",
+    "photoNone": "Dein Google-Konto hat kein Profilbild. Du kannst eines auf myaccount.google.com hinzufügen."
   },
   "game": {
     "title": "FOXUDOKU",

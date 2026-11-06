@@ -159,7 +159,11 @@
     "streakReminderUnsupported": "Этот браузер или устройство не поддерживает уведомления.",
     "streakReminderIosHint": "На iPhone сначала добавьте приложение на экран «Домой», чтобы получать уведомления.",
     "streakReminderError": "Не удалось настроить уведомления. Попробуйте ещё раз.",
-    "streakReminderSettingUp": "Настройка уведомлений… (может занять несколько секунд)"
+    "streakReminderSettingUp": "Настройка уведомлений… (может занять несколько секунд)",
+    "photoRefresh": "Моё фото профиля не отображается — обновить",
+    "photoChecking": "Проверяю твой аккаунт Google…",
+    "photoFound": "Фото найдено, перезагружаю…",
+    "photoNone": "В твоём аккаунте Google нет фото профиля. Его можно добавить на myaccount.google.com."
   },
   "game": {
     "title": "FOXUDOKU",

@@ -159,7 +159,11 @@
     "streakReminderUnsupported": "이 브라우저 또는 기기는 알림을 지원하지 않습니다.",
     "streakReminderIosHint": "iPhone에서는 먼저 앱을 홈 화면에 추가해야 알림을 받을 수 있습니다.",
     "streakReminderError": "알림을 설정하지 못했습니다. 다시 시도하세요.",
-    "streakReminderSettingUp": "알림을 설정하는 중… (몇 초 걸릴 수 있습니다)"
+    "streakReminderSettingUp": "알림을 설정하는 중… (몇 초 걸릴 수 있습니다)",
+    "photoRefresh": "프로필 사진이 보이지 않아요 — 새로고침",
+    "photoChecking": "Google 계정을 확인하는 중…",
+    "photoFound": "사진을 찾았어요. 새로고침합니다…",
+    "photoNone": "Google 계정에 프로필 사진이 없어요. myaccount.google.com 에서 추가할 수 있어요."
   },
   "game": {
     "title": "FOXUDOKU",

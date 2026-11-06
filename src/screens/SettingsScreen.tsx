@@ -5,10 +5,10 @@ import { SUPPORTED_LANGUAGES, getStoredLang, setStoredLang, loadLanguage, type L
 import i18n from '../i18n'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
 import { GOLD_PRICE, ROSE_PRICE } from '../store/wallet'
-import { isFirebaseConfigured, type AuthUser } from '../store/firebase'
+import { isFirebaseConfigured, refreshAuthProfile, type AuthUser } from '../store/firebase'
 import { GoogleLogo } from '../components/GoogleLogo'
 import { TestLoginDialog } from '../components/TestLoginDialog'
-import { usePhotoUrl, initialOf } from '../components/usePhotoUrl'
+import { usePhotoUrl, initialOf, isDefaultAvatar, clearPhotoCache } from '../components/usePhotoUrl'
 import { WidgetSection } from '../components/WidgetSection'
 import { clearStats, type GameStat } from '../store/stats'
 import { snapReminderTime } from '../domain/streakReminder'
@@ -68,13 +68,16 @@ export function SettingsScreen({
   lastSuccessDay: string | null
 }) {
   // Profil fotoğrafı engelli ağlarda yüklenmeyebilir: baş harfe düşeriz.
-  const avatar = usePhotoUrl(user?.photoUrl)
+  const avatar = usePhotoUrl(user?.photoUrl, user?.uid)
   const [showDelete, setShowDelete] = useState(false)
   const [lang, setLang] = useState<LangCode>(() => getStoredLang())
   const [showAdminGate, setShowAdminGate] = useState(false)
   const [adminPw, setAdminPw] = useState('')
   const [adminErr, setAdminErr] = useState<string | null>(null)
   const [showTestLogin, setShowTestLogin] = useState(false)
+  // Profil fotoğrafı tanılama: Google hesabında fotoğraf olup olmadığını
+  // kullanıcıya dürüstçe söylemek için son tazeleme sonucu tutulur.
+  const [photoState, setPhotoState] = useState<'idle' | 'checking' | 'ok' | 'none'>('idle')
   const [pushMsg, setPushMsg] = useState<string | null>(null)
   const [pushBusy, setPushBusy] = useState(false)
   // Gizli test girişi: "© 2026 FOXUDOKU" satırına 2 saniye içinde 5 kez
@@ -163,6 +166,28 @@ export function SettingsScreen({
   const themeModeLabel = (m: ThemeMode) =>
     m === 'SYSTEM' ? t('settings.themeSystem') : m === 'LIGHT' ? t('settings.themeLight') : t('settings.themeDark')
 
+  /**
+   * Firebase oturumundaki profil alanlarını sunucudan tazeler.
+   * Kullanıcı Google hesabına fotoğraf eklediyse eski önbellek yüzünden
+   * görünmüyor olabilir; bu düğme onu zorlar.
+   */
+  const refreshPhoto = async () => {
+    setPhotoState('checking')
+    const fresh = await refreshAuthProfile()
+    if (!fresh) {
+      setPhotoState('none')
+      return
+    }
+    if (fresh.photoUrl && !isDefaultAvatar(fresh.photoUrl)) {
+      clearPhotoCache(user?.uid)
+      setPhotoState('ok')
+      // Yeni adresi göstermek için sayfayı tazele (Firebase oturumu korunur).
+      window.setTimeout(() => window.location.reload(), 600)
+    } else {
+      setPhotoState('none')
+    }
+  }
+
   return (
     <>
       <header className="topbar">
@@ -247,6 +272,13 @@ export function SettingsScreen({
                 <div className="cloud-ok">
                   <Cloud size={15} style={{ verticalAlign: -2 }} /> {t('settings.cloudActive')}
                 </div>
+                {photoState !== 'idle' && (
+                  <p className={`photo-note${photoState === 'none' ? ' warn' : ''}`}>
+                    {photoState === 'checking' && t('settings.photoChecking')}
+                    {photoState === 'ok' && t('settings.photoFound')}
+                    {photoState === 'none' && t('settings.photoNone')}
+                  </p>
+                )}
                 <p style={{ margin: '8px 0 0', fontSize: 13 }}>
                   {t('settings.cloudDesc')}
                 </p>
@@ -260,6 +292,14 @@ export function SettingsScreen({
                     <LogOut size={16} /> {t('settings.signOut')}
                   </button>
                 </div>
+                <button
+                  className="link-btn"
+                  style={{ marginTop: 10 }}
+                  onClick={() => void refreshPhoto()}
+                  disabled={photoState === 'checking'}
+                >
+                  <RefreshCw size={13} /> {t('settings.photoRefresh')}
+                </button>
               </>
             ) : (
               <>

@@ -85,7 +85,7 @@ export function GameScreen({
 }) {
   const { state, loading, streak } = game
   // Profil fotoğrafı engelli ağlarda yüklenmeyebilir: baş harfe düşeriz.
-  const avatar = usePhotoUrl(user?.photoUrl)
+  const avatar = usePhotoUrl(user?.photoUrl, user?.uid)
   const { t } = useTranslation()
   const endRef = useRef<string | null>(null)
   const ambientRef = useRef<ReturnType<typeof startAmbient> | null>(null)

@@ -1612,3 +1612,17 @@ kbd {
 @media (min-height: 780px) {
   .lesson-page { justify-content: center; padding-bottom: 24px; }
 }
+
+/* Profil fotoğrafı tanılama / yenileme */
+.photo-note {
+  margin: 8px 0 0; font-size: 12px; line-height: 1.45;
+  color: var(--primary); font-weight: 700;
+}
+.photo-note.warn { color: var(--on-surface-variant); font-weight: 600; }
+.link-btn {
+  display: inline-flex; align-items: center; gap: 6px; border: 0; background: none;
+  cursor: pointer; padding: 0; font: inherit; font-size: 12px; font-weight: 700;
+  color: var(--on-surface-variant); text-decoration: underline; text-underline-offset: 3px;
+}
+.link-btn:hover { color: var(--primary); }
+.link-btn:disabled { opacity: .5; cursor: default; }

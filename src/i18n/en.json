@@ -159,7 +159,11 @@
     "streakReminderUnsupported": "This browser or device doesn't support notifications.",
     "streakReminderIosHint": "On iPhone, add the app to your Home Screen first for notifications.",
     "streakReminderError": "Couldn't set up notifications. Please try again.",
-    "streakReminderSettingUp": "Setting up notifications… (may take a few seconds)"
+    "streakReminderSettingUp": "Setting up notifications… (may take a few seconds)",
+    "photoRefresh": "My profile photo isn't showing — refresh",
+    "photoChecking": "Checking your Google account…",
+    "photoFound": "Photo found, reloading…",
+    "photoNone": "Your Google account has no profile photo. You can add one at myaccount.google.com."
   },
   "game": {
     "title": "FOXUDOKU",
