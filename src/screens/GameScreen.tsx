@@ -604,8 +604,10 @@ export function GameScreen({
           <div className="meta-bar" role="group" aria-label={t('game.metaLabel')}>
             <div className="mb-cell">
               <span className="mb-label">{t('game.metaDifficulty')}</span>
-              <span className={`mb-val diff-${state.difficulty}`}>
-                <Star size={13} className="mb-ico" />
+              <span className="mb-val mb-diff">
+                {Array.from({ length: state.difficulty === 'KOLAY' ? 1 : state.difficulty === 'ORTA' ? 2 : 3 }, (_, i) => (
+                  <Star key={i} size={13} className="mb-ico" fill="currentColor" />
+                ))}
                 <span>{difficultyLabel(state.difficulty, t)}</span>
               </span>
             </div>

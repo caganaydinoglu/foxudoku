@@ -158,7 +158,8 @@
     "photoChecking": "جارٍ التحقق من حسابك في Google…",
     "photoFound": "تم العثور على الصورة، جارٍ إعادة التحميل…",
     "photoNone": "لا توجد صورة شخصية في حسابك على Google. يمكنك إضافتها من myaccount.google.com.",
-    "photoError": "تعذر تحديث الصورة. تحقق من اتصالك وحاول مرة أخرى."
+    "photoError": "تعذر تحديث الصورة. تحقق من اتصالك وحاول مرة أخرى.",
+    "cloudActiveShort": "تمت مزامنة السحابة"
   },
   "game": {
     "title": "FOXUDOKU",

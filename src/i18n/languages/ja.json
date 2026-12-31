@@ -158,7 +158,8 @@
     "photoChecking": "Google アカウントを確認中…",
     "photoFound": "写真が見つかりました。再読み込みします…",
     "photoNone": "Google アカウントにプロフィール写真がありません。myaccount.google.com で追加できます。",
-    "photoError": "写真を更新できませんでした。接続を確認してもう一度お試しください。"
+    "photoError": "写真を更新できませんでした。接続を確認してもう一度お試しください。",
+    "cloudActiveShort": "クラウド同期済み"
   },
   "game": {
     "title": "FOXUDOKU",

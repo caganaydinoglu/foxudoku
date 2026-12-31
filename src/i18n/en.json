@@ -158,7 +158,8 @@
     "photoChecking": "Checking your Google account…",
     "photoFound": "Photo found, reloading…",
     "photoNone": "Your Google account has no profile photo. You can add one at myaccount.google.com.",
-    "photoError": "Could not refresh the photo. Check your connection and try again."
+    "photoError": "Could not refresh the photo. Check your connection and try again.",
+    "cloudActiveShort": "Cloud synced"
   },
   "game": {
     "title": "FOXUDOKU",

@@ -1,7 +1,8 @@
+import { memo } from 'react'
 import { Eraser, Undo2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-export function NumberPad({ size, onNumber }: { size: number; onNumber: (n: number) => void }) {
+function NumberPadInner({ size, onNumber }: { size: number; onNumber: (n: number) => void }) {
   if (size === 9) {
     return (
       <div className="pad2">
@@ -36,7 +37,7 @@ export function NumberPad({ size, onNumber }: { size: number; onNumber: (n: numb
   )
 }
 
-export function ActionBar({
+function ActionBarInner({
   canUndo,
   canErase,
   hints,
@@ -78,3 +79,15 @@ export function ActionBar({
     </div>
   )
 }
+
+// Saniyelik süre güncellemelerinde tuş takımı ve eylem çubuğu yeniden çizilmesin.
+export const NumberPad = memo(NumberPadInner, (a, b) => a.size === b.size)
+export const ActionBar = memo(
+  ActionBarInner,
+  (a, b) =>
+    a.canUndo === b.canUndo &&
+    a.canErase === b.canErase &&
+    a.hints === b.hints &&
+    a.hintsTotal === b.hintsTotal &&
+    a.freeHints === b.freeHints,
+)

@@ -262,10 +262,20 @@ export function SettingsScreen({
                     {user.email && (
                       <span style={{ fontSize: 12, wordBreak: 'break-all' }}>{user.email}</span>
                     )}
+                    <div className="acct-status">
+                      <Cloud size={13} className="acct-status-ico" />
+                      <span>{isSyncing ? t('settings.syncing') : syncMessage || t('settings.cloudActiveShort')}</span>
+                    </div>
                   </div>
-                </div>
-                <div className="cloud-ok">
-                  <Cloud size={15} style={{ verticalAlign: -2 }} /> {t('settings.cloudActive')}
+                  <button
+                    className="icon-btn acct-photo-btn"
+                    onClick={() => void refreshPhoto()}
+                    disabled={photoState === 'checking'}
+                    title={t('settings.photoRefresh')}
+                    aria-label={t('settings.photoRefresh')}
+                  >
+                    <RefreshCw size={15} className={photoState === 'checking' ? 'spin' : undefined} />
+                  </button>
                 </div>
                 {photoState !== 'idle' && (
                   <p className={`photo-note${photoState === 'none' || photoState === 'error' ? ' warn' : ''}`}>
@@ -275,10 +285,6 @@ export function SettingsScreen({
                     {photoState === 'error' && t('settings.photoError')}
                   </p>
                 )}
-                <p style={{ margin: '8px 0 0', fontSize: 13 }}>
-                  {t('settings.cloudDesc')}
-                </p>
-                {syncMessage && <div className="sync-msg">{syncMessage}</div>}
                 <div className="btn-row">
                   <button className="btn" style={{ marginTop: 12 }} disabled={isSyncing} onClick={onSyncNow}>
                     <RefreshCw size={16} className={isSyncing ? 'spin' : undefined} />
@@ -288,14 +294,6 @@ export function SettingsScreen({
                     <LogOut size={16} /> {t('settings.signOut')}
                   </button>
                 </div>
-                <button
-                  className="link-btn"
-                  style={{ marginTop: 10 }}
-                  onClick={() => void refreshPhoto()}
-                  disabled={photoState === 'checking'}
-                >
-                  <RefreshCw size={13} /> {t('settings.photoRefresh')}
-                </button>
               </>
             ) : (
               <>

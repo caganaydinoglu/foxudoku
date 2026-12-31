@@ -158,7 +158,8 @@
     "photoChecking": "Google 계정을 확인하는 중…",
     "photoFound": "사진을 찾았어요. 새로고침합니다…",
     "photoNone": "Google 계정에 프로필 사진이 없어요. myaccount.google.com 에서 추가할 수 있어요.",
-    "photoError": "사진을 새로 고치지 못했어요. 연결을 확인하고 다시 시도해 주세요."
+    "photoError": "사진을 새로 고치지 못했어요. 연결을 확인하고 다시 시도해 주세요.",
+    "cloudActiveShort": "클라우드 동기화됨"
   },
   "game": {
     "title": "FOXUDOKU",

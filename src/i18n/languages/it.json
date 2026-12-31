@@ -158,7 +158,8 @@
     "photoChecking": "Controllo del tuo account Google…",
     "photoFound": "Foto trovata, ricarico…",
     "photoNone": "Il tuo account Google non ha una foto profilo. Puoi aggiungerla su myaccount.google.com.",
-    "photoError": "Impossibile aggiornare la foto. Controlla la connessione e riprova."
+    "photoError": "Impossibile aggiornare la foto. Controlla la connessione e riprova.",
+    "cloudActiveShort": "Cloud sincronizzato"
   },
   "game": {
     "title": "FOXUDOKU",

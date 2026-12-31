@@ -158,7 +158,8 @@
     "photoChecking": "Sprawdzam Twoje konto Google…",
     "photoFound": "Znaleziono zdjęcie, przeładowuję…",
     "photoNone": "Twoje konto Google nie ma zdjęcia profilowego. Możesz je dodać na myaccount.google.com.",
-    "photoError": "Nie udało się odświeżyć zdjęcia. Sprawdź połączenie i spróbuj ponownie."
+    "photoError": "Nie udało się odświeżyć zdjęcia. Sprawdź połączenie i spróbuj ponownie.",
+    "cloudActiveShort": "Chmura zsynchronizowana"
   },
   "game": {
     "title": "FOXUDOKU",

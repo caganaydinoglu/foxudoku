@@ -25,9 +25,6 @@
   --error: #ff3b30;
   --on-primary: #000000;
   --secondary-btn: #1f1f1f;
-  --diff-easy: #34c759;
-  --diff-med: #ffb020;
-  --diff-hard: #ff453a;
 }
 [data-effective='dark'][data-color='ORANGE'] { --primary-container: #4a2b09; --on-primary-container: #ff8c00; }
 [data-effective='dark'][data-color='CYAN'] { --primary-container: #003d47; --on-primary-container: #00b8d4; }
@@ -50,9 +47,6 @@
   --error: #ff3b30;
   --on-primary: #ffffff;
   --secondary-btn: #efefef;
-  --diff-easy: #1f9d46;
-  --diff-med: #b87400;
-  --diff-hard: #d92d20;
 }
 [data-effective='light'][data-color='ORANGE'] { --primary-container: #ffe0b2; --on-primary-container: #e06f00; }
 [data-effective='light'][data-color='CYAN'] { --primary-container: #b2ebf2; --on-primary-container: #008ba3; }
@@ -467,9 +461,9 @@ body::before {
 .badge-count { font-size: 10px !important; font-weight: 800; }
 .cat-oyun { background: color-mix(in srgb, #ff8c00 22%, transparent); color: #ff8c00; }
 .cat-seri { background: color-mix(in srgb, #ff3b30 18%, transparent); color: #ff3b30; }
-.cat-skor { background: color-mix(in srgb, #ffd60a 20%, transparent); color: #e0a800; }
+.cat-skor { background: color-mix(in srgb, #ff8c00 20%, transparent); color: #ff8c00; }
 .cat-hiz { background: color-mix(in srgb, #00b8d4 20%, transparent); color: #00b8d4; }
-.cat-ustalik { background: color-mix(in srgb, #00e676 18%, transparent); color: #00c853; }
+.cat-ustalik { background: color-mix(in srgb, #00b8d4 18%, transparent); color: #00b8d4; }
 .cat-zorluk { background: color-mix(in srgb, #a55eea 20%, transparent); color: #a55eea; }
 .cat-tahta { background: color-mix(in srgb, #448aff 20%, transparent); color: #448aff; }
 .cat-rozet { background: color-mix(in srgb, #ff5fa2 20%, transparent); color: #ff5fa2; }
@@ -634,10 +628,22 @@ body::before {
 }
 @media (max-width: 480px) {
   .brand-text { display: none; }
-  .topbar { padding: 12px 8px 4px 12px; }
+  .topbar { padding: 10px 6px 4px 10px; gap: 4px; }
+  .brand { gap: 0; }
+  .top-actions { gap: 0; }
+  /* Telefondaki üst çubuk tek satıra sığsın: düğmeler ve rozetler biraz sıkılır. */
+  .icon-btn { width: 34px; height: 34px; font-size: 18px; }
+  .streak-pill, .coin-pill { padding: 5px 7px; font-size: 13px; gap: 3px; border-radius: 10px; }
+  .avatar { width: 30px; height: 30px; }
+  .avatar.google-avatar svg { width: 15px; height: 15px; }
   /* Telefonda dikey taşmayı önlemek için boşlukları biraz sık. */
   .meta { padding: 6px 12px 8px; }
   .controls { padding-top: 14px; }
+}
+@media (max-width: 370px) {
+  .icon-btn { width: 30px; height: 30px; }
+  .streak-pill, .coin-pill { padding: 4px 6px; font-size: 12px; }
+  .top-actions .avatar { display: none; }
 }
 
 /* Ayarlar: mobilde tek sütun, masaüstünde çift sütun */
@@ -1775,9 +1781,8 @@ kbd {
   font-variant-numeric: tabular-nums; font-feature-settings: 'tnum';
 }
 .mb-ico { flex: none; }
-.mb-val.diff-KOLAY { color: var(--diff-easy); }
-.mb-val.diff-ORTA { color: var(--diff-med); }
-.mb-val.diff-ZOR { color: var(--diff-hard); }
+.mb-diff { color: var(--primary); }
+.mb-diff .mb-ico { color: var(--primary); }
 .mb-time { color: var(--primary); }
 /* Süre 00:00 → 99:59 arasında aynı genişlikte kalsın; satır ortada sabit dursun. */
 .mb-time > span { display: inline-block; min-width: 5ch; text-align: center; }
@@ -1800,4 +1805,26 @@ kbd {
 .kb-panel-inner { overflow: hidden; min-height: 0; }
 @media (prefers-reduced-motion: reduce) {
   .kb-panel, .kb-chev, .mb-pip { transition: none; }
+}
+
+/* Hesap kartı: sadeleştirilmiş durum satırı */
+.acct-status { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 11.5px; font-weight: 700; color: var(--on-surface-variant); min-width: 0; }
+.acct-status span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acct-status-ico { color: var(--primary); flex: none; }
+.acct-photo-btn { width: 32px; height: 32px; flex: none; color: var(--on-surface-variant); }
+.acct-photo-btn:hover { background: var(--secondary-btn); color: var(--on-surface); }
+
+/* Telefon düzeninde fiziksel klavye ipucu gösterilmez. */
+@media (max-width: 919px) {
+  .keyboard-hint { display: none; }
+}
+
+/* Telefon: oyun ekranı kaydırmadan tek ekrana sığsın */
+@media (max-width: 480px) {
+  .topbar { padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: 2px; }
+  .meta-bar { margin: 4px auto 8px; padding: 7px 2px; }
+  .controls { padding-top: 10px; gap: 6px; }
+  .board-wrap { padding: 0 12px; }
+  .num-btn { height: 54px; }
+  .action-btn { height: 54px; }
 }

@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { boxDims, type SudokuCell } from '../domain/sudoku'
 import { useTranslation } from 'react-i18next'
 
@@ -27,7 +28,7 @@ interface Props {
   highlight?: [number, number][]
 }
 
-export function BoardView({ board, selectedRow, selectedCol, errorRow, errorCol, hideError, won, onCell, ownerColor, peerRow, peerCol, peerColor, highlight }: Props) {
+function BoardViewInner({ board, selectedRow, selectedCol, errorRow, errorCol, hideError, won, onCell, ownerColor, peerRow, peerCol, peerColor, highlight }: Props) {
   const { t } = useTranslation()
   const size = board.length
   const { boxWidth, boxHeight } = boxDims(size)
@@ -93,3 +94,23 @@ export function BoardView({ board, selectedRow, selectedCol, errorRow, errorCol,
     </div>
   )
 }
+
+/**
+ * Tahta 81 (9x9) / 36 (6x6) hücre çizer; saniyelik süre güncellemelerinde
+ * gereksiz yere yeniden çizilmesin diye memo'lanır. `onCell` her çizimde
+ * yeni bir kapanış olabilir; davranışı değişmediği için karşılaştırmada yok sayılır.
+ */
+export const BoardView = memo(BoardViewInner, (a, b) =>
+  a.board === b.board &&
+  a.selectedRow === b.selectedRow &&
+  a.selectedCol === b.selectedCol &&
+  a.errorRow === b.errorRow &&
+  a.errorCol === b.errorCol &&
+  a.hideError === b.hideError &&
+  a.won === b.won &&
+  a.ownerColor === b.ownerColor &&
+  a.peerRow === b.peerRow &&
+  a.peerCol === b.peerCol &&
+  a.peerColor === b.peerColor &&
+  a.highlight === b.highlight,
+)

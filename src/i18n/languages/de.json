@@ -158,7 +158,8 @@
     "photoChecking": "Google-Konto wird geprüft …",
     "photoFound": "Foto gefunden, Seite wird neu geladen …",
     "photoNone": "Dein Google-Konto hat kein Profilbild. Du kannst eines auf myaccount.google.com hinzufügen.",
-    "photoError": "Foto konnte nicht aktualisiert werden. Prüfe deine Verbindung und versuche es erneut."
+    "photoError": "Foto konnte nicht aktualisiert werden. Prüfe deine Verbindung und versuche es erneut.",
+    "cloudActiveShort": "Cloud synchronisiert"
   },
   "game": {
     "title": "FOXUDOKU",
