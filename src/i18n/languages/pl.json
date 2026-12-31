@@ -94,9 +94,6 @@
     "themeLockedNote": "Motywy Złoty i Różany odblokowują się w sklepie.",
     "relaxationTitle": "Tryb relaksu",
     "relaxationSub": "Ukrywa czasomierz, ale liczy dalej w tle.",
-    "ambientTitle": "Dźwięki otoczenia",
-    "ambientSub": "Wybrany dźwięk otoczenia gra cicho podczas gry.",
-    "ambientVolume": "Głośność: {{percent}}%",
     "hapticTitle": "Informacja haptyczna",
     "hapticSub": "Wibracje na telefonie, lekkie kliknięcie na Macu.",
     "hardcoreTitle": "Tryb hardcore",
@@ -167,7 +164,8 @@
     "backupPromptBody": "Zaloguj się przez Google, a historia gier, lisie monety, lekcje i ustawienia zostaną zapisane w chmurze i zsynchronizowane na wszystkich urządzeniach. Nadal możesz użyć kopii w pliku.",
     "backupPromptSignIn": "Zaloguj się przez Google",
     "backupPromptAnywayExport": "Eksportuj mimo to",
-    "backupPromptAnywayImport": "Importuj mimo to"
+    "backupPromptAnywayImport": "Importuj mimo to",
+    "ambientVolume": "Głośność: {{percent}}%"
   },
   "game": {
     "title": "FOXUDOKU",

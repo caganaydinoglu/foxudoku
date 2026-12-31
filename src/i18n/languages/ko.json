@@ -94,9 +94,6 @@
     "themeLockedNote": "골드와 로즈 테마는 상점에서 해금돼요.",
     "relaxationTitle": "릴랙스 모드",
     "relaxationSub": "타이머를 숨기지만 백그라운드에서 계속 측정해요.",
-    "ambientTitle": "환경음",
-    "ambientSub": "게임 중 선택한 환경음이 낮은 볼륨으로 재생됩니다.",
-    "ambientVolume": "볼륨: {{percent}}%",
     "hapticTitle": "햅틱 피드백",
     "hapticSub": "모바일에서는 진동, Mac에서는 가벼운 클릭 소리가 나요.",
     "hardcoreTitle": "하드코어 모드",
@@ -167,7 +164,8 @@
     "backupPromptBody": "Google로 로그인하면 게임 기록, 여우 코인, 레슨, 설정이 클라우드에 백업되고 모든 기기에서 동기화돼요. 파일 백업도 그대로 사용할 수 있어요.",
     "backupPromptSignIn": "Google로 로그인",
     "backupPromptAnywayExport": "그래도 내보내기",
-    "backupPromptAnywayImport": "그래도 가져오기"
+    "backupPromptAnywayImport": "그래도 가져오기",
+    "ambientVolume": "음량: {{percent}}%"
   },
   "game": {
     "title": "FOXUDOKU",

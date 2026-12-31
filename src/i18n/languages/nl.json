@@ -94,9 +94,6 @@
     "themeLockedNote": "De thema's Goud en Roos komen vrij in de winkel.",
     "relaxationTitle": "Ontspanningsmodus",
     "relaxationSub": "Verbergt de tijd, maar telt op de achtergrond door.",
-    "ambientTitle": "Omgevingsgeluiden",
-    "ambientSub": "Het gekozen omgevingsgeluid speelt zacht tijdens het spel.",
-    "ambientVolume": "Volume: {{percent}}%",
     "hapticTitle": "Haptische feedback",
     "hapticSub": "Trilling op mobiel, een lichte klik op de Mac.",
     "hardcoreTitle": "Hardcore-modus",
@@ -167,7 +164,8 @@
     "backupPromptBody": "Log in met Google en je spelgeschiedenis, vosjesmunten, lessen en instellingen worden in de cloud geback-upt en blijven gesynchroniseerd op al je apparaten. Je kunt nog steeds de bestandsback-up gebruiken.",
     "backupPromptSignIn": "Inloggen met Google",
     "backupPromptAnywayExport": "Toch exporteren",
-    "backupPromptAnywayImport": "Toch importeren"
+    "backupPromptAnywayImport": "Toch importeren",
+    "ambientVolume": "Volume: {{percent}}%"
   },
   "game": {
     "title": "FOXUDOKU",

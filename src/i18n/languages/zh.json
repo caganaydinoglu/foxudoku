@@ -94,9 +94,6 @@
     "themeLockedNote": "金色和玫瑰主题可在商店解锁。",
     "relaxationTitle": "放松模式",
     "relaxationSub": "隐藏计时器，但仍会在后台计时。",
-    "ambientTitle": "环境音",
-    "ambientSub": "游戏中会以低音量播放所选的氛围音。",
-    "ambientVolume": "音量：{{percent}}%",
     "hapticTitle": "触觉反馈",
     "hapticSub": "手机上震动，Mac 上是轻微点击声。",
     "hardcoreTitle": "硬核模式",
@@ -167,7 +164,8 @@
     "backupPromptBody": "用 Google 登录后，游戏历史、狐狸币、课程和设置会备份到云端，并在所有设备间同步。你仍然可以使用文件备份。",
     "backupPromptSignIn": "用 Google 登录",
     "backupPromptAnywayExport": "仍然导出",
-    "backupPromptAnywayImport": "仍然导入"
+    "backupPromptAnywayImport": "仍然导入",
+    "ambientVolume": "音量：{{percent}}%"
   },
   "game": {
     "title": "FOXUDOKU",

@@ -94,9 +94,6 @@
     "themeLockedNote": "Les thèmes Or et Rose se débloquent en boutique.",
     "relaxationTitle": "Mode détente",
     "relaxationSub": "Cache le chronomètre, qui continue de compter en arrière-plan.",
-    "ambientTitle": "Sons d'ambiance",
-    "ambientSub": "Le son d'ambiance choisi est diffusé à faible volume pendant la partie.",
-    "ambientVolume": "Volume : {{percent}} %",
     "hapticTitle": "Retour haptique",
     "hapticSub": "Vibration sur mobile, léger clic sur Mac.",
     "hardcoreTitle": "Mode hardcore",
@@ -167,7 +164,8 @@
     "backupPromptBody": "Connecte-toi avec Google : ton historique, tes pièces de renard, tes leçons et tes réglages sont sauvegardés dans le cloud et synchronisés sur tous tes appareils. Tu peux quand même utiliser la sauvegarde par fichier.",
     "backupPromptSignIn": "Se connecter avec Google",
     "backupPromptAnywayExport": "Exporter quand même",
-    "backupPromptAnywayImport": "Importer quand même"
+    "backupPromptAnywayImport": "Importer quand même",
+    "ambientVolume": "Volume : {{percent}} %"
   },
   "game": {
     "title": "FOXUDOKU",

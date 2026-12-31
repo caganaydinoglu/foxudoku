@@ -94,9 +94,6 @@
     "themeLockedNote": "Altın ve Gül temaları mağazada açılır.",
     "relaxationTitle": "Rahatlama Modu",
     "relaxationSub": "Süreyi gizle, arka planda saymaya devam eder.",
-    "ambientTitle": "Çevre Sesleri",
-    "ambientSub": "Seçtiğin ortam sesi oyun sırasında düşük sesle çalar.",
-    "ambientVolume": "Ses seviyesi: {{percent}}%",
     "hapticTitle": "Dokunsal Geri Bildirim",
     "hapticSub": "Mobilde titreşim, Mac'te hafif tıklama sesi verir.",
     "hardcoreTitle": "Hardcore Mod",
@@ -167,7 +164,8 @@
     "backupPromptBody": "Google ile giriş yaparsan oyun geçmişin, tilki paran, derslerin ve ayarların buluta yedeklenir ve tüm cihazlarında senkron kalır. Yine de dosyayla yedek alabilirsin.",
     "backupPromptSignIn": "Google ile giriş yap",
     "backupPromptAnywayExport": "Yine de dışa aktar",
-    "backupPromptAnywayImport": "Yine de içe aktar"
+    "backupPromptAnywayImport": "Yine de içe aktar",
+    "ambientVolume": "Ses seviyesi: %{{percent}}"
   },
   "game": {
     "title": "FOXUDOKU",

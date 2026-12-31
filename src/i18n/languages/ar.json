@@ -94,9 +94,6 @@
     "themeLockedNote": "تُفتح سمتا الذهب والورد في المتجر.",
     "relaxationTitle": "وضع الاسترخاء",
     "relaxationSub": "يخفي المؤقت مع استمرار العد في الخلفية.",
-    "ambientTitle": "أصوات محيطة",
-    "ambientSub": "يُشغَّل الصوت المحيط المختار بمستوى منخفض أثناء اللعب.",
-    "ambientVolume": "مستوى الصوت: {{percent}}%",
     "hapticTitle": "الاستجابة اللمسية",
     "hapticSub": "اهتزاز على الجوال، ونقرة خفيفة على Mac.",
     "hardcoreTitle": "الوضع الصارم",
@@ -167,7 +164,8 @@
     "backupPromptBody": "سجّل الدخول عبر Google ليُحفظ سجل ألعابك وعملات الثعلب ودروسك وإعداداتك في السحابة وتبقى متزامنة على جميع أجهزتك. يمكنك أيضًا استخدام النسخة الاحتياطية في ملف.",
     "backupPromptSignIn": "تسجيل الدخول عبر Google",
     "backupPromptAnywayExport": "تصدير على أي حال",
-    "backupPromptAnywayImport": "استيراد على أي حال"
+    "backupPromptAnywayImport": "استيراد على أي حال",
+    "ambientVolume": "مستوى الصوت: {{percent}}%"
   },
   "game": {
     "title": "FOXUDOKU",

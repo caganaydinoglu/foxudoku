@@ -94,9 +94,6 @@
     "themeLockedNote": "The Gold and Rose themes unlock in the shop.",
     "relaxationTitle": "Relaxation Mode",
     "relaxationSub": "Hides the timer but keeps counting in the background.",
-    "ambientTitle": "Ambient Sounds",
-    "ambientSub": "Your selected ambient sound plays quietly during the game.",
-    "ambientVolume": "Volume: {{percent}}%",
     "hapticTitle": "Haptic Feedback",
     "hapticSub": "Vibration on mobile, a light click on Mac.",
     "hardcoreTitle": "Hardcore Mode",
@@ -167,7 +164,8 @@
     "backupPromptBody": "Sign in with Google and your game history, fox coins, lessons and settings are backed up to the cloud and stay in sync on all your devices. You can still use the file backup.",
     "backupPromptSignIn": "Sign in with Google",
     "backupPromptAnywayExport": "Export anyway",
-    "backupPromptAnywayImport": "Import anyway"
+    "backupPromptAnywayImport": "Import anyway",
+    "ambientVolume": "Volume: {{percent}}%"
   },
   "game": {
     "title": "FOXUDOKU",

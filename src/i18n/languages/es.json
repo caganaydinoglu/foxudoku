@@ -94,9 +94,6 @@
     "themeLockedNote": "Los temas Dorado y Rosa se desbloquean en la tienda.",
     "relaxationTitle": "Modo Relajación",
     "relaxationSub": "Oculta el tiempo, pero sigue contando en segundo plano.",
-    "ambientTitle": "Sonidos ambientales",
-    "ambientSub": "El sonido ambiente elegido suena a bajo volumen durante la partida.",
-    "ambientVolume": "Volumen: {{percent}}%",
     "hapticTitle": "Respuesta háptica",
     "hapticSub": "Vibración en el móvil y un clic suave en el Mac.",
     "hardcoreTitle": "Modo Hardcore",
@@ -167,7 +164,8 @@
     "backupPromptBody": "Inicia sesión con Google y tu historial, monedas de zorro, lecciones y ajustes se guardan en la nube y se mantienen sincronizados en todos tus dispositivos. También puedes usar la copia en archivo.",
     "backupPromptSignIn": "Iniciar sesión con Google",
     "backupPromptAnywayExport": "Exportar igualmente",
-    "backupPromptAnywayImport": "Importar igualmente"
+    "backupPromptAnywayImport": "Importar igualmente",
+    "ambientVolume": "Volumen: {{percent}}%"
   },
   "game": {
     "title": "FOXUDOKU",

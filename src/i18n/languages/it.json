@@ -94,9 +94,6 @@
     "themeLockedNote": "I temi Oro e Rosa si sbloccano nel negozio.",
     "relaxationTitle": "Modalità relax",
     "relaxationSub": "Nasconde il cronometro, che continua a contare in background.",
-    "ambientTitle": "Suoni ambientali",
-    "ambientSub": "Il suono d'ambiente scelto viene riprodotto a basso volume durante la partita.",
-    "ambientVolume": "Volume: {{percent}}%",
     "hapticTitle": "Feedback tattile",
     "hapticSub": "Vibrazione su mobile, un leggero clic su Mac.",
     "hardcoreTitle": "Modalità hardcore",
@@ -167,7 +164,8 @@
     "backupPromptBody": "Accedi con Google: cronologia, monete volpe, lezioni e impostazioni vengono salvate nel cloud e restano sincronizzate su tutti i dispositivi. Puoi comunque usare il backup su file.",
     "backupPromptSignIn": "Accedi con Google",
     "backupPromptAnywayExport": "Esporta comunque",
-    "backupPromptAnywayImport": "Importa comunque"
+    "backupPromptAnywayImport": "Importa comunque",
+    "ambientVolume": "Volume: {{percent}}%"
   },
   "game": {
     "title": "FOXUDOKU",

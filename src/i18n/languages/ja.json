@@ -94,9 +94,6 @@
     "themeLockedNote": "ゴールドとローズのテーマはショップで解放されます。",
     "relaxationTitle": "リラックスモード",
     "relaxationSub": "タイマーを隠しますが、裏で計測は続きます。",
-    "ambientTitle": "環境音",
-    "ambientSub": "ゲーム中は選択した環境音が小さく再生されます。",
-    "ambientVolume": "音量：{{percent}}%",
     "hapticTitle": "触覚フィードバック",
     "hapticSub": "モバイルでは振動、Mac では軽いクリック音。",
     "hardcoreTitle": "ハードコアモード",
@@ -167,7 +164,8 @@
     "backupPromptBody": "Googleでログインすると、ゲーム履歴・キツネコイン・レッスン・設定がクラウドに保存され、すべての端末で同期されます。ファイルバックアップも使えます。",
     "backupPromptSignIn": "Googleでログイン",
     "backupPromptAnywayExport": "それでもエクスポート",
-    "backupPromptAnywayImport": "それでもインポート"
+    "backupPromptAnywayImport": "それでもインポート",
+    "ambientVolume": "音量：{{percent}}%"
   },
   "game": {
     "title": "FOXUDOKU",

@@ -94,9 +94,6 @@
     "themeLockedNote": "Die Themen Gold und Rose werden im Shop freigeschaltet.",
     "relaxationTitle": "Entspannungsmodus",
     "relaxationSub": "Blendet die Zeit aus, läuft aber im Hintergrund weiter.",
-    "ambientTitle": "Umgebungsgeräusche",
-    "ambientSub": "Der gewählte Umgebungsklang wird während des Spiels leise abgespielt.",
-    "ambientVolume": "Lautstärke: {{percent}}%",
     "hapticTitle": "Haptisches Feedback",
     "hapticSub": "Vibration auf dem Handy, leises Klicken auf dem Mac.",
     "hardcoreTitle": "Hardcore-Modus",
@@ -167,7 +164,8 @@
     "backupPromptBody": "Melde dich mit Google an, dann werden Spielverlauf, Fuchs-Münzen, Lektionen und Einstellungen in der Cloud gesichert und bleiben auf allen Geräten synchron. Du kannst trotzdem die Datei-Sicherung nutzen.",
     "backupPromptSignIn": "Mit Google anmelden",
     "backupPromptAnywayExport": "Trotzdem exportieren",
-    "backupPromptAnywayImport": "Trotzdem importieren"
+    "backupPromptAnywayImport": "Trotzdem importieren",
+    "ambientVolume": "Lautstärke: {{percent}}%"
   },
   "game": {
     "title": "FOXUDOKU",
