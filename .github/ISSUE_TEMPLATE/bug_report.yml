@@ -1,0 +1,60 @@
+name: Hata Bildirimi
+description: Oyunla ilgili bir hata bildir. Kopyalama, klonlama veya telif talebi açma.
+title: "[Hata] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Teşekkürler! Lütfen yalnızca **hata** bildirimi yap.
+        Bu depo açık kaynak değildir; oyunun, tasarımın veya kodun kopyalanması/klonlanması yasaktır (bkz. `LICENSE`, `NOTICE.md`).
+        Güvenlik açıkları için herkese açık issue açma; `.github/SECURITY.md` içindeki özel kanalı kullan.
+  - type: textarea
+    id: what
+    attributes:
+      label: Ne oldu?
+      description: Hatayı kısaca anlat.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Nasıl tekrarlanır?
+      description: Hatayı görmek için izlenen adımlar.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Beklenen davranış
+      description: Ne olmasını bekliyordun?
+  - type: input
+    id: version
+    attributes:
+      label: Sürüm
+      description: Ayarlar ekranının en altındaki "Sürüm ..." değeri.
+      placeholder: "ör. 2.8.5"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Cihaz ve tarayıcı
+      placeholder: "ör. iPhone 15 / Safari, MacBook / Chrome"
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Ek bilgi
+      description: Ekran görüntüsü, video veya başka ayrıntılar.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Onay
+      options:
+        - label: Bu bir hata bildirimidir; kopyalama, klonlama, kod/çeviri önerisi veya telif talebi değildir.
+          required: true

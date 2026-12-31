@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: FOXUDOKU'yu oyna
+    url: https://foxudoku.web.app
+    about: Oyunun canlı sürümü
+  - name: Yasal bilgiler ve iletişim
+    url: https://foxudoku.web.app/?legal=1
+    about: Gizlilik, kullanım şartları, çerezler ve destek adresi
