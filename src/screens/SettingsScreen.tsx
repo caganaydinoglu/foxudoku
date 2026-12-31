@@ -89,6 +89,7 @@ export function SettingsScreen({
   // kullanıcıya dürüstçe söylemek için son tazeleme sonucu tutulur.
   const [photoState, setPhotoState] = useState<'idle' | 'checking' | 'ok' | 'none' | 'error'>('idle')
   const [backupMsg, setBackupMsg] = useState<{ ok: boolean; text: string } | null>(null)
+  const [backupPrompt, setBackupPrompt] = useState<'export' | 'import' | null>(null)
   const backupInputRef = useRef<HTMLInputElement | null>(null)
   const [pushMsg, setPushMsg] = useState<string | null>(null)
   const [pushBusy, setPushBusy] = useState(false)
@@ -505,10 +506,13 @@ export function SettingsScreen({
             <div className="hl">{t('settings.backupSectionHeading')}</div>
             <p style={{ margin: '6px 0 0', fontSize: 13 }}>{t('settings.backupSectionDesc')}</p>
             <div className="btn-row" style={{ marginTop: 10 }}>
-              <button className="btn ghost" onClick={doExport}>
+              <button className="btn ghost" onClick={() => (user ? doExport() : setBackupPrompt('export'))}>
                 <Download size={16} /> {t('settings.backupExport')}
               </button>
-              <button className="btn ghost" onClick={() => backupInputRef.current?.click()}>
+              <button
+                className="btn ghost"
+                onClick={() => (user ? backupInputRef.current?.click() : setBackupPrompt('import'))}
+              >
                 <Upload size={16} /> {t('settings.backupImport')}
               </button>
             </div>
@@ -526,6 +530,42 @@ export function SettingsScreen({
             )}
           </div>
         </div>
+
+        {backupPrompt && (
+          <div className="overlay" onClick={(e) => { if (e.target === e.currentTarget) setBackupPrompt(null) }}>
+            <div className="dialog" role="dialog" aria-modal="true" aria-label={t('settings.backupPromptTitle')}>
+              <h2>{t('settings.backupPromptTitle')}</h2>
+              <p className="backup-prompt-text">{t('settings.backupPromptBody')}</p>
+              <button
+                className="btn"
+                onClick={() => {
+                  const action = backupPrompt
+                  setBackupPrompt(null)
+                  onSignIn()
+                  // Giriş başarılı olursa kullanıcı zaten dosyayı istediği işlem için tekrar basar;
+                  // burada sadece yönlendirme yapıyoruz.
+                  void action
+                }}
+              >
+                <GoogleLogo size={17} /> {t('settings.backupPromptSignIn')}
+              </button>
+              <button
+                className="btn ghost"
+                onClick={() => {
+                  const action = backupPrompt
+                  setBackupPrompt(null)
+                  if (action === 'export') doExport()
+                  else backupInputRef.current?.click()
+                }}
+              >
+                {backupPrompt === 'export' ? t('settings.backupPromptAnywayExport') : t('settings.backupPromptAnywayImport')}
+              </button>
+              <button className="btn ghost" onClick={() => setBackupPrompt(null)}>
+                {t('settings.cancelBtn')}
+              </button>
+            </div>
+          </div>
+        )}
 
         <InstallSection />
 

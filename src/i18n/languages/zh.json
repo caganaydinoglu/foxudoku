@@ -162,7 +162,12 @@
     "backupImportDone": "备份已导入（{{fields}} 项）— 进度已合并。正在刷新…",
     "backupInvalid": "此文件不是有效的 FOXUDOKU 备份。",
     "backupVersion": "此备份来自更新的版本，当前版本无法读取。",
-    "backupError": "无法创建备份。"
+    "backupError": "无法创建备份。",
+    "backupPromptTitle": "把进度备份到云端",
+    "backupPromptBody": "用 Google 登录后，游戏历史、狐狸币、课程和设置会备份到云端，并在所有设备间同步。你仍然可以使用文件备份。",
+    "backupPromptSignIn": "用 Google 登录",
+    "backupPromptAnywayExport": "仍然导出",
+    "backupPromptAnywayImport": "仍然导入"
   },
   "game": {
     "title": "FOXUDOKU",

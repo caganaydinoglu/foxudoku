@@ -162,7 +162,12 @@
     "backupImportDone": "Backup imported ({{fields}} fields) — progress merged. Reloading…",
     "backupInvalid": "This file is not a valid FOXUDOKU backup.",
     "backupVersion": "This backup comes from a newer version; this version cannot read it.",
-    "backupError": "Could not create the backup."
+    "backupError": "Could not create the backup.",
+    "backupPromptTitle": "Back up your progress to the cloud",
+    "backupPromptBody": "Sign in with Google and your game history, fox coins, lessons and settings are backed up to the cloud and stay in sync on all your devices. You can still use the file backup.",
+    "backupPromptSignIn": "Sign in with Google",
+    "backupPromptAnywayExport": "Export anyway",
+    "backupPromptAnywayImport": "Import anyway"
   },
   "game": {
     "title": "FOXUDOKU",

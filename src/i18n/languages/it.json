@@ -162,7 +162,12 @@
     "backupImportDone": "Backup importato ({{fields}} campi): progressi uniti. Ricaricamento…",
     "backupInvalid": "Questo file non è un backup FOXUDOKU valido.",
     "backupVersion": "Questo backup proviene da una versione più recente; questa versione non può leggerlo.",
-    "backupError": "Impossibile creare il backup."
+    "backupError": "Impossibile creare il backup.",
+    "backupPromptTitle": "Salva i tuoi progressi nel cloud",
+    "backupPromptBody": "Accedi con Google: cronologia, monete volpe, lezioni e impostazioni vengono salvate nel cloud e restano sincronizzate su tutti i dispositivi. Puoi comunque usare il backup su file.",
+    "backupPromptSignIn": "Accedi con Google",
+    "backupPromptAnywayExport": "Esporta comunque",
+    "backupPromptAnywayImport": "Importa comunque"
   },
   "game": {
     "title": "FOXUDOKU",

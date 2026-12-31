@@ -162,7 +162,12 @@
     "backupImportDone": "Backup importado ({{fields}} campos) — progresso mesclado. Recarregando…",
     "backupInvalid": "Este arquivo não é um backup válido do FOXUDOKU.",
     "backupVersion": "Este backup vem de uma versão mais nova; esta versão não consegue lê-lo.",
-    "backupError": "Não foi possível criar o backup."
+    "backupError": "Não foi possível criar o backup.",
+    "backupPromptTitle": "Faça backup do seu progresso na nuvem",
+    "backupPromptBody": "Entre com o Google e seu histórico, moedas de raposa, lições e configurações ficam salvos na nuvem e sincronizados em todos os dispositivos. Você ainda pode usar o backup em arquivo.",
+    "backupPromptSignIn": "Entrar com o Google",
+    "backupPromptAnywayExport": "Exportar mesmo assim",
+    "backupPromptAnywayImport": "Importar mesmo assim"
   },
   "game": {
     "title": "FOXUDOKU",

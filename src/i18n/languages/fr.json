@@ -162,7 +162,12 @@
     "backupImportDone": "Sauvegarde importée ({{fields}} champs) — progression fusionnée. Rechargement…",
     "backupInvalid": "Ce fichier n’est pas une sauvegarde FOXUDOKU valide.",
     "backupVersion": "Cette sauvegarde vient d’une version plus récente ; cette version ne peut pas la lire.",
-    "backupError": "Impossible de créer la sauvegarde."
+    "backupError": "Impossible de créer la sauvegarde.",
+    "backupPromptTitle": "Sauvegarde ta progression dans le cloud",
+    "backupPromptBody": "Connecte-toi avec Google : ton historique, tes pièces de renard, tes leçons et tes réglages sont sauvegardés dans le cloud et synchronisés sur tous tes appareils. Tu peux quand même utiliser la sauvegarde par fichier.",
+    "backupPromptSignIn": "Se connecter avec Google",
+    "backupPromptAnywayExport": "Exporter quand même",
+    "backupPromptAnywayImport": "Importer quand même"
   },
   "game": {
     "title": "FOXUDOKU",

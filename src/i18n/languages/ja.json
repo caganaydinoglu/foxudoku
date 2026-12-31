@@ -162,7 +162,12 @@
     "backupImportDone": "バックアップを読み込みました（{{fields}}項目）— 進行状況を統合しました。再読み込み中…",
     "backupInvalid": "このファイルは有効なFOXUDOKUバックアップではありません。",
     "backupVersion": "このバックアップは新しいバージョンのものです。このバージョンでは読めません。",
-    "backupError": "バックアップを作成できませんでした。"
+    "backupError": "バックアップを作成できませんでした。",
+    "backupPromptTitle": "進行状況をクラウドにバックアップ",
+    "backupPromptBody": "Googleでログインすると、ゲーム履歴・キツネコイン・レッスン・設定がクラウドに保存され、すべての端末で同期されます。ファイルバックアップも使えます。",
+    "backupPromptSignIn": "Googleでログイン",
+    "backupPromptAnywayExport": "それでもエクスポート",
+    "backupPromptAnywayImport": "それでもインポート"
   },
   "game": {
     "title": "FOXUDOKU",

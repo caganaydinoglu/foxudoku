@@ -162,7 +162,12 @@
     "backupImportDone": "Back-up geïmporteerd ({{fields}} velden) — voortgang samengevoegd. Herladen…",
     "backupInvalid": "Dit bestand is geen geldige FOXUDOKU-back-up.",
     "backupVersion": "Deze back-up komt uit een nieuwere versie; deze versie kan hem niet lezen.",
-    "backupError": "Kon de back-up niet maken."
+    "backupError": "Kon de back-up niet maken.",
+    "backupPromptTitle": "Back-up je voortgang naar de cloud",
+    "backupPromptBody": "Log in met Google en je spelgeschiedenis, vosjesmunten, lessen en instellingen worden in de cloud geback-upt en blijven gesynchroniseerd op al je apparaten. Je kunt nog steeds de bestandsback-up gebruiken.",
+    "backupPromptSignIn": "Inloggen met Google",
+    "backupPromptAnywayExport": "Toch exporteren",
+    "backupPromptAnywayImport": "Toch importeren"
   },
   "game": {
     "title": "FOXUDOKU",

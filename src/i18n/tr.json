@@ -162,7 +162,12 @@
     "backupImportDone": "Yedek içe aktarıldı ({{fields}} alan) — ilerleme birleştirildi. Sayfa yenileniyor…",
     "backupInvalid": "Bu dosya geçerli bir FOXUDOKU yedeği değil.",
     "backupVersion": "Bu yedek dosyası daha yeni bir sürümden geliyor; bu sürüm okuyamıyor.",
-    "backupError": "Yedek oluşturulamadı."
+    "backupError": "Yedek oluşturulamadı.",
+    "backupPromptTitle": "İlerlemeni buluta yedekle",
+    "backupPromptBody": "Google ile giriş yaparsan oyun geçmişin, tilki paran, derslerin ve ayarların buluta yedeklenir ve tüm cihazlarında senkron kalır. Yine de dosyayla yedek alabilirsin.",
+    "backupPromptSignIn": "Google ile giriş yap",
+    "backupPromptAnywayExport": "Yine de dışa aktar",
+    "backupPromptAnywayImport": "Yine de içe aktar"
   },
   "game": {
     "title": "FOXUDOKU",

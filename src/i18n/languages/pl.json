@@ -162,7 +162,12 @@
     "backupImportDone": "Kopia zaimportowana ({{fields}} pól) — postępy połączone. Przeładowanie…",
     "backupInvalid": "To nie jest prawidłowa kopia zapasowa FOXUDOKU.",
     "backupVersion": "Ta kopia pochodzi z nowszej wersji; ta wersja nie może jej odczytać.",
-    "backupError": "Nie udało się utworzyć kopii."
+    "backupError": "Nie udało się utworzyć kopii.",
+    "backupPromptTitle": "Zapisz postępy w chmurze",
+    "backupPromptBody": "Zaloguj się przez Google, a historia gier, lisie monety, lekcje i ustawienia zostaną zapisane w chmurze i zsynchronizowane na wszystkich urządzeniach. Nadal możesz użyć kopii w pliku.",
+    "backupPromptSignIn": "Zaloguj się przez Google",
+    "backupPromptAnywayExport": "Eksportuj mimo to",
+    "backupPromptAnywayImport": "Importuj mimo to"
   },
   "game": {
     "title": "FOXUDOKU",

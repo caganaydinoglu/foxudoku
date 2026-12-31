@@ -162,7 +162,12 @@
     "backupImportDone": "Copia importada ({{fields}} campos): progreso combinado. Recargando…",
     "backupInvalid": "Este archivo no es una copia válida de FOXUDOKU.",
     "backupVersion": "Esta copia proviene de una versión más nueva; esta versión no puede leerla.",
-    "backupError": "No se pudo crear la copia."
+    "backupError": "No se pudo crear la copia.",
+    "backupPromptTitle": "Guarda tu progreso en la nube",
+    "backupPromptBody": "Inicia sesión con Google y tu historial, monedas de zorro, lecciones y ajustes se guardan en la nube y se mantienen sincronizados en todos tus dispositivos. También puedes usar la copia en archivo.",
+    "backupPromptSignIn": "Iniciar sesión con Google",
+    "backupPromptAnywayExport": "Exportar igualmente",
+    "backupPromptAnywayImport": "Importar igualmente"
   },
   "game": {
     "title": "FOXUDOKU",

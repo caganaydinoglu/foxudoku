@@ -162,7 +162,12 @@
     "backupImportDone": "تم استيراد النسخة ({{fields}} حقل) — تم دمج التقدم. جارٍ إعادة التحميل…",
     "backupInvalid": "هذا الملف ليس نسخة احتياطية صالحة لـ FOXUDOKU.",
     "backupVersion": "هذه النسخة من إصدار أحدث؛ لا يستطيع هذا الإصدار قراءتها.",
-    "backupError": "تعذر إنشاء النسخة الاحتياطية."
+    "backupError": "تعذر إنشاء النسخة الاحتياطية.",
+    "backupPromptTitle": "انسخ تقدمك احتياطيًا إلى السحابة",
+    "backupPromptBody": "سجّل الدخول عبر Google ليُحفظ سجل ألعابك وعملات الثعلب ودروسك وإعداداتك في السحابة وتبقى متزامنة على جميع أجهزتك. يمكنك أيضًا استخدام النسخة الاحتياطية في ملف.",
+    "backupPromptSignIn": "تسجيل الدخول عبر Google",
+    "backupPromptAnywayExport": "تصدير على أي حال",
+    "backupPromptAnywayImport": "استيراد على أي حال"
   },
   "game": {
     "title": "FOXUDOKU",

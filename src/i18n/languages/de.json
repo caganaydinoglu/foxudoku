@@ -162,7 +162,12 @@
     "backupImportDone": "Sicherung importiert ({{fields}} Felder) – Fortschritt zusammengeführt. Neu laden…",
     "backupInvalid": "Diese Datei ist keine gültige FOXUDOKU-Sicherung.",
     "backupVersion": "Diese Sicherung stammt aus einer neueren Version; diese Version kann sie nicht lesen.",
-    "backupError": "Sicherung konnte nicht erstellt werden."
+    "backupError": "Sicherung konnte nicht erstellt werden.",
+    "backupPromptTitle": "Sichere deinen Fortschritt in der Cloud",
+    "backupPromptBody": "Melde dich mit Google an, dann werden Spielverlauf, Fuchs-Münzen, Lektionen und Einstellungen in der Cloud gesichert und bleiben auf allen Geräten synchron. Du kannst trotzdem die Datei-Sicherung nutzen.",
+    "backupPromptSignIn": "Mit Google anmelden",
+    "backupPromptAnywayExport": "Trotzdem exportieren",
+    "backupPromptAnywayImport": "Trotzdem importieren"
   },
   "game": {
     "title": "FOXUDOKU",
