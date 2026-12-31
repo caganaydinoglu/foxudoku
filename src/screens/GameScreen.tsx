@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import confetti from 'canvas-confetti'
-import { BarChart3, Check, Coins, Flame, Gift, GraduationCap, Handshake, Hourglass, LifeBuoy, Medal, Plus, Settings as SettingsIcon, Share2, Shield, ShieldCheck, BatteryCharging, Star, Swords, Timer, Trophy, Users, Volume2, VolumeX, X, Zap } from "lucide-react"
+import { BarChart3, BatteryCharging, Check, Coins, Flame, Gift, GraduationCap, Handshake, Hourglass, LifeBuoy, Medal, Plus, Power, Settings as SettingsIcon, Share2, Shield, ShieldCheck, Star, Swords, Timer, Trophy, Users, Volume2, VolumeX, X, Zap } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
 import type { GameApi } from '../game/useSudokuGame'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
@@ -123,13 +123,37 @@ export function GameScreen({
   // Ortam sesi: mağazadan seçilen ses, "Çevre Sesleri" açıksa oyun sırasında çalar.
   // Rahatlama Modu'ndan bağımsızdır (o yalnızca süreyi gizler).
   const roundOver = !!(state?.gameWon || state?.gameLost)
+  const ambientVol = Math.max(0.02, Math.min(0.35, settings.ambientVolume || 0.1))
+  const ambientPct = Math.round(((ambientVol - 0.02) / (0.35 - 0.02)) * 100)
+  const [volOpen, setVolOpen] = useState(false)
+  const volRef = useRef<HTMLDivElement | null>(null)
   useEffect(() => {
     if (!settings.ambientEnabled || roundOver) return
-    const vol = Math.max(0.02, Math.min(0.35, settings.ambientVolume || 0.1))
-    const handle = startAmbient(ambient, vol)
+    const handle = startAmbient(ambient, ambientVol)
     ambientRef.current = handle
     return () => { handle?.stop?.(); ambientRef.current = null }
-  }, [settings.ambientEnabled, settings.ambientVolume, ambient, roundOver])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [settings.ambientEnabled, ambient, roundOver])
+  // Ses seviyesi değişirken sesi yeniden başlatma; çalan sesin kazancını yumuşakça ayarla.
+  useEffect(() => {
+    ambientRef.current?.setVolume?.(ambientVol)
+  }, [ambientVol])
+  // Ses popover'ı: dışına tıklayınca veya Esc ile kapanır.
+  useEffect(() => {
+    if (!volOpen) return
+    const onPointer = (e: PointerEvent) => {
+      if (volRef.current && !volRef.current.contains(e.target as Node)) setVolOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setVolOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [volOpen])
   // Safari/iOS ses bağlamı ilk kullanıcı hareketine kadar askıda kalabilir.
   useEffect(() => {
     const unlock = () => resumeAmbientAudio()
@@ -376,7 +400,21 @@ export function GameScreen({
           <button className="fox-btn" onClick={showFact} title={t('game.foxTapTitle')} aria-label={t('game.foxInfo')}>
             <FoxLogo size={32} equipped={equipped} />
           </button>
-          <span className="brand-text">{t('game.title')}<span className="brand-sub">{t('game.brandSub')} <b>CGN</b></span></span>
+          <span className="brand-text">
+            {t('game.title')}
+            <span className="brand-sub">
+              {t('game.brandSub')}{' '}
+              <a
+                className="brand-cgn"
+                href="https://github.com/caganaydinoglu"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="GitHub — @caganaydinoglu"
+              >
+                CGN
+              </a>
+            </span>
+          </span>
           {fact && (
             <div className="fox-bubble" onClick={() => setFact(null)}>
               <b>{t('game.foxSays')}</b>
@@ -482,19 +520,58 @@ export function GameScreen({
             <BatteryCharging size={20} />
             {armedCount > 0 && <span className="icon-badge">{armedCount}</span>}
           </button>
-          <button
-            className={settings.ambientEnabled ? 'icon-btn on' : 'icon-btn'}
-            title={settings.ambientEnabled ? t('game.ambientOn') : t('game.ambientOff')}
-            aria-label={settings.ambientEnabled ? t('game.ambientOn') : t('game.ambientOff')}
-            aria-pressed={settings.ambientEnabled}
-            onClick={() => {
-              resumeAmbientAudio()
-              tactileFeedback(settings.vibrationEnabled, 'tap')
-              onSettingsChange({ ...settings, ambientEnabled: !settings.ambientEnabled })
-            }}
-          >
-            {settings.ambientEnabled ? <Volume2 size={20} /> : <VolumeX size={20} />}
-          </button>
+          <div className="vol-wrap" ref={volRef}>
+            <button
+              className={settings.ambientEnabled || volOpen ? 'icon-btn on' : 'icon-btn'}
+              title={settings.ambientEnabled ? t('game.ambientOn') : t('game.ambientOff')}
+              aria-label={t('game.ambientTitle')}
+              aria-haspopup="dialog"
+              aria-expanded={volOpen}
+              onClick={() => {
+                resumeAmbientAudio()
+                tactileFeedback(settings.vibrationEnabled, 'tap')
+                setVolOpen((v) => !v)
+              }}
+            >
+              {settings.ambientEnabled ? <Volume2 size={20} /> : <VolumeX size={20} />}
+            </button>
+            {volOpen && (
+              <div className="vol-pop" role="dialog" aria-label={t('game.ambientTitle')}>
+                <span className="vol-pct">{Math.round(ambientVol * 100)}%</span>
+                <div className="vol-track">
+                  <input
+                    type="range"
+                    className="volume-slider vol-slider"
+                    aria-label={t('settings.ambientVolume', { percent: Math.round(ambientVol * 100) })}
+                    aria-orientation="vertical"
+                    min={0.02}
+                    max={0.35}
+                    step={0.01}
+                    value={ambientVol}
+                    onChange={(e) => {
+                      const v = parseFloat(e.target.value)
+                      resumeAmbientAudio()
+                      onSettingsChange({ ...settings, ambientVolume: v, ambientEnabled: true })
+                    }}
+                    style={{ ['--pct' as string]: `${ambientPct}%` }}
+                  />
+                </div>
+                <button
+                  type="button"
+                  className={settings.ambientEnabled ? 'vol-power on' : 'vol-power'}
+                  title={settings.ambientEnabled ? t('game.ambientPowerOff') : t('game.ambientPowerOn')}
+                  aria-label={settings.ambientEnabled ? t('game.ambientPowerOff') : t('game.ambientPowerOn')}
+                  onClick={() => {
+                    resumeAmbientAudio()
+                    tactileFeedback(settings.vibrationEnabled, 'tap')
+                    onSettingsChange({ ...settings, ambientEnabled: !settings.ambientEnabled })
+                  }}
+                >
+                  <Power size={13} />
+                </button>
+              </div>
+            )}
+          </div>
           <button
             className="icon-btn"
             title={t('game.newGameTitle')}

@@ -217,7 +217,10 @@
     "boostersHint": "Zaznaczone wzmacniacze są automatycznie używane przy rozpoczęciu nowej gry.",
     "goShop": "Przejdź do sklepu",
     "noStock": "Brak zapasu",
-    "kbShortcuts": "Skróty klawiszowe"
+    "kbShortcuts": "Skróty klawiszowe",
+    "ambientPowerOff": "Wyłącz dźwięk otoczenia",
+    "ambientPowerOn": "Włącz dźwięk otoczenia",
+    "ambientTitle": "Dźwięk otoczenia"
   },
   "controls": {
     "undo": "COFNIJ",

@@ -217,7 +217,10 @@
     "boostersHint": "Os impulsionadores marcados são aplicados automaticamente ao iniciar um novo jogo.",
     "goShop": "Ir à loja",
     "noStock": "Sem estoque",
-    "kbShortcuts": "Atalhos de teclado"
+    "kbShortcuts": "Atalhos de teclado",
+    "ambientPowerOff": "Desligar som ambiente",
+    "ambientPowerOn": "Ligar som ambiente",
+    "ambientTitle": "Som ambiente"
   },
   "controls": {
     "undo": "DESFAZER",

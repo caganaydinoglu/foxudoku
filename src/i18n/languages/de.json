@@ -217,7 +217,10 @@
     "boostersHint": "Markierte Booster werden automatisch beim Start eines neuen Spiels eingesetzt.",
     "goShop": "Zum Shop",
     "noStock": "Kein Vorrat",
-    "kbShortcuts": "Tastaturkürzel"
+    "kbShortcuts": "Tastaturkürzel",
+    "ambientPowerOff": "Umgebungssound ausschalten",
+    "ambientPowerOn": "Umgebungssound einschalten",
+    "ambientTitle": "Umgebungssound"
   },
   "controls": {
     "undo": "RÜCKGÄNGIG",

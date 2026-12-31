@@ -12,6 +12,8 @@ export const AMBIENT_KINDS: AmbientKind[] = ['rain', 'fire', 'cafe', 'storm', 'o
 
 export interface AmbientHandle {
   stop: () => void
+  /** Çalarken ses seviyesini yumuşakça değiştirir (yeniden başlatmaz). */
+  setVolume: (vol: number) => void
 }
 
 let ctx: AudioContext | null = null
@@ -173,6 +175,20 @@ function createMaster(ac: AudioContext, vol: number, fadeIn = 1.4): GainNode {
   return master
 }
 
+/** Çalan bir ambiyansın kullanılabilir tutamacı (durdurma + canlı ses). */
+function makeHandle(ac: AudioContext, master: GainNode, stops: Array<() => void>, timers: Array<ReturnType<typeof setTimeout>>): AmbientHandle {
+  return {
+    stop: () => stopMaster(ac, master, stops, timers),
+    setVolume: (v: number) => {
+      try {
+        master.gain.setTargetAtTime(Math.max(0.0001, Math.min(0.35, v)), ac.currentTime, 0.05)
+      } catch {
+        /* yoksay */
+      }
+    },
+  }
+}
+
 /** Master'ı yumuşakça kısar, sonra tüm düğümleri serbest bırakır. */
 function stopMaster(ac: AudioContext, master: GainNode, stops: Array<() => void>, timers: Array<ReturnType<typeof setTimeout>>): void {
   for (const t of timers) clearTimeout(t)
@@ -260,7 +276,7 @@ function startRain(vol: number): AmbientHandle | null {
   timers.push(every(() => 2200 + Math.random() * 5000, () => {
     noiseBurst(ac, master, { color: 'white', duration: 0.06, gain: 0.10 + Math.random() * 0.06, filter: 'bandpass', frequency: 1800 + Math.random() * 1600, q: 4, attack: 0.008 })
   }))
-  return { stop: () => stopMaster(ac, master, stops, timers) }
+  return makeHandle(ac, master, stops, timers)
 }
 
 /** Şömine: sıcak uğultu + aralıklı yumuşak çıtırtı. */
@@ -275,7 +291,7 @@ function startFire(vol: number): AmbientHandle | null {
   timers.push(every(() => 500 + Math.random() * 1800, () => {
     noiseBurst(ac, master, { color: 'white', duration: 0.045 + Math.random() * 0.05, gain: 0.16 + Math.random() * 0.14, filter: 'bandpass', frequency: 1600 + Math.random() * 1800, q: 3.5, attack: 0.006 })
   }))
-  return { stop: () => stopMaster(ac, master, stops, timers) }
+  return makeHandle(ac, master, stops, timers)
 }
 
 /** Kafe: yumuşak kalabalık uğultusu + seyrek fincan tıkırtısı. */
@@ -290,7 +306,7 @@ function startCafe(vol: number): AmbientHandle | null {
   timers.push(every(() => 2800 + Math.random() * 5500, () => {
     toneBurst(ac, master, { type: 'sine', from: 1500 + Math.random() * 1100, duration: 0.28, gain: 0.07, attack: 0.006 })
   }))
-  return { stop: () => stopMaster(ac, master, stops, timers) }
+  return makeHandle(ac, master, stops, timers)
 }
 
 /** Fırtına: alçak rüzgâr + seyrek, yumuşak gök gürültüsü. */
@@ -305,7 +321,7 @@ function startStorm(vol: number): AmbientHandle | null {
   timers.push(every(() => 8000 + Math.random() * 11000, () => {
     noiseBurst(ac, master, { color: 'brown', duration: 2.6, gain: 1.6, filter: 'lowpass', frequency: 130, q: 0.8, attack: 0.12, hold: 0.25 })
   }))
-  return { stop: () => stopMaster(ac, master, stops, timers) }
+  return makeHandle(ac, master, stops, timers)
 }
 
 /** Okyanus: yavaşça kabarıp çekilen dalga. */
@@ -317,7 +333,7 @@ function startOcean(vol: number): AmbientHandle | null {
     addLayer(ac, master, { color: 'white', gain: 0.10, filter: 'bandpass', frequency: 2200, q: 0.5, gainLfo: { rate: 0.085, depth: 0.08 } }),
   ]
   const timers: Array<ReturnType<typeof setTimeout>> = []
-  return { stop: () => stopMaster(ac, master, stops, timers) }
+  return makeHandle(ac, master, stops, timers)
 }
 
 /** Orman: yaprak hışırtısı + seyrek, yumuşak kuş cıvıltısı. */
@@ -336,7 +352,7 @@ function startForest(vol: number): AmbientHandle | null {
       toneBurst(ac, master, { type: 'sine', from: base * 1.1, to: base * 0.9, duration: 0.12, gain: 0.10, attack: 0.02 })
     }, 140)
   }))
-  return { stop: () => stopMaster(ac, master, stops, timers) }
+  return makeHandle(ac, master, stops, timers)
 }
 
 /** Kütüphane: çok kısık oda tonu + seyrek sayfa hışırtısı. */
@@ -350,7 +366,7 @@ function startLibrary(vol: number): AmbientHandle | null {
   timers.push(every(() => 6000 + Math.random() * 9000, () => {
     noiseBurst(ac, master, { color: 'white', duration: 0.22, gain: 0.22, filter: 'bandpass', frequency: 1900, q: 0.8, attack: 0.04 })
   }))
-  return { stop: () => stopMaster(ac, master, stops, timers) }
+  return makeHandle(ac, master, stops, timers)
 }
 
 /** Kar: ince, yumuşak, yüksek frekanslı esinti. */
@@ -362,7 +378,7 @@ function startSnow(vol: number): AmbientHandle | null {
     addLayer(ac, master, { color: 'white', gain: 0.08, filter: 'bandpass', frequency: 3600, q: 0.5, lfo: { rate: 0.05, depth: 400 } }),
   ]
   const timers: Array<ReturnType<typeof setTimeout>> = []
-  return { stop: () => stopMaster(ac, master, stops, timers) }
+  return makeHandle(ac, master, stops, timers)
 }
 
 export function startAmbient(kind: AmbientKind, vol = 0.08): AmbientHandle | null {

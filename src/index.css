@@ -1703,3 +1703,43 @@ kbd {
   border: 1px solid var(--border-soft); border-bottom-width: 2px; border-radius: 6px;
 }
 .kb-dash { opacity: .45; font-size: 10px; }
+
+/* ── Marka: CGN bağlantısı (görünüm değişmeden) ───────────────────────────── */
+.brand-sub b, .brand-sub .brand-cgn { color: var(--on-bg); font-weight: 800; text-decoration: none; }
+.brand-sub .brand-cgn { cursor: pointer; }
+.brand-sub .brand-cgn:hover { opacity: .8; }
+
+/* ── Ses seviyesi popover'ı (dikey kaydırıcı) ─────────────────────────────── */
+.vol-wrap { position: relative; display: inline-flex; }
+.vol-pop {
+  position: absolute; top: calc(100% + 10px); right: -6px; z-index: 45;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 10px 8px 8px; border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .5), inset 0 0 0 1px var(--border-soft);
+  animation: pop .16s ease-out;
+}
+[dir="rtl"] .vol-pop { right: auto; left: -6px; }
+.vol-pop::before {
+  content: ''; position: absolute; top: -6px; right: 20px; width: 12px; height: 12px;
+  background: var(--surface); transform: rotate(45deg);
+  box-shadow: inset 1px 1px 0 var(--border-soft);
+}
+[dir="rtl"] .vol-pop::before { right: auto; left: 20px; }
+.vol-pct { font-size: 11px; font-weight: 800; color: var(--primary); min-width: 36px; text-align: center; }
+.vol-track {
+  position: relative; width: 34px; height: 118px;
+  display: flex; align-items: center; justify-content: center;
+}
+.vol-slider {
+  width: 118px; height: 30px; margin: 0; transform: rotate(-90deg); touch-action: none;
+}
+.vol-power {
+  width: 30px; height: 30px; border-radius: 50%; border: 0; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--secondary-btn); color: var(--on-surface-variant);
+  box-shadow: inset 0 0 0 1px var(--border-soft);
+  transition: background .14s, color .14s, transform .12s;
+}
+.vol-power:active { transform: scale(.94); }
+.vol-power.on { background: var(--primary-container); color: var(--on-primary-container); }

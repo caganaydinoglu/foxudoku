@@ -217,7 +217,10 @@
     "boostersHint": "I potenziamenti selezionati si applicano automaticamente all'inizio di una nuova partita.",
     "goShop": "Vai al negozio",
     "noStock": "Esaurito",
-    "kbShortcuts": "Scorciatoie da tastiera"
+    "kbShortcuts": "Scorciatoie da tastiera",
+    "ambientPowerOff": "Disattiva suono d'ambiente",
+    "ambientPowerOn": "Attiva suono d'ambiente",
+    "ambientTitle": "Suono d'ambiente"
   },
   "controls": {
     "undo": "ANNULLA",

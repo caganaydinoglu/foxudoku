@@ -217,7 +217,10 @@
     "boostersHint": "チェックしたブースターは新しいゲームの開始時に自動で使われます。",
     "goShop": "ショップへ",
     "noStock": "在庫なし",
-    "kbShortcuts": "キーボードショートカット"
+    "kbShortcuts": "キーボードショートカット",
+    "ambientPowerOff": "環境音をオフにする",
+    "ambientPowerOn": "環境音をオンにする",
+    "ambientTitle": "環境音"
   },
   "controls": {
     "undo": "元に戻す",

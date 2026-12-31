@@ -217,7 +217,10 @@
     "boostersHint": "Las mejoras marcadas se aplican automáticamente al empezar una nueva partida.",
     "goShop": "Ir a la tienda",
     "noStock": "Sin existencias",
-    "kbShortcuts": "Atajos de teclado"
+    "kbShortcuts": "Atajos de teclado",
+    "ambientPowerOff": "Desactivar sonido ambiental",
+    "ambientPowerOn": "Activar sonido ambiental",
+    "ambientTitle": "Sonido ambiental"
   },
   "controls": {
     "undo": "DESHACER",

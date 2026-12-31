@@ -217,7 +217,10 @@
     "boostersHint": "체크한 부스터는 새 게임을 시작할 때 자동으로 적용돼요.",
     "goShop": "상점으로 가기",
     "noStock": "재고 없음",
-    "kbShortcuts": "키보드 단축키"
+    "kbShortcuts": "키보드 단축키",
+    "ambientPowerOff": "배경음 끄기",
+    "ambientPowerOn": "배경음 켜기",
+    "ambientTitle": "배경음"
   },
   "controls": {
     "undo": "되돌리기",

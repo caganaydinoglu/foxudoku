@@ -217,7 +217,10 @@
     "boostersHint": "Les bonus cochés s'appliquent automatiquement au début d'une nouvelle partie.",
     "goShop": "Aller à la boutique",
     "noStock": "Épuisé",
-    "kbShortcuts": "Raccourcis clavier"
+    "kbShortcuts": "Raccourcis clavier",
+    "ambientPowerOff": "Couper le son d'ambiance",
+    "ambientPowerOn": "Activer le son d'ambiance",
+    "ambientTitle": "Son d'ambiance"
   },
   "controls": {
     "undo": "ANNULER",

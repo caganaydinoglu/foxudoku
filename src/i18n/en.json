@@ -217,7 +217,10 @@
     "boostersHint": "Checked boosters are applied automatically when a new game starts.",
     "goShop": "Go to shop",
     "noStock": "Out of stock",
-    "kbShortcuts": "Keyboard shortcuts"
+    "kbShortcuts": "Keyboard shortcuts",
+    "ambientPowerOff": "Turn ambient sound off",
+    "ambientPowerOn": "Turn ambient sound on",
+    "ambientTitle": "Ambient sound"
   },
   "controls": {
     "undo": "UNDO",
