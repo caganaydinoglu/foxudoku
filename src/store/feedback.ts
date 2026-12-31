@@ -39,26 +39,29 @@ function blip(freq: number, dur = 0.04, vol = 0.05, type: OscillatorType = 'tria
 
 export function tactileFeedback(enabled: boolean, kind: FeedbackKind = 'tap') {
   if (!enabled) return
-  const canVibrate = 'vibrate' in navigator
-  if (canVibrate) {
+  // Titreşim yalnızca dokunmatik cihazlarda (telefon/tablet) kullanılır.
+  // Masaüstü tarayıcılarda `navigator.vibrate` var gibi görünse de donanım yoktur
+  // (Chrome yine de true döndürür), bu yüzden dokunmatik kontrolü şart.
+  const touchPrimary =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(hover: none) and (pointer: coarse)').matches
+  if (touchPrimary && 'vibrate' in navigator) {
     try {
-      navigator.vibrate(kind === 'error' ? [25, 40, 25] : 12)
+      if (navigator.vibrate(kind === 'error' ? [25, 40, 25] : 12)) return
     } catch {
-      /* yoksay */
+      /* yoksay: ses yedeğine düş */
     }
   }
-  // MacBook: trackpad titreşimi web'e kapalı, yerine ince tıklama sesi
-  if (!canVibrate) {
-    if (kind === 'error') {
-      blip(180, 0.07, 0.08)
-      window.setTimeout(() => blip(140, 0.09, 0.08), 70)
-    } else if (kind === 'win') {
-      blip(660, 0.08, 0.05, 'sine')
-      window.setTimeout(() => blip(880, 0.1, 0.05, 'sine'), 90)
-    } else if (kind === 'select') {
-      blip(1200, 0.025, 0.03)
-    } else {
-      blip(900, 0.03, 0.04)
-    }
+  // MacBook / masaüstü: trackpad titreşimi web'e kapalı, yerine ince tıklama sesi
+  if (kind === 'error') {
+    blip(180, 0.07, 0.08)
+    window.setTimeout(() => blip(140, 0.09, 0.08), 70)
+  } else if (kind === 'win') {
+    blip(660, 0.08, 0.05, 'sine')
+    window.setTimeout(() => blip(880, 0.1, 0.05, 'sine'), 90)
+  } else if (kind === 'select') {
+    blip(1200, 0.025, 0.03)
+  } else {
+    blip(900, 0.03, 0.04)
   }
 }

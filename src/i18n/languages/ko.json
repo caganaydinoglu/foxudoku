@@ -220,7 +220,12 @@
     "kbShortcuts": "키보드 단축키",
     "ambientPowerOff": "배경음 끄기",
     "ambientPowerOn": "배경음 켜기",
-    "ambientTitle": "배경음"
+    "ambientTitle": "배경음",
+    "metaLabel": "게임 정보",
+    "metaDifficulty": "난이도",
+    "metaMistakes": "실수",
+    "metaTime": "시간",
+    "metaBoard": "판"
   },
   "controls": {
     "undo": "되돌리기",

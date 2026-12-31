@@ -220,7 +220,12 @@
     "kbShortcuts": "键盘快捷键",
     "ambientPowerOff": "关闭环境音",
     "ambientPowerOn": "开启环境音",
-    "ambientTitle": "环境音"
+    "ambientTitle": "环境音",
+    "metaLabel": "游戏信息",
+    "metaDifficulty": "难度",
+    "metaMistakes": "错误",
+    "metaTime": "时间",
+    "metaBoard": "棋盘"
   },
   "controls": {
     "undo": "撤销",

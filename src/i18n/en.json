@@ -220,7 +220,12 @@
     "kbShortcuts": "Keyboard shortcuts",
     "ambientPowerOff": "Turn ambient sound off",
     "ambientPowerOn": "Turn ambient sound on",
-    "ambientTitle": "Ambient sound"
+    "ambientTitle": "Ambient sound",
+    "metaLabel": "Game info",
+    "metaDifficulty": "DIFFICULTY",
+    "metaMistakes": "MISTAKES",
+    "metaTime": "TIME",
+    "metaBoard": "BOARD"
   },
   "controls": {
     "undo": "UNDO",

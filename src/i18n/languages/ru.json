@@ -220,7 +220,12 @@
     "kbShortcuts": "Горячие клавиши",
     "ambientPowerOff": "Выключить фоновый звук",
     "ambientPowerOn": "Включить фоновый звук",
-    "ambientTitle": "Фоновый звук"
+    "ambientTitle": "Фоновый звук",
+    "metaLabel": "Информация об игре",
+    "metaDifficulty": "СЛОЖНОСТЬ",
+    "metaMistakes": "ОШИБКИ",
+    "metaTime": "ВРЕМЯ",
+    "metaBoard": "ДОСКА"
   },
   "controls": {
     "undo": "ОТМЕНИТЬ",

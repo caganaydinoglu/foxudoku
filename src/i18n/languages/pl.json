@@ -220,7 +220,12 @@
     "kbShortcuts": "Skróty klawiszowe",
     "ambientPowerOff": "Wyłącz dźwięk otoczenia",
     "ambientPowerOn": "Włącz dźwięk otoczenia",
-    "ambientTitle": "Dźwięk otoczenia"
+    "ambientTitle": "Dźwięk otoczenia",
+    "metaLabel": "Informacje o grze",
+    "metaDifficulty": "POZIOM",
+    "metaMistakes": "BŁĘDY",
+    "metaTime": "CZAS",
+    "metaBoard": "PLANSZA"
   },
   "controls": {
     "undo": "COFNIJ",

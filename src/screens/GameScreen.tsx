@@ -601,60 +601,41 @@ export function GameScreen({
         </div>
       ) : (
         <>
-          <div className="meta">
-            <span className="meta-item">
-              <Star size={13} /> {difficultyLabel(state.difficulty, t)}
-            </span>
+          <div className="meta-bar" role="group" aria-label={t('game.metaLabel')}>
+            <div className="mb-cell">
+              <span className="mb-label">{t('game.metaDifficulty')}</span>
+              <span className={`mb-val diff-${state.difficulty}`}>
+                <Star size={13} className="mb-ico" />
+                <span>{difficultyLabel(state.difficulty, t)}</span>
+              </span>
+            </div>
             {!settings.hardcoreMode && (
-              <>
-                <span className="sep">|</span>
-                <span className="meta-item err">
-                  <X size={13} strokeWidth={3} /> {t('game.mistakesProgress', { mistakes: state.mistakes, limit: state.mistakeLimit })}
+              <div className="mb-cell">
+                <span className="mb-label">{t('game.metaMistakes')}</span>
+                <span
+                  className="mb-val mb-pips"
+                  role="img"
+                  aria-label={t('game.mistakesProgress', { mistakes: state.mistakes, limit: state.mistakeLimit })}
+                >
+                  {Array.from({ length: state.mistakeLimit }, (_, i) => (
+                    <i key={i} className={i < state.mistakes ? 'mb-pip full' : 'mb-pip'} />
+                  ))}
                 </span>
-              </>
+              </div>
             )}
             {!settings.relaxationMode && (
-              <>
-                <span className="sep">|</span>
-                <span className="meta-item t">
-                  <Timer size={13} /> {formatTime(state.timeElapsed)}
+              <div className="mb-cell">
+                <span className="mb-label">{t('game.metaTime')}</span>
+                <span className="mb-val mb-time">
+                  <Timer size={13} className="mb-ico" />
+                  <span>{formatTime(state.timeElapsed)}</span>
                 </span>
-              </>
+              </div>
             )}
-            <span className="sep">|</span>
-            <span>
-              {state.gridSize}x{state.gridSize}
-            </span>
-            {state.mistakeLimit > 3 && (
-              <span className="meta-item t" title={t('game.armorActive')}>
-                <Shield size={13} />
-              </span>
-            )}
-            {state.scoreMult > 1 && (
-              <span className="meta-item t" title={t('game.goldenDice')}>
-                <Zap size={13} /> ×1,5
-              </span>
-            )}
-            {state.freeHints > 0 && (
-              <span className="meta-item t" title={t('game.freeHint')}>
-                <Gift size={13} />
-              </span>
-            )}
-            {state.timeShield && (
-              <span className="meta-item t" title={t('game.timeShield')}>
-                <Hourglass size={13} />
-              </span>
-            )}
-            {state.errorAbsorb > 0 && (
-              <span className="meta-item t" title={t('game.errorAbsorb')}>
-                <ShieldCheck size={13} /> {state.errorAbsorb}
-              </span>
-            )}
-            {(state.revives > 0 || state.reviveUsed) && (
-              <span className="meta-item t" title={t('game.revive')}>
-                <LifeBuoy size={13} /> {state.reviveUsed ? t('game.reviveUsed') : '×' + state.revives}
-              </span>
-            )}
+            <div className="mb-cell">
+              <span className="mb-label">{t('game.metaBoard')}</span>
+              <span className="mb-val">{state.gridSize}×{state.gridSize}</span>
+            </div>
           </div>
 
           {activeBoostersOf(state).length > 0 && (

@@ -220,7 +220,12 @@
     "kbShortcuts": "Klavye kısayolları",
     "ambientPowerOff": "Ortam sesini kapat",
     "ambientPowerOn": "Ortam sesini aç",
-    "ambientTitle": "Ortam sesi"
+    "ambientTitle": "Ortam sesi",
+    "metaLabel": "Oyun bilgileri",
+    "metaDifficulty": "ZORLUK",
+    "metaMistakes": "HATA",
+    "metaTime": "SÜRE",
+    "metaBoard": "TAHTA"
   },
   "controls": {
     "undo": "GERİ AL",

@@ -220,7 +220,12 @@
     "kbShortcuts": "Raccourcis clavier",
     "ambientPowerOff": "Couper le son d'ambiance",
     "ambientPowerOn": "Activer le son d'ambiance",
-    "ambientTitle": "Son d'ambiance"
+    "ambientTitle": "Son d'ambiance",
+    "metaLabel": "Infos de la partie",
+    "metaDifficulty": "DIFFICULTÉ",
+    "metaMistakes": "ERREURS",
+    "metaTime": "TEMPS",
+    "metaBoard": "GRILLE"
   },
   "controls": {
     "undo": "ANNULER",

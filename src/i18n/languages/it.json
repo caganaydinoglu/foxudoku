@@ -220,7 +220,12 @@
     "kbShortcuts": "Scorciatoie da tastiera",
     "ambientPowerOff": "Disattiva suono d'ambiente",
     "ambientPowerOn": "Attiva suono d'ambiente",
-    "ambientTitle": "Suono d'ambiente"
+    "ambientTitle": "Suono d'ambiente",
+    "metaLabel": "Info partita",
+    "metaDifficulty": "DIFFICOLTÀ",
+    "metaMistakes": "ERRORI",
+    "metaTime": "TEMPO",
+    "metaBoard": "GRIGLIA"
   },
   "controls": {
     "undo": "ANNULLA",

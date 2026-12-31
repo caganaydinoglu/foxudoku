@@ -25,6 +25,9 @@
   --error: #ff3b30;
   --on-primary: #000000;
   --secondary-btn: #1f1f1f;
+  --diff-easy: #34c759;
+  --diff-med: #ffb020;
+  --diff-hard: #ff453a;
 }
 [data-effective='dark'][data-color='ORANGE'] { --primary-container: #4a2b09; --on-primary-container: #ff8c00; }
 [data-effective='dark'][data-color='CYAN'] { --primary-container: #003d47; --on-primary-container: #00b8d4; }
@@ -47,6 +50,9 @@
   --error: #ff3b30;
   --on-primary: #ffffff;
   --secondary-btn: #efefef;
+  --diff-easy: #1f9d46;
+  --diff-med: #b87400;
+  --diff-hard: #d92d20;
 }
 [data-effective='light'][data-color='ORANGE'] { --primary-container: #ffe0b2; --on-primary-container: #e06f00; }
 [data-effective='light'][data-color='CYAN'] { --primary-container: #b2ebf2; --on-primary-container: #008ba3; }
@@ -1690,7 +1696,7 @@ kbd {
 .kb-chev.open { transform: rotate(180deg); }
 .kb-grid {
   width: 100%; display: flex; flex-wrap: wrap; justify-content: center;
-  gap: 8px 14px; margin-top: 6px; padding: 10px 12px; border-radius: 12px;
+  gap: 8px 14px; margin-top: 0; padding: 10px 12px; border-radius: 12px;
   background: color-mix(in srgb, var(--surface) 55%, transparent);
   box-shadow: inset 0 0 0 1px var(--border-soft);
 }
@@ -1743,3 +1749,55 @@ kbd {
 }
 .vol-power:active { transform: scale(.94); }
 .vol-power.on { background: var(--primary-container); color: var(--on-primary-container); }
+
+/* ── Oyun üst bilgi çubuğu (B tasarımı) ─────────────────────────────────────── */
+.meta-bar {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+  width: calc(100% - 24px); max-width: 520px; margin: 6px auto 12px;
+  padding: 9px 2px; border-radius: 16px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border-soft);
+}
+.mb-cell {
+  display: grid; grid-template-rows: 13px 24px; align-items: center; justify-items: center;
+  row-gap: 5px; min-width: 0; padding: 0 4px;
+}
+.mb-cell + .mb-cell { border-inline-start: 1px solid color-mix(in srgb, var(--on-bg) 9%, transparent); }
+.mb-label {
+  font-size: 9.5px; line-height: 1; font-weight: 800; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--on-surface-variant); white-space: nowrap;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+}
+.mb-val {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  height: 24px; line-height: 1; font-size: 15px; font-weight: 900;
+  color: var(--on-surface); white-space: nowrap;
+  font-variant-numeric: tabular-nums; font-feature-settings: 'tnum';
+}
+.mb-ico { flex: none; }
+.mb-val.diff-KOLAY { color: var(--diff-easy); }
+.mb-val.diff-ORTA { color: var(--diff-med); }
+.mb-val.diff-ZOR { color: var(--diff-hard); }
+.mb-time { color: var(--primary); }
+/* Süre 00:00 → 99:59 arasında aynı genişlikte kalsın; satır ortada sabit dursun. */
+.mb-time > span { display: inline-block; min-width: 5ch; text-align: center; }
+/* Hata noktaları: her zaman soldan sağa dolar (RTL'de bile). */
+.mb-pips { direction: ltr; gap: 4px; }
+.mb-pip {
+  display: block; width: 10px; height: 10px; border-radius: 50%; flex: none;
+  box-shadow: inset 0 0 0 2px var(--error); background: transparent;
+  transition: background .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+.mb-pip.full { background: var(--error); box-shadow: none; }
+
+/* Klavye kısayolları: açılır/kapanır panel animasyonu */
+.kb-panel {
+  display: grid; grid-template-rows: 0fr; opacity: 0; width: 100%;
+  transition: grid-template-rows .26s cubic-bezier(.2, .7, .2, 1), opacity .2s ease, margin-top .26s ease;
+  margin-top: 0;
+}
+.kb-panel.open { grid-template-rows: 1fr; opacity: 1; margin-top: 6px; }
+.kb-panel-inner { overflow: hidden; min-height: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .kb-panel, .kb-chev, .mb-pip { transition: none; }
+}

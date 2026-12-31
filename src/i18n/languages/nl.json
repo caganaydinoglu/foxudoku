@@ -220,7 +220,12 @@
     "kbShortcuts": "Sneltoetsen",
     "ambientPowerOff": "Omgevingsgeluid uitzetten",
     "ambientPowerOn": "Omgevingsgeluid aanzetten",
-    "ambientTitle": "Omgevingsgeluid"
+    "ambientTitle": "Omgevingsgeluid",
+    "metaLabel": "Spelinfo",
+    "metaDifficulty": "MOEILIJKHEID",
+    "metaMistakes": "FOUTEN",
+    "metaTime": "TIJD",
+    "metaBoard": "BORD"
   },
   "controls": {
     "undo": "ONGEDAAN MAKEN",

@@ -220,7 +220,12 @@
     "kbShortcuts": "Atajos de teclado",
     "ambientPowerOff": "Desactivar sonido ambiental",
     "ambientPowerOn": "Activar sonido ambiental",
-    "ambientTitle": "Sonido ambiental"
+    "ambientTitle": "Sonido ambiental",
+    "metaLabel": "Información de la partida",
+    "metaDifficulty": "DIFICULTAD",
+    "metaMistakes": "FALLOS",
+    "metaTime": "TIEMPO",
+    "metaBoard": "TABLERO"
   },
   "controls": {
     "undo": "DESHACER",

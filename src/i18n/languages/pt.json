@@ -220,7 +220,12 @@
     "kbShortcuts": "Atalhos de teclado",
     "ambientPowerOff": "Desligar som ambiente",
     "ambientPowerOn": "Ligar som ambiente",
-    "ambientTitle": "Som ambiente"
+    "ambientTitle": "Som ambiente",
+    "metaLabel": "Informações do jogo",
+    "metaDifficulty": "DIFICULDADE",
+    "metaMistakes": "ERROS",
+    "metaTime": "TEMPO",
+    "metaBoard": "TABULEIRO"
   },
   "controls": {
     "undo": "DESFAZER",

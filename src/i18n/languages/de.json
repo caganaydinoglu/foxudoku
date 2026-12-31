@@ -220,7 +220,12 @@
     "kbShortcuts": "Tastaturkürzel",
     "ambientPowerOff": "Umgebungssound ausschalten",
     "ambientPowerOn": "Umgebungssound einschalten",
-    "ambientTitle": "Umgebungssound"
+    "ambientTitle": "Umgebungssound",
+    "metaLabel": "Spielinfo",
+    "metaDifficulty": "SCHWIERIGKEIT",
+    "metaMistakes": "FEHLER",
+    "metaTime": "ZEIT",
+    "metaBoard": "BRETT"
   },
   "controls": {
     "undo": "RÜCKGÄNGIG",

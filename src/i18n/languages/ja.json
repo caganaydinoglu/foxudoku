@@ -220,7 +220,12 @@
     "kbShortcuts": "キーボードショートカット",
     "ambientPowerOff": "環境音をオフにする",
     "ambientPowerOn": "環境音をオンにする",
-    "ambientTitle": "環境音"
+    "ambientTitle": "環境音",
+    "metaLabel": "ゲーム情報",
+    "metaDifficulty": "難易度",
+    "metaMistakes": "ミス",
+    "metaTime": "時間",
+    "metaBoard": "盤面"
   },
   "controls": {
     "undo": "元に戻す",

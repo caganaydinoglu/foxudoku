@@ -220,7 +220,12 @@
     "kbShortcuts": "اختصارات لوحة المفاتيح",
     "ambientPowerOff": "إيقاف صوت الخلفية",
     "ambientPowerOn": "تشغيل صوت الخلفية",
-    "ambientTitle": "صوت الخلفية"
+    "ambientTitle": "صوت الخلفية",
+    "metaLabel": "معلومات اللعبة",
+    "metaDifficulty": "الصعوبة",
+    "metaMistakes": "الأخطاء",
+    "metaTime": "الوقت",
+    "metaBoard": "اللوحة"
   },
   "controls": {
     "undo": "تراجع",
