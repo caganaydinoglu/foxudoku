@@ -353,9 +353,8 @@ describe('ortak çözüm ekranı — sonuç', () => {
     expect(text()).toContain(i18n.t('coop.resultScore'))
     expect(text()).toContain('1750')
     expect(text()).toContain('02:12')
-    expect(text()).toContain(GUEST.name) // ortak sonuç: SEN – Veli
     expect(text()).toContain(i18n.t('coop.newPuzzle'))
-    expect(text()).toContain(i18n.t('coop.newPuzzleNote'))
+    expect(text()).toContain(i18n.t('coop.home'))
   })
 
   it('kaybedince "3 hata doldu" ve 0 puan gösterilir', async () => {

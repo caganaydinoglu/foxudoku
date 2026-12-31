@@ -719,7 +719,7 @@ export default function CoopScreen({
       {phase === 'result' && (
         <div className="overlay">
           <div className="dialog">
-            <h2>
+            <h2 className={`duel-result-title${won ? ' win' : ' loss'}`}>
               {won ? (
                 <>
                   <Handshake size={24} color="var(--primary)" /> {t('coop.resultWin')}
@@ -730,7 +730,7 @@ export default function CoopScreen({
                 </>
               )}
             </h2>
-            <div style={{ color: 'var(--on-surface-variant)' }}>{won ? t('coop.noteWin') : t('coop.noteLost')}</div>
+            <p className="result-sub">{won ? t('coop.noteWin') : t('coop.noteLost')}</p>
 
             <div className="duel-result-row">
               <div className="duel-result-cell">
@@ -743,18 +743,12 @@ export default function CoopScreen({
               </div>
             </div>
 
-            <div className="duel-scorebox">
-              <div className="duel-label">{t('coop.resultShared')}</div>
-              <div className="duel-bigscore">
-                {t('coop.you')} – {partner ? partner.name : t('coop.partner')}
-              </div>
-              <div className="duel-meta-mini">
-                {t('coop.resultMeta', {
-                  mistakes: room.mistakes,
-                  hints: Math.max(0, COOP_HINTS - room.hintsLeft),
-                  cells: filledBySide(room.moves, 'host') + filledBySide(room.moves, 'guest'),
-                })}
-              </div>
+            <div className="duel-meta-mini" style={{ marginTop: 10 }}>
+              {t('coop.resultMeta', {
+                mistakes: room.mistakes,
+                hints: Math.max(0, COOP_HINTS - room.hintsLeft),
+                cells: filledBySide(room.moves, 'host') + filledBySide(room.moves, 'guest'),
+              })}
             </div>
 
             {partner && isGone(partner, now) && <div className="duel-note">{t('coop.partnerLeft')}</div>}
@@ -766,9 +760,6 @@ export default function CoopScreen({
               <button className="btn ghost" onClick={() => onNav('game')}>
                 {t('coop.home')}
               </button>
-            </div>
-            <div className="duel-meta-mini" style={{ marginTop: 6 }}>
-              {t('coop.newPuzzleNote')}
             </div>
           </div>
         </div>

@@ -2,13 +2,13 @@ import { useTranslation } from 'react-i18next'
 import { Coins, Flame, Gift, Sparkles } from 'lucide-react'
 import { FoxLogo } from './FoxLogo'
 import type { AccessorySlot } from '../domain/accessories'
-import { giftLabel, MILESTONES, type DailyResult } from '../store/dailyLogin'
+import { giftLabel, type DailyResult } from '../store/dailyLogin'
 
 /**
  * Günlük giriş ödülü penceresi.
  *
- * Metin her gün değişir: başlık `streak`e göre dönen 5 varyanttan seçilir.
- * Böylece kullanıcı her açılışta aynı cümleyi okumaz.
+ * Sade düzen: başlık → verilen para → giriş serisi ve sonraki hediye →
+ * (varsa) günün hediyesi → tek buton.
  */
 export function DailyRewardDialog({
   result,
@@ -20,8 +20,6 @@ export function DailyRewardDialog({
   onClose: () => void
 }) {
   const { t } = useTranslation()
-  // 5 varyant, giriş serisine göre döner (her gün başka cümle, sayfa yenilenince değişmez).
-  const variant = ((Math.max(1, result.streak) - 1) % 5) + 1
   const gift = result.gift ? giftLabel(result.gift) : null
   const giftText = gift ? String(t(gift.key, gift.params as never)) : null
 
@@ -33,7 +31,7 @@ export function DailyRewardDialog({
           <FoxLogo size={84} equipped={equipped} />
         </div>
 
-        <h2 className="daily-title">{t(`daily.title${variant}`)}</h2>
+        <h2 className="daily-title">{t('daily.title')}</h2>
 
         <div className="daily-coins-row">
           <div className="daily-coins">
@@ -43,7 +41,13 @@ export function DailyRewardDialog({
           </div>
           <div className="daily-streak">
             <Flame size={14} />
-            {t('daily.loginStreak', { days: result.streak })}
+            <span>{t('daily.loginStreak', { days: result.streak })}</span>
+            {result.nextGiftIn !== null && (
+              <>
+                <span className="daily-sep" aria-hidden="true">•</span>
+                <span>{t('daily.nextGift', { days: result.nextGiftIn })}</span>
+              </>
+            )}
           </div>
         </div>
 
@@ -62,20 +66,10 @@ export function DailyRewardDialog({
           </div>
         )}
 
-        {!result.gift && result.nextGiftIn !== null && (
-          <div className="daily-next">
-            {t('daily.nextGift', { days: result.nextGiftIn, day: nextMilestone(result.streak) })}
-          </div>
-        )}
-
         <button className="btn daily-btn" onClick={onClose}>
           {t('daily.collect')}
         </button>
       </div>
     </div>
   )
-}
-
-function nextMilestone(streak: number): number {
-  return MILESTONES.find((m) => streak < m) ?? MILESTONES[MILESTONES.length - 1]!
 }

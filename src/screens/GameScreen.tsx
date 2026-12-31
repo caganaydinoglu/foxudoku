@@ -600,13 +600,23 @@ export function GameScreen({
 
           {(state.gameWon || state.gameLost) && (
             <div className="overlay">
-              <div className="dialog">
+              <div className="dialog result-dialog">
                 <div className="result-fox">
                   <FoxLogo size={92} equipped={equipped} />
                 </div>
                 <h2>{state.gameWon ? t('game.wonTitle') : t('game.lostTitle')}</h2>
-                <div style={{ color: 'var(--on-surface-variant)' }}>{t('game.timeLabel')}: {formatTime(state.timeElapsed)}</div>
-                <div className="score">{t('game.scoreLabel')}: {state.score}</div>
+                <p className="result-sub">{state.gameWon ? t('game.wonSub') : t('game.lostSub')}</p>
+                <div className="result-meta">
+                  {state.gridSize}×{state.gridSize} • {difficultyLabel(state.difficulty, t)}
+                </div>
+                <div className={state.gameWon ? 'result-score' : 'result-score neg'}>
+                  {state.score > 0 ? '+' : ''}
+                  {String(state.score).replace('-', '−')}
+                </div>
+                <div className="result-info">
+                  {t('game.timeLabel')}: {formatTime(state.timeElapsed)} •{' '}
+                  {t('game.hintsLabel', { hints: state.hintsTotal - state.hintsRemaining })}
+                </div>
                 {state.badge && (
                   <div>
                     <span className={isFailedRating(state.badge) ? 'badge-pill bad' : 'badge-pill'}>
@@ -614,44 +624,41 @@ export function GameScreen({
                     </span>
                   </div>
                 )}
-                <button className="btn" onClick={() => { setNewBadges([]); game.startNewGame() }}>
+                <button className="btn result-primary" onClick={() => { setNewBadges([]); game.startNewGame() }}>
                   {t('game.newGame')}
                 </button>
-                {state.gameWon && (
-                  <button
-                    className="btn ghost"
-                    onClick={async () => {
-                      const text =
-                        t('game.shareText', {
-                          size: state.gridSize,
-                          difficulty: difficultyLabel(state.difficulty, t),
-                          score: state.score,
-                          time: formatTime(state.timeElapsed),
-                          hints: 3 - state.hintsRemaining,
-                        }) + (state.badge ? t('game.shareBadge', { badge: ratingLabel(state.badge, t) }) : '')
-                      try {
-                        if (navigator.share) {
-                          await navigator.share({ title: t('game.shareTitle'), text })
-                        } else {
-                          await navigator.clipboard.writeText(text)
-                          setCopied(true)
-                          window.setTimeout(() => setCopied(false), 2000)
+                <div className="btn-row result-secondary">
+                  {state.gameWon && (
+                    <button
+                      className="btn ghost"
+                      onClick={async () => {
+                        const text =
+                          t('game.shareText', {
+                            size: state.gridSize,
+                            difficulty: difficultyLabel(state.difficulty, t),
+                            score: state.score,
+                            time: formatTime(state.timeElapsed),
+                            hints: state.hintsTotal - state.hintsRemaining,
+                          }) + (state.badge ? t('game.shareBadge', { badge: ratingLabel(state.badge, t) }) : '')
+                        try {
+                          if (navigator.share) {
+                            await navigator.share({ title: t('game.shareTitle'), text })
+                          } else {
+                            await navigator.clipboard.writeText(text)
+                            setCopied(true)
+                            window.setTimeout(() => setCopied(false), 2000)
+                          }
+                        } catch {
+                          /* iptal */
                         }
-                      } catch {
-                        /* iptal */
-                      }
-                    }}
-                  >
-                    {copied ? <Check size={16} /> : <Share2 size={16} />}
-                    {copied ? t('game.copyDone') : t('game.shareScore')}
-                  </button>
-                )}
-                <div className="btn-row">
+                      }}
+                    >
+                      {copied ? <Check size={16} /> : <Share2 size={16} />}
+                      {copied ? t('game.copyDone') : t('game.shareScore')}
+                    </button>
+                  )}
                   <button className="btn ghost" onClick={() => onNav('stats')}>
                     <BarChart3 size={16} /> {t('game.stats')}
-                  </button>
-                  <button className="btn ghost" onClick={() => onNav('streak')}>
-                    <Flame size={16} /> {t('game.streak')}
                   </button>
                 </div>
               </div>
@@ -661,7 +668,7 @@ export function GameScreen({
           {newBadges.length > 0 && (
             <div className="overlay">
               <div className="dialog">
-                <h2>{t('game.newBadgeTitle')}</h2>
+                <h2>{newBadges.length > 1 ? t('game.newBadgesTitle', { count: newBadges.length }) : t('game.newBadgeTitle')}</h2>
                 <div className="unlock-list">
                   {newBadges.map((b) => {
                     const Icon = b.def.icon

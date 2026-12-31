@@ -857,9 +857,9 @@ export default function DuelScreen({
       {phase === 'result' && (
         <div className="overlay">
           <div className="dialog">
-            <h2>
+            <h2 className={`duel-result-title${result.winner === 'draw' ? '' : myWin ? ' win' : ' loss'}`}>
               {result.winner === 'draw' ? (
-                t('duel.noteResultDraw').toUpperCase()
+                t('duel.noteResultDraw')
               ) : myWin ? (
                 <>
                   <Trophy size={24} color="var(--primary)" /> {t('duel.resultWin')}
@@ -868,27 +868,16 @@ export default function DuelScreen({
                 t('duel.resultLoss')
               )}
             </h2>
-            <div style={{ color: 'var(--on-surface-variant)' }}>{reasonText}</div>
-
-            <div className="duel-result-row">
-              <div className="duel-result-cell">
-                <div className="duel-label">{t('duel.you')}</div>
-                <div className="duel-result-time">
-                  {myFinish ? (myFinish.won ? formatTime(myFinish.timeSeconds) : t('duel.threeMistakes')) : '—'}
-                </div>
-              </div>
-              <div className="duel-result-cell">
-                <div className="duel-label">{t('duel.opponent')}</div>
-                <div className="duel-result-time">
-                  {oppFinish ? (oppFinish.won ? formatTime(oppFinish.timeSeconds) : t('duel.threeMistakes')) : '—'}
-                </div>
-              </div>
-            </div>
+            <p className="result-sub">{reasonText}</p>
 
             <div className="duel-scorebox">
               <div className="duel-label">{t('duel.roundMatchScore', { round: room?.round ?? 1 })}</div>
               <div className="duel-bigscore">
                 {t('duel.you')} <b>{myRoundWins}</b> – <b>{oppRoundWins}</b> {t('duel.opponent')}
+              </div>
+              <div className="duel-times-line">
+                {t('duel.you')} {myFinish ? (myFinish.won ? formatTime(myFinish.timeSeconds) : t('duel.threeMistakes')) : '—'} •{' '}
+                {t('duel.opponent')} {oppFinish ? (oppFinish.won ? formatTime(oppFinish.timeSeconds) : t('duel.threeMistakes')) : '—'}
               </div>
               {score.draw > 0 && <div className="duel-meta-mini">{t('duel.drawCount', { count: score.draw })}</div>}
             </div>

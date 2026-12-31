@@ -1101,6 +1101,19 @@ kbd {
 }
 .buy-btn.worn { background: var(--secondary-btn); color: var(--on-surface-variant); }
 .result-fox { display: flex; justify-content: center; margin-bottom: 6px; animation: result-fox-pop .32s ease-out; }
+.result-sub { margin: 4px 0 0; color: var(--on-surface-variant); font-size: 14px; }
+.result-meta {
+  display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 999px;
+  background: var(--secondary-btn); color: var(--on-surface-variant);
+  font-size: 12px; font-weight: 800; letter-spacing: .3px;
+}
+.result-score { font-size: 44px; font-weight: 900; line-height: 1.1; color: var(--primary); margin: 10px 0 2px; letter-spacing: -.5px; }
+.result-score.neg { color: var(--error); }
+.result-info { color: var(--on-surface-variant); font-size: 13px; }
+.result-primary { margin-top: 16px; }
+.result-secondary { margin-top: 10px; }
+.result-secondary .btn { margin-top: 0; }
+.duel-times-line { margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--on-surface-variant); }
 @keyframes result-fox-pop {
   from { transform: scale(.85); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
@@ -1417,10 +1430,11 @@ kbd {
 .daily-coins em { font-style: normal; font-size: 12px; font-weight: 700; opacity: .8; }
 
 .daily-streak {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-top: 2px;
-  white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-top: 4px;
+  flex-wrap: wrap; row-gap: 2px;
   font-size: 12px; font-weight: 700; color: var(--on-surface-variant);
 }
+.daily-sep { opacity: .6; }
 
 .daily-note {
   display: flex; align-items: center; gap: 8px; justify-content: center;
