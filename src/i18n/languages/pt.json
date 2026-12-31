@@ -235,7 +235,8 @@
     "metaBoard": "TABULEIRO",
     "moreMenu": "Mais",
     "freezeUsed": "Congelamento usado: sua sequência está salva ({{count}} dia).",
-    "hintsLabel": "Dicas: {{hints}}"
+    "hintsLabel": "Dicas: {{hints}}",
+    "startWithBoosters": "Começar novo jogo ({{count}})"
   },
   "controls": {
     "undo": "DESFAZER",

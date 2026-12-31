@@ -1038,7 +1038,20 @@ export function GameScreen({
                 )
               })}
             </div>
-            <div className="btn-row" style={{ marginTop: 14 }}>
+            {armedCount > 0 && (
+              <button
+                className="btn"
+                style={{ marginTop: 14 }}
+                onClick={() => {
+                  setBoostersOpen(false)
+                  tactileFeedback(settings.vibrationEnabled, 'tap')
+                  game.startNewGame()
+                }}
+              >
+                {t('game.startWithBoosters', { count: armedCount })}
+              </button>
+            )}
+            <div className="btn-row" style={{ marginTop: 10 }}>
               <button
                 className="btn ghost"
                 onClick={() => {
@@ -1048,7 +1061,7 @@ export function GameScreen({
               >
                 {t('game.goShop')}
               </button>
-              <button className="btn" onClick={() => setBoostersOpen(false)}>
+              <button className={armedCount > 0 ? 'btn ghost' : 'btn'} onClick={() => setBoostersOpen(false)}>
                 {t('common.ok')}
               </button>
             </div>

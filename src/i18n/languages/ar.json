@@ -235,7 +235,8 @@
     "metaBoard": "اللوحة",
     "moreMenu": "المزيد",
     "freezeUsed": "تم استخدام التجميد: سلسلتك محفوظة ({{count}} يوم).",
-    "hintsLabel": "التلميحات: {{hints}}"
+    "hintsLabel": "التلميحات: {{hints}}",
+    "startWithBoosters": "ابدأ لعبة جديدة ({{count}})"
   },
   "controls": {
     "undo": "تراجع",

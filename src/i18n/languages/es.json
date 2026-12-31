@@ -235,7 +235,8 @@
     "metaBoard": "TABLERO",
     "moreMenu": "Más",
     "freezeUsed": "Congelador usado: tu racha está a salvo ({{count}} día).",
-    "hintsLabel": "Pistas: {{hints}}"
+    "hintsLabel": "Pistas: {{hints}}",
+    "startWithBoosters": "Empezar nueva partida ({{count}})"
   },
   "controls": {
     "undo": "DESHACER",

@@ -235,7 +235,8 @@
     "metaBoard": "PLANSZA",
     "moreMenu": "Więcej",
     "freezeUsed": "Użyto zamrożenia: seria ocalona ({{count}} dzień).",
-    "hintsLabel": "Podpowiedzi: {{hints}}"
+    "hintsLabel": "Podpowiedzi: {{hints}}",
+    "startWithBoosters": "Rozpocznij nową grę ({{count}})"
   },
   "controls": {
     "undo": "COFNIJ",

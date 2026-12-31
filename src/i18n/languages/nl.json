@@ -235,7 +235,8 @@
     "metaBoard": "BORD",
     "moreMenu": "Meer",
     "freezeUsed": "Freeze gebruikt: je reeks is veilig ({{count}} dag).",
-    "hintsLabel": "Hints: {{hints}}"
+    "hintsLabel": "Hints: {{hints}}",
+    "startWithBoosters": "Nieuw spel starten ({{count}})"
   },
   "controls": {
     "undo": "ONGEDAAN MAKEN",

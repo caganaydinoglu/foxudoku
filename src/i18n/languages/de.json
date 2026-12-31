@@ -235,7 +235,8 @@
     "metaBoard": "BRETT",
     "moreMenu": "Mehr",
     "freezeUsed": "Streak-Freeze eingesetzt: deine Serie ist sicher ({{count}} Tag).",
-    "hintsLabel": "Hinweise: {{hints}}"
+    "hintsLabel": "Hinweise: {{hints}}",
+    "startWithBoosters": "Neues Spiel starten ({{count}})"
   },
   "controls": {
     "undo": "RÜCKGÄNGIG",

@@ -235,7 +235,8 @@
     "metaBoard": "GRILLE",
     "moreMenu": "Plus",
     "freezeUsed": "Gel utilisé : ta série est protégée ({{count}} jour).",
-    "hintsLabel": "Indices : {{hints}}"
+    "hintsLabel": "Indices : {{hints}}",
+    "startWithBoosters": "Commencer une nouvelle partie ({{count}})"
   },
   "controls": {
     "undo": "ANNULER",

@@ -235,7 +235,8 @@
     "metaBoard": "ДОСКА",
     "moreMenu": "Ещё",
     "freezeUsed": "Заморозка использована: серия сохранена ({{count}} дн.).",
-    "hintsLabel": "Подсказки: {{hints}}"
+    "hintsLabel": "Подсказки: {{hints}}",
+    "startWithBoosters": "Начать новую игру ({{count}})"
   },
   "controls": {
     "undo": "ОТМЕНИТЬ",

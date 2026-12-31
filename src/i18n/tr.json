@@ -235,7 +235,8 @@
     "metaBoard": "TAHTA",
     "moreMenu": "Daha fazla",
     "freezeUsed": "Dondurma kullanıldı: serin korundu ({{count}} gün).",
-    "hintsLabel": "İpucu: {{hints}}"
+    "hintsLabel": "İpucu: {{hints}}",
+    "startWithBoosters": "Yeni oyunla başlat ({{count}})"
   },
   "controls": {
     "undo": "GERİ AL",

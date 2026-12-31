@@ -235,7 +235,8 @@
     "metaBoard": "판",
     "moreMenu": "더보기",
     "freezeUsed": "연속 기록 동결 사용: 연속 기록이 지켜졌어요 ({{count}}일).",
-    "hintsLabel": "힌트: {{hints}}"
+    "hintsLabel": "힌트: {{hints}}",
+    "startWithBoosters": "새 게임 시작 ({{count}})"
   },
   "controls": {
     "undo": "되돌리기",

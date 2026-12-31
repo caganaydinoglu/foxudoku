@@ -235,7 +235,8 @@
     "metaBoard": "GRIGLIA",
     "moreMenu": "Altro",
     "freezeUsed": "Congelamento usato: la serie è salva ({{count}} giorno).",
-    "hintsLabel": "Suggerimenti: {{hints}}"
+    "hintsLabel": "Suggerimenti: {{hints}}",
+    "startWithBoosters": "Inizia nuova partita ({{count}})"
   },
   "controls": {
     "undo": "ANNULLA",

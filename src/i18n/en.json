@@ -235,7 +235,8 @@
     "metaBoard": "BOARD",
     "moreMenu": "More",
     "freezeUsed": "Streak freeze used: your streak is safe ({{count}} day).",
-    "hintsLabel": "Hints: {{hints}}"
+    "hintsLabel": "Hints: {{hints}}",
+    "startWithBoosters": "Start new game ({{count}})"
   },
   "controls": {
     "undo": "UNDO",

@@ -235,7 +235,8 @@
     "metaBoard": "棋盘",
     "moreMenu": "更多",
     "freezeUsed": "已使用连胜冻结：连胜保住了（{{count}} 天）。",
-    "hintsLabel": "提示：{{hints}}"
+    "hintsLabel": "提示：{{hints}}",
+    "startWithBoosters": "开始新游戏（{{count}}）"
   },
   "controls": {
     "undo": "撤销",

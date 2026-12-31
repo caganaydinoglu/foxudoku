@@ -235,7 +235,8 @@
     "metaBoard": "盤面",
     "moreMenu": "その他",
     "freezeUsed": "ストリークフリーズを使用しました：連続記録を守りました（{{count}}日）。",
-    "hintsLabel": "ヒント：{{hints}}"
+    "hintsLabel": "ヒント：{{hints}}",
+    "startWithBoosters": "新しいゲームを始める（{{count}}）"
   },
   "controls": {
     "undo": "元に戻す",
