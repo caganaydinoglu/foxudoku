@@ -11,7 +11,8 @@
     "copy": "Kopyala",
     "share": "Paylaş",
     "load": "Yükle",
-    "close": "Kapat"
+    "close": "Kapat",
+    "ok": "Tamam"
   },
   "auth": {
     "signIn": "Google ile giriş yap",
@@ -209,7 +210,13 @@
     "lessonsButton": "EĞİTMEN",
     "wonSub": "Bulmacayı tamamladın",
     "lostSub": "Hata hakkı doldu",
-    "newBadgesTitle": "{{count}} yeni başarım!"
+    "newBadgesTitle": "{{count}} yeni başarım!",
+    "ambientOn": "Ortam sesi açık — kapat",
+    "ambientOff": "Ortam sesi kapalı — aç",
+    "boostersTitle": "Güçlendiriciler",
+    "boostersHint": "İşaretlediklerin yeni oyun başladığında otomatik kullanılır.",
+    "goShop": "Mağazaya git",
+    "noStock": "Stok yok"
   },
   "controls": {
     "undo": "GERİ AL",
@@ -655,7 +662,14 @@
       "epic": "Efsanevi"
     },
     "collection": "Koleksiyon {{owned}}/{{total}}",
-    "heroEmpty": "Sade tilki — bir şeyler tak!"
+    "heroEmpty": "Sade tilki — bir şeyler tak!",
+    "listen": "Dinle",
+    "stopAudio": "Durdur",
+    "boughtArmed": "{{name}} alındı — sonraki oyunda otomatik kullanılacak.",
+    "boostersHint": "Satın aldığın güçlendirici sonraki oyun için otomatik işaretlenir.",
+    "ambientHint": "Seçtiğin ses oyun sırasında arkada çalar. Hemen dinlemek için Dinle'ye bas.",
+    "useInGame": "Oyunda kullan",
+    "activeInGame": "Kullanılıyor"
   },
   "errors": {
     "generic": "Bir şeyler ters gitti.",

@@ -1646,3 +1646,33 @@ kbd {
 }
 .link-btn:hover { color: var(--primary); }
 .link-btn:disabled { opacity: .5; cursor: default; }
+
+/* ── Güçlendirici paneli + ortam sesi düğmeleri ─────────────────────────── */
+.icon-btn.on { background: var(--primary-container); color: var(--on-primary-container); }
+.icon-badge {
+  position: absolute; top: 2px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: 999px; background: var(--primary); color: var(--on-primary);
+  font-size: 10px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+}
+.booster-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: -2px 0 10px; }
+.booster-chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px;
+  background: var(--primary-container); color: var(--on-primary-container);
+  font-size: 11px; font-weight: 800;
+}
+.booster-dialog { max-width: 460px; text-align: left; }
+.booster-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.booster-head h2 { margin: 0; font-size: 18px; display: inline-flex; align-items: center; gap: 8px; }
+.booster-note { margin: 6px 0 12px; font-size: 13px; color: var(--on-surface-variant); }
+.booster-list { display: flex; flex-direction: column; gap: 8px; max-height: 52vh; overflow-y: auto; padding-right: 2px; }
+.booster-row {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px;
+  background: var(--secondary-btn);
+}
+.booster-row.empty { opacity: .55; }
+.booster-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.booster-info b { color: var(--on-bg); font-size: 14px; }
+.booster-info span { font-size: 12px; color: var(--on-surface-variant); line-height: 1.35; }
+.booster-row .toggle-mini { margin-top: 0; flex: none; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 10.5px; max-width: 92px; text-align: right; }
+.booster-stock { font-size: 11px; font-weight: 800; color: var(--on-surface-variant); white-space: nowrap; }
+.shop-hint { margin: 0 0 10px; padding: 0 4px; font-size: 13px; color: var(--on-surface-variant); text-align: center; }

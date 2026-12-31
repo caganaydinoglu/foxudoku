@@ -11,7 +11,8 @@
     "copy": "Copy",
     "share": "Share",
     "load": "Load",
-    "close": "Close"
+    "close": "Close",
+    "ok": "OK"
   },
   "auth": {
     "signIn": "Sign in with Google",
@@ -209,7 +210,13 @@
     "lessonsButton": "TUTOR",
     "wonSub": "You completed the puzzle",
     "lostSub": "Out of mistake chances",
-    "newBadgesTitle": "{{count}} new achievements!"
+    "newBadgesTitle": "{{count}} new achievements!",
+    "ambientOn": "Ambient sound on — turn off",
+    "ambientOff": "Ambient sound off — turn on",
+    "boostersTitle": "Boosters",
+    "boostersHint": "Checked boosters are applied automatically when a new game starts.",
+    "goShop": "Go to shop",
+    "noStock": "Out of stock"
   },
   "controls": {
     "undo": "UNDO",
@@ -655,7 +662,14 @@
       "epic": "Epic"
     },
     "collection": "Collection {{owned}}/{{total}}",
-    "heroEmpty": "A plain fox — dress it up!"
+    "heroEmpty": "A plain fox — dress it up!",
+    "listen": "Listen",
+    "stopAudio": "Stop",
+    "boughtArmed": "{{name}} purchased — it will be used automatically in your next game.",
+    "boostersHint": "A booster you buy is automatically armed for your next game.",
+    "ambientHint": "The selected sound plays in the background during a game. Press Listen to preview it.",
+    "useInGame": "Use in game",
+    "activeInGame": "In use"
   },
   "errors": {
     "generic": "Something went wrong.",

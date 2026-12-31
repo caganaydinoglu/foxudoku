@@ -11,7 +11,8 @@
     "copy": "コピー",
     "share": "共有",
     "load": "読み込む",
-    "close": "閉じる"
+    "close": "閉じる",
+    "ok": "OK"
   },
   "auth": {
     "signIn": "Google でログイン",
@@ -209,7 +210,13 @@
     "lessonsButton": "コーチ",
     "wonSub": "パズルを完成しました",
     "lostSub": "ミスの許容回数を使い切りました",
-    "newBadgesTitle": "新しい実績{{count}}個！"
+    "newBadgesTitle": "新しい実績{{count}}個！",
+    "ambientOn": "環境音オン — オフにする",
+    "ambientOff": "環境音オフ — オンにする",
+    "boostersTitle": "ブースター",
+    "boostersHint": "チェックしたブースターは新しいゲームの開始時に自動で使われます。",
+    "goShop": "ショップへ",
+    "noStock": "在庫なし"
   },
   "controls": {
     "undo": "元に戻す",
@@ -655,7 +662,14 @@
       "epic": "エピック"
     },
     "collection": "コレクション {{owned}}/{{total}}",
-    "heroEmpty": "そのままのキツネ — おしゃれさせよう！"
+    "heroEmpty": "そのままのキツネ — おしゃれさせよう！",
+    "listen": "試聴",
+    "stopAudio": "停止",
+    "boughtArmed": "{{name}}を購入しました — 次のゲームで自動的に使われます。",
+    "boostersHint": "購入したブースターは次のゲーム用に自動でチェックされます。",
+    "ambientHint": "選んだサウンドはプレイ中に背景で流れます。「試聴」で確認できます。",
+    "useInGame": "ゲームで使う",
+    "activeInGame": "使用中"
   },
   "errors": {
     "generic": "問題が発生しました。",

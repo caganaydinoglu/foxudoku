@@ -11,7 +11,8 @@
     "copy": "Kopieren",
     "share": "Teilen",
     "load": "Laden",
-    "close": "Schließen"
+    "close": "Schließen",
+    "ok": "OK"
   },
   "auth": {
     "signIn": "Mit Google anmelden",
@@ -209,7 +210,13 @@
     "lessonsButton": "TRAINER",
     "wonSub": "Du hast das Rätsel gelöst",
     "lostSub": "Fehlerchancen aufgebraucht",
-    "newBadgesTitle": "{{count}} neue Erfolge!"
+    "newBadgesTitle": "{{count}} neue Erfolge!",
+    "ambientOn": "Umgebungssound an – ausschalten",
+    "ambientOff": "Umgebungssound aus – einschalten",
+    "boostersTitle": "Booster",
+    "boostersHint": "Markierte Booster werden automatisch beim Start eines neuen Spiels eingesetzt.",
+    "goShop": "Zum Shop",
+    "noStock": "Kein Vorrat"
   },
   "controls": {
     "undo": "RÜCKGÄNGIG",
@@ -655,7 +662,14 @@
       "epic": "Legendär"
     },
     "collection": "Sammlung {{owned}}/{{total}}",
-    "heroEmpty": "Ein schlichter Fuchs — zieh ihn an!"
+    "heroEmpty": "Ein schlichter Fuchs — zieh ihn an!",
+    "listen": "Anhören",
+    "stopAudio": "Stopp",
+    "boughtArmed": "{{name}} gekauft – wird automatisch im nächsten Spiel eingesetzt.",
+    "boostersHint": "Ein gekaufter Booster wird automatisch für das nächste Spiel vorgemerkt.",
+    "ambientHint": "Der gewählte Sound läuft im Spiel im Hintergrund. Mit „Anhören“ kannst du reinhören.",
+    "useInGame": "Im Spiel nutzen",
+    "activeInGame": "Wird genutzt"
   },
   "errors": {
     "generic": "Etwas ist schiefgelaufen.",

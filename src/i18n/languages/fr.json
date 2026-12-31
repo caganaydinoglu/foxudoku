@@ -11,7 +11,8 @@
     "copy": "Copier",
     "share": "Partager",
     "load": "Charger",
-    "close": "Fermer"
+    "close": "Fermer",
+    "ok": "OK"
   },
   "auth": {
     "signIn": "Se connecter avec Google",
@@ -209,7 +210,13 @@
     "lessonsButton": "TUTEUR",
     "wonSub": "Tu as terminé la grille",
     "lostSub": "Plus d'erreurs autorisées",
-    "newBadgesTitle": "{{count}} nouveaux succès !"
+    "newBadgesTitle": "{{count}} nouveaux succès !",
+    "ambientOn": "Son d'ambiance activé — désactiver",
+    "ambientOff": "Son d'ambiance désactivé — activer",
+    "boostersTitle": "Bonus",
+    "boostersHint": "Les bonus cochés s'appliquent automatiquement au début d'une nouvelle partie.",
+    "goShop": "Aller à la boutique",
+    "noStock": "Épuisé"
   },
   "controls": {
     "undo": "ANNULER",
@@ -655,7 +662,14 @@
       "epic": "Épique"
     },
     "collection": "Collection {{owned}}/{{total}}",
-    "heroEmpty": "Un renard tout simple — habille-le !"
+    "heroEmpty": "Un renard tout simple — habille-le !",
+    "listen": "Écouter",
+    "stopAudio": "Arrêter",
+    "boughtArmed": "{{name}} acheté — sera utilisé automatiquement dans ta prochaine partie.",
+    "boostersHint": "Un bonus acheté est automatiquement coché pour ta prochaine partie.",
+    "ambientHint": "Le son choisi joue en arrière-plan pendant une partie. Appuie sur Écouter pour l'essayer.",
+    "useInGame": "Utiliser en jeu",
+    "activeInGame": "Utilisé"
   },
   "errors": {
     "generic": "Quelque chose s'est mal passé.",

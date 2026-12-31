@@ -11,7 +11,8 @@
     "copy": "Copiar",
     "share": "Compartilhar",
     "load": "Carregar",
-    "close": "Fechar"
+    "close": "Fechar",
+    "ok": "OK"
   },
   "auth": {
     "signIn": "Entrar com Google",
@@ -209,7 +210,13 @@
     "lessonsButton": "TUTOR",
     "wonSub": "Completaste o sudoku",
     "lostSub": "Acabaram os erros permitidos",
-    "newBadgesTitle": "{{count}} novas conquistas!"
+    "newBadgesTitle": "{{count}} novas conquistas!",
+    "ambientOn": "Som ambiente ligado — desligar",
+    "ambientOff": "Som ambiente desligado — ligar",
+    "boostersTitle": "Impulsionadores",
+    "boostersHint": "Os impulsionadores marcados são aplicados automaticamente ao iniciar um novo jogo.",
+    "goShop": "Ir à loja",
+    "noStock": "Sem estoque"
   },
   "controls": {
     "undo": "DESFAZER",
@@ -655,7 +662,14 @@
       "epic": "Épico"
     },
     "collection": "Coleção {{owned}}/{{total}}",
-    "heroEmpty": "Uma raposa simples — veste-a!"
+    "heroEmpty": "Uma raposa simples — veste-a!",
+    "listen": "Ouvir",
+    "stopAudio": "Parar",
+    "boughtArmed": "{{name}} comprado — será usado automaticamente no seu próximo jogo.",
+    "boostersHint": "O impulsionador comprado é marcado automaticamente para o próximo jogo.",
+    "ambientHint": "O som escolhido toca ao fundo durante o jogo. Pressione Ouvir para testar.",
+    "useInGame": "Usar no jogo",
+    "activeInGame": "Em uso"
   },
   "errors": {
     "generic": "Algo deu errado.",

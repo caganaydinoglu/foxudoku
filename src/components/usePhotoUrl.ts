@@ -92,6 +92,21 @@ export function usePhotoUrl(url: string | null | undefined, uid?: string | null)
   const [resolved, setResolved] = useState<string | null>(() =>
     cachedAtStart ?? (url && !isDefaultAvatar(url) ? url : null),
   )
+  // Ağ geri geldiğinde veya sayfa ön plana dönünce fotoğrafı yeniden dene
+  // (okul gibi engelli ağlardan çıkınca sayfa yenilemeden de düzelir).
+  const [retry, setRetry] = useState(0)
+  useEffect(() => {
+    const bump = () => setRetry((n) => n + 1)
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') bump()
+    }
+    window.addEventListener('online', bump)
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      window.removeEventListener('online', bump)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
+  }, [])
 
   useEffect(() => {
     if (!url) {
@@ -147,7 +162,7 @@ export function usePhotoUrl(url: string | null | undefined, uid?: string | null)
     }
     // cachedAtStart bilinçli olarak dışarıda: her çizimde yeniden yoklama yapmasın.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [url, uid])
+  }, [url, uid, retry])
 
   const markFailed = useCallback(() => {
     if (!resolved) return

@@ -11,7 +11,8 @@
     "copy": "Kopiëren",
     "share": "Delen",
     "load": "Laden",
-    "close": "Sluiten"
+    "close": "Sluiten",
+    "ok": "Oké"
   },
   "auth": {
     "signIn": "Inloggen met Google",
@@ -209,7 +210,13 @@
     "lessonsButton": "COACH",
     "wonSub": "Je hebt de puzzel voltooid",
     "lostSub": "Geen foutkansen meer",
-    "newBadgesTitle": "{{count}} nieuwe prestaties!"
+    "newBadgesTitle": "{{count}} nieuwe prestaties!",
+    "ambientOn": "Omgevingsgeluid aan — uitzetten",
+    "ambientOff": "Omgevingsgeluid uit — aanzetten",
+    "boostersTitle": "Boosters",
+    "boostersHint": "Aangevinkte boosters worden automatisch toegepast bij een nieuw spel.",
+    "goShop": "Naar de winkel",
+    "noStock": "Geen voorraad"
   },
   "controls": {
     "undo": "ONGEDAAN MAKEN",
@@ -655,7 +662,14 @@
       "epic": "Legendarisch"
     },
     "collection": "Collectie {{owned}}/{{total}}",
-    "heroEmpty": "Een kale vos — kleed hem aan!"
+    "heroEmpty": "Een kale vos — kleed hem aan!",
+    "listen": "Beluisteren",
+    "stopAudio": "Stoppen",
+    "boughtArmed": "{{name}} gekocht — wordt automatisch gebruikt in je volgende spel.",
+    "boostersHint": "Een gekochte booster wordt automatisch aangevinkt voor je volgende spel.",
+    "ambientHint": "Het gekozen geluid speelt op de achtergrond tijdens een spel. Druk op Beluisteren om te testen.",
+    "useInGame": "In spel gebruiken",
+    "activeInGame": "In gebruik"
   },
   "errors": {
     "generic": "Er ging iets mis.",

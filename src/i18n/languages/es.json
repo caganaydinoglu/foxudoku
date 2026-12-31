@@ -11,7 +11,8 @@
     "copy": "Copiar",
     "share": "Compartir",
     "load": "Cargar",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "ok": "Vale"
   },
   "auth": {
     "signIn": "Iniciar sesión con Google",
@@ -209,7 +210,13 @@
     "lessonsButton": "TUTOR",
     "wonSub": "Has completado el sudoku",
     "lostSub": "Se agotaron los fallos permitidos",
-    "newBadgesTitle": "¡{{count}} nuevos logros!"
+    "newBadgesTitle": "¡{{count}} nuevos logros!",
+    "ambientOn": "Sonido ambiental activado — desactivar",
+    "ambientOff": "Sonido ambiental desactivado — activar",
+    "boostersTitle": "Mejoras",
+    "boostersHint": "Las mejoras marcadas se aplican automáticamente al empezar una nueva partida.",
+    "goShop": "Ir a la tienda",
+    "noStock": "Sin existencias"
   },
   "controls": {
     "undo": "DESHACER",
@@ -655,7 +662,14 @@
       "epic": "Épico"
     },
     "collection": "Colección {{owned}}/{{total}}",
-    "heroEmpty": "Un zorro sencillo: ¡vístelo!"
+    "heroEmpty": "Un zorro sencillo: ¡vístelo!",
+    "listen": "Escuchar",
+    "stopAudio": "Detener",
+    "boughtArmed": "{{name}} comprado: se usará automáticamente en tu próxima partida.",
+    "boostersHint": "La mejora que compras se marca automáticamente para tu próxima partida.",
+    "ambientHint": "El sonido elegido suena de fondo durante la partida. Pulsa Escuchar para probarlo.",
+    "useInGame": "Usar en la partida",
+    "activeInGame": "En uso"
   },
   "errors": {
     "generic": "Algo salió mal.",

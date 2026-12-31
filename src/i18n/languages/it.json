@@ -11,7 +11,8 @@
     "copy": "Copia",
     "share": "Condividi",
     "load": "Carica",
-    "close": "Chiudi"
+    "close": "Chiudi",
+    "ok": "OK"
   },
   "auth": {
     "signIn": "Accedi con Google",
@@ -209,7 +210,13 @@
     "lessonsButton": "TUTOR",
     "wonSub": "Hai completato lo schema",
     "lostSub": "Errori consentiti esauriti",
-    "newBadgesTitle": "{{count}} nuovi obiettivi!"
+    "newBadgesTitle": "{{count}} nuovi obiettivi!",
+    "ambientOn": "Suono d'ambiente attivo — disattiva",
+    "ambientOff": "Suono d'ambiente disattivato — attiva",
+    "boostersTitle": "Potenziamenti",
+    "boostersHint": "I potenziamenti selezionati si applicano automaticamente all'inizio di una nuova partita.",
+    "goShop": "Vai al negozio",
+    "noStock": "Esaurito"
   },
   "controls": {
     "undo": "ANNULLA",
@@ -655,7 +662,14 @@
       "epic": "Epico"
     },
     "collection": "Collezione {{owned}}/{{total}}",
-    "heroEmpty": "Una volpe semplice: vestila!"
+    "heroEmpty": "Una volpe semplice: vestila!",
+    "listen": "Ascolta",
+    "stopAudio": "Ferma",
+    "boughtArmed": "{{name}} acquistato: verrà usato automaticamente nella prossima partita.",
+    "boostersHint": "Il potenziamento acquistato viene selezionato automaticamente per la prossima partita.",
+    "ambientHint": "Il suono scelto va in sottofondo durante la partita. Premi Ascolta per provarlo.",
+    "useInGame": "Usa in partita",
+    "activeInGame": "In uso"
   },
   "errors": {
     "generic": "Qualcosa è andato storto.",

@@ -11,7 +11,8 @@
     "copy": "복사",
     "share": "공유",
     "load": "불러오기",
-    "close": "닫기"
+    "close": "닫기",
+    "ok": "확인"
   },
   "auth": {
     "signIn": "Google로 로그인",
@@ -209,7 +210,13 @@
     "lessonsButton": "코치",
     "wonSub": "퍼즐을 완성했어요",
     "lostSub": "실수 기회를 모두 썼어요",
-    "newBadgesTitle": "새 업적 {{count}}개!"
+    "newBadgesTitle": "새 업적 {{count}}개!",
+    "ambientOn": "배경음 켜짐 — 끄기",
+    "ambientOff": "배경음 꺼짐 — 켜기",
+    "boostersTitle": "부스터",
+    "boostersHint": "체크한 부스터는 새 게임을 시작할 때 자동으로 적용돼요.",
+    "goShop": "상점으로 가기",
+    "noStock": "재고 없음"
   },
   "controls": {
     "undo": "되돌리기",
@@ -655,7 +662,14 @@
       "epic": "에픽"
     },
     "collection": "컬렉션 {{owned}}/{{total}}",
-    "heroEmpty": "민여우 — 꾸며 주세요!"
+    "heroEmpty": "민여우 — 꾸며 주세요!",
+    "listen": "듣기",
+    "stopAudio": "정지",
+    "boughtArmed": "{{name}} 구매 완료 — 다음 게임에서 자동으로 사용돼요.",
+    "boostersHint": "구매한 부스터는 다음 게임용으로 자동 체크돼요.",
+    "ambientHint": "선택한 소리는 게임 중 배경에서 재생돼요. '듣기'를 눌러 미리 들어 보세요.",
+    "useInGame": "게임에서 사용",
+    "activeInGame": "사용 중"
   },
   "errors": {
     "generic": "문제가 발생했어요.",

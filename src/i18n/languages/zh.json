@@ -11,7 +11,8 @@
     "copy": "复制",
     "share": "分享",
     "load": "加载",
-    "close": "关闭"
+    "close": "关闭",
+    "ok": "好的"
   },
   "auth": {
     "signIn": "使用 Google 登录",
@@ -209,7 +210,13 @@
     "lessonsButton": "导师",
     "wonSub": "你完成了数独",
     "lostSub": "错误机会用完了",
-    "newBadgesTitle": "新成就 {{count}} 个！"
+    "newBadgesTitle": "新成就 {{count}} 个！",
+    "ambientOn": "环境音已开启 — 关闭",
+    "ambientOff": "环境音已关闭 — 开启",
+    "boostersTitle": "增强道具",
+    "boostersHint": "勾选的增强道具会在新游戏开始时自动生效。",
+    "goShop": "去商店",
+    "noStock": "暂无库存"
   },
   "controls": {
     "undo": "撤销",
@@ -655,7 +662,14 @@
       "epic": "史诗"
     },
     "collection": "收藏 {{owned}}/{{total}}",
-    "heroEmpty": "朴素的狐狸——给它打扮一下吧！"
+    "heroEmpty": "朴素的狐狸——给它打扮一下吧！",
+    "listen": "试听",
+    "stopAudio": "停止",
+    "boughtArmed": "已购买{{name}} — 将在下一局自动使用。",
+    "boostersHint": "购买的增强道具会自动为下一局勾选。",
+    "ambientHint": "所选声音会在游戏时作为背景音播放。按「试听」即可预览。",
+    "useInGame": "在游戏中使用",
+    "activeInGame": "使用中"
   },
   "errors": {
     "generic": "出了点问题。",

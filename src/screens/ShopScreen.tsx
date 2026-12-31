@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, BookOpen, CloudLightning, CloudRain, Coffee, Coins, Eye, Flame, Gift, Hourglass, Lightbulb, LifeBuoy, Palette, Shield, ShieldCheck, Shirt, Snowflake, Sparkles, Trees, Volume2, Waves, Zap } from 'lucide-react'
+import { ArrowLeft, BookOpen, CloudLightning, CloudRain, Coffee, Coins, Eye, Flame, Gift, Hourglass, Lightbulb, LifeBuoy, Palette, Play, Shield, ShieldCheck, Shirt, Snowflake, Sparkles, Square, Trees, Volume2, Waves, Zap } from 'lucide-react'
 import {
   FREEHINT_PRICE,
   FREEZE_PRICE,
@@ -42,9 +42,22 @@ import {
   type Accessory,
 } from '../domain/accessories'
 import { FoxLogo } from '../components/FoxLogo'
+import { resumeAmbientAudio, startAmbient, type AmbientHandle } from '../store/ambient'
+import type { AppSettings } from '../store/settings'
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'lessons'
 type ShopTab = 'outfits' | 'boosters' | 'themes' | 'ambience'
+
+/** Satın alma sonrası otomatik "sonraki oyunda kullan" işaretlenecek tüketilebilirler. */
+const BUFF_OF_ITEM: Partial<Record<ShopItem, BuffKind>> = {
+  shield: 'shield', hint: 'hint', mult: 'mult', freehint: 'freehint',
+  opener: 'opener', timeShield: 'timeShield', errorAbsorb: 'errorAbsorb', revive: 'revive',
+}
+/** Satın alma sonrası hemen önizlenecek/etkinleştirilecek ortam sesleri. */
+const AMBIENT_OF_ITEM: Partial<Record<ShopItem, AmbientKind>> = {
+  ambientFire: 'fire', ambientCafe: 'cafe', ambientStorm: 'storm', ambientOcean: 'ocean',
+  ambientForest: 'forest', ambientLibrary: 'library', ambientSnow: 'snow',
+}
 
 const TABS: { id: ShopTab; icon: React.ReactNode }[] = [
   { id: 'outfits', icon: <Shirt size={16} /> },
@@ -53,10 +66,59 @@ const TABS: { id: ShopTab; icon: React.ReactNode }[] = [
   { id: 'ambience', icon: <Volume2 size={16} /> },
 ]
 
-export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWallet: (w: Wallet) => void; onNav: (n: Nav) => void }) {
+export function ShopScreen({
+  wallet,
+  onWallet,
+  onNav,
+  settings,
+  onSettingsChange,
+}: {
+  wallet: Wallet
+  onWallet: (w: Wallet) => void
+  onNav: (n: Nav) => void
+  settings: AppSettings
+  onSettingsChange: (s: AppSettings) => void
+}) {
   const [msg, setMsg] = useState<string | null>(null)
   const [tab, setTab] = useState<ShopTab>('outfits')
+  const [preview, setPreview] = useState<AmbientKind | null>(null)
+  const previewRef = useRef<AmbientHandle | null>(null)
   const { t } = useTranslation()
+  const settingsRef = useRef(settings)
+  settingsRef.current = settings
+
+  const stopPreview = () => {
+    previewRef.current?.stop?.()
+    previewRef.current = null
+    setPreview(null)
+  }
+  const playPreview = (kind: AmbientKind, force = false) => {
+    if (preview === kind && !force) {
+      stopPreview()
+      return
+    }
+    previewRef.current?.stop?.()
+    previewRef.current = null
+    resumeAmbientAudio()
+    const vol = Math.max(0.05, Math.min(0.35, settingsRef.current.ambientVolume || 0.1))
+    const handle = startAmbient(kind, vol)
+    previewRef.current = handle
+    setPreview(handle ? kind : null)
+  }
+  const enableAmbient = () => {
+    if (!settingsRef.current.ambientEnabled) {
+      onSettingsChange({ ...settingsRef.current, ambientEnabled: true })
+    }
+  }
+  // Sekmeden çıkınca veya ekrandan ayrılınca önizlemeyi durdur.
+  useEffect(() => {
+    if (tab !== 'ambience') stopPreview()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tab])
+  useEffect(() => () => {
+    previewRef.current?.stop?.()
+    previewRef.current = null
+  }, [])
 
   // Stok üst sınırda mı? (satın alma sessizce yutulduğunda doğru mesajı seçmek için)
   const isMaxed = (item: ShopItem): boolean => {
@@ -75,16 +137,42 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
   }
 
   const buy = (item: ShopItem, name: string) => {
-    const after = buyItem(item)
+    let after = buyItem(item)
+    const buffKind = BUFF_OF_ITEM[item]
+    if (buffKind) {
+      // Alınan güçlendirici sonraki oyun için otomatik işaretlenir; oyuncunun
+      // ayrıca küçük bir anahtarı bulması gerekmez.
+      after = setNextUse(buffKind, true)
+      onWallet(after)
+      if (after.coins < wallet.coins) setMsg(t('shop.boughtArmed', { name }))
+      else if (isMaxed(item)) setMsg(t('shop.maxed'))
+      else setMsg(t('shop.insufficient'))
+      return
+    }
     onWallet(after)
     // Tek güvenilir işaret: para gerçekten düştü mü? (kalıcı kilitler ve sesler dahil)
-    if (after.coins < wallet.coins) setMsg(t('shop.bought', { name }))
-    else if (isMaxed(item)) setMsg(t('shop.maxed'))
+    if (after.coins < wallet.coins) {
+      setMsg(t('shop.bought', { name }))
+      const ambientKind = AMBIENT_OF_ITEM[item]
+      if (ambientKind) {
+        enableAmbient()
+        playPreview(ambientKind, true)
+      }
+    } else if (isMaxed(item)) setMsg(t('shop.maxed'))
     else setMsg(t('shop.insufficient'))
   }
 
-  const chooseAmbient = (kind: AmbientKind) => {
+  const useAmbientInGame = (kind: AmbientKind) => {
+    const selected = wallet.ambientSelected === kind
+    if (selected && settingsRef.current.ambientEnabled) {
+      // Zaten oyunda açık olan ses: kapat.
+      stopPreview()
+      onSettingsChange({ ...settingsRef.current, ambientEnabled: false })
+      return
+    }
     onWallet(selectAmbient(kind))
+    enableAmbient()
+    playPreview(kind, true)
   }
 
   // Çevre sesleri: yağmur ücretsiz varsayılan; diğerleri satın alınır ve seçilir.
@@ -235,6 +323,7 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
 
         {tab === 'boosters' && (
           <>
+            <p className="shop-hint">{t('shop.boostersHint')}</p>
             <ShopRow
               icon={<Snowflake size={26} />}
               cls="cat-hiz"
@@ -372,6 +461,7 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
 
         {tab === 'ambience' && (
           <>
+            <p className="shop-hint">{t('shop.ambientHint')}</p>
             {/* Çevre sesleri: yağmur ücretsiz varsayılan, diğerleri satın alınıp seçilir */}
             {ambientRows.map(({ kind, icon, item, price }) => {
               const owned = ownsAmbient(wallet, kind)
@@ -388,14 +478,25 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
                   owned={owned ? t('shop.unlocked') : t('shop.locked')}
                   canBuy={!owned && wallet.coins >= price}
                   onBuy={item ? () => buy(item, t(`shop.buyNames.${key}`)) : undefined}
+                  toggle={
+                    owned ? (
+                      <button
+                        className="toggle-mini"
+                        onClick={() => playPreview(kind)}
+                        aria-pressed={preview === kind}
+                      >
+                        {preview === kind ? <Square size={12} /> : <Play size={12} />}
+                        {preview === kind ? t('shop.stopAudio') : t('shop.listen')}
+                      </button>
+                    ) : undefined
+                  }
                   action={
                     owned ? (
                       <button
-                        className={selected ? 'buy-btn worn' : 'buy-btn'}
-                        disabled={selected}
-                        onClick={() => chooseAmbient(kind)}
+                        className={selected && settings.ambientEnabled ? 'buy-btn worn' : 'buy-btn'}
+                        onClick={() => useAmbientInGame(kind)}
                       >
-                        {selected ? t('shop.selected') : t('shop.select')}
+                        {selected && settings.ambientEnabled ? t('shop.activeInGame') : t('shop.useInGame')}
                       </button>
                     ) : undefined
                   }

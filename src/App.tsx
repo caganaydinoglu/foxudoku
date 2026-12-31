@@ -37,7 +37,7 @@ import { consumeFreezes, earnForGame, loadWallet, mergeWallets, saveWallet, type
 import { buildSyncMessage } from './domain/syncMessage'
 import { hasSuccessToday, localDayKey } from './domain/streakReminder'
 import { isPushSupported, markPushDisabled, syncPushSubscription } from './store/push'
-import { publishWidgetSnapshot, deleteWidgetSnapshot, clearWidgetToken, canUseWidget, peekWidgetToken } from './store/widgetSnapshot'
+import { deleteWidgetSnapshot, clearWidgetToken } from './store/widgetSnapshot'
 // Düellonun veri tipi (sadece tip: tembel paketi yüklemez).
 import type { DuelStatPayload } from './duel/DuelScreen'
 // Ortak çözümün veri tipi (sadece tip: tembel paketi yüklemez).
@@ -359,32 +359,6 @@ export default function App() {
     i18n.language,
   ])
 
-  // ── Android ana ekran widget'ı ──────────────────────────────────────────
-  // Kart herkese açık değil: yalnızca yönetici hesabı anlık görüntü yazar.
-  // Widget uygulaması Google girişi yapmadan bu belgeyi okur.
-  useEffect(() => {
-    if (!user) return
-    if (!canUseWidget(user)) {
-      // Önceki sürümden kalan herkese açık belge/token varsa temizle.
-      if (peekWidgetToken()) {
-        void deleteWidgetSnapshot()
-        clearWidgetToken()
-      }
-      return
-    }
-    const timer = window.setTimeout(() => {
-      void publishWidgetSnapshot({
-        user,
-        stats: game.stats,
-        streak: game.streak,
-        freezes: game.freezes,
-        language: i18n.language,
-        themeColor: settings.themeColor,
-      })
-    }, 1800)
-    return () => window.clearTimeout(timer)
-  }, [user, game.stats, game.streak, game.freezes, settings.themeColor, i18n.language])
-
   const doSync = useCallback(
     async (u: AuthUser) => {
       setIsSyncing(true)
@@ -545,7 +519,7 @@ export default function App() {
       )}
       <div key={nav} className="page-enter">
         {nav === 'game' && (
-          <GameScreen game={game} settings={settings} user={user} coins={wallet.coins} equipped={wallet.equipped} unlockedThemes={{ GOLD: wallet.goldUnlocked, ROSE: wallet.roseUnlocked }} ambient={wallet.ambientSelected} onSettingsChange={handleSettingsChange} onSignIn={handleSignIn} onNav={setNav} />
+          <GameScreen game={game} settings={settings} user={user} coins={wallet.coins} equipped={wallet.equipped} unlockedThemes={{ GOLD: wallet.goldUnlocked, ROSE: wallet.roseUnlocked }} ambient={wallet.ambientSelected} wallet={wallet} onWallet={setWallet} onSettingsChange={handleSettingsChange} onSignIn={handleSignIn} onNav={setNav} />
         )}
         {nav === 'lessons' && (
           <LessonsScreen
@@ -584,7 +558,9 @@ export default function App() {
           </Suspense>
         )}
       {nav === 'badges' && <BadgesScreen stats={game.stats} onNav={setNav} />}
-      {nav === 'shop' && <ShopScreen wallet={wallet} onWallet={setWallet} onNav={setNav} />}
+      {nav === 'shop' && (
+        <ShopScreen wallet={wallet} onWallet={setWallet} onNav={setNav} settings={settings} onSettingsChange={handleSettingsChange} />
+      )}
         {nav === 'admin' && (
           <AdminScreen user={user} wallet={wallet} onWallet={setWallet} onNav={setNav} />
         )}
@@ -611,7 +587,6 @@ export default function App() {
             }}
             streak={game.streak}
             freezes={game.freezes}
-            stats={game.stats}
             lastSuccessDay={lastSuccessDay}
           />
         )}

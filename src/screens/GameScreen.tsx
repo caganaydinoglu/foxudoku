@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import confetti from 'canvas-confetti'
-import { BarChart3, Check, Coins, Flame, Gift, GraduationCap, Handshake, Hourglass, LifeBuoy, Medal, Plus, Settings as SettingsIcon, Share2, Shield, ShieldCheck, Star, Swords, Timer, Trophy, Users, X, Zap } from 'lucide-react'
+import { BarChart3, Check, Coins, Flame, Gift, GraduationCap, Handshake, Hourglass, LifeBuoy, Medal, Plus, Settings as SettingsIcon, Share2, Shield, ShieldCheck, Sparkles, Star, Swords, Timer, Trophy, Users, Volume2, VolumeX, X, Zap } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
 import type { GameApi } from '../game/useSudokuGame'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
 import { tactileFeedback } from '../store/feedback'
-import { loadSettings } from '../store/settings'
-import { startAmbient, type AmbientKind } from '../store/ambient'
+import { resumeAmbientAudio, startAmbient, type AmbientKind } from '../store/ambient'
+import { MAX_BUFFS, setNextUse, type BuffKind, type Wallet } from '../store/wallet'
 import { evaluateAchievements, loadSeenBadges, saveSeenBadges, type EvaluatedAchievement } from '../store/achievements'
 import { randomFact } from '../store/foxFacts'
 import type { AuthUser } from '../store/firebase'
@@ -35,6 +35,31 @@ const THEME_HEX = {
 
 // Tema rengi easter egg: sırayla gezinme düzeni (Ayarlar ekranındaki sırayla aynı).
 const THEME_ORDER: ThemeColor[] = ['ORANGE', 'CYAN', 'EMERALD', 'PURPLE', 'GOLD', 'ROSE']
+
+// Güçlendirici paneli: tur başına uygulanan tüketilebilirler.
+const BUFF_ORDER: BuffKind[] = ['shield', 'hint', 'mult', 'freehint', 'opener', 'timeShield', 'errorAbsorb', 'revive']
+const BUFF_STOCK: Record<BuffKind, keyof Wallet> = {
+  shield: 'shields', hint: 'hints', mult: 'mults', freehint: 'freeHints',
+  opener: 'openers', timeShield: 'timeShields', errorAbsorb: 'errorAbsorbs', revive: 'revives',
+}
+const BUFF_NEXT: Record<BuffKind, keyof Wallet> = {
+  shield: 'useShieldNext', hint: 'useHintNext', mult: 'useMultNext', freehint: 'useFreeHintNext',
+  opener: 'useOpenerNext', timeShield: 'useTimeShieldNext', errorAbsorb: 'useErrorAbsorbNext', revive: 'useReviveNext',
+}
+
+/** Bu turda etkin olan güçlendiriciler (gösterim için). */
+function activeBoostersOf(s: NonNullable<GameApi['state']>): BuffKind[] {
+  const out: BuffKind[] = []
+  if (s.mistakeLimit > 3) out.push('shield')
+  if (s.hintsTotal > 3) out.push('hint')
+  if (s.scoreMult > 1) out.push('mult')
+  if (s.freeHints > 0) out.push('freehint')
+  if (s.opener) out.push('opener')
+  if (s.timeShield && s.timeElapsed < 60) out.push('timeShield')
+  if (s.errorAbsorb > 0) out.push('errorAbsorb')
+  if (s.revives > 0 || s.reviveUsed) out.push('revive')
+  return out
+}
 
 // Kısayol tuşları metin alanlarında (ör. parola) devreye girmesin.
 function isTypingTarget(el: EventTarget | null): boolean {
@@ -67,6 +92,8 @@ export function GameScreen({
   equipped,
   unlockedThemes,
   ambient = 'rain',
+  wallet,
+  onWallet,
   onSettingsChange,
   onSignIn,
   onNav,
@@ -79,6 +106,8 @@ export function GameScreen({
   unlockedThemes: { GOLD: boolean; ROSE: boolean }
   /** Mağazadan seçilen ortam sesi (varsayılan: ücretsiz yağmur). */
   ambient?: AmbientKind
+  wallet: Wallet
+  onWallet: (w: Wallet) => void
   onSettingsChange: (s: AppSettings) => void
   onSignIn: () => void
   onNav: (n: Nav) => void
@@ -89,17 +118,32 @@ export function GameScreen({
   const { t } = useTranslation()
   const endRef = useRef<string | null>(null)
   const ambientRef = useRef<ReturnType<typeof startAmbient> | null>(null)
+  const [boostersOpen, setBoostersOpen] = useState(false)
   // Ortam sesi: mağazadan seçilen ses, "Çevre Sesleri" açıksa oyun sırasında çalar.
   // Rahatlama Modu'ndan bağımsızdır (o yalnızca süreyi gizler).
   const roundOver = !!(state?.gameWon || state?.gameLost)
   useEffect(() => {
-    const s = loadSettings()
-    if (s.ambientEnabled && !roundOver) {
-      const vol = Math.max(0.02, Math.min(0.35, s.ambientVolume || 0.1))
-      ambientRef.current = startAmbient(ambient, vol)
-    }
-    return () => { ambientRef.current?.stop?.(); ambientRef.current = null }
+    if (!settings.ambientEnabled || roundOver) return
+    const vol = Math.max(0.02, Math.min(0.35, settings.ambientVolume || 0.1))
+    const handle = startAmbient(ambient, vol)
+    ambientRef.current = handle
+    return () => { handle?.stop?.(); ambientRef.current = null }
   }, [settings.ambientEnabled, settings.ambientVolume, ambient, roundOver])
+  // Safari/iOS ses bağlamı ilk kullanıcı hareketine kadar askıda kalabilir.
+  useEffect(() => {
+    const unlock = () => resumeAmbientAudio()
+    window.addEventListener('pointerdown', unlock, { passive: true })
+    window.addEventListener('keydown', unlock)
+    return () => {
+      window.removeEventListener('pointerdown', unlock)
+      window.removeEventListener('keydown', unlock)
+    }
+  }, [])
+  const armedCount = BUFF_ORDER.filter((k) => wallet[BUFF_NEXT[k]] === true && Number(wallet[BUFF_STOCK[k]]) > 0).length
+  const toggleBooster = (kind: BuffKind) => {
+    tactileFeedback(settings.vibrationEnabled, 'tap')
+    onWallet(setNextUse(kind, wallet[BUFF_NEXT[kind]] !== true))
+  }
   const [copied, setCopied] = useState(false)
   const [newBadges, setNewBadges] = useState<EvaluatedAchievement[]>([])
   const [fact, setFact] = useState<string | null>(null)
@@ -426,6 +470,32 @@ export function GameScreen({
           )}
           <button
             className="icon-btn"
+            style={{ position: 'relative' }}
+            title={t('game.boostersTitle')}
+            aria-label={t('game.boostersTitle')}
+            onClick={() => {
+              tactileFeedback(settings.vibrationEnabled, 'tap')
+              setBoostersOpen(true)
+            }}
+          >
+            <Sparkles size={20} />
+            {armedCount > 0 && <span className="icon-badge">{armedCount}</span>}
+          </button>
+          <button
+            className={settings.ambientEnabled ? 'icon-btn on' : 'icon-btn'}
+            title={settings.ambientEnabled ? t('game.ambientOn') : t('game.ambientOff')}
+            aria-label={settings.ambientEnabled ? t('game.ambientOn') : t('game.ambientOff')}
+            aria-pressed={settings.ambientEnabled}
+            onClick={() => {
+              resumeAmbientAudio()
+              tactileFeedback(settings.vibrationEnabled, 'tap')
+              onSettingsChange({ ...settings, ambientEnabled: !settings.ambientEnabled })
+            }}
+          >
+            {settings.ambientEnabled ? <Volume2 size={20} /> : <VolumeX size={20} />}
+          </button>
+          <button
+            className="icon-btn"
             title={t('game.newGameTitle')}
             onClick={() => {
               tactileFeedback(settings.vibrationEnabled, 'tap')
@@ -508,6 +578,16 @@ export function GameScreen({
               </span>
             )}
           </div>
+
+          {activeBoostersOf(state).length > 0 && (
+            <div className="booster-chips">
+              {activeBoostersOf(state).map((kind) => (
+                <span key={kind} className="booster-chip">
+                  <Sparkles size={12} /> {t(`shop.items.${kind}.name`)}
+                </span>
+              ))}
+            </div>
+          )}
 
           <div className="game-layout">
             <div className="board-wrap">
@@ -701,6 +781,70 @@ export function GameScreen({
             </div>
           )}
         </>
+      )}
+
+      {boostersOpen && (
+        <div
+          className="overlay"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setBoostersOpen(false)
+          }}
+        >
+          <div className="dialog booster-dialog">
+            <div className="booster-head">
+              <h2>
+                <Sparkles size={20} color="var(--primary)" /> {t('game.boostersTitle')}
+              </h2>
+              <button className="icon-btn" onClick={() => setBoostersOpen(false)} aria-label={t('common.close')}>
+                <X size={20} />
+              </button>
+            </div>
+            <p className="booster-note">{t('game.boostersHint')}</p>
+            <div className="booster-list">
+              {BUFF_ORDER.map((kind) => {
+                const stock = Number(wallet[BUFF_STOCK[kind]])
+                const armed = wallet[BUFF_NEXT[kind]] === true && stock > 0
+                return (
+                  <div key={kind} className={stock > 0 ? 'booster-row' : 'booster-row empty'}>
+                    <div className="booster-info">
+                      <b>
+                        {t(`shop.items.${kind}.name`)}{' '}
+                        <span className="owned-pill">{stock}/{MAX_BUFFS}</span>
+                      </b>
+                      <span>{t(`shop.items.${kind}.desc`)}</span>
+                    </div>
+                    {stock > 0 ? (
+                      <button
+                        className={armed ? 'toggle-mini on' : 'toggle-mini'}
+                        aria-pressed={armed}
+                        onClick={() => toggleBooster(kind)}
+                      >
+                        {armed ? t('shop.useNext') : t('shop.useNext')}
+                        <span className={armed ? 'switch on sm' : 'switch sm'} />
+                      </button>
+                    ) : (
+                      <span className="booster-stock">{t('game.noStock')}</span>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+            <div className="btn-row" style={{ marginTop: 14 }}>
+              <button
+                className="btn ghost"
+                onClick={() => {
+                  setBoostersOpen(false)
+                  onNav('shop')
+                }}
+              >
+                {t('game.goShop')}
+              </button>
+              <button className="btn" onClick={() => setBoostersOpen(false)}>
+                {t('common.ok')}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </>
   )

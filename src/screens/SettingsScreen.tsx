@@ -9,8 +9,7 @@ import { isFirebaseConfigured, refreshGoogleProfile, type AuthUser } from '../st
 import { isAdminUser } from '../store/admin'
 import { GoogleLogo } from '../components/GoogleLogo'
 import { usePhotoUrl, initialOf, isDefaultAvatar, clearPhotoCache } from '../components/usePhotoUrl'
-import { WidgetSection } from '../components/WidgetSection'
-import { clearStats, type GameStat } from '../store/stats'
+import { clearStats } from '../store/stats'
 import { snapReminderTime } from '../domain/streakReminder'
 import {
   disablePush,
@@ -59,7 +58,6 @@ export function SettingsScreen({
   onCleared,
   streak,
   freezes,
-  stats,
   lastSuccessDay,
 }: {
   settings: AppSettings
@@ -76,8 +74,6 @@ export function SettingsScreen({
   /** Akşam hatırlatıcısı kaydına yazılacak güncel seri bilgisi. */
   streak: number
   freezes: number
-  /** Android widget anlık görüntüsü için son oyunlar. */
-  stats: GameStat[]
   lastSuccessDay: string | null
 }) {
   // Profil fotoğrafı engelli ağlarda yüklenmeyebilir: baş harfe düşeriz.
@@ -465,7 +461,7 @@ export function SettingsScreen({
         <InstallSection />
 
         <div className="center">
-          <h3>GitHub</h3>
+          <h3>GITHUB</h3>
           <a
             className="card gh-card"
             href="https://github.com/caganaydinoglu"
@@ -480,17 +476,6 @@ export function SettingsScreen({
             <ExternalLink size={16} aria-hidden="true" />
           </a>
         </div>
-
-        {/* Widget bağlantı kartı yalnızca yönetici hesabında görünür. */}
-        {isAdminAccount && (
-          <WidgetSection
-            user={user}
-            stats={stats}
-            streak={streak}
-            freezes={freezes}
-            themeColor={settings.themeColor}
-          />
-        )}
 
         <div className="center">
           <h3>{t('settings.scanFromPhone')}</h3>

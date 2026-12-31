@@ -34,6 +34,8 @@ export interface PlayingState {
   revives: number
   /** Bu turda ikinci şans kullanıldı mı? (arayüzde bilgi amaçlı) */
   reviveUsed: boolean
+  /** Otomatik Açma bu turda uygulandı mı? (gösterim için) */
+  opener: boolean
   timeElapsed: number
   gameWon: boolean
   gameLost: boolean
@@ -148,6 +150,7 @@ export function useSudokuGame(
         errorAbsorb: buffs.errorAbsorb,
         revives: buffs.revives,
         reviveUsed: false,
+        opener: buffs.opener,
         timeElapsed: 0,
         gameWon: false,
         gameLost: false,

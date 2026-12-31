@@ -11,7 +11,8 @@
     "copy": "Kopiuj",
     "share": "Udostępnij",
     "load": "Wczytaj",
-    "close": "Zamknij"
+    "close": "Zamknij",
+    "ok": "OK"
   },
   "auth": {
     "signIn": "Zaloguj się przez Google",
@@ -209,7 +210,13 @@
     "lessonsButton": "NAUCZYCIEL",
     "wonSub": "Ukończono łamigłówkę",
     "lostSub": "Skończyły się szanse na błędy",
-    "newBadgesTitle": "{{count}} nowe osiągnięcia!"
+    "newBadgesTitle": "{{count}} nowe osiągnięcia!",
+    "ambientOn": "Dźwięk otoczenia włączony — wyłącz",
+    "ambientOff": "Dźwięk otoczenia wyłączony — włącz",
+    "boostersTitle": "Wzmacniacze",
+    "boostersHint": "Zaznaczone wzmacniacze są automatycznie używane przy rozpoczęciu nowej gry.",
+    "goShop": "Przejdź do sklepu",
+    "noStock": "Brak zapasu"
   },
   "controls": {
     "undo": "COFNIJ",
@@ -655,7 +662,14 @@
       "epic": "Legendarny"
     },
     "collection": "Kolekcja {{owned}}/{{total}}",
-    "heroEmpty": "Zwykły lisek — ubierz go!"
+    "heroEmpty": "Zwykły lisek — ubierz go!",
+    "listen": "Posłuchaj",
+    "stopAudio": "Zatrzymaj",
+    "boughtArmed": "Kupiono {{name}} — zostanie automatycznie użyte w następnej grze.",
+    "boostersHint": "Kupiony wzmacniacz jest automatycznie zaznaczany na następną grę.",
+    "ambientHint": "Wybrany dźwięk gra w tle podczas gry. Naciśnij Posłuchaj, aby go sprawdzić.",
+    "useInGame": "Użyj w grze",
+    "activeInGame": "W użyciu"
   },
   "errors": {
     "generic": "Coś poszło nie tak.",
