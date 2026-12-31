@@ -198,14 +198,24 @@ export async function clearMove(code: string, key: string): Promise<void> {
 
 /** Bitişi odaya yaz (iki cihaz da aynı değeri hesaplar → çakışma olmaz). */
 export async function finishCoopRoom(code: string, c: CoopConclusion): Promise<void> {
-  const { db, doc, updateDoc } = await fs()
-  await updateDoc(doc(db, 'rooms', code), {
-    status: 'finished',
-    outcome: c.outcome,
-    finishedAt: Date.now(),
-    timeSeconds: c.timeSeconds,
-    score: c.score,
-    updatedAt: Date.now(),
+  // İki cihaz da bitişi yazar; ilk yazan geçerli olsun (sonradan gelen daha geç
+  // süre/puanı ezmesin). İşlem: belgeyi oku, hâlâ oynanıyorsa yaz.
+  const { db, doc } = await fs()
+  const { runTransaction } = await import('firebase/firestore')
+  await runTransaction(db, async (tx) => {
+    const ref = doc(db, 'rooms', code)
+    const snap = await tx.get(ref)
+    if (!snap.exists()) return
+    const data = snap.data() as { status?: unknown; mode?: unknown }
+    if (data.mode !== 'coop' || data.status !== 'playing') return
+    tx.update(ref, {
+      status: 'finished',
+      outcome: c.outcome,
+      finishedAt: Date.now(),
+      timeSeconds: c.timeSeconds,
+      score: c.score,
+      updatedAt: Date.now(),
+    })
   })
 }
 

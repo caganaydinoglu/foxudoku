@@ -234,7 +234,8 @@
     "metaTime": "时间",
     "metaBoard": "棋盘",
     "moreMenu": "更多",
-    "freezeUsed": "已使用连胜冻结：连胜保住了（{{count}} 天）。"
+    "freezeUsed": "已使用连胜冻结：连胜保住了（{{count}} 天）。",
+    "hintsLabel": "提示：{{hints}}"
   },
   "controls": {
     "undo": "撤销",
@@ -1279,7 +1280,8 @@
       "whichDigit": "这个模式能排除哪个数字？",
       "done": "很好！现在你可以自己找到了。"
     },
-    "repeat": "练习 {{n}}"
+    "repeat": "练习 {{n}}",
+    "continue": "继续 · 第 {{n}} 课"
   },
   "account": {
     "bannedTitle": "你的账号已被暂停",

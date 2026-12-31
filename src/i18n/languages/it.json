@@ -234,7 +234,8 @@
     "metaTime": "TEMPO",
     "metaBoard": "GRIGLIA",
     "moreMenu": "Altro",
-    "freezeUsed": "Congelamento usato: la serie è salva ({{count}} giorno)."
+    "freezeUsed": "Congelamento usato: la serie è salva ({{count}} giorno).",
+    "hintsLabel": "Suggerimenti: {{hints}}"
   },
   "controls": {
     "undo": "ANNULLA",
@@ -1279,7 +1280,8 @@
       "whichDigit": "Quale cifra si può eliminare in questo schema?",
       "done": "Ottimo! Ora saprai trovarlo da solo."
     },
-    "repeat": "Esercizio {{n}}"
+    "repeat": "Esercizio {{n}}",
+    "continue": "Continua · Lezione {{n}}"
   },
   "account": {
     "bannedTitle": "Il tuo account è sospeso",

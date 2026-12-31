@@ -163,6 +163,12 @@ const cellAt = (r: number, c: number) => cells()[r * SIZE + c]
 const valueSpanAt = (r: number, c: number) => cellAt(r, c).querySelector('span') as HTMLSpanElement | null
 
 beforeEach(() => {
+  // Testler arasında "açık oda" oturum kaydı taşınmasın (ekran onu geri açar).
+  try {
+    sessionStorage.clear()
+  } catch {
+    /* yoksay */
+  }
   mocks.urlCode = null
   mocks.watch = null
   mocks.watchCode = ''

@@ -234,7 +234,8 @@
     "metaTime": "TIJD",
     "metaBoard": "BORD",
     "moreMenu": "Meer",
-    "freezeUsed": "Freeze gebruikt: je reeks is veilig ({{count}} dag)."
+    "freezeUsed": "Freeze gebruikt: je reeks is veilig ({{count}} dag).",
+    "hintsLabel": "Hints: {{hints}}"
   },
   "controls": {
     "undo": "ONGEDAAN MAKEN",
@@ -1279,7 +1280,8 @@
       "whichDigit": "Welk cijfer kan hier weg?",
       "done": "Top! Dit vind je nu zelf."
     },
-    "repeat": "Oefening {{n}}"
+    "repeat": "Oefening {{n}}",
+    "continue": "Doorgaan · Les {{n}}"
   },
   "account": {
     "bannedTitle": "Je account is geschorst",

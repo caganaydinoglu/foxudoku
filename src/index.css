@@ -1577,7 +1577,10 @@ kbd {
 .lesson-tile:hover:not(.locked) { box-shadow: inset 0 0 0 1px var(--primary); }
 .lesson-tile.current { box-shadow: inset 0 0 0 1.5px var(--primary); }
 .lesson-tile.done { background: color-mix(in srgb, var(--primary) 9%, var(--surface)); }
-.lesson-tile.locked { opacity: .45; cursor: default; }
+.lesson-tile.locked { opacity: .62; cursor: default; }
+.lesson-tile.locked .lt-name { color: var(--on-surface-variant); }
+.lesson-tile.locked .lt-num { opacity: .6; }
+.coach-continue { margin-top: 10px; width: auto; align-self: flex-start; height: 42px; padding: 0 16px; font-size: 13.5px; }
 .lt-num { font-size: 10px; font-weight: 900; color: var(--primary); letter-spacing: .05em; }
 .lt-name { font-size: 11.5px; font-weight: 700; color: var(--on-bg); line-height: 1.25; }
 .lt-lock { position: absolute; right: 8px; top: 8px; opacity: .7; }

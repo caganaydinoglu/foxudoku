@@ -100,6 +100,16 @@ export function LessonsScreen({
           <div className="coach-hero-text">
             <div className="coach-name">{t('lessons.coachName')}</div>
             <div className="coach-line">{t('lessons.coachIntro')}</div>
+            {done < LESSONS.length && (() => {
+              // Sıradaki ders: kilitli olmayan ilk tamamlanmamış ders (yoksa son açılan).
+              const nextIdx = LESSONS.findIndex((l, i) => !progress.results[l.id]?.done && i <= progress.unlocked)
+              const idx = nextIdx >= 0 ? nextIdx : Math.min(progress.unlocked, LESSONS.length - 1)
+              return (
+                <button className="btn coach-continue" onClick={() => setPlaying(idx)}>
+                  <GraduationCap size={17} /> {t('lessons.continue', { n: idx + 1 })}
+                </button>
+              )
+            })()}
           </div>
         </div>
 

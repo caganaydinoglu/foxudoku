@@ -234,7 +234,8 @@
     "metaTime": "TEMPO",
     "metaBoard": "TABULEIRO",
     "moreMenu": "Mais",
-    "freezeUsed": "Congelamento usado: sua sequência está salva ({{count}} dia)."
+    "freezeUsed": "Congelamento usado: sua sequência está salva ({{count}} dia).",
+    "hintsLabel": "Dicas: {{hints}}"
   },
   "controls": {
     "undo": "DESFAZER",
@@ -1279,7 +1280,8 @@
       "whichDigit": "Que dígito pode ser eliminado neste padrão?",
       "done": "Boa! Agora vais conseguir encontrá-lo sozinho."
     },
-    "repeat": "Prática {{n}}"
+    "repeat": "Prática {{n}}",
+    "continue": "Continuar · Lição {{n}}"
   },
   "account": {
     "bannedTitle": "Sua conta foi suspensa",

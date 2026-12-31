@@ -234,7 +234,8 @@
     "metaTime": "ZEIT",
     "metaBoard": "BRETT",
     "moreMenu": "Mehr",
-    "freezeUsed": "Streak-Freeze eingesetzt: deine Serie ist sicher ({{count}} Tag)."
+    "freezeUsed": "Streak-Freeze eingesetzt: deine Serie ist sicher ({{count}} Tag).",
+    "hintsLabel": "Hinweise: {{hints}}"
   },
   "controls": {
     "undo": "RÜCKGÄNGIG",
@@ -1279,7 +1280,8 @@
       "whichDigit": "Welche Ziffer lässt sich hier streichen?",
       "done": "Super! Das findest du jetzt selbst."
     },
-    "repeat": "Übung {{n}}"
+    "repeat": "Übung {{n}}",
+    "continue": "Weiter · Lektion {{n}}"
   },
   "account": {
     "bannedTitle": "Dein Konto wurde gesperrt",

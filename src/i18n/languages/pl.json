@@ -234,7 +234,8 @@
     "metaTime": "CZAS",
     "metaBoard": "PLANSZA",
     "moreMenu": "Więcej",
-    "freezeUsed": "Użyto zamrożenia: seria ocalona ({{count}} dzień)."
+    "freezeUsed": "Użyto zamrożenia: seria ocalona ({{count}} dzień).",
+    "hintsLabel": "Podpowiedzi: {{hints}}"
   },
   "controls": {
     "undo": "COFNIJ",
@@ -1279,7 +1280,8 @@
       "whichDigit": "Którą cyfrę można tu usunąć?",
       "done": "Świetnie! Teraz znajdziesz to sam."
     },
-    "repeat": "Trening {{n}}"
+    "repeat": "Trening {{n}}",
+    "continue": "Kontynuuj · Lekcja {{n}}"
   },
   "account": {
     "bannedTitle": "Twoje konto zostało zawieszone",

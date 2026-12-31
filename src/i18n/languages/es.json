@@ -234,7 +234,8 @@
     "metaTime": "TIEMPO",
     "metaBoard": "TABLERO",
     "moreMenu": "Más",
-    "freezeUsed": "Congelador usado: tu racha está a salvo ({{count}} día)."
+    "freezeUsed": "Congelador usado: tu racha está a salvo ({{count}} día).",
+    "hintsLabel": "Pistas: {{hints}}"
   },
   "controls": {
     "undo": "DESHACER",
@@ -1279,7 +1280,8 @@
       "whichDigit": "¿Qué dígito se puede eliminar en este patrón?",
       "done": "¡Genial! Ya puedes encontrarlo tú solo."
     },
-    "repeat": "Práctica {{n}}"
+    "repeat": "Práctica {{n}}",
+    "continue": "Continuar · Lección {{n}}"
   },
   "account": {
     "bannedTitle": "Tu cuenta está suspendida",

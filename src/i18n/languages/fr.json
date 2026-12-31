@@ -234,7 +234,8 @@
     "metaTime": "TEMPS",
     "metaBoard": "GRILLE",
     "moreMenu": "Plus",
-    "freezeUsed": "Gel utilisé : ta série est protégée ({{count}} jour)."
+    "freezeUsed": "Gel utilisé : ta série est protégée ({{count}} jour).",
+    "hintsLabel": "Indices : {{hints}}"
   },
   "controls": {
     "undo": "ANNULER",
@@ -1279,7 +1280,8 @@
       "whichDigit": "Quel chiffre peut être éliminé ici ?",
       "done": "Bravo ! Tu sauras le repérer seul maintenant."
     },
-    "repeat": "Entraînement {{n}}"
+    "repeat": "Entraînement {{n}}",
+    "continue": "Continuer · Leçon {{n}}"
   },
   "account": {
     "bannedTitle": "Ton compte est suspendu",

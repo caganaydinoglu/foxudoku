@@ -80,7 +80,7 @@ const REQUEST_TTL = 60_000
 /** Geri sayımın toplam süresi (3-2-1) */
 const COUNTDOWN_MS = 2400
 /** Rakibe ilerleme gönderme aralığı (ms) — canlı hissettirir ama yazı fırtınası yapmaz */
-const PROGRESS_MS = 700
+const PROGRESS_MS = 450
 /** Kalp atışı aralığı (ms) */
 const HEARTBEAT_MS = 5000
 
@@ -107,7 +107,17 @@ export default function DuelScreen({
   const settings = useMemo(() => loadSettings(), [])
   const vib = settings.vibrationEnabled
 
-  const [pendingCode] = useState<string | null>(() => readCodeFromUrl())
+  const [pendingCode] = useState<string | null>(() => {
+    const fromUrl = readCodeFromUrl()
+    if (fromUrl) return fromUrl
+    // Sayfa yenilenince / geri dönünce açık odama kaldığım yerden devam et.
+    try {
+      const saved = sessionStorage.getItem('foxudoku-duel-room')
+      return saved && saved.length >= 3 && saved.length <= 6 ? saved : null
+    } catch {
+      return null
+    }
+  })
   const [joinCode, setJoinCode] = useState(() => (readCodeFromUrl() ?? '').toUpperCase())
   const [code, setCode] = useState<string | null>(null)
   const [room, setRoom] = useState<DuelRoom | null>(null)
@@ -177,7 +187,17 @@ export default function DuelScreen({
             ? 'waiting'
             : 'playing'
 
-  // URL'deki oda kodunu temizle (yenilemede tekrar düelloya düşmeyelim).
+  // Açık oda kodunu bu sekme oturumu boyunca hatırla (yenilemede geri dönmek için).
+  useEffect(() => {
+    try {
+      if (code) sessionStorage.setItem('foxudoku-duel-room', code)
+      else sessionStorage.removeItem('foxudoku-duel-room')
+    } catch {
+      /* yoksay */
+    }
+  }, [code])
+
+  // URL'deki oda kodunu temizle (yenilemede tekrar düelloya düşmeyelim; kod oturumdan geri gelir).
   useEffect(() => {
     if (!pendingCode) return
     try {

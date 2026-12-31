@@ -234,7 +234,8 @@
     "metaTime": "SÜRE",
     "metaBoard": "TAHTA",
     "moreMenu": "Daha fazla",
-    "freezeUsed": "Dondurma kullanıldı: serin korundu ({{count}} gün)."
+    "freezeUsed": "Dondurma kullanıldı: serin korundu ({{count}} gün).",
+    "hintsLabel": "İpucu: {{hints}}"
   },
   "controls": {
     "undo": "GERİ AL",
@@ -1279,7 +1280,8 @@
       "whichDigit": "Bu desende hangi rakam elenir?",
       "done": "Harika! Bunu artık kendin bulabilirsin."
     },
-    "repeat": "Uygulama {{n}}"
+    "repeat": "Uygulama {{n}}",
+    "continue": "Devam et · Ders {{n}}"
   },
   "account": {
     "bannedTitle": "Hesabın askıya alındı",

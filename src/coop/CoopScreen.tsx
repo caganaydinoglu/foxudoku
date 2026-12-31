@@ -95,7 +95,17 @@ export default function CoopScreen({
   const settings = useMemo(() => loadSettings(), [])
   const vib = settings.vibrationEnabled
 
-  const [pendingCode] = useState<string | null>(() => readCoopCodeFromUrl())
+  const [pendingCode] = useState<string | null>(() => {
+    const fromUrl = readCoopCodeFromUrl()
+    if (fromUrl) return fromUrl
+    // Sayfa yenilenince / geri dönünce açık odama kaldığım yerden devam et.
+    try {
+      const saved = sessionStorage.getItem('foxudoku-coop-room')
+      return saved && saved.length >= 3 && saved.length <= 6 ? saved : null
+    } catch {
+      return null
+    }
+  })
   const [joinCode, setJoinCode] = useState(() => (readCoopCodeFromUrl() ?? '').toUpperCase())
   const [code, setCode] = useState<string | null>(null)
   const [room, setRoom] = useState<CoopRoom | null>(null)
@@ -147,11 +157,21 @@ export default function CoopScreen({
       difficulty: room.difficulty,
       mistakes: room.mistakes,
       hintsLeft: room.hintsLeft,
-      startedAt: room.startedAt,
+      startedAt: game.localStart,
     })
-  }, [room, room?.status, room?.mistakes, room?.hintsLeft, game.board, game.solution, game.puzzle])
+  }, [room, room?.status, room?.mistakes, room?.hintsLeft, game.board, game.solution, game.puzzle, game.localStart])
 
-  // URL'deki oda kodunu temizle (yenilemede tekrar ortak çözüme düşmeyelim).
+  // Açık oda kodunu bu sekme oturumu boyunca hatırla.
+  useEffect(() => {
+    try {
+      if (code) sessionStorage.setItem('foxudoku-coop-room', code)
+      else sessionStorage.removeItem('foxudoku-coop-room')
+    } catch {
+      /* yoksay */
+    }
+  }, [code])
+
+  // URL'deki oda kodunu temizle (yenilemede tekrar ortak çözüme düşmeyelim; kod oturumdan geri gelir).
   useEffect(() => {
     if (!pendingCode) return
     try {

@@ -39,6 +39,9 @@ export function useCoopGame({ room, mySide, onError }: UseCoopGameOptions) {
   const [selected, setSelected] = useState<{ r: number; c: number } | null>(null)
   const [now, setNow] = useState(() => Date.now())
   const [conflictKey, setConflictKey] = useState<string | null>(null)
+  // Süre, bu cihazın oyunun başladığını gördüğü andan sayılır. Böylece iki cihazın
+  // saat farkı süreyi etkilemez (sunucu startedAt'i cihaz saatinden bağımsızdır).
+  const [localStart, setLocalStart] = useState(0)
 
   /** Kendi yazdığım hücreler: aynı hücreye arkadaşım yazarsa uyarı verilir. */
   const myWritesRef = useRef<MyWrites>({})
@@ -63,14 +66,29 @@ export function useCoopGame({ room, mySide, onError }: UseCoopGameOptions) {
     [puzzle, room?.moves, room?.gridSize], // eslint-disable-line react-hooks/exhaustive-deps
   )
 
-  // Süre: odadaki başlangıç anından hesaplanır → iki oyuncuda aynı sayı.
+  // Süre başlangıcı: oyunun başladığını CANLI gördüysem kendi saatimden başlat
+  // (iki cihazın saati farklı olsa da süre eşit başlar). Odaya sonradan (devam
+  // ederken) girdiysem odadaki startedAt kullanılır.
+  const seenStatusRef = useRef<{ seed: number; status: string } | null>(null)
   useEffect(() => {
-    if (!room || room.status !== 'playing') return
-    const tick = () => setNow(Date.now())
-    tick()
-    const id = window.setInterval(tick, 500)
+    if (!room) {
+      seenStatusRef.current = null
+      setLocalStart(0)
+      return
+    }
+    const prev = seenStatusRef.current
+    seenStatusRef.current = { seed: room.seed, status: room.status }
+    if (room.status !== 'playing') {
+      setLocalStart(0)
+      return
+    }
+    const witnessed = !!prev && prev.seed === room.seed && prev.status !== 'playing'
+    const start = witnessed || room.startedAt <= 0 ? Date.now() : room.startedAt
+    setLocalStart(start)
+    setNow(Date.now())
+    const id = window.setInterval(() => setNow(Date.now()), 500)
     return () => window.clearInterval(id)
-  }, [room?.status, room?.startedAt]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [room?.status, room?.seed]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Çakışma: aynı hücreye ikimiz de yazdıysak (son yazan kazanır) kısa uyarı.
   useEffect(() => {
@@ -123,11 +141,14 @@ export function useCoopGame({ room, mySide, onError }: UseCoopGameOptions) {
       const { r, c } = selected
       const cell = board[r]?.[c]
       if (!cell || cell.isFixed) return
+      const correct = solution[r]?.[c]?.value
+      // Aynı sayı zaten oradaysa bir şey yapma; doğru çözülmüş hücrenin üzerine
+      // yanlış sayı yazılarak ortak hata hakkı boşa harcanamaz.
+      if (cell.value === num || cell.value === correct) return
       const key = cellKey(r, c)
       const at = Date.now()
       remember(key, num)
       const move = { v: num, by: mySide, at }
-      const correct = solution[r]?.[c]?.value
       const send = num === correct ? sendMove(room.code, key, move) : sendWrongMove(room.code, key, move)
       void send.catch(() => fail(i18n.t('coop.moveSaveError')))
     },
@@ -189,7 +210,9 @@ export function useCoopGame({ room, mySide, onError }: UseCoopGameOptions) {
     selected,
     wrong,
     progress,
-    elapsed: room ? elapsedSeconds(room.startedAt, now) : 0,
+    elapsed: localStart > 0 ? Math.max(0, Math.floor((now - localStart) / 1000)) : 0,
+    /** Bu cihazda oyunun başladığı an (ms) — bitiş süresi hesabı için. */
+    localStart,
     hintsRemaining: room?.hintsLeft ?? COOP_HINTS,
     hintsTotal: COOP_HINTS,
     canUndo,

@@ -234,7 +234,8 @@
     "metaTime": "TIME",
     "metaBoard": "BOARD",
     "moreMenu": "More",
-    "freezeUsed": "Streak freeze used: your streak is safe ({{count}} day)."
+    "freezeUsed": "Streak freeze used: your streak is safe ({{count}} day).",
+    "hintsLabel": "Hints: {{hints}}"
   },
   "controls": {
     "undo": "UNDO",
@@ -1279,7 +1280,8 @@
       "whichDigit": "Which digit can be eliminated in this pattern?",
       "done": "Great! You can spot this on your own now."
     },
-    "repeat": "Practice {{n}}"
+    "repeat": "Practice {{n}}",
+    "continue": "Continue · Lesson {{n}}"
   },
   "account": {
     "bannedTitle": "Your account is suspended",

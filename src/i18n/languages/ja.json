@@ -234,7 +234,8 @@
     "metaTime": "時間",
     "metaBoard": "盤面",
     "moreMenu": "その他",
-    "freezeUsed": "ストリークフリーズを使用しました：連続記録を守りました（{{count}}日）。"
+    "freezeUsed": "ストリークフリーズを使用しました：連続記録を守りました（{{count}}日）。",
+    "hintsLabel": "ヒント：{{hints}}"
   },
   "controls": {
     "undo": "元に戻す",
@@ -1279,7 +1280,8 @@
       "whichDigit": "このパターンで消せる数字はどれ？",
       "done": "素晴らしい！もう自分で見つけられますね。"
     },
-    "repeat": "練習 {{n}}"
+    "repeat": "練習 {{n}}",
+    "continue": "続ける · レッスン{{n}}"
   },
   "account": {
     "bannedTitle": "アカウントが停止されています",
