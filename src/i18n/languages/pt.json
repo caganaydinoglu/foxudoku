@@ -216,7 +216,8 @@
     "boostersTitle": "Impulsionadores",
     "boostersHint": "Os impulsionadores marcados são aplicados automaticamente ao iniciar um novo jogo.",
     "goShop": "Ir à loja",
-    "noStock": "Sem estoque"
+    "noStock": "Sem estoque",
+    "kbShortcuts": "Atalhos de teclado"
   },
   "controls": {
     "undo": "DESFAZER",

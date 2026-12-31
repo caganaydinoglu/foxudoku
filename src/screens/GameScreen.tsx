@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import confetti from 'canvas-confetti'
-import { BarChart3, Check, Coins, Flame, Gift, GraduationCap, Handshake, Hourglass, LifeBuoy, Medal, Plus, Settings as SettingsIcon, Share2, Shield, ShieldCheck, Sparkles, Star, Swords, Timer, Trophy, Users, Volume2, VolumeX, X, Zap } from 'lucide-react'
+import { BarChart3, Check, Coins, Flame, Gift, GraduationCap, Handshake, Hourglass, LifeBuoy, Medal, Plus, Settings as SettingsIcon, Share2, Shield, ShieldCheck, BatteryCharging, Star, Swords, Timer, Trophy, Users, Volume2, VolumeX, X, Zap } from "lucide-react"
 import { formatTime } from '../domain/sudoku'
 import type { GameApi } from '../game/useSudokuGame'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
@@ -15,6 +15,7 @@ import { BoardView } from '../components/BoardView'
 import { StreakReminderBanner } from '../components/StreakReminderBanner'
 import { ActionBar, NumberPad } from '../components/Controls'
 import { FoxLogo } from '../components/FoxLogo'
+import { KeyboardHint } from '../components/KeyboardHint'
 import { usePhotoUrl, initialOf } from '../components/usePhotoUrl'
 import type { Equipped } from '../domain/accessories'
 import { GoogleLogo } from '../components/GoogleLogo'
@@ -478,7 +479,7 @@ export function GameScreen({
               setBoostersOpen(true)
             }}
           >
-            <Sparkles size={20} />
+            <BatteryCharging size={20} />
             {armedCount > 0 && <span className="icon-badge">{armedCount}</span>}
           </button>
           <button
@@ -583,7 +584,7 @@ export function GameScreen({
             <div className="booster-chips">
               {activeBoostersOf(state).map((kind) => (
                 <span key={kind} className="booster-chip">
-                  <Sparkles size={12} /> {t(`shop.items.${kind}.name`)}
+                  <BatteryCharging size={12} /> {t(`shop.items.${kind}.name`)}
                 </span>
               ))}
             </div>
@@ -635,10 +636,7 @@ export function GameScreen({
                   game.useHint()
                 }}
               />
-              <div className="footer-note keyboard-hint">
-                {t('game.kbKeyboard')} <kbd>1</kbd>–<kbd>9</kbd> {t('game.kbType')} • <kbd>←↑↓→</kbd> {t('game.kbSelect')} •{' '}
-                <kbd>⌫</kbd> {t('game.kbErase')} • <kbd>U</kbd> {t('game.kbUndo')} • <kbd>H</kbd> {t('game.kbHint')}
-              </div>
+              <KeyboardHint />
 
               {/* DÜELLO girişi — modu kaldırmak istersen bu tuşu silmen yeterli. */}
               <button
@@ -793,7 +791,7 @@ export function GameScreen({
           <div className="dialog booster-dialog">
             <div className="booster-head">
               <h2>
-                <Sparkles size={20} color="var(--primary)" /> {t('game.boostersTitle')}
+                <BatteryCharging size={20} color="var(--primary)" /> {t('game.boostersTitle')}
               </h2>
               <button className="icon-btn" onClick={() => setBoostersOpen(false)} aria-label={t('common.close')}>
                 <X size={20} />

@@ -216,7 +216,8 @@
     "boostersTitle": "Boosters",
     "boostersHint": "Aangevinkte boosters worden automatisch toegepast bij een nieuw spel.",
     "goShop": "Naar de winkel",
-    "noStock": "Geen voorraad"
+    "noStock": "Geen voorraad",
+    "kbShortcuts": "Sneltoetsen"
   },
   "controls": {
     "undo": "ONGEDAAN MAKEN",

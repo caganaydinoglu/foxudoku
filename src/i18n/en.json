@@ -216,7 +216,8 @@
     "boostersTitle": "Boosters",
     "boostersHint": "Checked boosters are applied automatically when a new game starts.",
     "goShop": "Go to shop",
-    "noStock": "Out of stock"
+    "noStock": "Out of stock",
+    "kbShortcuts": "Keyboard shortcuts"
   },
   "controls": {
     "undo": "UNDO",

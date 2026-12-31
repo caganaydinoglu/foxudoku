@@ -32,6 +32,7 @@ import { BoardView } from '../components/BoardView'
 import { ActionBar, NumberPad } from '../components/Controls'
 import { celebrate } from '../components/celebrate'
 import { GoogleLogo } from '../components/GoogleLogo'
+import { KeyboardHint } from '../components/KeyboardHint'
 import { ConnNote, JoinRoomCard, PlayerChip, RoomShareCard, SetupCard } from '../components/RoomUi'
 import {
   COOP_COLORS,
@@ -696,10 +697,7 @@ export default function CoopScreen({
                 game.useHint()
               }}
             />
-            <div className="footer-note keyboard-hint">
-              {t('game.kbKeyboard')} <kbd>1</kbd>–<kbd>9</kbd> {t('game.kbType')} • <kbd>←↑↓→</kbd> {t('game.kbSelect')} •{' '}
-              <kbd>⌫</kbd> {t('game.kbErase')} • <kbd>U</kbd> {t('game.kbUndo')} • <kbd>H</kbd> {t('game.kbHint')}
-            </div>
+            <KeyboardHint />
             <div className="center duel-exit">
               <button className="btn ghost" onClick={doLeave}>
                 <LogOut size={16} /> {t('coop.exit')}

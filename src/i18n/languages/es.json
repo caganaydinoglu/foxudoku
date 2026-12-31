@@ -216,7 +216,8 @@
     "boostersTitle": "Mejoras",
     "boostersHint": "Las mejoras marcadas se aplican automáticamente al empezar una nueva partida.",
     "goShop": "Ir a la tienda",
-    "noStock": "Sin existencias"
+    "noStock": "Sin existencias",
+    "kbShortcuts": "Atajos de teclado"
   },
   "controls": {
     "undo": "DESHACER",

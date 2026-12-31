@@ -216,7 +216,8 @@
     "boostersTitle": "Booster",
     "boostersHint": "Markierte Booster werden automatisch beim Start eines neuen Spiels eingesetzt.",
     "goShop": "Zum Shop",
-    "noStock": "Kein Vorrat"
+    "noStock": "Kein Vorrat",
+    "kbShortcuts": "Tastaturkürzel"
   },
   "controls": {
     "undo": "RÜCKGÄNGIG",

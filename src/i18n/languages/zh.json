@@ -216,7 +216,8 @@
     "boostersTitle": "增强道具",
     "boostersHint": "勾选的增强道具会在新游戏开始时自动生效。",
     "goShop": "去商店",
-    "noStock": "暂无库存"
+    "noStock": "暂无库存",
+    "kbShortcuts": "键盘快捷键"
   },
   "controls": {
     "undo": "撤销",

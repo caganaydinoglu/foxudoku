@@ -216,7 +216,8 @@
     "boostersTitle": "Güçlendiriciler",
     "boostersHint": "İşaretlediklerin yeni oyun başladığında otomatik kullanılır.",
     "goShop": "Mağazaya git",
-    "noStock": "Stok yok"
+    "noStock": "Stok yok",
+    "kbShortcuts": "Klavye kısayolları"
   },
   "controls": {
     "undo": "GERİ AL",

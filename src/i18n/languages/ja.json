@@ -216,7 +216,8 @@
     "boostersTitle": "ブースター",
     "boostersHint": "チェックしたブースターは新しいゲームの開始時に自動で使われます。",
     "goShop": "ショップへ",
-    "noStock": "在庫なし"
+    "noStock": "在庫なし",
+    "kbShortcuts": "キーボードショートカット"
   },
   "controls": {
     "undo": "元に戻す",

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, BookOpen, CloudLightning, CloudRain, Coffee, Coins, Eye, Flame, Gift, Hourglass, Lightbulb, LifeBuoy, Palette, Play, Shield, ShieldCheck, Shirt, Snowflake, Sparkles, Square, Trees, Volume2, Waves, Zap } from 'lucide-react'
+import { ArrowLeft, BookOpen, CloudLightning, CloudRain, Coffee, Coins, Eye, Flame, Gift, Hourglass, Lightbulb, LifeBuoy, Palette, Play, Shield, ShieldCheck, Shirt, Snowflake, BatteryCharging, Square, Trees, Volume2, Waves, Zap } from "lucide-react"
 import {
   FREEHINT_PRICE,
   FREEZE_PRICE,
@@ -61,7 +61,7 @@ const AMBIENT_OF_ITEM: Partial<Record<ShopItem, AmbientKind>> = {
 
 const TABS: { id: ShopTab; icon: React.ReactNode }[] = [
   { id: 'outfits', icon: <Shirt size={16} /> },
-  { id: 'boosters', icon: <Sparkles size={16} /> },
+  { id: 'boosters', icon: <BatteryCharging size={16} /> },
   { id: 'themes', icon: <Palette size={16} /> },
   { id: 'ambience', icon: <Volume2 size={16} /> },
 ]

@@ -1676,3 +1676,30 @@ kbd {
 .booster-row .toggle-mini { margin-top: 0; flex: none; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 10.5px; max-width: 92px; text-align: right; }
 .booster-stock { font-size: 11px; font-weight: 800; color: var(--on-surface-variant); white-space: nowrap; }
 .shop-hint { margin: 0 0 10px; padding: 0 4px; font-size: 13px; color: var(--on-surface-variant); text-align: center; }
+
+/* ── Klavye kısayolu ipucu (açılır panel) ─────────────────────────────────── */
+.kb-hint { display: flex; flex-direction: column; align-items: center; }
+.kb-toggle {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--on-surface-variant); cursor: pointer;
+  font-family: inherit; font-size: 11.5px; font-weight: 700; opacity: .8;
+  transition: background .14s, opacity .14s, color .14s;
+}
+.kb-toggle:hover { opacity: 1; color: var(--on-surface); background: var(--secondary-btn); }
+.kb-chev { transition: transform .16s ease; }
+.kb-chev.open { transform: rotate(180deg); }
+.kb-grid {
+  width: 100%; display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 8px 14px; margin-top: 6px; padding: 10px 12px; border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  box-shadow: inset 0 0 0 1px var(--border-soft);
+}
+.kb-item { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: 11px; font-weight: 600; color: var(--on-surface-variant); white-space: nowrap; }
+.kb-keys { display: inline-flex; align-items: center; gap: 2px; flex: none; }
+.kb-keys kbd {
+  min-width: 20px; height: 20px; padding: 0 5px; display: inline-flex; align-items: center; justify-content: center;
+  font-family: inherit; font-size: 11px; font-weight: 800; line-height: 1;
+  color: var(--on-surface); background: var(--surface);
+  border: 1px solid var(--border-soft); border-bottom-width: 2px; border-radius: 6px;
+}
+.kb-dash { opacity: .45; font-size: 10px; }

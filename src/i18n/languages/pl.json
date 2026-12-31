@@ -216,7 +216,8 @@
     "boostersTitle": "Wzmacniacze",
     "boostersHint": "Zaznaczone wzmacniacze są automatycznie używane przy rozpoczęciu nowej gry.",
     "goShop": "Przejdź do sklepu",
-    "noStock": "Brak zapasu"
+    "noStock": "Brak zapasu",
+    "kbShortcuts": "Skróty klawiszowe"
   },
   "controls": {
     "undo": "COFNIJ",

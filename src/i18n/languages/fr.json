@@ -216,7 +216,8 @@
     "boostersTitle": "Bonus",
     "boostersHint": "Les bonus cochés s'appliquent automatiquement au début d'une nouvelle partie.",
     "goShop": "Aller à la boutique",
-    "noStock": "Épuisé"
+    "noStock": "Épuisé",
+    "kbShortcuts": "Raccourcis clavier"
   },
   "controls": {
     "undo": "ANNULER",
