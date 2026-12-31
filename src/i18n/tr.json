@@ -156,7 +156,8 @@
     "photoRefresh": "Profil fotoğrafım görünmüyor — yenile",
     "photoChecking": "Google hesabın kontrol ediliyor…",
     "photoFound": "Fotoğraf bulundu, sayfa yenileniyor…",
-    "photoNone": "Google hesabında profil fotoğrafı görünmüyor. myaccount.google.com adresinden ekleyebilirsin."
+    "photoNone": "Google hesabında profil fotoğrafı görünmüyor. myaccount.google.com adresinden ekleyebilirsin.",
+    "photoError": "Fotoğraf tazelenemedi. Bağlantını kontrol edip tekrar dene."
   },
   "game": {
     "title": "FOXUDOKU",

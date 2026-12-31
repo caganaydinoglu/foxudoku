@@ -156,7 +156,8 @@
     "photoRefresh": "Moje zdjęcie profilowe się nie pokazuje — odśwież",
     "photoChecking": "Sprawdzam Twoje konto Google…",
     "photoFound": "Znaleziono zdjęcie, przeładowuję…",
-    "photoNone": "Twoje konto Google nie ma zdjęcia profilowego. Możesz je dodać na myaccount.google.com."
+    "photoNone": "Twoje konto Google nie ma zdjęcia profilowego. Możesz je dodać na myaccount.google.com.",
+    "photoError": "Nie udało się odświeżyć zdjęcia. Sprawdź połączenie i spróbuj ponownie."
   },
   "game": {
     "title": "FOXUDOKU",

@@ -156,7 +156,8 @@
     "photoRefresh": "我的头像没有显示 — 刷新",
     "photoChecking": "正在检查你的 Google 账号…",
     "photoFound": "找到头像，正在重新加载…",
-    "photoNone": "你的 Google 账号没有设置头像。可以在 myaccount.google.com 添加。"
+    "photoNone": "你的 Google 账号没有设置头像。可以在 myaccount.google.com 添加。",
+    "photoError": "无法刷新照片。请检查网络连接后重试。"
   },
   "game": {
     "title": "FOXUDOKU",

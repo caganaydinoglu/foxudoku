@@ -156,7 +156,8 @@
     "photoRefresh": "Моё фото профиля не отображается — обновить",
     "photoChecking": "Проверяю твой аккаунт Google…",
     "photoFound": "Фото найдено, перезагружаю…",
-    "photoNone": "В твоём аккаунте Google нет фото профиля. Его можно добавить на myaccount.google.com."
+    "photoNone": "В твоём аккаунте Google нет фото профиля. Его можно добавить на myaccount.google.com.",
+    "photoError": "Не удалось обновить фото. Проверьте подключение и попробуйте снова."
   },
   "game": {
     "title": "FOXUDOKU",

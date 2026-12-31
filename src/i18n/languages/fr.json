@@ -156,7 +156,8 @@
     "photoRefresh": "Ma photo de profil ne s'affiche pas — actualiser",
     "photoChecking": "Vérification de ton compte Google…",
     "photoFound": "Photo trouvée, rechargement…",
-    "photoNone": "Ton compte Google n'a pas de photo de profil. Tu peux en ajouter une sur myaccount.google.com."
+    "photoNone": "Ton compte Google n'a pas de photo de profil. Tu peux en ajouter une sur myaccount.google.com.",
+    "photoError": "Impossible d'actualiser la photo. Vérifie ta connexion et réessaie."
   },
   "game": {
     "title": "FOXUDOKU",

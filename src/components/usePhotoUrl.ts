@@ -7,8 +7,9 @@ import { useCallback, useEffect, useState } from 'react'
  *
  *  1. KURUMSAL AĞ: Google fotoğrafları lh3.googleusercontent.com'dan gelir ve
  *     okul/şirket ağları bunu engelleyebiliyor. Fotoğraf bir kez başarıyla
- *     yüklendiyse **data URL olarak cihaza yazılır**; sonraki oturumlarda ağ
- *     engelliyse bile önbellekten gösterilir.
+ *     yüklendiyse service worker önbelleğinden (vite.config.ts → runtimeCaching)
+ *     sonraki oturumlarda ağ engelliyse bile gösterilir. (Alttaki data URL
+ *     yedeği CORS izin veren ortamlarda ayrıca devreye girer.)
  *
  *  2. ESKİ ÖNBELLEK: Firebase oturumu cihazda saklanır; kullanıcı Google
  *     hesabına yeni fotoğraf eklediyse photoURL eski kalır. `refreshAuthProfile`

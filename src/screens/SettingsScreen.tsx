@@ -5,7 +5,7 @@ import { SUPPORTED_LANGUAGES, getStoredLang, setStoredLang, loadLanguage, type L
 import i18n from '../i18n'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
 import { GOLD_PRICE, ROSE_PRICE } from '../store/wallet'
-import { isFirebaseConfigured, refreshAuthProfile, type AuthUser } from '../store/firebase'
+import { isFirebaseConfigured, refreshGoogleProfile, type AuthUser } from '../store/firebase'
 import { isAdminUser } from '../store/admin'
 import { GoogleLogo } from '../components/GoogleLogo'
 import { usePhotoUrl, initialOf, isDefaultAvatar, clearPhotoCache } from '../components/usePhotoUrl'
@@ -79,7 +79,7 @@ export function SettingsScreen({
   const [showTestLogin, setShowTestLogin] = useState(false)
   // Profil fotoğrafı tanılama: Google hesabında fotoğraf olup olmadığını
   // kullanıcıya dürüstçe söylemek için son tazeleme sonucu tutulur.
-  const [photoState, setPhotoState] = useState<'idle' | 'checking' | 'ok' | 'none'>('idle')
+  const [photoState, setPhotoState] = useState<'idle' | 'checking' | 'ok' | 'none' | 'error'>('idle')
   const [pushMsg, setPushMsg] = useState<string | null>(null)
   const [pushBusy, setPushBusy] = useState(false)
   // Geliştirmede gizli test girişi: "© 2026 FOXUDOKU" satırına 2 saniye içinde 5 kez
@@ -154,18 +154,22 @@ export function SettingsScreen({
     m === 'SYSTEM' ? t('settings.themeSystem') : m === 'LIGHT' ? t('settings.themeLight') : t('settings.themeDark')
 
   /**
-   * Firebase oturumundaki profil alanlarını sunucudan tazeler.
-   * Kullanıcı Google hesabına fotoğraf eklediyse eski önbellek yüzünden
-   * görünmüyor olabilir; bu düğme onu zorlar.
+   * Google hesabındaki güncel fotoğraf adresini tazeler.
+   * `reload()` Firebase'in bayat kaydını döndürür; bu yüzden Google ile kısa bir
+   * yeniden doğrulama (popup) yapılır ve gelen taze photoURL uygulanır.
    */
   const refreshPhoto = async () => {
     setPhotoState('checking')
-    const fresh = await refreshAuthProfile()
-    if (!fresh) {
-      setPhotoState('none')
+    const res = await refreshGoogleProfile()
+    if (res.status === 'cancelled') {
+      setPhotoState('idle')
       return
     }
-    if (fresh.photoUrl && !isDefaultAvatar(fresh.photoUrl)) {
+    if (res.status === 'error') {
+      setPhotoState('error')
+      return
+    }
+    if (res.status === 'ok' && !isDefaultAvatar(res.photoUrl)) {
       clearPhotoCache(user?.uid)
       setPhotoState('ok')
       // Yeni adresi göstermek için sayfayı tazele (Firebase oturumu korunur).
@@ -260,10 +264,11 @@ export function SettingsScreen({
                   <Cloud size={15} style={{ verticalAlign: -2 }} /> {t('settings.cloudActive')}
                 </div>
                 {photoState !== 'idle' && (
-                  <p className={`photo-note${photoState === 'none' ? ' warn' : ''}`}>
+                  <p className={`photo-note${photoState === 'none' || photoState === 'error' ? ' warn' : ''}`}>
                     {photoState === 'checking' && t('settings.photoChecking')}
                     {photoState === 'ok' && t('settings.photoFound')}
                     {photoState === 'none' && t('settings.photoNone')}
+                    {photoState === 'error' && t('settings.photoError')}
                   </p>
                 )}
                 <p style={{ margin: '8px 0 0', fontSize: 13 }}>

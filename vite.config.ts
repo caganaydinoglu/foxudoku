@@ -80,6 +80,22 @@ export default defineConfig({
         // Web Push alıcısı: uygulama kapalıyken gelen push'u gösterir.
         // Dosya public/ içindedir; üretilen sw.js'e import edilir.
         importScripts: ['push-handler.js'],
+        // Google profil fotoğrafları: okul/kurumsal ağlar lh3.googleusercontent.com'u
+        // engelleyebiliyor. Bir kez yüklenen fotoğraf SW önbelleğinden (opaque yanıt
+        // olduğu için status 0 da kabul edilir) engelli ağda/çevrimdışı da gösterilir.
+        // StaleWhileRevalidate: önce önbellek, arkada tazeleme — Google'daki fotoğraf
+        // değişince çevrimiçi ilk açılışta güncellenir.
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/lh3\.googleusercontent\.com\/.*/i,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'google-profile-photos',
+              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
       },
     }),
   ],

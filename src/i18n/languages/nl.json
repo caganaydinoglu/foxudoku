@@ -156,7 +156,8 @@
     "photoRefresh": "Mijn profielfoto verschijnt niet — vernieuwen",
     "photoChecking": "Je Google-account wordt gecontroleerd…",
     "photoFound": "Foto gevonden, pagina wordt herladen…",
-    "photoNone": "Je Google-account heeft geen profielfoto. Je kunt er een toevoegen op myaccount.google.com."
+    "photoNone": "Je Google-account heeft geen profielfoto. Je kunt er een toevoegen op myaccount.google.com.",
+    "photoError": "Foto kon niet worden vernieuwd. Controleer je verbinding en probeer het opnieuw."
   },
   "game": {
     "title": "FOXUDOKU",

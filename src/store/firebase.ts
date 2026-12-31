@@ -103,6 +103,42 @@ export async function refreshAuthProfile(): Promise<AuthUser | null> {
   }
 }
 
+export type PhotoRefreshResult =
+  | { status: 'ok'; photoUrl: string; user: AuthUser }
+  | { status: 'no-photo' }
+  | { status: 'cancelled' }
+  | { status: 'error' }
+
+/**
+ * Google kimliğini yeniden doğrular ve Firebase'deki profil alanlarını (özellikle
+ * photoURL) Google'dan gelen taze kimlik bilgisiyle günceller.
+ *
+ * Neden `reload()` yetmiyor? `reload()` Firebase'in kendi kaydını yeniden okur;
+ * o kayıttaki photoURL ilk girişte Google'dan gelen değerdir. Kullanıcı Google
+ * hesabındaki fotoğrafını değiştirdiyse eski adres bayatlar (Google silüet
+ * döndürür). Güncel adres ancak Google ile taze bir doğrulamayla gelir.
+ */
+export async function refreshGoogleProfile(): Promise<PhotoRefreshResult> {
+  const fb = await getFirebase()
+  if (!fb) return { status: 'error' }
+  const current = fb.auth.currentUser
+  if (!current) return { status: 'error' }
+  try {
+    const { GoogleAuthProvider, reauthenticateWithPopup } = await import('firebase/auth')
+    const provider = new GoogleAuthProvider()
+    provider.setCustomParameters({ prompt: 'select_account' })
+    const cred = await reauthenticateWithPopup(current, provider)
+    const user = toAuthUser(fb.auth.currentUser ?? cred.user)
+    return user.photoUrl ? { status: 'ok', photoUrl: user.photoUrl, user } : { status: 'no-photo' }
+  } catch (e: unknown) {
+    const code = (e as { code?: string })?.code ?? ''
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+      return { status: 'cancelled' }
+    }
+    return { status: 'error' }
+  }
+}
+
 export function subscribeAuth(cb: (u: AuthUser | null) => void): () => void {
   if (!isFirebaseConfigured) return () => {}
   let unsub: (() => void) | null = null

@@ -156,7 +156,8 @@
     "photoRefresh": "صورتي الشخصية لا تظهر — تحديث",
     "photoChecking": "جارٍ التحقق من حسابك في Google…",
     "photoFound": "تم العثور على الصورة، جارٍ إعادة التحميل…",
-    "photoNone": "لا توجد صورة شخصية في حسابك على Google. يمكنك إضافتها من myaccount.google.com."
+    "photoNone": "لا توجد صورة شخصية في حسابك على Google. يمكنك إضافتها من myaccount.google.com.",
+    "photoError": "تعذر تحديث الصورة. تحقق من اتصالك وحاول مرة أخرى."
   },
   "game": {
     "title": "FOXUDOKU",
