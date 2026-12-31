@@ -233,7 +233,8 @@
     "metaMistakes": "ミス",
     "metaTime": "時間",
     "metaBoard": "盤面",
-    "moreMenu": "その他"
+    "moreMenu": "その他",
+    "freezeUsed": "ストリークフリーズを使用しました：連続記録を守りました（{{count}}日）。"
   },
   "controls": {
     "undo": "元に戻す",
@@ -302,7 +303,7 @@
     "title": "連続日数",
     "currentStreak": "現在の連続日数",
     "howItWorks": "連続日数の仕組み",
-    "howItWorksDetail": "その日に数独パズルをクリアしたときだけ連続日数が伸びます。現在の連続日数を保つために、毎日プレイするのを忘れないようにしましょう！",
+    "howItWorksDetail": "毎日1問でもパズルを成功させると連続記録が1増えます。1日休むとストリークフリーズが自動で使われ、連続記録が守られます（フリーズした日は記録に加算されません）。フリーズはショップで購入できます（最大2個）。",
     "days": "{{count}} 日",
     "coinsFreezes": "{{coins}} コイン • フリーズ {{freezes}} 個",
     "viewStats": "統計を見る"

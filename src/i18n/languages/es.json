@@ -233,7 +233,8 @@
     "metaMistakes": "FALLOS",
     "metaTime": "TIEMPO",
     "metaBoard": "TABLERO",
-    "moreMenu": "Más"
+    "moreMenu": "Más",
+    "freezeUsed": "Congelador usado: tu racha está a salvo ({{count}} día)."
   },
   "controls": {
     "undo": "DESHACER",
@@ -302,7 +303,7 @@
     "title": "Rachas",
     "currentStreak": "Tu racha actual",
     "howItWorks": "¿Cómo funciona la racha?",
-    "howItWorksDetail": "Tu racha solo avanza el día en que completas un puzzle de Sudoku. ¡No olvides jugar cada día para no perder tu racha actual!",
+    "howItWorksDetail": "Resolver al menos un sudoku con éxito cada día suma 1 a tu racha. Si un día no juegas, se usa automáticamente uno de tus congeladores y tu racha se mantiene; el día congelado no suma a la racha. Compra congeladores en la tienda (máx. 2).",
     "days": "{{count}} días",
     "coinsFreezes": "{{coins}} monedas • {{freezes}} congeladores",
     "viewStats": "VER ESTADÍSTICAS"

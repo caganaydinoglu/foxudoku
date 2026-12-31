@@ -233,7 +233,8 @@
     "metaMistakes": "FOUTEN",
     "metaTime": "TIJD",
     "metaBoard": "BORD",
-    "moreMenu": "Meer"
+    "moreMenu": "Meer",
+    "freezeUsed": "Freeze gebruikt: je reeks is veilig ({{count}} dag)."
   },
   "controls": {
     "undo": "ONGEDAAN MAKEN",
@@ -302,7 +303,7 @@
     "title": "Reeksen",
     "currentStreak": "Je huidige reeks",
     "howItWorks": "Hoe werkt de reeks?",
-    "howItWorksDetail": "Je reeks groeit alleen als je op een dag een sudokupuzzel oplost. Vergeet niet elke dag te spelen om je huidige reeks te behouden!",
+    "howItWorksDetail": "Elke dag minstens één puzzel succesvol oplossen geeft +1 op je reeks. Mis je een dag, dan wordt automatisch een freeze gebruikt en blijft je reeks behouden; een bevroren dag telt niet mee. Koop freezes in de winkel (max. 2).",
     "days": "{{count}} dagen",
     "coinsFreezes": "{{coins}} munten • {{freezes}} bevriezingen",
     "viewStats": "STATISTIEKEN BEKIJKEN"

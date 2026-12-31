@@ -233,7 +233,8 @@
     "metaMistakes": "ERROS",
     "metaTime": "TEMPO",
     "metaBoard": "TABULEIRO",
-    "moreMenu": "Mais"
+    "moreMenu": "Mais",
+    "freezeUsed": "Congelamento usado: sua sequência está salva ({{count}} dia)."
   },
   "controls": {
     "undo": "DESFAZER",
@@ -302,7 +303,7 @@
     "title": "Sequências",
     "currentStreak": "Sua sequência atual",
     "howItWorks": "Como funciona a sequência?",
-    "howItWorksDetail": "Sua sequência só avança no dia em que você completa um quebra-cabeça de Sudoku. Não esqueça de jogar todos os dias para não perder a sequência atual!",
+    "howItWorksDetail": "Resolver pelo menos um sudoku com sucesso por dia soma 1 à sua sequência. Se você não jogar um dia, um congelamento é usado automaticamente e a sequência é protegida; o dia congelado não soma. Compre congelamentos na loja (máx. 2).",
     "days": "{{count}} dias",
     "coinsFreezes": "{{coins}} moedas • {{freezes}} congelamentos",
     "viewStats": "VER ESTATÍSTICAS"

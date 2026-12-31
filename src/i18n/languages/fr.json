@@ -233,7 +233,8 @@
     "metaMistakes": "ERREURS",
     "metaTime": "TEMPS",
     "metaBoard": "GRILLE",
-    "moreMenu": "Plus"
+    "moreMenu": "Plus",
+    "freezeUsed": "Gel utilisé : ta série est protégée ({{count}} jour)."
   },
   "controls": {
     "undo": "ANNULER",
@@ -302,7 +303,7 @@
     "title": "Séries",
     "currentStreak": "Ta série actuelle",
     "howItWorks": "Comment fonctionne la série ?",
-    "howItWorksDetail": "Ta série n'avance que lorsque tu termines une grille de Sudoku un jour donné. N'oublie pas de jouer chaque jour pour garder ta série actuelle !",
+    "howItWorksDetail": "Réussir au moins une grille par jour ajoute 1 à ta série. Si tu manques un jour, un gel est utilisé automatiquement et ta série est protégée ; un jour gelé ne compte pas dans la série. Achète des gels dans la boutique (max. 2).",
     "days": "{{count}} jours",
     "coinsFreezes": "{{coins}} pièces • {{freezes}} gels",
     "viewStats": "VOIR LES STATISTIQUES"

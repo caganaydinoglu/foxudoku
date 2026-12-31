@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import confetti from 'canvas-confetti'
-import { BarChart3, BatteryCharging, Check, Coins, EllipsisVertical, Flame, Gift, GraduationCap, Handshake, Hourglass, LifeBuoy, Medal, Megaphone, Plus, Power, Settings as SettingsIcon, Share2, Shield, ShieldCheck, Star, Swords, Timer, Trophy, Users, Volume2, VolumeX, X, Zap } from 'lucide-react'
+import { BarChart3, BatteryCharging, Check, Coins, EllipsisVertical, Flame, Gift, GraduationCap, Handshake, Hourglass, LifeBuoy, Medal, Megaphone, Plus, Power, Settings as SettingsIcon, Share2, Shield, ShieldCheck, Snowflake, Star, Swords, Timer, Trophy, Users, Volume2, VolumeX, X, Zap } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
 import type { GameApi } from '../game/useSudokuGame'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
@@ -99,6 +99,8 @@ export function GameScreen({
   flags,
   announcement,
   onDismissAnnouncement,
+  freezeNotice,
+  onDismissFreezeNotice,
   onSettingsChange,
   onSignIn,
   onNav,
@@ -118,6 +120,9 @@ export function GameScreen({
   /** Yönetim panelinden yayınlanan duyuru (boşsa gösterilmez). */
   announcement?: string
   onDismissAnnouncement?: () => void
+  /** Bu oturumda harcanan dondurma sayısı (seri korundu bildirimi). */
+  freezeNotice?: number | null
+  onDismissFreezeNotice?: () => void
   onSettingsChange: (s: AppSettings) => void
   onSignIn: () => void
   onNav: (n: Nav) => void
@@ -713,6 +718,16 @@ export function GameScreen({
           <Megaphone size={15} className="ann-ico" />
           <span className="ann-text">{announcement}</span>
           <button className="icon-btn ann-x" onClick={onDismissAnnouncement} aria-label={t('common.close')} title={t('common.close')}>
+            <X size={16} />
+          </button>
+        </div>
+      )}
+
+      {!!freezeNotice && freezeNotice > 0 && (
+        <div className="ann-bar freeze-bar" role="status">
+          <Snowflake size={15} className="ann-ico" />
+          <span className="ann-text">{t('game.freezeUsed', { count: freezeNotice })}</span>
+          <button className="icon-btn ann-x" onClick={onDismissFreezeNotice} aria-label={t('common.close')} title={t('common.close')}>
             <X size={16} />
           </button>
         </div>

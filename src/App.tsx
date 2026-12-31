@@ -197,8 +197,18 @@ export default function App() {
 
   // Dondurma tüketimi tek yerden: oyun mantığı saf hesaplar, burada cüzdana işlenir.
   // Böylece mağaza, seri ekranı ve widget aynı sayıyı görür.
+  // Dondurma harcandığında kullanıcıya bir kez kısa bilgi göster (Duolingo'daki gibi).
+  const [freezeNotice, setFreezeNotice] = useState<number | null>(null)
+  const freezeNoticeTimer = useRef<number | null>(null)
+  useEffect(() => () => {
+    if (freezeNoticeTimer.current !== null) window.clearTimeout(freezeNoticeTimer.current)
+  }, [])
   const handleFreezesUsed = useCallback((days: number[]) => {
+    if (days.length === 0) return
     setWallet(consumeFreezes(days))
+    setFreezeNotice((n) => (n ?? 0) + days.length)
+    if (freezeNoticeTimer.current !== null) window.clearTimeout(freezeNoticeTimer.current)
+    freezeNoticeTimer.current = window.setTimeout(() => setFreezeNotice(null), 10_000)
   }, [])
 
   const game = useSudokuGame(wallet, handleFreezesUsed, handleStatSaved)
@@ -622,7 +632,7 @@ export default function App() {
       )}
       <div key={nav} className="page-enter">
         {nav === 'game' && (
-          <GameScreen game={game} settings={settings} user={user} coins={wallet.coins} equipped={wallet.equipped} unlockedThemes={{ GOLD: wallet.goldUnlocked, ROSE: wallet.roseUnlocked }} ambient={wallet.ambientSelected} wallet={wallet} onWallet={setWallet} flags={config.flags} announcement={announcementText} onDismissAnnouncement={() => { dismissAnnouncement(config.announcement); setAnnDismissed(true) }} onSettingsChange={handleSettingsChange} onSignIn={handleSignIn} onNav={setNav} />
+          <GameScreen game={game} settings={settings} user={user} coins={wallet.coins} equipped={wallet.equipped} unlockedThemes={{ GOLD: wallet.goldUnlocked, ROSE: wallet.roseUnlocked }} ambient={wallet.ambientSelected} wallet={wallet} onWallet={setWallet} flags={config.flags} announcement={announcementText} onDismissAnnouncement={() => { dismissAnnouncement(config.announcement); setAnnDismissed(true) }} freezeNotice={freezeNotice} onDismissFreezeNotice={() => setFreezeNotice(null)} onSettingsChange={handleSettingsChange} onSignIn={handleSignIn} onNav={setNav} />
         )}
         {nav === 'lessons' && (
           <LessonsScreen

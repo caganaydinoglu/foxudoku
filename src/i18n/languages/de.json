@@ -233,7 +233,8 @@
     "metaMistakes": "FEHLER",
     "metaTime": "ZEIT",
     "metaBoard": "BRETT",
-    "moreMenu": "Mehr"
+    "moreMenu": "Mehr",
+    "freezeUsed": "Streak-Freeze eingesetzt: deine Serie ist sicher ({{count}} Tag)."
   },
   "controls": {
     "undo": "RÜCKGÄNGIG",
@@ -302,7 +303,7 @@
     "title": "Serien",
     "currentStreak": "Deine aktuelle Serie",
     "howItWorks": "Wie funktioniert die Serie?",
-    "howItWorksDetail": "Deine Serie wächst nur, wenn du an einem Tag ein Sudoku-Rätsel löst. Vergiss nicht, jeden Tag zu spielen, um deine aktuelle Serie zu halten!",
+    "howItWorksDetail": "Jedes erfolgreich gelöste Rätsel an einem Tag erhöht deine Serie um 1. Verpasst du einen Tag, wird automatisch ein Streak-Freeze eingesetzt und deine Serie bleibt erhalten; ein eingefrorener Tag zählt nicht zur Serie. Freezes gibt es im Shop (max. 2).",
     "days": "{{count}} Tage",
     "coinsFreezes": "{{coins}} Münzen • {{freezes}} Einfrieren",
     "viewStats": "STATISTIKEN ANZEIGEN"

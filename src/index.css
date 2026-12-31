@@ -637,21 +637,23 @@ body::before {
 }
 @media (max-width: 480px) {
   .brand-text { display: none; }
-  .topbar { padding: 10px 6px 4px 10px; gap: 4px; }
+  .topbar { padding: 12px 10px 4px 12px; gap: 4px; }
   .brand { gap: 0; }
-  .top-actions { gap: 0; }
+  /* Üst çubukta öğeler arasında nefes alacak kadar boşluk */
+  .top-actions { gap: 7px; padding-left: 4px; }
   .icon-btn { width: 36px; height: 36px; font-size: 18px; }
-  .streak-pill, .coin-pill { padding: 5px 8px; font-size: 13px; gap: 3px; border-radius: 10px; }
-  .avatar { width: 32px; height: 32px; }
-  .avatar.google-avatar svg { width: 16px; height: 16px; }
+  .streak-pill, .coin-pill { padding: 6px 10px; font-size: 13px; gap: 4px; border-radius: 12px; }
+  .avatar { width: 34px; height: 34px; }
+  .avatar.google-avatar svg { width: 17px; height: 17px; }
   /* Telefonda dikey taşmayı önlemek için boşlukları biraz sık. */
   .meta { padding: 6px 12px 8px; }
   .controls { padding-top: 14px; }
 }
 @media (max-width: 365px) {
+  .top-actions { gap: 5px; }
   .icon-btn { width: 32px; height: 32px; }
-  .streak-pill, .coin-pill { padding: 4px 6px; font-size: 12px; }
-  .avatar { width: 28px; height: 28px; }
+  .streak-pill, .coin-pill { padding: 5px 7px; font-size: 12px; border-radius: 10px; }
+  .avatar { width: 30px; height: 30px; }
 }
 
 /* Ayarlar: mobilde tek sütun, masaüstünde çift sütun */
@@ -1832,12 +1834,13 @@ kbd {
 
 /* Telefon: oyun ekranı kaydırmadan tek ekrana sığsın */
 @media (max-width: 480px) {
-  .topbar { padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: 2px; }
-  .meta-bar { margin: 4px auto 8px; padding: 7px 2px; }
-  .controls { padding-top: 10px; gap: 6px; }
+  .topbar { padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: 2px; }
+  /* Bilgi çubuğu üst çubuktan biraz ayrışsın, ekran yine kaydırmasız sığsın. */
+  .meta-bar { margin: 14px auto 10px; padding: 7px 2px; }
+  .controls { padding-top: 6px; gap: 6px; }
   .board-wrap { padding: 0 12px; }
-  .num-btn { height: 54px; }
-  .action-btn { height: 54px; }
+  .num-btn { height: 52px; }
+  .action-btn { height: 52px; }
 }
 
 /* ── Duyuru şeridi + engel/bakım ekranları + oda tazelik etiketi ─────────── */
@@ -1875,3 +1878,10 @@ kbd {
 .more-slider-row { display: flex; align-items: center; gap: 10px; padding: 4px 10px 6px 12px; }
 .more-slider { width: auto; flex: 1; height: 28px; }
 .more-pct { font-size: 11px; font-weight: 800; color: var(--primary); min-width: 34px; text-align: right; }
+
+/* Dondurma kullanıldı bildirimi: duyuru şeridiyle aynı boyut, mavi ton */
+.ann-bar.freeze-bar {
+  background: color-mix(in srgb, #5AC8FA 16%, transparent);
+  color: color-mix(in srgb, #5AC8FA 78%, var(--on-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #5AC8FA 34%, transparent);
+}

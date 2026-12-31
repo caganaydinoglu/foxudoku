@@ -233,7 +233,8 @@
     "metaMistakes": "MISTAKES",
     "metaTime": "TIME",
     "metaBoard": "BOARD",
-    "moreMenu": "More"
+    "moreMenu": "More",
+    "freezeUsed": "Streak freeze used: your streak is safe ({{count}} day)."
   },
   "controls": {
     "undo": "UNDO",
@@ -302,7 +303,7 @@
     "title": "Streaks",
     "currentStreak": "Your Current Streak",
     "howItWorks": "How Does the Streak Work?",
-    "howItWorksDetail": "Your streak advances only when you complete a Sudoku puzzle on a given day. Don't forget to play every day to keep your current streak!",
+    "howItWorksDetail": "Solving at least one puzzle successfully each day adds 1 to your streak. If you miss a day, one of your streak freezes is used automatically and your streak is protected; a frozen day does not add to the streak. Buy freezes in the shop (up to 2).",
     "days": "{{count}} days",
     "coinsFreezes": "{{coins}} coins • {{freezes}} freezes",
     "viewStats": "VIEW STATS"

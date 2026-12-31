@@ -233,7 +233,8 @@
     "metaMistakes": "HATA",
     "metaTime": "SÜRE",
     "metaBoard": "TAHTA",
-    "moreMenu": "Daha fazla"
+    "moreMenu": "Daha fazla",
+    "freezeUsed": "Dondurma kullanıldı: serin korundu ({{count}} gün)."
   },
   "controls": {
     "undo": "GERİ AL",
@@ -302,7 +303,7 @@
     "title": "Seriler",
     "currentStreak": "Mevcut Seriniz",
     "howItWorks": "Seri Nasıl Çalışır?",
-    "howItWorksDetail": "Sadece başarılı bir Sudoku bulmacası tamamladığınızda o günkü seriniz ilerler. Mevcut serinizi kaybetmemek için her gün oynamayı unutmayın!",
+    "howItWorksDetail": "Her gün en az bir başarılı bulmaca çözünce serin 1 artar. Bir gün oynamazsan sahip olduğun dondurmalardan biri otomatik harcanır ve serin korunur; dondurulan gün seriyi artırmaz. Dondurma mağazadan alınır (en fazla 2 adet).",
     "days": "{{count}} Gün",
     "coinsFreezes": "{{coins}} para • {{freezes}} dondurma",
     "viewStats": "İSTATİSTİKLERİ GÖRÜNTÜLE"

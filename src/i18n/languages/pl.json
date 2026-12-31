@@ -233,7 +233,8 @@
     "metaMistakes": "BŁĘDY",
     "metaTime": "CZAS",
     "metaBoard": "PLANSZA",
-    "moreMenu": "Więcej"
+    "moreMenu": "Więcej",
+    "freezeUsed": "Użyto zamrożenia: seria ocalona ({{count}} dzień)."
   },
   "controls": {
     "undo": "COFNIJ",
@@ -302,7 +303,7 @@
     "title": "Serie",
     "currentStreak": "Twoja aktualna seria",
     "howItWorks": "Jak działa seria?",
-    "howItWorksDetail": "Seria rośnie tylko wtedy, gdy danego dnia ukończysz łamigłówkę sudoku. Nie zapomnij grać codziennie, aby utrzymać aktualną serię!",
+    "howItWorksDetail": "Rozwiązanie co najmniej jednej łamigłówki dziennie dodaje 1 do serii. Jeśli opuścisz dzień, automatycznie zużyte zostanie zamrożenie i seria zostanie zachowana; zamrożony dzień nie zwiększa serii. Kup zamrożenia w sklepie (maks. 2).",
     "days": "{{count}} dni",
     "coinsFreezes": "{{coins}} monet • {{freezes}} zamrożeń",
     "viewStats": "ZOBACZ STATYSTYKI"

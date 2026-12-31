@@ -233,7 +233,8 @@
     "metaMistakes": "ERRORI",
     "metaTime": "TEMPO",
     "metaBoard": "GRIGLIA",
-    "moreMenu": "Altro"
+    "moreMenu": "Altro",
+    "freezeUsed": "Congelamento usato: la serie è salva ({{count}} giorno)."
   },
   "controls": {
     "undo": "ANNULLA",
@@ -302,7 +303,7 @@
     "title": "Serie",
     "currentStreak": "La tua serie attuale",
     "howItWorks": "Come funziona la serie?",
-    "howItWorksDetail": "La tua serie avanza solo quando completi un puzzle di Sudoku in un dato giorno. Non dimenticare di giocare ogni giorno per mantenere la serie attuale!",
+    "howItWorksDetail": "Risolvere almeno uno schema al giorno aggiunge 1 alla serie. Se salti un giorno, un congelamento viene usato automaticamente e la serie è protetta; il giorno congelato non conta. Compra i congelamenti nel negozio (max 2).",
     "days": "{{count}} giorni",
     "coinsFreezes": "{{coins}} monete • {{freezes}} gel",
     "viewStats": "VISUALIZZA STATISTICHE"

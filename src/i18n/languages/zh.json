@@ -233,7 +233,8 @@
     "metaMistakes": "错误",
     "metaTime": "时间",
     "metaBoard": "棋盘",
-    "moreMenu": "更多"
+    "moreMenu": "更多",
+    "freezeUsed": "已使用连胜冻结：连胜保住了（{{count}} 天）。"
   },
   "controls": {
     "undo": "撤销",
@@ -302,7 +303,7 @@
     "title": "连续天数",
     "currentStreak": "当前连续天数",
     "howItWorks": "连续天数怎么算？",
-    "howItWorksDetail": "只有当你当天完成了一道数独谜题，连续天数才会增加。记得每天都来玩，才能保住当前的连续天数！",
+    "howItWorksDetail": "每天成功完成至少一道数独，连胜天数 +1。如果某天没玩，会自动消耗一个连胜冻结来保住连胜；被冻结的那天不会增加连胜。可在商店购买冻结道具（最多 2 个）。",
     "days": "{{count}} 天",
     "coinsFreezes": "{{coins}} 金币 • {{freezes}} 张冻结卡",
     "viewStats": "查看统计"

@@ -233,7 +233,8 @@
     "metaMistakes": "실수",
     "metaTime": "시간",
     "metaBoard": "판",
-    "moreMenu": "더보기"
+    "moreMenu": "더보기",
+    "freezeUsed": "연속 기록 동결 사용: 연속 기록이 지켜졌어요 ({{count}}일)."
   },
   "controls": {
     "undo": "되돌리기",
@@ -302,7 +303,7 @@
     "title": "연속 일수",
     "currentStreak": "현재 연속 일수",
     "howItWorks": "연속 일수는 어떻게 되나요?",
-    "howItWorksDetail": "그날 스도쿠 퍼즐을 완성했을 때만 연속 일수가 늘어나요. 현재 연속 일수를 잃지 않으려면 매일 플레이하는 걸 잊지 마세요!",
+    "howItWorksDetail": "하루에 퍼즐을 하나 이상 성공하면 연속 기록이 1 늘어나요. 하루를 쉬면 연속 기록 동결이 자동으로 사용되어 연속 기록이 보호돼요(동결된 날은 증가에 포함되지 않음). 동결은 상점에서 살 수 있어요(최대 2개).",
     "days": "{{count}}일",
     "coinsFreezes": "{{coins}} 코인 • 프리즈 {{freezes}}개",
     "viewStats": "통계 보기"
