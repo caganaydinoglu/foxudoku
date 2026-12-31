@@ -140,13 +140,6 @@
     "deleteBodyCloud": "クラウド上のコピーは影響を受けません。",
     "deleteBtn": "削除",
     "cancelBtn": "キャンセル",
-    "adminGateTitle": "管理者ゲート",
-    "adminGateDesc": "このエリアは管理者専用です。続けるには管理者パスワードを入力してください。",
-    "adminPwPlaceholder": "パスワード",
-    "adminEnter": "入る",
-    "adminDefault": "既定のパスワード：foxu（コード内で変更できます）。",
-    "adminErrAccount": "管理者の Google アカウントでログインしてください。",
-    "adminErrPw": "パスワードが違います。",
     "signInTitle": "GOOGLE でログイン",
     "streakReminderTitle": "夜のリマインダー",
     "streakReminderSub": "連続記録が危ないとき、選んだ時刻に通知を送ります。",
@@ -825,7 +818,7 @@
     "unnamed": "（名前なし）",
     "noRecords": "記録がありません。",
     "accessDenied": "アクセスが拒否されました",
-    "accessDeniedNote": "このパネルは管理者アカウントでのみアクセスできます。管理者の Google アカウント（{{email}}）でログインしている必要があります。",
+    "accessDeniedNote": "このパネルは管理者アカウントでのみアクセスできます。管理者の Google アカウントでログインしている必要があります。",
     "tab": {
       "general": "一般",
       "announcement": "お知らせ",
@@ -1049,7 +1042,6 @@
       "p1": "本アプリは Cookie の代わりにブラウザのローカルストレージ (localStorage) を使用します。保存されるデータ：",
       "p2": "• セッションと設定情報（言語、テーマ、音、バイブレーション）。",
       "p3": "• ゲームの進捗と統計（サインインしていない場合はこのデバイスのみ）。",
-      "p4": "• 隠しテストログインには Cookie を使用しません。",
       "p5": "ブラウザのストレージ設定からこれらのデータを削除できます。進捗はリセットされます。"
     },
     "contact": {

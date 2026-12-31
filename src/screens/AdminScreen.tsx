@@ -24,7 +24,6 @@ import i18n from '../i18n'
 import type { AuthUser } from '../store/firebase'
 import type { Wallet } from '../store/wallet'
 import {
-  ADMIN_EMAIL,
   clearAnnouncement,
   getAggregateStats,
   getFeatureFlags,
@@ -299,7 +298,7 @@ export function AdminScreen({
             <Shield size={42} color="var(--error)" />
             <h3>{t('admin.accessDenied')}</h3>
             <p className="duel-note">
-              {t('admin.accessDeniedNote', { email: ADMIN_EMAIL })}
+              {t('admin.accessDeniedNote')}
             </p>
             <button className="btn" onClick={() => onNav('settings')}>
               <ArrowLeft size={16} /> {t('admin.back')}

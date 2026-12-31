@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, BarChart3, BellRing, Cloud, Download, Lock, LogOut, RefreshCw, Scale, Shield } from 'lucide-react'
+import { ArrowLeft, BarChart3, BellRing, Cloud, Download, Lock, LogOut, RefreshCw, Scale } from 'lucide-react'
 import { SUPPORTED_LANGUAGES, getStoredLang, setStoredLang, loadLanguage, type LangCode } from '../i18n'
 import i18n from '../i18n'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
 import { GOLD_PRICE, ROSE_PRICE } from '../store/wallet'
 import { isFirebaseConfigured, refreshAuthProfile, type AuthUser } from '../store/firebase'
+import { isAdminUser } from '../store/admin'
 import { GoogleLogo } from '../components/GoogleLogo'
-import { TestLoginDialog } from '../components/TestLoginDialog'
 import { usePhotoUrl, initialOf, isDefaultAvatar, clearPhotoCache } from '../components/usePhotoUrl'
 import { WidgetSection } from '../components/WidgetSection'
 import { clearStats, type GameStat } from '../store/stats'
@@ -22,6 +22,11 @@ import {
 } from '../store/push'
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'admin' | 'legal' | 'lessons'
+
+// Gizli test girişi yalnızca geliştirme derlemesine girer; canlı pakete dahil edilmez.
+const DevTestLoginDialog = import.meta.env.DEV
+  ? lazy(() => import('../components/TestLoginDialog').then((m) => ({ default: m.TestLoginDialog })))
+  : null
 
 const COLORS: { id: ThemeColor; hex: string; price?: number; key?: 'GOLD' | 'ROSE' }[] = [
   { id: 'ORANGE', hex: '#FF8C00' },
@@ -71,19 +76,17 @@ export function SettingsScreen({
   const avatar = usePhotoUrl(user?.photoUrl, user?.uid)
   const [showDelete, setShowDelete] = useState(false)
   const [lang, setLang] = useState<LangCode>(() => getStoredLang())
-  const [showAdminGate, setShowAdminGate] = useState(false)
-  const [adminPw, setAdminPw] = useState('')
-  const [adminErr, setAdminErr] = useState<string | null>(null)
   const [showTestLogin, setShowTestLogin] = useState(false)
   // Profil fotoğrafı tanılama: Google hesabında fotoğraf olup olmadığını
   // kullanıcıya dürüstçe söylemek için son tazeleme sonucu tutulur.
   const [photoState, setPhotoState] = useState<'idle' | 'checking' | 'ok' | 'none'>('idle')
   const [pushMsg, setPushMsg] = useState<string | null>(null)
   const [pushBusy, setPushBusy] = useState(false)
-  // Gizli test girişi: "© 2026 FOXUDOKU" satırına 2 saniye içinde 5 kez
-  // dokunulunca açılır. Ekranda hiçbir ipucu yoktur (kullanıcıya görünmez).
+  // Geliştirmede gizli test girişi: "© 2026 FOXUDOKU" satırına 2 saniye içinde 5 kez
+  // dokunulunca açılır. Canlı derlemede bu kod ve diyalog pakete girmez.
   const testTaps = useRef({ n: 0, t: 0 })
   const onCopyrightTap = () => {
+    if (!import.meta.env.DEV) return
     const now = Date.now()
     if (now - testTaps.current.t > 2000) testTaps.current.n = 0
     testTaps.current.n += 1
@@ -93,26 +96,10 @@ export function SettingsScreen({
       setShowTestLogin(true)
     }
   }
-  const ADMIN_PW = 'foxu' // dekoratif kapı; asıl güvenlik sunucu tarafında (isAdmin e-posta kontrolü)
 
   const { t } = useTranslation()
 
-  const isAdminAccount = !!user && user.email === 'redacted@example.invalid'
-
-  const tryAdmin = () => {
-    if (!isAdminAccount) {
-      setAdminErr(t('settings.adminErrAccount'))
-      return
-    }
-    if (adminPw !== ADMIN_PW) {
-      setAdminErr(t('settings.adminErrPw'))
-      return
-    }
-    setShowAdminGate(false)
-    setAdminPw('')
-    setAdminErr(null)
-    onNav('admin')
-  }
+  const isAdminAccount = isAdminUser(user)
   const set = <K extends keyof AppSettings>(k: K, v: AppSettings[K]) => onChange({ ...settings, [k]: v })
 
   // Akşam hatırlatıcısı: izin + push aboneliği yalnızca kullanıcı hareketiyle
@@ -524,13 +511,11 @@ export function SettingsScreen({
 
         <div className="credits">
           <b
-            style={{ cursor: 'pointer', userSelect: 'none' }}
+            style={{ cursor: isAdminAccount ? 'pointer' : 'default', userSelect: 'none' }}
             onClick={() => {
-              setAdminErr(null)
-              setAdminPw('')
-              setShowAdminGate(true)
+              if (isAdminAccount) onNav('admin')
             }}
-            title={t('settings.adminPanel')}
+            title={isAdminAccount ? t('settings.adminPanel') : undefined}
           >
             {t('settings.credits')}
           </b>
@@ -572,44 +557,10 @@ export function SettingsScreen({
           </div>
         </div>
       )}
-      {showTestLogin && <TestLoginDialog onClose={() => setShowTestLogin(false)} />}
-      {showAdminGate && (
-        <div className="overlay">
-          <div className="dialog">
-            <h2>
-              <Shield size={20} color="var(--primary)" /> {t('settings.adminGateTitle')}
-            </h2>
-            <p style={{ color: 'var(--on-surface-variant)', fontSize: 13 }}>
-              {t('settings.adminGateDesc')}
-            </p>
-            <input
-              type="password"
-              className="duel-input"
-              style={{ fontSize: 16, letterSpacing: 2, padding: '10px 12px' }}
-              placeholder={t('settings.adminPwPlaceholder')}
-              value={adminPw}
-              autoFocus
-              onChange={(e) => setAdminPw(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') tryAdmin()
-              }}
-            />
-            {adminErr && (
-              <p style={{ color: 'var(--error)', fontSize: 12, marginTop: 8, fontWeight: 700 }}>{adminErr}</p>
-            )}
-            <div className="btn-row" style={{ width: '100%', marginTop: 12 }}>
-              <button className="btn ghost" onClick={() => setShowAdminGate(false)}>
-                {t('settings.cancelBtn')}
-              </button>
-              <button className="btn" onClick={tryAdmin}>
-                {t('settings.adminEnter')}
-              </button>
-            </div>
-            <p style={{ color: 'var(--on-surface-variant)', fontSize: 11, marginTop: 10 }}>
-              {t('settings.adminDefault')}
-            </p>
-          </div>
-        </div>
+      {DevTestLoginDialog && showTestLogin && (
+        <Suspense fallback={null}>
+          <DevTestLoginDialog onClose={() => setShowTestLogin(false)} />
+        </Suspense>
       )}
     </>
   )

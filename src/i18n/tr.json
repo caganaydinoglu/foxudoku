@@ -140,13 +140,6 @@
     "deleteBodyCloud": "Buluttaki kopya etkilenmez.",
     "deleteBtn": "SİL",
     "cancelBtn": "İPTAL",
-    "adminGateTitle": "Yönetici Kapısı",
-    "adminGateDesc": "Bu alan yalnızca yöneticiye aittir. Devam etmek için yönetici şifresini girin.",
-    "adminPwPlaceholder": "Şifre",
-    "adminEnter": "GİR",
-    "adminDefault": "Varsayılan şifre: foxu (kodda değiştirilebilir).",
-    "adminErrAccount": "Yönetici Google hesabıyla giriş yapmalısınız.",
-    "adminErrPw": "Şifre hatalı.",
     "signInTitle": "GOOGLE İLE OTURUM AÇ",
     "streakReminderTitle": "Akşam Hatırlatıcısı",
     "streakReminderSub": "Serin tehlikedeyse seçtiğin saatte bildirim gönderir.",
@@ -825,7 +818,7 @@
     "unnamed": "(isimsiz)",
     "noRecords": "Kayıt yok.",
     "accessDenied": "Erişim reddedildi",
-    "accessDeniedNote": "Bu panel yalnızca yönetici hesabıyla erişilebilir. Yönetici Google hesabıyla ({{email}}) giriş yapmış olmalısınız.",
+    "accessDeniedNote": "Bu panel yalnızca yönetici hesabıyla erişilebilir. Yönetici Google hesabıyla giriş yapmış olmalısınız.",
     "tab": {
       "general": "Genel",
       "announcement": "Duyuru",
@@ -1049,7 +1042,6 @@
       "p1": "Uygulama çerez yerine tarayıcı yerel depolaması (localStorage) kullanır. Saklanan veriler:",
       "p2": "• Oturum ve tercih bilgileri (dil, tema, ses, titreşim).",
       "p3": "• Oyun ilerlemesi ve istatistikler (giriş yapılmadıysa yalnızca bu cihazda).",
-      "p4": "• Gizli test girişi için hiçbir çerez kullanılmaz.",
       "p5": "Tarayıcınızın depolama ayarlarından bu verileri silebilirsiniz; bu durumda ilerlemeniz sıfırlanır."
     },
     "contact": {

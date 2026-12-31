@@ -133,7 +133,6 @@ function Cookies() {
       <P>{t('legal.cookies.p1')}</P>
       <P>{t('legal.cookies.p2')}</P>
       <P>{t('legal.cookies.p3')}</P>
-      <P>{t('legal.cookies.p4')}</P>
       <P>{t('legal.cookies.p5')}</P>
     </>
   )

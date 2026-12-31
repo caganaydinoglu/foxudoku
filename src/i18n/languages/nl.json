@@ -140,13 +140,6 @@
     "deleteBodyCloud": "De kopie in de cloud blijft ongewijzigd.",
     "deleteBtn": "VERWIJDEREN",
     "cancelBtn": "ANNULEREN",
-    "adminGateTitle": "Beheerderstoegang",
-    "adminGateDesc": "Dit gebied is alleen voor beheerders. Voer het beheerderswachtwoord in om door te gaan.",
-    "adminPwPlaceholder": "Wachtwoord",
-    "adminEnter": "INVOEREN",
-    "adminDefault": "Standaardwachtwoord: foxu (aanpasbaar in de code).",
-    "adminErrAccount": "Je moet inloggen met het beheerders-Google-account.",
-    "adminErrPw": "Onjuist wachtwoord.",
     "signInTitle": "INLOGGEN MET GOOGLE",
     "streakReminderTitle": "Avondherinnering",
     "streakReminderSub": "Stuurt een melding op je gekozen tijd als je reeks in gevaar is.",
@@ -825,7 +818,7 @@
     "unnamed": "(naamloos)",
     "noRecords": "Geen records.",
     "accessDenied": "Toegang geweigerd",
-    "accessDeniedNote": "Dit paneel is alleen toegankelijk met het beheerdersaccount. Je moet ingelogd zijn met het beheerders-Google-account ({{email}}).",
+    "accessDeniedNote": "Dit paneel is alleen toegankelijk met het beheerdersaccount. Je moet ingelogd zijn met het beheerders-Google-account.",
     "tab": {
       "general": "Algemeen",
       "announcement": "Aankondiging",
@@ -1049,7 +1042,6 @@
       "p1": "De App gebruikt de lokale browseropslag (localStorage) in plaats van cookies. Opgeslagen gegevens:",
       "p2": "• Sessie- en voorkeursinformatie (taal, thema, geluid, trilling).",
       "p3": "• Spelvoortgang en statistieken (alleen op dit apparaat als niet ingelogd).",
-      "p4": "• Er worden geen cookies gebruikt voor de verborgen testlogin.",
       "p5": "Je kunt deze gegevens verwijderen via de opslaginstellingen van je browser; je voortgang wordt gereset."
     },
     "contact": {

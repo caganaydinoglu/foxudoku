@@ -140,13 +140,6 @@
     "deleteBodyCloud": "La copie dans le cloud n'est pas affectée.",
     "deleteBtn": "SUPPRIMER",
     "cancelBtn": "ANNULER",
-    "adminGateTitle": "Accès administrateur",
-    "adminGateDesc": "Cet espace est réservé aux administrateurs. Saisis le mot de passe administrateur pour continuer.",
-    "adminPwPlaceholder": "Mot de passe",
-    "adminEnter": "ENTRER",
-    "adminDefault": "Mot de passe par défaut : foxu (modifiable dans le code).",
-    "adminErrAccount": "Tu dois te connecter avec le compte Google administrateur.",
-    "adminErrPw": "Mot de passe incorrect.",
     "signInTitle": "SE CONNECTER AVEC GOOGLE",
     "streakReminderTitle": "Rappel du soir",
     "streakReminderSub": "Envoie une notification à l'heure choisie si ta série est en danger.",
@@ -825,7 +818,7 @@
     "unnamed": "(sans nom)",
     "noRecords": "Aucun enregistrement.",
     "accessDenied": "Accès refusé",
-    "accessDeniedNote": "Ce panneau n'est accessible qu'avec le compte administrateur. Tu dois être connecté avec le compte Google administrateur ({{email}}).",
+    "accessDeniedNote": "Ce panneau n'est accessible qu'avec le compte administrateur. Tu dois être connecté avec le compte Google administrateur.",
     "tab": {
       "general": "Général",
       "announcement": "Annonce",
@@ -1049,7 +1042,6 @@
       "p1": "L'Application utilise le stockage local du navigateur (localStorage) au lieu des cookies. Données stockées :",
       "p2": "• Informations de session et préférences (langue, thème, son, vibration).",
       "p3": "• Progression et statistiques du jeu (sur cet appareil uniquement si non connecté).",
-      "p4": "• Aucun cookie n'est utilisé pour la connexion de test cachée.",
       "p5": "Vous pouvez supprimer ces données dans les paramètres de stockage de votre navigateur ; votre progression sera réinitialisée."
     },
     "contact": {

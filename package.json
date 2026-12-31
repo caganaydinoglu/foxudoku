@@ -1,9 +1,10 @@
 {
   "name": "foxudoku-web",
   "private": true,
+  "license": "UNLICENSED",
   "version": "2.0.0",
   "type": "module",
-  "description": "FOXUDOKU web sürümü — Android uygulamasının React + Vite portu",
+  "description": "FOXUDOKU — tilki temalı online Sudoku (web)",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vitest run && vite build",

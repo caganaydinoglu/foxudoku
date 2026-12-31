@@ -9,7 +9,7 @@ import {
   peekWidgetToken,
 } from './widgetSnapshot'
 import { dayIndexToNoon, todayIndex, type GameStat } from './stats'
-import { ADMIN_EMAIL } from './admin'
+import { ADMIN_UID } from './admin'
 import type { AuthUser } from './firebase'
 
 function statAt(dayOffset: number, overrides: Partial<GameStat> = {}): GameStat {
@@ -104,15 +104,14 @@ describe('widgetSnapshot', () => {
   })
 
   it('bağlantı kartı yalnızca yönetici hesabında açıktır', () => {
-    const user = (email: string | null): AuthUser => ({
-      uid: 'uid-1',
+    const user = (uid: string): AuthUser => ({
+      uid,
       displayName: null,
-      email,
+      email: 'biri@ornek.com',
       photoUrl: null,
     })
     expect(canUseWidget(null)).toBe(false)
-    expect(canUseWidget(user(null))).toBe(false)
-    expect(canUseWidget(user('biri@ornek.com'))).toBe(false)
-    expect(canUseWidget(user(ADMIN_EMAIL))).toBe(true)
+    expect(canUseWidget(user('uid-1'))).toBe(false)
+    expect(canUseWidget(user(ADMIN_UID))).toBe(true)
   })
 })

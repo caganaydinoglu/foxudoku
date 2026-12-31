@@ -140,13 +140,6 @@
     "deleteBodyCloud": "云端的副本不受影响。",
     "deleteBtn": "删除",
     "cancelBtn": "取消",
-    "adminGateTitle": "管理员入口",
-    "adminGateDesc": "此区域仅限管理员。请输入管理员密码以继续。",
-    "adminPwPlaceholder": "密码",
-    "adminEnter": "进入",
-    "adminDefault": "默认密码：foxu（可在代码中修改）。",
-    "adminErrAccount": "你必须使用管理员 Google 账号登录。",
-    "adminErrPw": "密码错误。",
     "signInTitle": "使用 GOOGLE 登录",
     "streakReminderTitle": "晚间提醒",
     "streakReminderSub": "当你的连续记录有风险时，在所选时间发送通知。",
@@ -825,7 +818,7 @@
     "unnamed": "（未命名）",
     "noRecords": "暂无记录。",
     "accessDenied": "访问被拒绝",
-    "accessDeniedNote": "此面板只能使用管理员账号访问。你必须已经用管理员 Google 账号（{{email}}）登录。",
+    "accessDeniedNote": "此面板只能使用管理员账号访问。你必须已经用管理员 Google 账号登录。",
     "tab": {
       "general": "概览",
       "announcement": "公告",
@@ -1049,7 +1042,6 @@
       "p1": "本应用使用浏览器本地存储 (localStorage) 而非 Cookie。存储的数据：",
       "p2": "• 会话和偏好信息（语言、主题、声音、振动）。",
       "p3": "• 游戏进度和统计（未登录时仅在本设备）。",
-      "p4": "• 隐藏测试登录不使用任何 Cookie。",
       "p5": "您可以从浏览器存储设置中删除这些数据；您的进度将被重置。"
     },
     "contact": {

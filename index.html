@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#000000" />
     <meta
       name="description"
-      content="FOXUDOKU, tilki temalı ücretsiz online Sudoku oyunu. 6x6 ve 9x9 tahtalar, kolay-orta-zor seviyeler, günlük giriş ödülü, seri takibi, rozetler ve mağaza. Kayıt olmadan tarayıcıda hemen oyna."
+      content="FOXUDOKU, tilki temalı ücretsiz online Sudoku oyunu. Her turda 6x6 veya 9x9 tahta ve kolay-orta-zor zorluk rastgele belirlenir. Günlük seri, rozetler, 50 derslik akademi, mağaza ve 14 dil. Kayıt olmadan tarayıcıda hemen oyna."
     />
     <meta
       name="keywords"
@@ -69,7 +69,7 @@
             "name": "FOXUDOKU",
             "alternateName": ["Foxudoku", "Fox Sudoku", "FOXUDOKU Sudoku"],
             "url": "https://foxudoku.web.app/",
-            "description": "FOXUDOKU tilki temalı ücretsiz bir online Sudoku oyunudur. 6x6 ve 9x9 tahtalar, kolay-orta-zor zorluk seviyeleri, günlük giriş ödülü, günlük seri takibi, rozetler ve tilki giydirme mağazası sunar. Kayıt gerekmez, tarayıcıda çalışır ve telefona uygulama gibi kurulabilir.",
+            "description": "FOXUDOKU tilki temalı ücretsiz bir online Sudoku oyunudur. Her turda tahta boyutu (6x6 veya 9x9) ve zorluk (kolay, orta, zor) rastgele belirlenir. Günlük seri takibi, rozetler, 50 derslik Sudoku Akademisi, tilki giydirme mağazası ve 14 dil sunar. Kayıt gerekmez, tarayıcıda çalışır ve telefona uygulama gibi kurulabilir.",
             "applicationCategory": "GameApplication",
             "applicationSubCategory": "Puzzle Game",
             "operatingSystem": "Web, Android, iOS, macOS, Windows",
@@ -83,11 +83,11 @@
               "availability": "https://schema.org/InStock"
             },
             "featureList": [
-              "6x6 ve 9x9 Sudoku tahtaları",
-              "Kolay, orta ve zor zorluk seviyeleri",
-              "Günlük giriş ödülü ve giriş serisi",
-              "Rozetler, istatistikler ve skor takibi",
-              "Tilki giydirme ve güçlendirici mağazası",
+              "Her turda rastgele 6x6 veya 9x9 tahta ve kolay, orta, zor zorluk",
+              "Günlük giriş ödülü ve giriş serisi (Google ile girişte)",
+              "54 başarım, istatistikler ve skor takibi",
+              "50 derslik Sudoku Akademisi",
+              "Tilki giydirme, güçlendiriciler, ortam sesleri ve temalar",
               "Düello ve ortak çözüm modları",
               "14 dilde arayüz",
               "Çevrimdışı oynanabilen PWA"
@@ -135,7 +135,15 @@
                 "name": "Hangi Sudoku boyutları var?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "6x6 ve 9x9 tahtalar vardır. Her tur kolay, orta veya zor zorlukta rastgele gelir."
+                  "text": "6x6 ve 9x9 tahtalar vardır. Her turda tahta boyutu ve zorluk (kolay, orta veya zor) rastgele belirlenir."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Zorluk veya tahta boyutunu seçebilir miyim?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Solo modda hayır: her turda 6x6 veya 9x9 ve kolay, orta ya da zor rastgele atanır. Düello ve ortak çözümde oda kuran oyuncu seçebilir ya da rastgele bırakabilir."
                 }
               },
               {
@@ -143,7 +151,7 @@
                 "name": "Günlük giriş ödülü nasıl çalışır?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Her gün oyunu açtığında 30 tilki parası alırsın. Art arda giriş yaptığın gün sayısı 15, 30 ve 60 güne ulaştığında mağazadan rastgele bir hediye kazanırsın."
+                  "text": "Google hesabınla giriş yaptığında her gün 30 tilki parası alırsın. Art arda giriş yaptığın gün sayısı 15, 30 ve 60 güne ulaştığında mağazadan rastgele bir hediye kazanırsın."
                 }
               },
               {
@@ -183,11 +191,11 @@
         <h1>FOXUDOKU — Ücretsiz Online Sudoku</h1>
         <p>
           FOXUDOKU, tilki temalı ücretsiz bir online Sudoku oyunudur. Tarayıcında
-          açıp kayıt olmadan hemen oynayabilirsin. 6x6 ve 9x9 tahtalar, kolay-orta-zor
-          zorluk seviyeleri ve 14 dilde arayüz sunar.
+          açıp kayıt olmadan hemen oynayabilirsin. Her turda 6x6 veya 9x9 tahta ve
+          kolay-orta-zor zorluk rastgele belirlenir; 14 dilde arayüz sunar.
         </p>
         <ul>
-          <li>Günlük giriş ödülü: her gün 30 tilki parası</li>
+          <li>Günlük giriş ödülü: Google ile giriş yaptığında her gün 30 tilki parası</li>
           <li>15, 30 ve 60 günlük giriş serilerinde mağazadan hediye</li>
           <li>Rozetler, istatistikler ve günlük seri takibi</li>
           <li>Tilki giydirme, güçlendiriciler ve ortam sesleri</li>
@@ -200,8 +208,8 @@
         <h1 style="color: #ff8c00">FOXUDOKU — Ücretsiz Online Sudoku</h1>
         <p>
           Oynamak için tarayıcında JavaScript'i etkinleştirmen gerekiyor.
-          FOXUDOKU tilki temalı ücretsiz bir Sudoku oyunudur: 6x6 ve 9x9 tahtalar,
-          kolay-orta-zor seviyeler, günlük giriş ödülü ve 14 dil desteği.
+          FOXUDOKU tilki temalı ücretsiz bir Sudoku oyunudur: her turda rastgele
+          6x6 veya 9x9 tahta ve kolay-orta-zor zorluk, 14 dil desteği.
         </p>
       </div>
     </noscript>

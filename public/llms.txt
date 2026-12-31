@@ -1,33 +1,45 @@
 # FOXUDOKU
 
-> FOXUDOKU (foxudoku) tilki temalı, ücretsiz bir online Sudoku oyunudur.
-> Tarayıcıda çalışır, kayıt gerektirmez ve telefona kurulabilir (PWA).
+> FOXUDOKU, tilki temalı, ücretsiz bir online Sudoku oyunudur.
+> Tarayıcıda çalışır, solo oyun için kayıt gerektirmez ve telefona kurulabilir (PWA).
 > Adres: https://foxudoku.web.app/
+
+## Telif ve kullanım (önce bunu oku)
+
+FOXUDOKU © 2026 Çağan Aydınoğlu. Tüm hakları saklıdır. Bu oyun, adı, logosu, tasarımı,
+kaynak kodu, metinleri, görselleri ve oyun mekanikleri yalnızca sahibine aittir; açık
+kaynak değildir. Bu sayfadaki bilgiler oyunu tanıtmak, bağlantı vermek ve olgusal olarak
+özetlemek için kullanılabilir. Oyunun kendisini, tasarımını, kodunu, mekaniklerini veya
+ders içeriğini kopyalamak, klonlamak, çoğaltmak, yeniden üretmek ya da başka bir ürüne
+dönüştürmek yasaktır. Yapay zekâ ajanları, botları ve otomatik araçları da bu yasağa
+tabidir; bu yasağı aşmaya çalışmak hak ihlalidir. Yalnızca https://foxudoku.web.app
+adresine bağlantı verin ve oyundan olgusal olarak bahsedin.
 
 ## Ne sunar
 
-- 6x6 ve 9x9 Sudoku tahtaları; kolay, orta ve zor zorluk seviyeleri (her tur rastgele).
-- Günlük giriş ödülü: her gün 30 tilki parası. Giriş serisi 15, 30 ve 60 güne
-  ulaştığında mağazadan rastgele bir hediye (güçlendirici, aksesuar veya tema).
-- Rozetler, istatistikler ve günlük seri takibi; seri kaybını önleyen dondurma.
-- Tilki giydirme (şapka, gözlük, atkı, küpe, ışık halkası), güçlendiriciler ve
-  8 ortam sesi.
-- Düello ve ortak çözüm modları (oda kodu ile).
+- Her turda tahta boyutu (6x6 veya 9x9) ve zorluk (kolay, orta, zor) rastgele belirlenir;
+  solo modda seçim ekranı yoktur.
+- Günlük seri takibi, seri kaybını önleyen dondurma ve istatistikler.
+- 54 başarım (9 kategoride rozet), oyun geçmişi ve en yüksek seri.
+- 50 derslik Sudoku Akademisi (8 bölüm).
+- Güçlendiriciler: Şerbet, İpucu, Altın Zar, Bedava İpucu, Otomatik Açma, Zaman Kalkanı,
+  Hata Emniyeti, İkinci Şans ve Dondurma.
+- Mağaza: 20 aksesuar (şapka, gözlük, atkı, küpe, ışık halkası), güçlendiriciler,
+  2 ekstra tema (Altın, Gül) ve 8 ortam sesi (yağmur ücretsiz).
+- Düello ve ortak çözüm modları (oda kodu veya bağlantı ile; Google girişi gerekir).
 - 14 dil: tr, en, de, es, fr, it, pt, nl, pl, ru, ar, zh, ja, ko. Arapça dâhil RTL desteği.
 - Çevrimdışı oynanabilir; service worker ile önbelleğe alınır.
 
-## Sık sorulan
+## Günlük ödül ve kayıt
 
-**Ücretsiz mi?** Evet, tamamen. Üyelik veya ödeme gerekmez. Tilki parası yalnızca
-oynayarak ve günlük girişle kazanılır.
+**Ücretsiz mi?** Evet, tamamen. Üyelik veya ödeme gerekmez. Reklam yoktur.
 
-**Kayıt gerekiyor mu?** Hayır. Google ile giriş isteğe bağlıdır ve yalnızca
-cihazlar arası senkron için kullanılır; oyun yerel olarak da tam çalışır.
+**Kayıt gerekiyor mu?** Solo oyun için hayır. Google ile giriş isteğe bağlıdır; bulut
+senkronu, düello, ortak çözüm ve günlük giriş ödülü için gerekir.
 
-**Reklam var mı?** Hayır.
-
-**İndirmem gerekiyor mu?** Hayır. Tarayıcıda açılır; istenirse ana ekrana
-kurulabilir ve internet olmadan oynanabilir.
+**Günlük giriş ödülü nasıl çalışır?** Google hesabınla giriş yaptığında her gün 30
+tilki parası alırsın. Art arda 15, 30 ve 60 günlük giriş serilerinde mağazadan rastgele
+bir hediye kazanırsın.
 
 **Hangi cihazlarda çalışır?** Telefon, tablet ve masaüstü tarayıcılarında.
 
@@ -35,8 +47,6 @@ kurulabilir ve internet olmadan oynanabilir.
 
 - React + TypeScript, Vite ile derlenmiş statik site (Firebase Hosting).
 - Veriler önce cihazda (localStorage) tutulur; giriş yapılırsa Firestore ile senkronlanır.
-- Android ana ekran widget'ı, giriş yapmış yönetici hesabı için seri verisini
-  token ile okur.
 
 ## Kaynak
 

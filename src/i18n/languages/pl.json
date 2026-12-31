@@ -140,13 +140,6 @@
     "deleteBodyCloud": "Kopia w chmurze pozostaje nietknięta.",
     "deleteBtn": "USUŃ",
     "cancelBtn": "ANULUJ",
-    "adminGateTitle": "Brama administratora",
-    "adminGateDesc": "Ten obszar jest tylko dla administratora. Wpisz hasło administratora, aby kontynuować.",
-    "adminPwPlaceholder": "Hasło",
-    "adminEnter": "WEJDŹ",
-    "adminDefault": "Domyślne hasło: foxu (można zmienić w kodzie).",
-    "adminErrAccount": "Musisz zalogować się na konto Google administratora.",
-    "adminErrPw": "Nieprawidłowe hasło.",
     "signInTitle": "ZALOGUJ SIĘ PRZEZ GOOGLE",
     "streakReminderTitle": "Przypomnienie wieczorne",
     "streakReminderSub": "Wysyła powiadomienie o wybranej godzinie, jeśli Twoja seria jest zagrożona.",
@@ -825,7 +818,7 @@
     "unnamed": "(bez nazwy)",
     "noRecords": "Brak rekordów.",
     "accessDenied": "Odmowa dostępu",
-    "accessDeniedNote": "Ten panel jest dostępny tylko dla konta administratora. Musisz być zalogowany na konto Google administratora ({{email}}).",
+    "accessDeniedNote": "Ten panel jest dostępny tylko dla konta administratora. Musisz być zalogowany na konto Google administratora.",
     "tab": {
       "general": "Ogólne",
       "announcement": "Ogłoszenie",
@@ -1049,7 +1042,6 @@
       "p1": "Aplikacja używa lokalnego magazynu przeglądarki (localStorage) zamiast ciasteczek. Przechowywane dane:",
       "p2": "• Informacje o sesji i preferencje (język, motyw, dźwięk, wibracje).",
       "p3": "• Postęp i statystyki gry (tylko na tym urządzeniu, jeśli nie jesteś zalogowany).",
-      "p4": "• Żadne ciasteczka nie są używane dla ukrytego logowania testowego.",
       "p5": "Możesz usunąć te dane z ustawień magazynu przeglądarki; Twój postęp zostanie zresetowany."
     },
     "contact": {

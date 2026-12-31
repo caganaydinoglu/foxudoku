@@ -32,7 +32,7 @@ const ONLY_ENDPOINT = process.env.ONLY_ENDPOINT ?? ''
 
 const VAPID_PUBLIC_KEY = (process.env.VAPID_PUBLIC_KEY ?? '').trim()
 const VAPID_PRIVATE_KEY = (process.env.VAPID_PRIVATE_KEY ?? '').trim()
-const VAPID_SUBJECT = (process.env.VAPID_SUBJECT ?? 'mailto:redacted@example.invalid').trim()
+const VAPID_SUBJECT = (process.env.VAPID_SUBJECT ?? 'mailto:cagandev@icloud.com').trim()
 const SERVICE_ACCOUNT_RAW = process.env.FIREBASE_SERVICE_ACCOUNT ?? ''
 
 function fail(message) {
@@ -217,7 +217,7 @@ main().catch((error) => {
       '✖ Firestore izni yok. Service account\'a "Cloud Datastore User" (veya "Firebase Admin SDK Administrator Service Agent") rolü gerekli.',
     )
     console.error(
-      '  Google Cloud Console → IAM & Admin → IAM: service account satırına rolü ekle. Ayrıntı: docs/STREAK-REMINDERS.md',
+      '  Google Cloud Console → IAM & Admin → IAM: service account satırına rolü ekle.',
     )
   }
   console.error('✖ beklenmeyen hata:', error)

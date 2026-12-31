@@ -140,13 +140,6 @@
     "deleteBodyCloud": "La copia nel cloud non viene modificata.",
     "deleteBtn": "ELIMINA",
     "cancelBtn": "ANNULLA",
-    "adminGateTitle": "Accesso amministratore",
-    "adminGateDesc": "Quest'area è riservata agli amministratori. Inserisci la password amministratore per continuare.",
-    "adminPwPlaceholder": "Password",
-    "adminEnter": "ENTRA",
-    "adminDefault": "Password predefinita: foxu (modificabile nel codice).",
-    "adminErrAccount": "Devi accedere con l'account Google amministratore.",
-    "adminErrPw": "Password errata.",
     "signInTitle": "ACCEDI CON GOOGLE",
     "streakReminderTitle": "Promemoria serale",
     "streakReminderSub": "Invia una notifica all'ora scelta se la tua serie è a rischio.",
@@ -825,7 +818,7 @@
     "unnamed": "(senza nome)",
     "noRecords": "Nessun record.",
     "accessDenied": "Accesso negato",
-    "accessDeniedNote": "Questo pannello è accessibile solo con l'account amministratore. Devi aver effettuato l'accesso con l'account Google amministratore ({{email}}).",
+    "accessDeniedNote": "Questo pannello è accessibile solo con l'account amministratore. Devi aver effettuato l'accesso con l'account Google amministratore.",
     "tab": {
       "general": "Generale",
       "announcement": "Annuncio",
@@ -1049,7 +1042,6 @@
       "p1": "L'App usa la memoria locale del browser (localStorage) invece dei cookie. Dati memorizzati:",
       "p2": "• Informazioni di sessione e preferenze (lingua, tema, suono, vibrazione).",
       "p3": "• Progressi e statistiche di gioco (solo su questo dispositivo se non hai effettuato l'accesso).",
-      "p4": "• Nessun cookie è usato per l'accesso di test nascosto.",
       "p5": "Puoi eliminare questi dati dalle impostazioni di archiviazione del browser; i tuoi progressi verranno reimpostati."
     },
     "contact": {

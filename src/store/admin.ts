@@ -1,13 +1,13 @@
 // Yönetici paneli — Firestore erişim yardımcıları.
 // Gerçek güvenlik sunucu tarafında (firestore.rules -> isAdmin()); bu modül yalnızca
-// yönetici e-postasıyla giriş yapmış kullanıcı için anlamlıdır.
+// yönetici hesabıyla giriş yapmış kullanıcı için anlamlıdır.
 import type { AuthUser } from './firebase'
 import i18n from '../i18n'
 
-export const ADMIN_EMAIL = 'redacted@example.invalid'
+export const ADMIN_UID = '1pKfR0mltmbim9CWPBjFQziNrel2'
 
 export function isAdminUser(user: AuthUser | null): boolean {
-  return !!user && user.email === ADMIN_EMAIL
+  return !!user && user.uid === ADMIN_UID
 }
 
 // Firestore modülünü tembel yükler (duel/room.ts ile aynı desen).

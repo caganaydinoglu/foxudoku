@@ -140,13 +140,6 @@
     "deleteBodyCloud": "Die Kopie in der Cloud ist nicht betroffen.",
     "deleteBtn": "LÖSCHEN",
     "cancelBtn": "ABBRECHEN",
-    "adminGateTitle": "Admin-Zugang",
-    "adminGateDesc": "Dieser Bereich ist nur für Administratoren. Gib das Admin-Passwort ein, um fortzufahren.",
-    "adminPwPlaceholder": "Passwort",
-    "adminEnter": "EINGEBEN",
-    "adminDefault": "Standardpasswort: foxu (im Code änderbar).",
-    "adminErrAccount": "Du musst dich mit dem Admin-Google-Konto anmelden.",
-    "adminErrPw": "Falsches Passwort.",
     "signInTitle": "MIT GOOGLE ANMELDEN",
     "streakReminderTitle": "Abend-Erinnerung",
     "streakReminderSub": "Sendet eine Benachrichtigung zur gewählten Zeit, wenn deine Serie gefährdet ist.",
@@ -825,7 +818,7 @@
     "unnamed": "(unbenannt)",
     "noRecords": "Keine Einträge.",
     "accessDenied": "Zugriff verweigert",
-    "accessDeniedNote": "Dieses Panel ist nur mit dem Admin-Konto zugänglich. Du musst mit dem Admin-Google-Konto ({{email}}) angemeldet sein.",
+    "accessDeniedNote": "Dieses Panel ist nur mit dem Admin-Konto zugänglich. Du musst mit dem Admin-Google-Konto angemeldet sein.",
     "tab": {
       "general": "Allgemein",
       "announcement": "Ankündigung",
@@ -1049,7 +1042,6 @@
       "p1": "Die App verwendet anstelle von Cookies die lokale Browser-Speicherung (localStorage). Gespeicherte Daten:",
       "p2": "• Sitzungs- und Präferenzinfos (Sprache, Thema, Ton, Vibration).",
       "p3": "• Spielstand und Statistiken (nur auf diesem Gerät, wenn nicht angemeldet).",
-      "p4": "• Für den versteckten Test-Login werden keine Cookies verwendet.",
       "p5": "Sie können diese Daten in den Speichereinstellungen Ihres Browsers löschen; Ihr Fortschritt wird zurückgesetzt."
     },
     "contact": {

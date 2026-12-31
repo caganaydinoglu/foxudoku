@@ -140,13 +140,6 @@
     "deleteBodyCloud": "La copia en la nube no se verá afectada.",
     "deleteBtn": "ELIMINAR",
     "cancelBtn": "CANCELAR",
-    "adminGateTitle": "Acceso de administrador",
-    "adminGateDesc": "Esta zona es solo para administradores. Introduce la contraseña de administrador para continuar.",
-    "adminPwPlaceholder": "Contraseña",
-    "adminEnter": "ENTRAR",
-    "adminDefault": "Contraseña predeterminada: foxu (se puede cambiar en el código).",
-    "adminErrAccount": "Debes iniciar sesión con la cuenta de Google de administrador.",
-    "adminErrPw": "Contraseña incorrecta.",
     "signInTitle": "INICIAR SESIÓN CON GOOGLE",
     "streakReminderTitle": "Recordatorio nocturno",
     "streakReminderSub": "Envía una notificación a la hora elegida si tu racha está en peligro.",
@@ -825,7 +818,7 @@
     "unnamed": "(sin nombre)",
     "noRecords": "No hay registros.",
     "accessDenied": "Acceso denegado",
-    "accessDeniedNote": "Solo se puede acceder a este panel con la cuenta de administrador. Debes haber iniciado sesión con la cuenta de Google de administrador ({{email}}).",
+    "accessDeniedNote": "Solo se puede acceder a este panel con la cuenta de administrador. Debes haber iniciado sesión con la cuenta de Google de administrador.",
     "tab": {
       "general": "General",
       "announcement": "Anuncio",
@@ -1049,7 +1042,6 @@
       "p1": "La App usa almacenamiento local del navegador (localStorage) en lugar de cookies. Datos almacenados:",
       "p2": "• Información de sesión y preferencias (idioma, tema, sonido, vibración).",
       "p3": "• Progreso y estadísticas del juego (solo en este dispositivo si no has iniciado sesión).",
-      "p4": "• No se usan cookies para el inicio de sesión de prueba oculto.",
       "p5": "Puedes borrar estos datos desde la configuración de almacenamiento del navegador; tu progreso se reiniciará."
     },
     "contact": {

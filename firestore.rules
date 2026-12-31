@@ -1,10 +1,10 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Yönetici kontrolü: yalnızca bu Google hesabı admin sayılır.
+    // Yönetici kontrolü: yalnızca sahibin hesabı (UID sabit, e-posta herkese açık değil).
     function isAdmin() {
       return request.auth != null
-        && request.auth.token.email == 'redacted@example.invalid'
+        && request.auth.uid == '1pKfR0mltmbim9CWPBjFQziNrel2'
         && request.auth.token.email_verified == true;
     }
 

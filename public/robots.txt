@@ -8,7 +8,9 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-# Yapay zekâ tarayıcıları ve özetleyicileri: içerik herkese açıktır.
+# Arama motorları ve yapay zekâ tarayıcıları siteyi tanıtım/özet için okuyabilir.
+# Ancak oyunu, tasarımı veya kaynak kodu kopyalamak, klonlamak ya da yeniden üretmek
+# yasaktır; ayrıntılar: https://foxudoku.web.app/llms.txt
 User-agent: GPTBot
 Allow: /
 

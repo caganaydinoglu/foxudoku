@@ -140,13 +140,6 @@
     "deleteBodyCloud": "The copy in the cloud is not affected.",
     "deleteBtn": "DELETE",
     "cancelBtn": "CANCEL",
-    "adminGateTitle": "Admin Gate",
-    "adminGateDesc": "This area is for administrators only. Enter the admin password to continue.",
-    "adminPwPlaceholder": "Password",
-    "adminEnter": "ENTER",
-    "adminDefault": "Default password: foxu (changeable in the code).",
-    "adminErrAccount": "You must sign in with the admin Google account.",
-    "adminErrPw": "Incorrect password.",
     "signInTitle": "SIGN IN WITH GOOGLE",
     "streakReminderTitle": "Evening Reminder",
     "streakReminderSub": "Sends a notification at your chosen time if your streak is at risk.",
@@ -825,7 +818,7 @@
     "unnamed": "(unnamed)",
     "noRecords": "No records.",
     "accessDenied": "Access denied",
-    "accessDeniedNote": "This panel can only be accessed with the admin account. You must be signed in with the admin Google account ({{email}}).",
+    "accessDeniedNote": "This panel can only be accessed with the admin account. You must be signed in with the admin Google account.",
     "tab": {
       "general": "General",
       "announcement": "Announcement",
@@ -1049,7 +1042,6 @@
       "p1": "The App uses browser local storage (localStorage) instead of cookies. Stored data:",
       "p2": "• Session and preference info (language, theme, sound, vibration).",
       "p3": "• Game progress and statistics (on this device only if not signed in).",
-      "p4": "• No cookies are used for the hidden test login.",
       "p5": "You can delete this data from your browser storage settings; your progress will be reset."
     },
     "contact": {

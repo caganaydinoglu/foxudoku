@@ -140,13 +140,6 @@
     "deleteBodyCloud": "A cópia na nuvem não é afetada.",
     "deleteBtn": "EXCLUIR",
     "cancelBtn": "CANCELAR",
-    "adminGateTitle": "Acesso do administrador",
-    "adminGateDesc": "Esta área é exclusiva do administrador. Digite a senha de administrador para continuar.",
-    "adminPwPlaceholder": "Senha",
-    "adminEnter": "ENTRAR",
-    "adminDefault": "Senha padrão: foxu (pode ser alterada no código).",
-    "adminErrAccount": "Você precisa entrar com a conta Google de administrador.",
-    "adminErrPw": "Senha incorreta.",
     "signInTitle": "INICIAR SESSÃO COM O GOOGLE",
     "streakReminderTitle": "Lembrete noturno",
     "streakReminderSub": "Envia uma notificação na hora escolhida se a tua sequência estiver em risco.",
@@ -825,7 +818,7 @@
     "unnamed": "(sem nome)",
     "noRecords": "Nenhum registro.",
     "accessDenied": "Acesso negado",
-    "accessDeniedNote": "Este painel só pode ser acessado com a conta de administrador. Você precisa estar conectado com a conta Google de administrador ({{email}}).",
+    "accessDeniedNote": "Este painel só pode ser acessado com a conta de administrador. Você precisa estar conectado com a conta Google de administrador.",
     "tab": {
       "general": "Geral",
       "announcement": "Anúncio",
@@ -1049,7 +1042,6 @@
       "p1": "O App usa armazenamento local do navegador (localStorage) em vez de cookies. Dados armazenados:",
       "p2": "• Informações de sessão e preferências (idioma, tema, som, vibração).",
       "p3": "• Progresso e estatísticas do jogo (apenas neste dispositivo se não estiver logado).",
-      "p4": "• Nenhum cookie é usado para o login de teste oculto.",
       "p5": "Você pode apagar esses dados nas configurações de armazenamento do navegador; seu progresso será reiniciado."
     },
     "contact": {

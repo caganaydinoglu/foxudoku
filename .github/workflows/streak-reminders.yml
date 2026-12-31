@@ -10,7 +10,7 @@ name: Streak reminders
 #   VAPID_PRIVATE_KEY         gizli anahtar
 #   VAPID_SUBJECT             mailto:... veya https://foxudoku.web.app
 #
-# Kurulum: docs/STREAK-REMINDERS.md
+# Kurulum notları depo dışındaki özel dokümanlardadır.
 
 on:
   schedule:
@@ -55,7 +55,7 @@ jobs:
         run: |
           if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
             echo "missing=true" >> "$GITHUB_OUTPUT"
-            echo "::warning::FIREBASE_SERVICE_ACCOUNT secret'ı yok; hatırlatıcılar atlandı. Kurulum: docs/STREAK-REMINDERS.md"
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT secret'ı yok; hatırlatıcılar atlandı."
           else
             echo "missing=false" >> "$GITHUB_OUTPUT"
           fi
