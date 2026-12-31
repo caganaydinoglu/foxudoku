@@ -27,9 +27,13 @@ const controller: UpdateController = createUpdateController((options) =>
 
 // Kurulu uygulama arka plandan öne geldiğinde de yeni sürüm var mı diye bak:
 // yeni sayfa yüklemesi olmadan da "Yenile" şeridi çıkabilsin.
-const checkForUpdate = createUpdateChecker(() => {
-  void registration?.update()
-})
+// 30 sn seyreltme: 60 sn'lik yoklama, zamanlayıcı kayması yüzünden atlanmasın.
+const checkForUpdate = createUpdateChecker(
+  () => {
+    void registration?.update().catch(() => undefined)
+  },
+  { minIntervalMs: 30_000 },
+)
 
 /** Uygulama açılışında bir kez çağrılır (main.tsx). */
 export function initPwaUpdate(): void {
