@@ -17,9 +17,16 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/oyun-acik.png" alt="FOXUDOKU game board in the light theme" width="390">
+  <img src="docs/screenshots/oyun-koyu.png" alt="FOXUDOKU oyun ekranı — koyu tema" width="250">
   &nbsp;&nbsp;
-  <img src="docs/screenshots/oyun-koyu.png" alt="FOXUDOKU game board in the dark theme" width="390">
+  <img src="docs/screenshots/oyun-acik.png" alt="FOXUDOKU oyun ekranı — açık tema" width="250">
+</p>
+<p align="center">
+  <img src="docs/screenshots/magaza.png" alt="FOXUDOKU mağaza" width="250">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/egitmen.png" alt="FOXUDOKU Eğitmen — Sudoku Akademisi" width="250">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/istatistik.png" alt="FOXUDOKU istatistikler" width="250">
 </p>
 
 ## Türkçe

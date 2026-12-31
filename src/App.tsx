@@ -106,6 +106,12 @@ export default function App() {
     })
   }, [])
 
+  // Ekran değişince sayfa başa dönsün (Ayarlar'ın altından İstatistikler'e
+  // geçince eski kaydırma konumu taşınmasın).
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [nav])
+
   // Dil değişince <html lang> ve yön (RTL/LTR) güncellenir.
   useEffect(() => {
     const apply = (lng: string) => {
