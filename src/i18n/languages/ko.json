@@ -152,7 +152,17 @@
     "photoFound": "사진을 찾았어요. 새로고침합니다…",
     "photoNone": "Google 계정에 프로필 사진이 없어요. myaccount.google.com 에서 추가할 수 있어요.",
     "photoError": "사진을 새로 고치지 못했어요. 연결을 확인하고 다시 시도해 주세요.",
-    "cloudActiveShort": "클라우드 동기화됨"
+    "cloudActiveShort": "클라우드 동기화됨",
+    "backupSectionTitle": "백업",
+    "backupSectionHeading": "진행 상황 백업",
+    "backupSectionDesc": "게임 기록, 여우 코인, 레슨, 설정을 JSON 파일 하나에 담았어요. 다른 기기에서 가져오면 진행 상황이 손실 없이 합쳐져요.",
+    "backupExport": "내보내기",
+    "backupImport": "가져오기",
+    "backupExportDone": "백업을 다운로드했어요. 파일을 안전한 곳에 보관하세요.",
+    "backupImportDone": "백업을 가져왔어요({{fields}}개 항목) — 진행 상황이 합쳐졌어요. 새로 고치는 중…",
+    "backupInvalid": "유효한 FOXUDOKU 백업 파일이 아니에요.",
+    "backupVersion": "더 새로운 버전에서 만든 백업이라 이 버전에서는 읽을 수 없어요.",
+    "backupError": "백업을 만들지 못했어요."
   },
   "game": {
     "title": "FOXUDOKU",
@@ -222,7 +232,8 @@
     "moreMenu": "더보기",
     "freezeUsed": "연속 기록 동결 사용: 연속 기록이 지켜졌어요 ({{count}}일).",
     "hintsLabel": "힌트: {{hints}}",
-    "startWithBoosters": "새 게임 시작 ({{count}})"
+    "startWithBoosters": "새 게임 시작 ({{count}})",
+    "badgeReward": "+{{coins}} 여우 코인을 획득했어요"
   },
   "controls": {
     "undo": "되돌리기",
@@ -1282,7 +1293,8 @@
       "done": "훌륭해요! 이제 스스로 찾을 수 있어요."
     },
     "repeat": "연습 {{n}}",
-    "continue": "계속하기 · 레슨 {{n}}"
+    "continue": "계속하기 · 레슨 {{n}}",
+    "chapterDone": "‘{{name}}’ 챕터를 완료했어요!"
   },
   "account": {
     "bannedTitle": "계정이 정지되었어요",

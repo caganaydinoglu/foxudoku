@@ -152,7 +152,17 @@
     "photoFound": "Foto encontrada, recargando…",
     "photoNone": "Tu cuenta de Google no tiene foto de perfil. Puedes añadir una en myaccount.google.com.",
     "photoError": "No se pudo actualizar la foto. Comprueba tu conexión e inténtalo de nuevo.",
-    "cloudActiveShort": "Nube sincronizada"
+    "cloudActiveShort": "Nube sincronizada",
+    "backupSectionTitle": "COPIA DE SEGURIDAD",
+    "backupSectionHeading": "Guarda tu progreso",
+    "backupSectionDesc": "Tu historial, monedas de zorro, lecciones y ajustes en un archivo JSON. Al importarlo en otro dispositivo se combina sin perder nada.",
+    "backupExport": "Exportar",
+    "backupImport": "Importar",
+    "backupExportDone": "Copia descargada. Guarda el archivo en un lugar seguro.",
+    "backupImportDone": "Copia importada ({{fields}} campos): progreso combinado. Recargando…",
+    "backupInvalid": "Este archivo no es una copia válida de FOXUDOKU.",
+    "backupVersion": "Esta copia proviene de una versión más nueva; esta versión no puede leerla.",
+    "backupError": "No se pudo crear la copia."
   },
   "game": {
     "title": "FOXUDOKU",
@@ -222,7 +232,8 @@
     "moreMenu": "Más",
     "freezeUsed": "Congelador usado: tu racha está a salvo ({{count}} día).",
     "hintsLabel": "Pistas: {{hints}}",
-    "startWithBoosters": "Empezar nueva partida ({{count}})"
+    "startWithBoosters": "Empezar nueva partida ({{count}})",
+    "badgeReward": "Ganaste +{{coins}} monedas de zorro"
   },
   "controls": {
     "undo": "DESHACER",
@@ -1282,7 +1293,8 @@
       "done": "¡Genial! Ya puedes encontrarlo tú solo."
     },
     "repeat": "Práctica {{n}}",
-    "continue": "Continuar · Lección {{n}}"
+    "continue": "Continuar · Lección {{n}}",
+    "chapterDone": "¡Completaste el capítulo «{{name}}»!"
   },
   "account": {
     "bannedTitle": "Tu cuenta está suspendida",

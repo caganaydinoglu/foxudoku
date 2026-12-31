@@ -152,7 +152,17 @@
     "photoFound": "Foto trovata, ricarico…",
     "photoNone": "Il tuo account Google non ha una foto profilo. Puoi aggiungerla su myaccount.google.com.",
     "photoError": "Impossibile aggiornare la foto. Controlla la connessione e riprova.",
-    "cloudActiveShort": "Cloud sincronizzato"
+    "cloudActiveShort": "Cloud sincronizzato",
+    "backupSectionTitle": "BACKUP",
+    "backupSectionHeading": "Salva i tuoi progressi",
+    "backupSectionDesc": "Cronologia, monete volpe, lezioni e impostazioni in un unico file JSON. Importandolo su un altro dispositivo si unisce senza perdite.",
+    "backupExport": "Esporta",
+    "backupImport": "Importa",
+    "backupExportDone": "Backup scaricato. Conserva il file in un posto sicuro.",
+    "backupImportDone": "Backup importato ({{fields}} campi): progressi uniti. Ricaricamento…",
+    "backupInvalid": "Questo file non è un backup FOXUDOKU valido.",
+    "backupVersion": "Questo backup proviene da una versione più recente; questa versione non può leggerlo.",
+    "backupError": "Impossibile creare il backup."
   },
   "game": {
     "title": "FOXUDOKU",
@@ -222,7 +232,8 @@
     "moreMenu": "Altro",
     "freezeUsed": "Congelamento usato: la serie è salva ({{count}} giorno).",
     "hintsLabel": "Suggerimenti: {{hints}}",
-    "startWithBoosters": "Inizia nuova partita ({{count}})"
+    "startWithBoosters": "Inizia nuova partita ({{count}})",
+    "badgeReward": "Hai guadagnato +{{coins}} monete volpe"
   },
   "controls": {
     "undo": "ANNULLA",
@@ -1282,7 +1293,8 @@
       "done": "Ottimo! Ora saprai trovarlo da solo."
     },
     "repeat": "Esercizio {{n}}",
-    "continue": "Continua · Lezione {{n}}"
+    "continue": "Continua · Lezione {{n}}",
+    "chapterDone": "Hai completato il capitolo «{{name}}»!"
   },
   "account": {
     "bannedTitle": "Il tuo account è sospeso",

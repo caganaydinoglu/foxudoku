@@ -7,8 +7,8 @@ import type { GameApi } from '../game/useSudokuGame'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
 import { tactileFeedback } from '../store/feedback'
 import { resumeAmbientAudio, startAmbient, type AmbientKind } from '../store/ambient'
-import { MAX_BUFFS, setNextUse, type BuffKind, type Wallet } from '../store/wallet'
-import { evaluateAchievements, loadSeenBadges, saveSeenBadges, type EvaluatedAchievement } from '../store/achievements'
+import { MAX_BUFFS, claimAchievementRewards, setNextUse, type BuffKind, type Wallet } from '../store/wallet'
+import { achievementReward, evaluateAchievements, loadSeenBadges, saveSeenBadges, type EvaluatedAchievement } from '../store/achievements'
 import { randomFact } from '../store/foxFacts'
 import type { AuthUser } from '../store/firebase'
 import { BoardView } from '../components/BoardView'
@@ -203,6 +203,7 @@ export function GameScreen({
   }
   const [copied, setCopied] = useState(false)
   const [newBadges, setNewBadges] = useState<EvaluatedAchievement[]>([])
+  const [badgeCoins, setBadgeCoins] = useState(0)
   const [fact, setFact] = useState<string | null>(null)
   const [focusMode, setFocusMode] = useState(false)
   const [modesOpen, setModesOpen] = useState(false)
@@ -263,6 +264,11 @@ export function GameScreen({
       if (fresh.length > 0) {
         setNewBadges(fresh)
         saveSeenBadges(new Set([...seen, ...fresh.map((f) => f.def.id)]))
+        // Başarım ödülü: her başarım için bir kez tilki parası (cüzdan bulutla birleşir).
+        const rewardMap = new Map(fresh.map((f) => [f.def.id, achievementReward(f.def)]))
+        const res = claimAchievementRewards(fresh.map((f) => f.def.id), (id) => rewardMap.get(id) ?? 0)
+        setBadgeCoins(res.coins)
+        if (res.coins > 0) onWallet(res.wallet)
         if (!state.gameWon) celebrate(THEME_HEX[settings.themeColor])
       }
     }
@@ -749,11 +755,15 @@ export function GameScreen({
           <div className="meta-bar" role="group" aria-label={t('game.metaLabel')}>
             <div className="mb-cell">
               <span className="mb-label">{t('game.metaDifficulty')}</span>
-              <span className="mb-val mb-diff">
+              <span
+                className="mb-val mb-diff"
+                role="img"
+                aria-label={difficultyLabel(state.difficulty, t)}
+                title={difficultyLabel(state.difficulty, t)}
+              >
                 {Array.from({ length: state.difficulty === 'KOLAY' ? 1 : state.difficulty === 'ORTA' ? 2 : 3 }, (_, i) => (
-                  <Star key={i} size={13} className="mb-ico" fill="currentColor" />
+                  <Star key={i} size={16} className="mb-ico" fill="currentColor" />
                 ))}
-                <span>{difficultyLabel(state.difficulty, t)}</span>
               </span>
             </div>
             {!settings.hardcoreMode && (
@@ -911,7 +921,7 @@ export function GameScreen({
                     </span>
                   </div>
                 )}
-                <button className="btn result-primary" onClick={() => { setNewBadges([]); game.startNewGame() }}>
+                <button className="btn result-primary" onClick={() => { setNewBadges([]); setBadgeCoins(0); game.startNewGame() }}>
                   {t('game.newGame')}
                 </button>
                 <div className="btn-row result-secondary">
@@ -974,13 +984,19 @@ export function GameScreen({
                     )
                   })}
                 </div>
-                <button className="btn" onClick={() => setNewBadges([])}>
+                {badgeCoins > 0 && (
+                  <div className="badge-reward">
+                    <Coins size={15} /> {t('game.badgeReward', { coins: badgeCoins })}
+                  </div>
+                )}
+                <button className="btn" onClick={() => { setNewBadges([]); setBadgeCoins(0) }}>
                   {t('game.unlockSuccess')}
                 </button>
                 <button
                   className="btn ghost"
                   onClick={() => {
                     setNewBadges([])
+                    setBadgeCoins(0)
                     onNav('badges')
                   }}
                 >

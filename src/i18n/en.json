@@ -152,7 +152,17 @@
     "photoFound": "Photo found, reloading…",
     "photoNone": "Your Google account has no profile photo. You can add one at myaccount.google.com.",
     "photoError": "Could not refresh the photo. Check your connection and try again.",
-    "cloudActiveShort": "Cloud synced"
+    "cloudActiveShort": "Cloud synced",
+    "backupSectionTitle": "BACKUP",
+    "backupSectionHeading": "Back up your progress",
+    "backupSectionDesc": "Your game history, fox coins, lessons and settings in one JSON file. Importing on another device merges without losing progress.",
+    "backupExport": "Export",
+    "backupImport": "Import",
+    "backupExportDone": "Backup downloaded. Keep the file somewhere safe.",
+    "backupImportDone": "Backup imported ({{fields}} fields) — progress merged. Reloading…",
+    "backupInvalid": "This file is not a valid FOXUDOKU backup.",
+    "backupVersion": "This backup comes from a newer version; this version cannot read it.",
+    "backupError": "Could not create the backup."
   },
   "game": {
     "title": "FOXUDOKU",
@@ -222,7 +232,8 @@
     "moreMenu": "More",
     "freezeUsed": "Streak freeze used: your streak is safe ({{count}} day).",
     "hintsLabel": "Hints: {{hints}}",
-    "startWithBoosters": "Start new game ({{count}})"
+    "startWithBoosters": "Start new game ({{count}})",
+    "badgeReward": "You earned +{{coins}} fox coins"
   },
   "controls": {
     "undo": "UNDO",
@@ -1282,7 +1293,8 @@
       "done": "Great! You can spot this on your own now."
     },
     "repeat": "Practice {{n}}",
-    "continue": "Continue · Lesson {{n}}"
+    "continue": "Continue · Lesson {{n}}",
+    "chapterDone": "You completed the “{{name}}” chapter!"
   },
   "account": {
     "bannedTitle": "Your account is suspended",

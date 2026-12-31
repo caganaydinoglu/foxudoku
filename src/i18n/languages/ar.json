@@ -152,7 +152,17 @@
     "photoFound": "تم العثور على الصورة، جارٍ إعادة التحميل…",
     "photoNone": "لا توجد صورة شخصية في حسابك على Google. يمكنك إضافتها من myaccount.google.com.",
     "photoError": "تعذر تحديث الصورة. تحقق من اتصالك وحاول مرة أخرى.",
-    "cloudActiveShort": "تمت مزامنة السحابة"
+    "cloudActiveShort": "تمت مزامنة السحابة",
+    "backupSectionTitle": "نسخة احتياطية",
+    "backupSectionHeading": "انسخ تقدمك احتياطيًا",
+    "backupSectionDesc": "سجل ألعابك وعملات الثعلب ودروسك وإعداداتك في ملف JSON واحد. عند الاستيراد على جهاز آخر يُدمج كل شيء دون فقدان.",
+    "backupExport": "تصدير",
+    "backupImport": "استيراد",
+    "backupExportDone": "تم تنزيل النسخة الاحتياطية. احفظ الملف في مكان آمن.",
+    "backupImportDone": "تم استيراد النسخة ({{fields}} حقل) — تم دمج التقدم. جارٍ إعادة التحميل…",
+    "backupInvalid": "هذا الملف ليس نسخة احتياطية صالحة لـ FOXUDOKU.",
+    "backupVersion": "هذه النسخة من إصدار أحدث؛ لا يستطيع هذا الإصدار قراءتها.",
+    "backupError": "تعذر إنشاء النسخة الاحتياطية."
   },
   "game": {
     "title": "FOXUDOKU",
@@ -222,7 +232,8 @@
     "moreMenu": "المزيد",
     "freezeUsed": "تم استخدام التجميد: سلسلتك محفوظة ({{count}} يوم).",
     "hintsLabel": "التلميحات: {{hints}}",
-    "startWithBoosters": "ابدأ لعبة جديدة ({{count}})"
+    "startWithBoosters": "ابدأ لعبة جديدة ({{count}})",
+    "badgeReward": "ربحت +{{coins}} من عملات الثعلب"
   },
   "controls": {
     "undo": "تراجع",
@@ -1282,7 +1293,8 @@
       "done": "رائع! ستجده بنفسك الآن."
     },
     "repeat": "تدريب {{n}}",
-    "continue": "متابعة · الدرس {{n}}"
+    "continue": "متابعة · الدرس {{n}}",
+    "chapterDone": "أكملت فصل «{{name}}»!"
   },
   "account": {
     "bannedTitle": "تم تعليق حسابك",

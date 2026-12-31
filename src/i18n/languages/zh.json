@@ -152,7 +152,17 @@
     "photoFound": "找到头像，正在重新加载…",
     "photoNone": "你的 Google 账号没有设置头像。可以在 myaccount.google.com 添加。",
     "photoError": "无法刷新照片。请检查网络连接后重试。",
-    "cloudActiveShort": "云端已同步"
+    "cloudActiveShort": "云端已同步",
+    "backupSectionTitle": "备份",
+    "backupSectionHeading": "备份你的进度",
+    "backupSectionDesc": "你的游戏历史、狐狸币、课程和设置都在一个 JSON 文件中。在另一台设备导入时会无损合并。",
+    "backupExport": "导出",
+    "backupImport": "导入",
+    "backupExportDone": "备份已下载。请妥善保管文件。",
+    "backupImportDone": "备份已导入（{{fields}} 项）— 进度已合并。正在刷新…",
+    "backupInvalid": "此文件不是有效的 FOXUDOKU 备份。",
+    "backupVersion": "此备份来自更新的版本，当前版本无法读取。",
+    "backupError": "无法创建备份。"
   },
   "game": {
     "title": "FOXUDOKU",
@@ -222,7 +232,8 @@
     "moreMenu": "更多",
     "freezeUsed": "已使用连胜冻结：连胜保住了（{{count}} 天）。",
     "hintsLabel": "提示：{{hints}}",
-    "startWithBoosters": "开始新游戏（{{count}}）"
+    "startWithBoosters": "开始新游戏（{{count}}）",
+    "badgeReward": "你获得了 +{{coins}} 狐狸币"
   },
   "controls": {
     "undo": "撤销",
@@ -1282,7 +1293,8 @@
       "done": "很好！现在你可以自己找到了。"
     },
     "repeat": "练习 {{n}}",
-    "continue": "继续 · 第 {{n}} 课"
+    "continue": "继续 · 第 {{n}} 课",
+    "chapterDone": "你完成了“{{name}}”章节！"
   },
   "account": {
     "bannedTitle": "你的账号已被暂停",

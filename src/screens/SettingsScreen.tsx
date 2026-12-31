@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, BarChart3, BellRing, Cloud, Download, ExternalLink, Lock, LogOut, RefreshCw, Scale } from 'lucide-react'
+import { ArrowLeft, BarChart3, BellRing, Cloud, Download, ExternalLink, Lock, LogOut, RefreshCw, Scale, Upload } from 'lucide-react'
 import { SUPPORTED_LANGUAGES, getStoredLang, setStoredLang, loadLanguage, type LangCode } from '../i18n'
 import i18n from '../i18n'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
@@ -10,6 +10,7 @@ import { isAdminUser } from '../store/admin'
 import { GoogleLogo } from '../components/GoogleLogo'
 import { usePhotoUrl, initialOf, isDefaultAvatar, clearPhotoCache } from '../components/usePhotoUrl'
 import { clearStats } from '../store/stats'
+import { exportBackup, importBackup } from '../store/backup'
 import type { FeatureFlags } from '../store/appConfig'
 import { snapReminderTime } from '../domain/streakReminder'
 import {
@@ -87,6 +88,8 @@ export function SettingsScreen({
   // Profil fotoğrafı tanılama: Google hesabında fotoğraf olup olmadığını
   // kullanıcıya dürüstçe söylemek için son tazeleme sonucu tutulur.
   const [photoState, setPhotoState] = useState<'idle' | 'checking' | 'ok' | 'none' | 'error'>('idle')
+  const [backupMsg, setBackupMsg] = useState<{ ok: boolean; text: string } | null>(null)
+  const backupInputRef = useRef<HTMLInputElement | null>(null)
   const [pushMsg, setPushMsg] = useState<string | null>(null)
   const [pushBusy, setPushBusy] = useState(false)
   // Geliştirmede gizli test girişi: "© 2026 FOXUDOKU" satırına 2 saniye içinde 5 kez
@@ -159,6 +162,41 @@ export function SettingsScreen({
 
   const themeModeLabel = (m: ThemeMode) =>
     m === 'SYSTEM' ? t('settings.themeSystem') : m === 'LIGHT' ? t('settings.themeLight') : t('settings.themeDark')
+
+  const doExport = () => {
+    try {
+      const json = exportBackup()
+      const blob = new Blob([json], { type: 'application/json;charset=utf-8' })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `foxudoku-yedek-${new Date().toISOString().slice(0, 10)}.json`
+      a.click()
+      URL.revokeObjectURL(url)
+      setBackupMsg({ ok: true, text: t('settings.backupExportDone') })
+    } catch {
+      setBackupMsg({ ok: false, text: t('settings.backupError') })
+    }
+  }
+
+  const onImportFile = async (file: File | null | undefined) => {
+    if (!file) return
+    try {
+      const text = await file.text()
+      const res = importBackup(text)
+      if (res.ok) {
+        setBackupMsg({ ok: true, text: t('settings.backupImportDone', { fields: res.fields }) })
+        // Tüm ekranlar yeni verilerle açılsın.
+        window.setTimeout(() => window.location.reload(), 900)
+      } else {
+        setBackupMsg({ ok: false, text: res.error === 'version' ? t('settings.backupVersion') : t('settings.backupInvalid') })
+      }
+    } catch {
+      setBackupMsg({ ok: false, text: t('settings.backupInvalid') })
+    } finally {
+      if (backupInputRef.current) backupInputRef.current.value = ''
+    }
+  }
 
   /**
    * Google hesabındaki güncel fotoğraf adresini tazeler.
@@ -461,6 +499,34 @@ export function SettingsScreen({
         </button>
           </div>
           <div className="set-col">
+        <div className="center">
+          <h3 style={{ margin: '8px 0' }}>{t('settings.backupSectionTitle')}</h3>
+          <div className="card" style={{ textAlign: 'left' }}>
+            <div className="hl">{t('settings.backupSectionHeading')}</div>
+            <p style={{ margin: '6px 0 0', fontSize: 13 }}>{t('settings.backupSectionDesc')}</p>
+            <div className="btn-row" style={{ marginTop: 10 }}>
+              <button className="btn ghost" onClick={doExport}>
+                <Download size={16} /> {t('settings.backupExport')}
+              </button>
+              <button className="btn ghost" onClick={() => backupInputRef.current?.click()}>
+                <Upload size={16} /> {t('settings.backupImport')}
+              </button>
+            </div>
+            <input
+              ref={backupInputRef}
+              type="file"
+              accept="application/json,.json"
+              style={{ display: 'none' }}
+              onChange={(e) => void onImportFile(e.target.files?.[0])}
+            />
+            {backupMsg && (
+              <p className={`photo-note${backupMsg.ok ? '' : ' warn'}`} style={{ marginTop: 8 }}>
+                {backupMsg.text}
+              </p>
+            )}
+          </div>
+        </div>
+
         <InstallSection />
 
         <div className="center">

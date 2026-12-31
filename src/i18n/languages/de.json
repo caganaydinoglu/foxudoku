@@ -152,7 +152,17 @@
     "photoFound": "Foto gefunden, Seite wird neu geladen …",
     "photoNone": "Dein Google-Konto hat kein Profilbild. Du kannst eines auf myaccount.google.com hinzufügen.",
     "photoError": "Foto konnte nicht aktualisiert werden. Prüfe deine Verbindung und versuche es erneut.",
-    "cloudActiveShort": "Cloud synchronisiert"
+    "cloudActiveShort": "Cloud synchronisiert",
+    "backupSectionTitle": "SICHERUNG",
+    "backupSectionHeading": "Sichere deinen Fortschritt",
+    "backupSectionDesc": "Spielverlauf, Fuchs-Münzen, Lektionen und Einstellungen in einer JSON-Datei. Beim Import auf einem anderen Gerät wird verlustfrei zusammengeführt.",
+    "backupExport": "Exportieren",
+    "backupImport": "Importieren",
+    "backupExportDone": "Sicherung heruntergeladen. Bewahre die Datei sicher auf.",
+    "backupImportDone": "Sicherung importiert ({{fields}} Felder) – Fortschritt zusammengeführt. Neu laden…",
+    "backupInvalid": "Diese Datei ist keine gültige FOXUDOKU-Sicherung.",
+    "backupVersion": "Diese Sicherung stammt aus einer neueren Version; diese Version kann sie nicht lesen.",
+    "backupError": "Sicherung konnte nicht erstellt werden."
   },
   "game": {
     "title": "FOXUDOKU",
@@ -222,7 +232,8 @@
     "moreMenu": "Mehr",
     "freezeUsed": "Streak-Freeze eingesetzt: deine Serie ist sicher ({{count}} Tag).",
     "hintsLabel": "Hinweise: {{hints}}",
-    "startWithBoosters": "Neues Spiel starten ({{count}})"
+    "startWithBoosters": "Neues Spiel starten ({{count}})",
+    "badgeReward": "Du hast +{{coins}} Fuchs-Münzen verdient"
   },
   "controls": {
     "undo": "RÜCKGÄNGIG",
@@ -1282,7 +1293,8 @@
       "done": "Super! Das findest du jetzt selbst."
     },
     "repeat": "Übung {{n}}",
-    "continue": "Weiter · Lektion {{n}}"
+    "continue": "Weiter · Lektion {{n}}",
+    "chapterDone": "Du hast das Kapitel „{{name}}“ abgeschlossen!"
   },
   "account": {
     "bannedTitle": "Dein Konto wurde gesperrt",

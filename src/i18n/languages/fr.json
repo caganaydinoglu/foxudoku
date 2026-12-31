@@ -152,7 +152,17 @@
     "photoFound": "Photo trouvée, rechargement…",
     "photoNone": "Ton compte Google n'a pas de photo de profil. Tu peux en ajouter une sur myaccount.google.com.",
     "photoError": "Impossible d'actualiser la photo. Vérifie ta connexion et réessaie.",
-    "cloudActiveShort": "Cloud synchronisé"
+    "cloudActiveShort": "Cloud synchronisé",
+    "backupSectionTitle": "SAUVEGARDE",
+    "backupSectionHeading": "Sauvegarde ta progression",
+    "backupSectionDesc": "Ton historique, tes pièces de renard, tes leçons et tes réglages dans un seul fichier JSON. L’import sur un autre appareil fusionne sans perte.",
+    "backupExport": "Exporter",
+    "backupImport": "Importer",
+    "backupExportDone": "Sauvegarde téléchargée. Garde le fichier en lieu sûr.",
+    "backupImportDone": "Sauvegarde importée ({{fields}} champs) — progression fusionnée. Rechargement…",
+    "backupInvalid": "Ce fichier n’est pas une sauvegarde FOXUDOKU valide.",
+    "backupVersion": "Cette sauvegarde vient d’une version plus récente ; cette version ne peut pas la lire.",
+    "backupError": "Impossible de créer la sauvegarde."
   },
   "game": {
     "title": "FOXUDOKU",
@@ -222,7 +232,8 @@
     "moreMenu": "Plus",
     "freezeUsed": "Gel utilisé : ta série est protégée ({{count}} jour).",
     "hintsLabel": "Indices : {{hints}}",
-    "startWithBoosters": "Commencer une nouvelle partie ({{count}})"
+    "startWithBoosters": "Commencer une nouvelle partie ({{count}})",
+    "badgeReward": "Tu as gagné +{{coins}} pièces de renard"
   },
   "controls": {
     "undo": "ANNULER",
@@ -1282,7 +1293,8 @@
       "done": "Bravo ! Tu sauras le repérer seul maintenant."
     },
     "repeat": "Entraînement {{n}}",
-    "continue": "Continuer · Leçon {{n}}"
+    "continue": "Continuer · Leçon {{n}}",
+    "chapterDone": "Tu as terminé le chapitre « {{name}} » !"
   },
   "account": {
     "bannedTitle": "Ton compte est suspendu",

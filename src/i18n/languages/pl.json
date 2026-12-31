@@ -152,7 +152,17 @@
     "photoFound": "Znaleziono zdjęcie, przeładowuję…",
     "photoNone": "Twoje konto Google nie ma zdjęcia profilowego. Możesz je dodać na myaccount.google.com.",
     "photoError": "Nie udało się odświeżyć zdjęcia. Sprawdź połączenie i spróbuj ponownie.",
-    "cloudActiveShort": "Chmura zsynchronizowana"
+    "cloudActiveShort": "Chmura zsynchronizowana",
+    "backupSectionTitle": "KOPIA ZAPASOWA",
+    "backupSectionHeading": "Zrób kopię postępów",
+    "backupSectionDesc": "Historia gier, lisie monety, lekcje i ustawienia w jednym pliku JSON. Import na innym urządzeniu łączy dane bez utraty postępów.",
+    "backupExport": "Eksportuj",
+    "backupImport": "Importuj",
+    "backupExportDone": "Kopia zapasowa pobrana. Przechowuj plik w bezpiecznym miejscu.",
+    "backupImportDone": "Kopia zaimportowana ({{fields}} pól) — postępy połączone. Przeładowanie…",
+    "backupInvalid": "To nie jest prawidłowa kopia zapasowa FOXUDOKU.",
+    "backupVersion": "Ta kopia pochodzi z nowszej wersji; ta wersja nie może jej odczytać.",
+    "backupError": "Nie udało się utworzyć kopii."
   },
   "game": {
     "title": "FOXUDOKU",
@@ -222,7 +232,8 @@
     "moreMenu": "Więcej",
     "freezeUsed": "Użyto zamrożenia: seria ocalona ({{count}} dzień).",
     "hintsLabel": "Podpowiedzi: {{hints}}",
-    "startWithBoosters": "Rozpocznij nową grę ({{count}})"
+    "startWithBoosters": "Rozpocznij nową grę ({{count}})",
+    "badgeReward": "Zdobyłeś +{{coins}} lisich monet"
   },
   "controls": {
     "undo": "COFNIJ",
@@ -1282,7 +1293,8 @@
       "done": "Świetnie! Teraz znajdziesz to sam."
     },
     "repeat": "Trening {{n}}",
-    "continue": "Kontynuuj · Lekcja {{n}}"
+    "continue": "Kontynuuj · Lekcja {{n}}",
+    "chapterDone": "Ukończono rozdział „{{name}}”!"
   },
   "account": {
     "bannedTitle": "Twoje konto zostało zawieszone",

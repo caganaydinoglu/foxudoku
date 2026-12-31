@@ -74,8 +74,9 @@ ortak çözüm, 50 derslik Sudoku Akademisi, günlük seri, 57 başarım, mağaz
   karanlık / sistem (varsayılan AMOLED siyah + tilki turuncusu), 14 dil (Arapça RTL dahil).
 - **Cihazlar:** Google ile girişte oyun geçmişi, cüzdan, ayarlar ve ders ilerlemesi cihazlar
   arasında eşitlenir. Telefona kurulabilir (PWA); solo oyun çevrimdışı da çalışır.
-- **Ekstralar:** Günlük seri ve dondurma, 57 başarım (11 kategori), oyun geçmişi ve
-  istatistikler, akşam seri hatırlatıcısı (Web Push), 8 ortam sesi, ilk açılış tanıtımı.
+- **Ekstralar:** Günlük seri ve dondurma, 57 başarım (11 kategori; açılınca tilki parası ödülü),
+  oyun geçmişi ve istatistikler, ayarlardan JSON yedekleme (dışa/içe aktarma), akşam seri
+  hatırlatıcısı (Web Push), 8 ortam sesi, ilk açılış tanıtımı.
 
 ### Telif ve kullanım
 
@@ -124,8 +125,9 @@ languages.
   (Arabic RTL included).
 - **Devices:** With Google sign-in, game history, wallet, settings and lesson progress sync
   across devices. Installable PWA; solo play works offline.
-- **Extras:** Daily streak with freezes, 57 achievements (11 categories), game history and
-  stats, evening streak reminders (Web Push), 8 ambient sounds, first-run onboarding.
+- **Extras:** Daily streak with freezes, 57 achievements (11 categories, each pays fox coins),
+  game history and stats, JSON backup export/import in settings, evening streak reminders
+  (Web Push), 8 ambient sounds, first-run onboarding.
 
 ### Copyright and use
 

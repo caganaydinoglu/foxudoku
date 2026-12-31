@@ -152,7 +152,17 @@
     "photoFound": "Foto gevonden, pagina wordt herladen…",
     "photoNone": "Je Google-account heeft geen profielfoto. Je kunt er een toevoegen op myaccount.google.com.",
     "photoError": "Foto kon niet worden vernieuwd. Controleer je verbinding en probeer het opnieuw.",
-    "cloudActiveShort": "Cloud gesynchroniseerd"
+    "cloudActiveShort": "Cloud gesynchroniseerd",
+    "backupSectionTitle": "BACK-UP",
+    "backupSectionHeading": "Back-up je voortgang",
+    "backupSectionDesc": "Je spelgeschiedenis, vosjesmunten, lessen en instellingen in één JSON-bestand. Bij importeren op een ander apparaat wordt alles verliesvrij samengevoegd.",
+    "backupExport": "Exporteren",
+    "backupImport": "Importeren",
+    "backupExportDone": "Back-up gedownload. Bewaar het bestand veilig.",
+    "backupImportDone": "Back-up geïmporteerd ({{fields}} velden) — voortgang samengevoegd. Herladen…",
+    "backupInvalid": "Dit bestand is geen geldige FOXUDOKU-back-up.",
+    "backupVersion": "Deze back-up komt uit een nieuwere versie; deze versie kan hem niet lezen.",
+    "backupError": "Kon de back-up niet maken."
   },
   "game": {
     "title": "FOXUDOKU",
@@ -222,7 +232,8 @@
     "moreMenu": "Meer",
     "freezeUsed": "Freeze gebruikt: je reeks is veilig ({{count}} dag).",
     "hintsLabel": "Hints: {{hints}}",
-    "startWithBoosters": "Nieuw spel starten ({{count}})"
+    "startWithBoosters": "Nieuw spel starten ({{count}})",
+    "badgeReward": "Je hebt +{{coins}} vosjesmunten verdiend"
   },
   "controls": {
     "undo": "ONGEDAAN MAKEN",
@@ -1282,7 +1293,8 @@
       "done": "Top! Dit vind je nu zelf."
     },
     "repeat": "Oefening {{n}}",
-    "continue": "Doorgaan · Les {{n}}"
+    "continue": "Doorgaan · Les {{n}}",
+    "chapterDone": "Je hebt het hoofdstuk ‘{{name}}’ voltooid!"
   },
   "account": {
     "bannedTitle": "Je account is geschorst",

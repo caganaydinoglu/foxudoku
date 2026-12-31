@@ -223,3 +223,12 @@ export function saveSeenBadges(ids: Set<string>) {
     /* yoksay */
   }
 }
+
+/** Bir başarımın açılış ödülü (tilki parası). Zor/kategoriye göre 10–30 arası. */
+export function achievementReward(def: AchievementDef): number {
+  if (def.category === 'ozel' || def.category === 'rozet') return 10
+  if (def.category === 'mod' || def.category === 'egitmen') return 20
+  if (def.target >= 50) return 30
+  if (def.target >= 10) return 20
+  return 10
+}

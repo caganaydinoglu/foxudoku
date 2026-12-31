@@ -152,7 +152,17 @@
     "photoFound": "Foto encontrada, a recarregar…",
     "photoNone": "A tua conta Google não tem foto de perfil. Podes adicionar uma em myaccount.google.com.",
     "photoError": "Não foi possível atualizar a foto. Verifique sua conexão e tente novamente.",
-    "cloudActiveShort": "Nuvem sincronizada"
+    "cloudActiveShort": "Nuvem sincronizada",
+    "backupSectionTitle": "BACKUP",
+    "backupSectionHeading": "Faça backup do seu progresso",
+    "backupSectionDesc": "Seu histórico, moedas de raposa, lições e configurações em um arquivo JSON. Ao importar em outro dispositivo, tudo se une sem perdas.",
+    "backupExport": "Exportar",
+    "backupImport": "Importar",
+    "backupExportDone": "Backup baixado. Guarde o arquivo em local seguro.",
+    "backupImportDone": "Backup importado ({{fields}} campos) — progresso mesclado. Recarregando…",
+    "backupInvalid": "Este arquivo não é um backup válido do FOXUDOKU.",
+    "backupVersion": "Este backup vem de uma versão mais nova; esta versão não consegue lê-lo.",
+    "backupError": "Não foi possível criar o backup."
   },
   "game": {
     "title": "FOXUDOKU",
@@ -222,7 +232,8 @@
     "moreMenu": "Mais",
     "freezeUsed": "Congelamento usado: sua sequência está salva ({{count}} dia).",
     "hintsLabel": "Dicas: {{hints}}",
-    "startWithBoosters": "Começar novo jogo ({{count}})"
+    "startWithBoosters": "Começar novo jogo ({{count}})",
+    "badgeReward": "Você ganhou +{{coins}} moedas de raposa"
   },
   "controls": {
     "undo": "DESFAZER",
@@ -1282,7 +1293,8 @@
       "done": "Boa! Agora vais conseguir encontrá-lo sozinho."
     },
     "repeat": "Prática {{n}}",
-    "continue": "Continuar · Lição {{n}}"
+    "continue": "Continuar · Lição {{n}}",
+    "chapterDone": "Você concluiu o capítulo “{{name}}”!"
   },
   "account": {
     "bannedTitle": "Sua conta foi suspensa",

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { ArrowLeft, GraduationCap, Lock, Star } from 'lucide-react'
 import { FoxLogo } from '../components/FoxLogo'
 import { LESSONS } from '../domain/lessons/positions'
-import { completeLesson, completedCount, starTotals } from '../store/lessons'
+import { completeLesson, completedCount, loadProgress, starTotals } from '../store/lessons'
 import type { LessonProgress } from '../domain/lessons/types'
 import { LessonPlayer } from './LessonPlayer'
 
@@ -70,9 +70,22 @@ export function LessonsScreen({
           // Yıldızlar yalnızca yükselirse yazılır; tekrar oynamak eskiyi bozmaz.
           const next = completeLesson(lesson.id, stars)
           onProgress(next)
-          setPlaying(null)
-          setNotice(t('lessons.doneNotice'))
-          window.setTimeout(() => setNotice(null), 3200)
+          const chapterItems = LESSONS.filter((l) => l.chapter === lesson.chapter)
+          const chapterDone = chapterItems.every((l) => next.results[l.id]?.done)
+          const wasChapterDone = chapterItems.every((l) => loadProgress().results[l.id]?.done)
+          const hasNext = playing + 1 < LESSONS.length
+          if (chapterDone && !wasChapterDone) {
+            setNotice(t('lessons.chapterDone', { name: t(`lessons.chapter.${lesson.chapter}`) }))
+            window.setTimeout(() => setNotice(null), 4200)
+            setPlaying(null)
+          } else if (hasNext) {
+            // Sıradaki ders açıldıysa doğrudan ona geç (akış kesilmesin).
+            setPlaying(playing + 1)
+          } else {
+            setPlaying(null)
+            setNotice(t('lessons.doneNotice'))
+            window.setTimeout(() => setNotice(null), 3200)
+          }
         }}
       />
     )
@@ -165,12 +178,10 @@ export function LessonsScreen({
                       }
                     >
                       <span className="lt-num">{index + 1}</span>
-                      <span className="lt-name">
-                        {t(`lessons.tech.${lesson.tech}.name`)}
-                        {(variants.get(lesson.id) ?? 1) > 1 && (
-                          <span className="lt-var">{variants.get(lesson.id)}</span>
-                        )}
-                      </span>
+                      <span className="lt-name">{t(`lessons.tech.${lesson.tech}.name`)}</span>
+                      {(variants.get(lesson.id) ?? 1) > 1 && (
+                        <span className="lt-sub">{t('lessons.repeat', { n: variants.get(lesson.id) })}</span>
+                      )}
                       {locked ? (
                         <Lock size={13} className="lt-lock" />
                       ) : (

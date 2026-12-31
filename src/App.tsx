@@ -16,15 +16,8 @@ import {
   type AuthUser,
 } from './store/firebase'
 import { GameScreen } from './screens/GameScreen'
-import { SettingsScreen } from './screens/SettingsScreen'
-import { StatsScreen } from './screens/StatsScreen'
-import { StreakScreen } from './screens/StreakScreen'
-import { BadgesScreen } from './screens/BadgesScreen'
-import { ShopScreen } from './screens/ShopScreen'
-import { AdminScreen } from './screens/AdminScreen'
 import { Onboarding, markOnboarded, shouldShowOnboarding } from './components/Onboarding'
 import { DailyRewardDialog } from './components/DailyRewardDialog'
-import { LessonsScreen } from './screens/LessonsScreen'
 import { NetworkNotice } from './components/NetworkNotice'
 import { maybeSwitchToFallback, optToStay, isPrimaryHost } from './store/domainFallback'
 import { claimDailyLogin, isoDay, mergeDailyIntoLocal, type DailyResult } from './store/dailyLogin'
@@ -33,6 +26,7 @@ import { loadProgress } from './store/lessons'
 import { pullLessons, pushLessons } from './store/lessonsCloud'
 import type { LessonProgress } from './domain/lessons/types'
 import { UpdateBar } from './components/UpdateBar'
+import { useDialogA11y } from './components/a11y'
 import { consumeFreezes, earnForGame, loadWallet, mergeWallets, saveWallet, type Wallet } from './store/wallet'
 import { buildSyncMessage } from './domain/syncMessage'
 import { cachedConfig, dismissAnnouncement, isAnnouncementDismissed, loadAppConfig } from './store/appConfig'
@@ -47,6 +41,13 @@ import type { CoopStatPayload } from './coop/CoopScreen'
 
 // DÜELLO: ayrı paket olarak (anasayfayı yavaşlatmasın, kaldırması kolay olsun).
 // Modu kaldırmak için bu satırı + aşağıdaki 'duel' rotasını sil.
+const SettingsScreen = lazy(() => import('./screens/SettingsScreen').then((m) => ({ default: m.SettingsScreen })))
+const StatsScreen = lazy(() => import('./screens/StatsScreen').then((m) => ({ default: m.StatsScreen })))
+const StreakScreen = lazy(() => import('./screens/StreakScreen').then((m) => ({ default: m.StreakScreen })))
+const BadgesScreen = lazy(() => import('./screens/BadgesScreen').then((m) => ({ default: m.BadgesScreen })))
+const ShopScreen = lazy(() => import('./screens/ShopScreen').then((m) => ({ default: m.ShopScreen })))
+const AdminScreen = lazy(() => import('./screens/AdminScreen').then((m) => ({ default: m.AdminScreen })))
+const LessonsScreen = lazy(() => import('./screens/LessonsScreen').then((m) => ({ default: m.LessonsScreen })))
 const DuelScreen = lazy(() => import('./duel/DuelScreen'))
 // ORTAK ÇÖZÜM: ayrı paket (kaldırmak için bu satırı + aşağıdaki 'coop' rotasını sil).
 const CoopScreen = lazy(() => import('./coop/CoopScreen'))
@@ -57,6 +58,7 @@ type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel'
 
 export default function App() {
   const { t } = useTranslation()
+  useDialogA11y()
   // ?oda=KOD bağlantısıyla gelindiyse düelloya, ?ortak=KOD ile ortak çözüme gir.
   const [nav, setNav] = useState<Nav>(() => {
     const params = new URLSearchParams(window.location.search)
@@ -630,14 +632,20 @@ export default function App() {
           <GameScreen game={game} settings={settings} user={user} coins={wallet.coins} equipped={wallet.equipped} unlockedThemes={{ GOLD: wallet.goldUnlocked, ROSE: wallet.roseUnlocked }} ambient={wallet.ambientSelected} wallet={wallet} onWallet={setWallet} flags={config.flags} announcement={announcementText} onDismissAnnouncement={() => { dismissAnnouncement(config.announcement); setAnnDismissed(true) }} freezeNotice={freezeNotice} onDismissFreezeNotice={() => setFreezeNotice(null)} onSettingsChange={handleSettingsChange} onSignIn={handleSignIn} onNav={setNav} />
         )}
         {nav === 'lessons' && (
-          <LessonsScreen
-            progress={lessonProgress}
-            onProgress={handleLessonProgress}
-            onNav={setNav}
-            signedIn={!!user}
-          />
+          <Suspense fallback={<div className="loading"><div className="spinner" /></div>}>
+            <LessonsScreen
+              progress={lessonProgress}
+              onProgress={handleLessonProgress}
+              onNav={setNav}
+              signedIn={!!user}
+            />
+          </Suspense>
         )}
-        {nav === 'streak' && <StreakScreen streak={game.streak} freezes={game.freezes} coins={wallet.coins} onNav={setNav} />}
+        {nav === 'streak' && (
+          <Suspense fallback={<div className="loading"><div className="spinner" /></div>}>
+            <StreakScreen streak={game.streak} freezes={game.freezes} coins={wallet.coins} onNav={setNav} />
+          </Suspense>
+        )}
         {/* DÜELLO (izole modül) — kaldırmak için bu bloğu ve yukarıdaki lazy import'u sil. */}
         {nav === 'duel' && (
           <Suspense
@@ -651,7 +659,9 @@ export default function App() {
           </Suspense>
         )}
         {nav === 'stats' && (
-          <StatsScreen stats={game.stats} streak={game.streak} freezeLog={wallet.freezeLog} onNav={setNav} />
+          <Suspense fallback={<div className="loading"><div className="spinner" /></div>}>
+            <StatsScreen stats={game.stats} streak={game.streak} freezeLog={wallet.freezeLog} onNav={setNav} />
+          </Suspense>
         )}
         {/* ORTAK ÇÖZÜM (izole modül) — kaldırmak için bu bloğu ve yukarıdaki lazy import'u sil. */}
         {nav === 'coop' && (
@@ -665,12 +675,20 @@ export default function App() {
             <CoopScreen user={user} onSignIn={handleSignIn} onNav={setNav} onCoopStat={handleCoopStat} />
           </Suspense>
         )}
-      {nav === 'badges' && <BadgesScreen stats={game.stats} onNav={setNav} />}
+      {nav === 'badges' && (
+        <Suspense fallback={<div className="loading"><div className="spinner" /></div>}>
+          <BadgesScreen stats={game.stats} onNav={setNav} />
+        </Suspense>
+      )}
       {nav === 'shop' && (
-        <ShopScreen wallet={wallet} onWallet={setWallet} onNav={setNav} settings={settings} onSettingsChange={handleSettingsChange} />
+        <Suspense fallback={<div className="loading"><div className="spinner" /></div>}>
+          <ShopScreen wallet={wallet} onWallet={setWallet} onNav={setNav} settings={settings} onSettingsChange={handleSettingsChange} />
+        </Suspense>
       )}
         {nav === 'admin' && (
-          <AdminScreen user={user} wallet={wallet} onWallet={setWallet} onNav={setNav} />
+          <Suspense fallback={<div className="loading"><div className="spinner" /></div>}>
+            <AdminScreen user={user} wallet={wallet} onWallet={setWallet} onNav={setNav} />
+          </Suspense>
         )}
         {nav === 'legal' && (
           <Suspense fallback={<div className="loading"><div className="spinner" /></div>}>
@@ -678,6 +696,7 @@ export default function App() {
           </Suspense>
         )}
         {nav === 'settings' && (
+          <Suspense fallback={<div className="loading"><div className="spinner" /></div>}>
           <SettingsScreen
             settings={settings}
             onChange={handleSettingsChange}
@@ -698,6 +717,7 @@ export default function App() {
             lastSuccessDay={lastSuccessDay}
             flags={config.flags}
           />
+          </Suspense>
         )}
       </div>
     </main>

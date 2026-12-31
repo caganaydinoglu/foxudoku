@@ -152,7 +152,17 @@
     "photoFound": "Fotoğraf bulundu, sayfa yenileniyor…",
     "photoNone": "Google hesabında profil fotoğrafı görünmüyor. myaccount.google.com adresinden ekleyebilirsin.",
     "photoError": "Fotoğraf tazelenemedi. Bağlantını kontrol edip tekrar dene.",
-    "cloudActiveShort": "Bulut eşitlendi"
+    "cloudActiveShort": "Bulut eşitlendi",
+    "backupSectionTitle": "YEDEKLEME",
+    "backupSectionHeading": "İlerlemeni yedekle",
+    "backupSectionDesc": "Oyun geçmişin, tilki paran, derslerin ve ayarların tek bir JSON dosyasında. Başka cihazda içe aktarınca kayıpsız birleşir.",
+    "backupExport": "Dışa aktar",
+    "backupImport": "İçe aktar",
+    "backupExportDone": "Yedek indirildi. Dosyayı güvenli bir yerde sakla.",
+    "backupImportDone": "Yedek içe aktarıldı ({{fields}} alan) — ilerleme birleştirildi. Sayfa yenileniyor…",
+    "backupInvalid": "Bu dosya geçerli bir FOXUDOKU yedeği değil.",
+    "backupVersion": "Bu yedek dosyası daha yeni bir sürümden geliyor; bu sürüm okuyamıyor.",
+    "backupError": "Yedek oluşturulamadı."
   },
   "game": {
     "title": "FOXUDOKU",
@@ -222,7 +232,8 @@
     "moreMenu": "Daha fazla",
     "freezeUsed": "Dondurma kullanıldı: serin korundu ({{count}} gün).",
     "hintsLabel": "İpucu: {{hints}}",
-    "startWithBoosters": "Yeni oyunla başlat ({{count}})"
+    "startWithBoosters": "Yeni oyunla başlat ({{count}})",
+    "badgeReward": "+{{coins}} tilki parası kazandın"
   },
   "controls": {
     "undo": "GERİ AL",
@@ -1282,7 +1293,8 @@
       "done": "Harika! Bunu artık kendin bulabilirsin."
     },
     "repeat": "Uygulama {{n}}",
-    "continue": "Devam et · Ders {{n}}"
+    "continue": "Devam et · Ders {{n}}",
+    "chapterDone": "“{{name}}” bölümünü tamamladın!"
   },
   "account": {
     "bannedTitle": "Hesabın askıya alındı",

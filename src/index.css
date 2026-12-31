@@ -1625,8 +1625,13 @@ kbd {
 .cell.hl .v-fixed, .cell.hl .v-user { color: var(--primary); font-weight: 800; }
 .cell.hl.selected { background: color-mix(in srgb, var(--primary) 26%, transparent); }
 
-.lesson-pad { max-width: 420px; width: 100%; margin: 0 auto; }
-.lesson-pad.pad6 .pad-row { grid-template-columns: repeat(6, 1fr); }
+.lesson-pad {
+  max-width: 420px; width: 100%; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+}
+.lesson-pad.pad6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.lesson-pad .num-btn { height: 52px; }
+.lesson-pad .pad-spacer { display: none !important; }
 
 .lesson-options { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; max-width: 420px; margin: 0 auto; width: 100%; }
 .lesson-opt {
@@ -1891,3 +1896,16 @@ kbd {
   color: color-mix(in srgb, #5AC8FA 78%, var(--on-surface));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, #5AC8FA 34%, transparent);
 }
+
+/* Başarım ödülü satırı (yeni başarım popup'ı) */
+.badge-reward {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin: 10px 0 2px; padding: 6px 12px; border-radius: 999px;
+  background: color-mix(in srgb, #ffd60a 16%, transparent); color: #ffd60a;
+  font-size: 13px; font-weight: 800;
+}
+[data-effective='light'] .badge-reward { color: #a97e00; }
+
+/* Eğitmen karo: tekrar dersi alt satırı */
+.lt-sub { font-size: 9.5px; font-weight: 800; letter-spacing: .04em; color: var(--primary); opacity: .9; }
+.lt-name + .lt-stars { margin-top: 2px; }

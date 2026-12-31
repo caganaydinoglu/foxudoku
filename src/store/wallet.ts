@@ -89,6 +89,8 @@ export interface Wallet {
   equipped: Equipped
   /** Giysinin son değiştiği an; bulut birleştirmesinde "son değiştiren kazanır". */
   equippedUpdatedAt: number
+  /** Parası bir kez ödenmiş başarımlar (aynı başarım için ödül iki kez verilmez). */
+  grantedAchievements: Record<string, true>
 }
 
 export const FREEZE_PRICE = 150
@@ -159,6 +161,7 @@ const DEFAULTS: Wallet = {
   ownedAccessories: {},
   equipped: emptyEquipped(),
   equippedUpdatedAt: 0,
+  grantedAchievements: {},
 }
 
 export function loadWallet(): Wallet {
@@ -250,6 +253,10 @@ export function parseWallet(raw: unknown): Wallet {
     ownedAccessories: owned,
     equipped: sanitizeEquipped(v.equipped as Partial<Record<AccessorySlot, string | null>> | undefined, owned),
     equippedUpdatedAt: s(v.equippedUpdatedAt),
+    grantedAchievements:
+      v.grantedAchievements && typeof v.grantedAchievements === 'object'
+        ? Object.fromEntries(Object.entries(v.grantedAchievements).filter(([, x]) => x === true)) as Record<string, true>
+        : {},
   }
   // Seçili ses yalnızca gerçekten sahip olunan bir ses olabilir.
   const selected = v.ambientSelected
@@ -325,6 +332,7 @@ export function mergeWallets(a: Wallet, b: Wallet): Wallet {
     ownedAccessories,
     equipped: sanitizeEquipped(newerEquipped.equipped, ownedAccessories),
     equippedUpdatedAt: newerEquipped.equippedUpdatedAt,
+    grantedAchievements: { ...a.grantedAchievements, ...b.grantedAchievements },
   }
   // Stoğu kalmayan "sonraki oyunda kullan" bayrağını temizle
   if (merged.shields === 0) merged.useShieldNext = false
@@ -697,4 +705,28 @@ export function selectAmbient(kind: AmbientKind): Wallet {
   const next: Wallet = { ...w, ambientSelected: kind }
   saveWallet(next)
   return next
+}
+
+/**
+ * Başarım ödülü: verilen id'lerden daha önce ödenmemiş olanlar için para ekler.
+ * Yeni ödenen toplamı döner (0 ise cüzdan değişmez).
+ */
+export function claimAchievementRewards(
+  ids: string[],
+  rewardOf: (id: string) => number,
+): { wallet: Wallet; coins: number } {
+  const w = loadWallet()
+  let coins = 0
+  const granted = { ...w.grantedAchievements }
+  for (const id of ids) {
+    if (granted[id]) continue
+    const n = Math.max(0, Math.floor(rewardOf(id)))
+    if (n <= 0) continue
+    granted[id] = true
+    coins += n
+  }
+  if (coins <= 0) return { wallet: w, coins: 0 }
+  const next: Wallet = { ...w, coins: w.coins + coins, grantedAchievements: granted }
+  saveWallet(next)
+  return { wallet: next, coins }
 }
