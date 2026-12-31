@@ -1,3 +1,5 @@
+// FOXUDOKU — © 2026 Çağan Aydınoğlu. Tüm hakları saklıdır. Kopyalama, klonlama ve
+// yeniden üretme yasaktır; bkz. LICENSE ve NOTICE.md.
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
