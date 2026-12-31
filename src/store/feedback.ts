@@ -45,12 +45,19 @@ export function tactileFeedback(enabled: boolean, kind: FeedbackKind = 'tap') {
   const touchPrimary =
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(hover: none) and (pointer: coarse)').matches
-  if (touchPrimary && 'vibrate' in navigator) {
-    try {
-      if (navigator.vibrate(kind === 'error' ? [25, 40, 25] : 12)) return
-    } catch {
-      /* yoksay: ses yedeğine düş */
+  if (touchPrimary) {
+    // Telefonda geri bildirim yalnızca titreşimdir. Titreşimi desteklemeyen
+    // cihazlarda (ör. iPhone Safari) sessiz kalır — tıklama sesi ÇALMAZ.
+    if ('vibrate' in navigator) {
+      try {
+        navigator.vibrate(
+          kind === 'error' ? [25, 40, 25] : kind === 'win' ? [15, 60, 25] : 12,
+        )
+      } catch {
+        /* yoksay */
+      }
     }
+    return
   }
   // MacBook / masaüstü: trackpad titreşimi web'e kapalı, yerine ince tıklama sesi
   if (kind === 'error') {

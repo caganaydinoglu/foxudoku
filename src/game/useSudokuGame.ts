@@ -36,8 +36,6 @@ export interface PlayingState {
   reviveUsed: boolean
   /** Otomatik Açma bu turda uygulandı mı? (gösterim için) */
   opener: boolean
-  /** Günün bulmacası mı? (sabit tohumlu, tarihe bağlı tur) */
-  daily: boolean
   timeElapsed: number
   gameWon: boolean
   gameLost: boolean
@@ -105,10 +103,8 @@ export function useSudokuGame(
     }, 1000)
   }, [])
 
-  // Android'deki gibi: her yeni oyun rastgele boyut + rastgele zorluk.
-  // Günün bulmacası: tarihten gelen sabit boyut/zorluk/tohum (herkes aynı tahta).
-  const startNewGame = useCallback(
-    (options?: { consumeArmed?: boolean; seed?: number; gridSize?: number; difficulty?: Difficulty; daily?: boolean }) => {
+  // Android'deki gibi: her yeni oyun rastgele boyut + rastgele zorluk
+  const startNewGame = useCallback((options?: { consumeArmed?: boolean }) => {
     // Uygulama açılışında kendi kendine kurulan tur kuşanılmış güçlendirmeleri
     // HARCAMAZ: kullanıcı bir tur başlatmadığı hâlde harcanmaları sürpriz olurdu.
     const consumeArmed = options?.consumeArmed !== false
@@ -116,9 +112,9 @@ export function useSudokuGame(
     stopTimer()
     // Üretim bir kare donmasın diye bir sonraki tick'te yap
     window.setTimeout(() => {
-      const size = options?.gridSize ?? randomSize()
-      const difficulty = options?.difficulty ?? randomDifficulty()
-      const { puzzle, solution } = generateSudoku(size, difficulty, options?.seed)
+      const size = randomSize()
+      const difficulty = randomDifficulty()
+      const { puzzle, solution } = generateSudoku(size, difficulty)
       gameIdRef.current += 1
       const buffs = consumeBuffs(consumeArmed)
       if (buffs.opener) {
@@ -155,7 +151,6 @@ export function useSudokuGame(
         revives: buffs.revives,
         reviveUsed: false,
         opener: buffs.opener,
-        daily: options?.daily === true,
         timeElapsed: 0,
         gameWon: false,
         gameLost: false,
@@ -261,7 +256,6 @@ export function useSudokuGame(
             hintsUsed: s.hintsTotal - s.hintsRemaining,
             score: penalty,
             badge: 'Başarısız',
-            ...(s.daily ? { mode: 'daily' as const } : {}),
           })
           stopTimer()
           return lost
@@ -294,7 +288,6 @@ export function useSudokuGame(
         hintsUsed,
         score,
         badge,
-        ...(s.daily ? { mode: 'daily' as const } : {}),
       })
       stopTimer()
       return { ...s, board: next, errorRow: -1, errorCol: -1, history: [...s.history, cloneGrid(s.board)], gameWon: true, score, badge }
@@ -332,7 +325,6 @@ export function useSudokuGame(
         hintsUsed,
         score,
         badge,
-        ...(s.daily ? { mode: 'daily' as const } : {}),
       })
       stopTimer()
       return { ...s, board: next, hintsRemaining, freeHints, gameWon: true, score, badge, history: [...s.history, cloneGrid(s.board)] }

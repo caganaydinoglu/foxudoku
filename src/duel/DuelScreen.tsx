@@ -831,8 +831,12 @@ export default function DuelScreen({
             <NumberPad
               size={room?.gridSize ?? 9}
               onNumber={(n) => {
-                if (gs && gs.errorRow !== -1) tactileFeedback(vib, 'error')
-                else tactileFeedback(vib, 'tap')
+                // Geri bildirim, önceki hamlenin hatasına değil ŞU ANKİ girişe göre verilir.
+                const r = gs?.selectedRow ?? -1
+                const c = gs?.selectedCol ?? -1
+                const cell = gs && r >= 0 ? gs.board[r]?.[c] : null
+                const wrong = !!cell && !cell.isFixed && gs!.solution[r]?.[c]?.value !== n
+                tactileFeedback(vib, wrong ? 'error' : 'tap')
                 duel.inputNumber(n)
               }}
             />

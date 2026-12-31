@@ -236,10 +236,7 @@
     "freezeUsed": "Gel utilisé : ta série est protégée ({{count}} jour).",
     "hintsLabel": "Indices : {{hints}}",
     "startWithBoosters": "Commencer une nouvelle partie ({{count}})",
-    "badgeReward": "Tu as gagné +{{coins}} pièces de renard",
-    "dailyTag": "Défi du jour",
-    "dailyButton": "DÉFI DU JOUR",
-    "dailyTitle": "La grille du jour — tout le monde joue la même"
+    "badgeReward": "Tu as gagné +{{coins}} pièces de renard"
   },
   "controls": {
     "undo": "ANNULER",
@@ -302,13 +299,7 @@
     "kindDraw": "match nul",
     "resWin": "V",
     "resLoss": "D",
-    "resDraw": "N",
-    "leaderboardTitle": "CLASSEMENT HEBDOMADAIRE",
-    "leaderboardRefresh": "Actualiser",
-    "leaderboardNote": "Score total de la semaine. Tous les joueurs connectés avec Google participent.",
-    "leaderboardEmpty": "Personne n’a encore marqué cette semaine. Sois le premier !",
-    "leaderboardYou": "(toi)",
-    "leaderboardGames": "{{count}} parties"
+    "resDraw": "N"
   },
   "streak": {
     "title": "Séries",

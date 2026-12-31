@@ -236,10 +236,7 @@
     "freezeUsed": "ストリークフリーズを使用しました：連続記録を守りました（{{count}}日）。",
     "hintsLabel": "ヒント：{{hints}}",
     "startWithBoosters": "新しいゲームを始める（{{count}}）",
-    "badgeReward": "キツネコインを{{coins}}枚獲得",
-    "dailyTag": "今日のチャレンジ",
-    "dailyButton": "今日のチャレンジ",
-    "dailyTitle": "今日の盤面 — みんな同じパズルを遊びます"
+    "badgeReward": "キツネコインを{{coins}}枚獲得"
   },
   "controls": {
     "undo": "元に戻す",
@@ -302,13 +299,7 @@
     "kindDraw": "引き分け",
     "resWin": "勝",
     "resLoss": "敗",
-    "resDraw": "分",
-    "leaderboardTitle": "週間ランキング",
-    "leaderboardRefresh": "更新",
-    "leaderboardNote": "今週の合計スコア。Googleでログインした全員が参加します。",
-    "leaderboardEmpty": "今週はまだ誰もスコアを記録していません。最初の一人になりましょう！",
-    "leaderboardYou": "（あなた）",
-    "leaderboardGames": "{{count}}ゲーム"
+    "resDraw": "分"
   },
   "streak": {
     "title": "連続日数",

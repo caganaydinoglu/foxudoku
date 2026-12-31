@@ -291,8 +291,6 @@ function statData(stat: StatFields): Record<string, unknown> {
   } else if (stat.mode === 'coop') {
     data.mode = 'coop'
     data.partner = stat.partner ?? null
-  } else if (stat.mode === 'daily') {
-    data.mode = 'daily'
   }
   return data
 }
@@ -346,8 +344,6 @@ export async function syncWithCloud(user: AuthUser, local: GameStat[]): Promise<
     } else if (v.mode === 'coop') {
       stat.mode = 'coop'
       stat.partner = typeof v.partner === 'string' ? v.partner : null
-    } else if (v.mode === 'daily') {
-      stat.mode = 'daily'
     }
     return stat
   })

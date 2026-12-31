@@ -236,10 +236,7 @@
     "freezeUsed": "Freeze gebruikt: je reeks is veilig ({{count}} dag).",
     "hintsLabel": "Hints: {{hints}}",
     "startWithBoosters": "Nieuw spel starten ({{count}})",
-    "badgeReward": "Je hebt +{{coins}} vosjesmunten verdiend",
-    "dailyTag": "Puzzel van de dag",
-    "dailyButton": "PUZZEL VAN DE DAG",
-    "dailyTitle": "Het bord van vandaag — iedereen speelt dezelfde puzzel"
+    "badgeReward": "Je hebt +{{coins}} vosjesmunten verdiend"
   },
   "controls": {
     "undo": "ONGEDAAN MAKEN",
@@ -302,13 +299,7 @@
     "kindDraw": "gelijkspel",
     "resWin": "W",
     "resLoss": "V",
-    "resDraw": "G",
-    "leaderboardTitle": "WEKELIJKSE RANGLIJST",
-    "leaderboardRefresh": "Vernieuwen",
-    "leaderboardNote": "Totaalscore van deze week. Iedereen die met Google inlogt doet mee.",
-    "leaderboardEmpty": "Niemand heeft deze week nog gescoord. Wees de eerste!",
-    "leaderboardYou": "(jij)",
-    "leaderboardGames": "{{count}} spellen"
+    "resDraw": "G"
   },
   "streak": {
     "title": "Reeksen",

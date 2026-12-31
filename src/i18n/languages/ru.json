@@ -236,10 +236,7 @@
     "freezeUsed": "Заморозка использована: серия сохранена ({{count}} дн.).",
     "hintsLabel": "Подсказки: {{hints}}",
     "startWithBoosters": "Начать новую игру ({{count}})",
-    "badgeReward": "Ты получил +{{coins}} лисьих монет",
-    "dailyTag": "Задача дня",
-    "dailyButton": "ЗАДАЧА ДНЯ",
-    "dailyTitle": "Доска дня — все играют одно и то же судоку"
+    "badgeReward": "Ты получил +{{coins}} лисьих монет"
   },
   "controls": {
     "undo": "ОТМЕНИТЬ",
@@ -302,13 +299,7 @@
     "kindDraw": "ничья",
     "resWin": "В",
     "resLoss": "П",
-    "resDraw": "Н",
-    "leaderboardTitle": "НЕДЕЛЬНЫЙ РЕЙТИНГ",
-    "leaderboardRefresh": "Обновить",
-    "leaderboardNote": "Сумма очков за эту неделю. Участвуют все, кто вошёл через Google.",
-    "leaderboardEmpty": "На этой неделе ещё никто не набрал очки. Будь первым!",
-    "leaderboardYou": "(ты)",
-    "leaderboardGames": "{{count}} игр"
+    "resDraw": "Н"
   },
   "streak": {
     "title": "Серии",

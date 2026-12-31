@@ -1,7 +1,7 @@
 import type { Difficulty } from '../domain/sudoku'
 
 /** Oyun türü: tek kişilik (klasik), düello veya ortak çözüm. Eski kayıtlarda alan yok = solo. */
-export type GameMode = 'solo' | 'duel' | 'coop' | 'daily'
+export type GameMode = 'solo' | 'duel' | 'coop'
 
 /** Düello turunun bitiş biçimi. */
 export type DuelResultKind = 'solved' | 'opponent-failed' | 'walkover' | 'lost' | 'draw'

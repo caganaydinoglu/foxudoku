@@ -236,10 +236,7 @@
     "freezeUsed": "已使用连胜冻结：连胜保住了（{{count}} 天）。",
     "hintsLabel": "提示：{{hints}}",
     "startWithBoosters": "开始新游戏（{{count}}）",
-    "badgeReward": "你获得了 +{{coins}} 狐狸币",
-    "dailyTag": "每日挑战",
-    "dailyButton": "每日挑战",
-    "dailyTitle": "今日棋盘 — 大家玩同一道数独"
+    "badgeReward": "你获得了 +{{coins}} 狐狸币"
   },
   "controls": {
     "undo": "撤销",
@@ -302,13 +299,7 @@
     "kindDraw": "平局",
     "resWin": "胜",
     "resLoss": "负",
-    "resDraw": "平",
-    "leaderboardTitle": "每周排行榜",
-    "leaderboardRefresh": "刷新",
-    "leaderboardNote": "本周总积分。所有用 Google 登录的玩家都参与。",
-    "leaderboardEmpty": "本周还没有人得分。来当第一个吧！",
-    "leaderboardYou": "（你）",
-    "leaderboardGames": "{{count}} 局"
+    "resDraw": "平"
   },
   "streak": {
     "title": "连续天数",

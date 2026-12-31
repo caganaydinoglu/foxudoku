@@ -236,10 +236,7 @@
     "freezeUsed": "Streak freeze used: your streak is safe ({{count}} day).",
     "hintsLabel": "Hints: {{hints}}",
     "startWithBoosters": "Start new game ({{count}})",
-    "badgeReward": "You earned +{{coins}} fox coins",
-    "dailyTag": "Daily challenge",
-    "dailyButton": "DAILY CHALLENGE",
-    "dailyTitle": "Today’s board — everyone plays the same puzzle"
+    "badgeReward": "You earned +{{coins}} fox coins"
   },
   "controls": {
     "undo": "UNDO",
@@ -302,13 +299,7 @@
     "kindDraw": "draw",
     "resWin": "W",
     "resLoss": "L",
-    "resDraw": "D",
-    "leaderboardTitle": "WEEKLY LEADERBOARD",
-    "leaderboardRefresh": "Refresh",
-    "leaderboardNote": "Total score this week. Everyone signed in with Google joins.",
-    "leaderboardEmpty": "No one has scored this week yet. Be the first!",
-    "leaderboardYou": "(you)",
-    "leaderboardGames": "{{count}} games"
+    "resDraw": "D"
   },
   "streak": {
     "title": "Streaks",

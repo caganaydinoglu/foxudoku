@@ -236,10 +236,7 @@
     "freezeUsed": "تم استخدام التجميد: سلسلتك محفوظة ({{count}} يوم).",
     "hintsLabel": "التلميحات: {{hints}}",
     "startWithBoosters": "ابدأ لعبة جديدة ({{count}})",
-    "badgeReward": "ربحت +{{coins}} من عملات الثعلب",
-    "dailyTag": "لغز اليوم",
-    "dailyButton": "لغز اليوم",
-    "dailyTitle": "لوحة اليوم — الجميع يلعبون اللغز نفسه"
+    "badgeReward": "ربحت +{{coins}} من عملات الثعلب"
   },
   "controls": {
     "undo": "تراجع",
@@ -302,13 +299,7 @@
     "kindDraw": "تعادل",
     "resWin": "ف",
     "resLoss": "خ",
-    "resDraw": "ت",
-    "leaderboardTitle": "ترتيب الأسبوع",
-    "leaderboardRefresh": "تحديث",
-    "leaderboardNote": "مجموع النقاط هذا الأسبوع. يشارك كل من يسجل الدخول عبر Google.",
-    "leaderboardEmpty": "لم يسجل أحد نقاطًا هذا الأسبوع بعد. كن الأول!",
-    "leaderboardYou": "(أنت)",
-    "leaderboardGames": "{{count}} لعبة"
+    "resDraw": "ت"
   },
   "streak": {
     "title": "السلاسل",

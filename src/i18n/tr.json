@@ -236,10 +236,7 @@
     "freezeUsed": "Dondurma kullanıldı: serin korundu ({{count}} gün).",
     "hintsLabel": "İpucu: {{hints}}",
     "startWithBoosters": "Yeni oyunla başlat ({{count}})",
-    "badgeReward": "+{{coins}} tilki parası kazandın",
-    "dailyTag": "Günün bulmacası",
-    "dailyButton": "GÜNÜN BULMACASI",
-    "dailyTitle": "Bugünün tahtası — herkes aynı bulmacayı oynar"
+    "badgeReward": "+{{coins}} tilki parası kazandın"
   },
   "controls": {
     "undo": "GERİ AL",
@@ -302,13 +299,7 @@
     "kindDraw": "berabere",
     "resWin": "G",
     "resLoss": "Y",
-    "resDraw": "B",
-    "leaderboardTitle": "HAFTALIK LİDERLİK",
-    "leaderboardRefresh": "Yenile",
-    "leaderboardNote": "Bu haftanın toplam puanı. Google ile giriş yapan herkes katılır.",
-    "leaderboardEmpty": "Bu hafta henüz puan yazan olmadı. İlk sen ol!",
-    "leaderboardYou": "(sen)",
-    "leaderboardGames": "{{count}} oyun"
+    "resDraw": "B"
   },
   "streak": {
     "title": "Seriler",

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, Medal, RefreshCw, Swords, Trophy, Users, X } from 'lucide-react'
+import { ArrowLeft, Medal, Swords, Trophy, Users, X } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
 import {
   calcCurrentStreak,
@@ -16,7 +16,6 @@ import {
 import { ACHIEVEMENTS, evaluateAchievements } from '../store/achievements'
 import i18n from '../i18n'
 import { difficultyLabel, isFailedRating, ratingLabel } from '../i18n/labels'
-import { fetchWeeklyLeaderboard, type LeaderboardRow } from '../store/leaderboard'
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'lessons'
 
@@ -26,13 +25,11 @@ export function StatsScreen({
   stats,
   streak,
   freezeLog,
-  userUid,
   onNav,
 }: {
   stats: GameStat[]
   streak?: number
   freezeLog?: Record<string, true>
-  userUid?: string | null
   onNav: (n: Nav) => void
 }) {
   const { t } = useTranslation()
@@ -84,8 +81,6 @@ export function StatsScreen({
 
             <BadgeTeaser stats={stats} freezeLog={freezeLog} onNav={onNav} />
 
-            <WeeklyLeaderboard userUid={userUid} />
-
             <ActivityHeatmap stats={stats} />
 
             <h3 style={{ margin: '4px 4px 0' }}>{t('stats.history')}</h3>
@@ -97,11 +92,6 @@ export function StatsScreen({
                     {s.mode === 'duel' && (
                       <span className="duel-tag">
                         <Swords size={11} /> {t('stats.duelTag')}{s.duelRound ? ` • ${t('stats.duelRound', { round: s.duelRound })}` : ''}
-                      </span>
-                    )}
-                    {s.mode === 'daily' && (
-                      <span className="duel-tag">
-                        <Trophy size={11} /> {t('game.dailyTag')}
                       </span>
                     )}
                     {s.mode === 'coop' && (
@@ -366,49 +356,5 @@ function BadgeTeaser({ stats, freezeLog, onNav }: { stats: GameStat[]; freezeLog
       </span>
       <span style={{ color: 'var(--primary)', fontWeight: 900 }}>→</span>
     </button>
-  )
-}
-
-/** Haftalık liderlik tablosu (Firestore `leaderboard`, bu hafta). */
-function WeeklyLeaderboard({ userUid }: { userUid?: string | null }) {
-  const { t } = useTranslation()
-  const [rows, setRows] = useState<LeaderboardRow[] | null>(null)
-  const [error, setError] = useState(false)
-  const load = useCallback(() => {
-    setError(false)
-    void fetchWeeklyLeaderboard(20).then((r) => {
-      setRows(r)
-      if (r.length === 0) setError(true)
-    })
-  }, [])
-  useEffect(() => {
-    load()
-  }, [load])
-  return (
-    <div className="card lb-card">
-      <div className="lb-head">
-        <span className="hl"><Trophy size={15} /> {t('stats.leaderboardTitle')}</span>
-        <button className="link-btn" onClick={load} aria-label={t('stats.leaderboardRefresh')}>
-          <RefreshCw size={13} /> {t('stats.leaderboardRefresh')}
-        </button>
-      </div>
-      <p className="lb-note">{t('stats.leaderboardNote')}</p>
-      {rows === null ? (
-        <p className="lb-note">{t('common.loading')}</p>
-      ) : error || rows.length === 0 ? (
-        <p className="lb-note">{t('stats.leaderboardEmpty')}</p>
-      ) : (
-        <div className="lb-list">
-          {rows.map((r, i) => (
-            <div key={r.uid} className={r.uid === userUid ? 'lb-row me' : 'lb-row'}>
-              <span className="lb-rank">{i + 1}</span>
-              <span className="lb-name">{r.name}{r.uid === userUid ? ` ${t('stats.leaderboardYou')}` : ''}</span>
-              <span className="lb-games">{t('stats.leaderboardGames', { count: r.games })}</span>
-              <b className="lb-score">{r.score}</b>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
   )
 }

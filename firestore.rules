@@ -61,15 +61,6 @@ service cloud.firestore {
     match /rooms/{code} {
       allow delete: if isAdmin();
     }
-    // Haftalık liderlik: herkes okur; yalnızca belge sahibi kendi satırını yazar.
-    match /leaderboard/{docId} {
-      allow read: if true;
-      allow create, update: if request.auth != null
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.uid is string
-        && request.resource.data.score is number;
-      allow delete: if isAdmin();
-    }
     // Yapılandırma belgeleri (duyuru, özellik anahtarları): herkes (girişsiz dahil) okur,
     // yalnızca admin yazar.
     match /config/{docId} {

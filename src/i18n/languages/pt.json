@@ -236,10 +236,7 @@
     "freezeUsed": "Congelamento usado: sua sequência está salva ({{count}} dia).",
     "hintsLabel": "Dicas: {{hints}}",
     "startWithBoosters": "Começar novo jogo ({{count}})",
-    "badgeReward": "Você ganhou +{{coins}} moedas de raposa",
-    "dailyTag": "Desafio do dia",
-    "dailyButton": "DESAFIO DO DIA",
-    "dailyTitle": "O tabuleiro de hoje — todos jogam o mesmo sudoku"
+    "badgeReward": "Você ganhou +{{coins}} moedas de raposa"
   },
   "controls": {
     "undo": "DESFAZER",
@@ -302,13 +299,7 @@
     "kindDraw": "empate",
     "resWin": "V",
     "resLoss": "D",
-    "resDraw": "E",
-    "leaderboardTitle": "RANKING SEMANAL",
-    "leaderboardRefresh": "Atualizar",
-    "leaderboardNote": "Pontuação total desta semana. Participa quem entra com o Google.",
-    "leaderboardEmpty": "Ninguém pontuou esta semana ainda. Seja o primeiro!",
-    "leaderboardYou": "(você)",
-    "leaderboardGames": "{{count}} jogos"
+    "resDraw": "E"
   },
   "streak": {
     "title": "Sequências",
