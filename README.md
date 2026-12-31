@@ -75,8 +75,8 @@ The interface adapts to mobile, uses touch targets of at least 44 px, supports r
 ## Run locally
 
 ```bash
-git clone https://github.com/caganaydinoglu/foxudokuforweb.git
-cd foxudokuforweb
+git clone https://github.com/caganaydinoglu/foxudoku.git
+cd foxudoku
 npm install
 npm run dev
 ```
