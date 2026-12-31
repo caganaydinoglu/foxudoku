@@ -71,11 +71,25 @@ export async function getFirestoreDb(): Promise<Firestore | null> {
   return fb ? fb.db : null
 }
 
-export function toAuthUser(u: User): AuthUser {  return {
+/**
+ * Kullanıcının güncel fotoğraf adresini seçer.
+ *
+ * Firebase'de üst düzey `user.photoURL` hesap oluşturulduğu andaki değerde
+ * kalabiliyor (Google hesabında fotoğraf değişince bayatlıyor ve silüet
+ * döndürüyor). Sağlayıcı kaydındaki (`providerData[].photoURL`) adres ise
+ * girişte tazelenir. Bu yüzden önce sağlayıcı fotoğrafına bakılır.
+ */
+function pickPhotoUrl(u: User): string | null {
+  const providerPhoto = u.providerData?.find((p) => p.providerId === 'google.com' && p.photoURL)?.photoURL
+  return providerPhoto ?? u.photoURL ?? null
+}
+
+export function toAuthUser(u: User): AuthUser {
+  return {
     uid: u.uid,
     displayName: u.displayName ?? u.email?.split('@')[0] ?? i18n.t('auth.defaultUser'),
     email: u.email,
-    photoUrl: u.photoURL,
+    photoUrl: pickPhotoUrl(u),
   }
 }
 
@@ -123,12 +137,30 @@ export async function refreshGoogleProfile(): Promise<PhotoRefreshResult> {
   if (!fb) return { status: 'error' }
   const current = fb.auth.currentUser
   if (!current) return { status: 'error' }
+  const good = (p: PhotoRefreshResult): boolean => p.status === 'ok'
+  // 1) Önce popup'sız dene: reload, sağlayıcı fotoğrafını (güncel adres) getirir.
+  try {
+    const fresh = await refreshAuthProfile()
+    if (fresh) {
+      const res: PhotoRefreshResult = fresh.photoUrl
+        ? { status: 'ok', photoUrl: fresh.photoUrl, user: fresh }
+        : { status: 'no-photo' }
+      if (good(res)) return res
+      // Fotoğraf yok: yine de "no-photo" diyebiliriz; ama Google'da yeni eklenmiş
+      // olabilir diye yeniden doğrulamayı denemeden önce bir kez daha bakmayız.
+      if (fresh.photoUrl) return res
+    }
+  } catch {
+    /* aşağıda popup denenir */
+  }
+  // 2) reload fotoğraf getirmedi/başarısız oldu: Google ile yeniden doğrula.
   try {
     const { GoogleAuthProvider, reauthenticateWithPopup } = await import('firebase/auth')
     const provider = new GoogleAuthProvider()
     provider.setCustomParameters({ prompt: 'select_account' })
-    const cred = await reauthenticateWithPopup(current, provider)
-    const user = toAuthUser(fb.auth.currentUser ?? cred.user)
+    await reauthenticateWithPopup(current, provider)
+    const reloaded = await refreshAuthProfile()
+    const user = reloaded ?? toAuthUser(fb.auth.currentUser ?? current)
     return user.photoUrl ? { status: 'ok', photoUrl: user.photoUrl, user } : { status: 'no-photo' }
   } catch (e: unknown) {
     const code = (e as { code?: string })?.code ?? ''
