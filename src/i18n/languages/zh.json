@@ -2,7 +2,10 @@
   "app": {
     "offline": "你已离线 — 分数会保存在本设备上，联网后会自动同步。",
     "updateReady": "新版本已就绪。",
-    "updateReload": "刷新"
+    "updateReload": "刷新",
+    "maintenanceTitle": "短暂维护中",
+    "maintenanceBody": "FOXUDOKU 正在更新，请稍后再试。",
+    "maintenanceReload": "重试"
   },
   "nav": {},
   "common": {
@@ -862,7 +865,8 @@
       "rooms": "房间（总数）",
       "activeRooms": "活跃房间",
       "notePrefix": "注意：玩家数量读取自 Firestore 中的",
-      "noteSuffix": " 集合。玩家必须已登录才会写入其 meta 文档。"
+      "noteSuffix": " 集合。玩家必须已登录才会写入其 meta 文档。",
+      "games": "总局数"
     },
     "announcement": {
       "title": "发布公告",
@@ -891,7 +895,9 @@
       "cleanupDone": "已删除 {{total}} 个房间（超过 24 小时或已结束）。",
       "cleanupLog": "{{total}} 个房间",
       "empty": "暂无房间。",
-      "round": "第 {{round}} 回合"
+      "round": "第 {{round}} 回合",
+      "live": "活跃",
+      "stale": "已过期"
     },
     "features": {
       "title": "功能开关",
@@ -1269,5 +1275,9 @@
       "done": "很好！现在你可以自己找到了。"
     },
     "repeat": "练习 {{n}}"
+  },
+  "account": {
+    "bannedTitle": "你的账号已被暂停",
+    "bannedBody": "该账号因违反规则而无法使用。请联系我们申诉。"
   }
 }

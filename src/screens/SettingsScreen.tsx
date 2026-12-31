@@ -10,6 +10,7 @@ import { isAdminUser } from '../store/admin'
 import { GoogleLogo } from '../components/GoogleLogo'
 import { usePhotoUrl, initialOf, isDefaultAvatar, clearPhotoCache } from '../components/usePhotoUrl'
 import { clearStats } from '../store/stats'
+import type { FeatureFlags } from '../store/appConfig'
 import { snapReminderTime } from '../domain/streakReminder'
 import {
   disablePush,
@@ -59,6 +60,7 @@ export function SettingsScreen({
   streak,
   freezes,
   lastSuccessDay,
+  flags,
 }: {
   settings: AppSettings
   onChange: (s: AppSettings) => void
@@ -75,6 +77,7 @@ export function SettingsScreen({
   streak: number
   freezes: number
   lastSuccessDay: string | null
+  flags: FeatureFlags
 }) {
   // Profil fotoğrafı engelli ağlarda yüklenmeyebilir: baş harfe düşeriz.
   const avatar = usePhotoUrl(user?.photoUrl, user?.uid)
@@ -444,9 +447,11 @@ export function SettingsScreen({
             {pushMsg}
           </div>
         )}
-        <button className="btn ghost" style={{ marginTop: 8 }} onClick={() => onNav('stats')}>
-          <BarChart3 size={18} /> {t('settings.viewStats')}
-        </button>
+        {flags.statsEnabled && (
+          <button className="btn ghost" style={{ marginTop: 8 }} onClick={() => onNav('stats')}>
+            <BarChart3 size={18} /> {t('settings.viewStats')}
+          </button>
+        )}
         <button
           className="btn"
           style={{ background: 'color-mix(in srgb, var(--error) 18%, transparent)', color: 'var(--error)' }}

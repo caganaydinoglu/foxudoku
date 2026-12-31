@@ -2,7 +2,10 @@
   "app": {
     "offline": "Você está offline — as pontuações ficam salvas neste dispositivo e sincronizam quando a internet voltar.",
     "updateReady": "Uma nova versão está pronta.",
-    "updateReload": "Recarregar"
+    "updateReload": "Recarregar",
+    "maintenanceTitle": "Manutenção rápida",
+    "maintenanceBody": "FOXUDOKU está sendo atualizado. Tente novamente em instantes.",
+    "maintenanceReload": "Tentar novamente"
   },
   "nav": {},
   "common": {
@@ -862,7 +865,8 @@
       "rooms": "SALAS (total)",
       "activeRooms": "SALAS ATIVAS",
       "notePrefix": "Obs.: o número de jogadores é lido da coleção",
-      "noteSuffix": " do Firestore. Os jogadores precisam estar conectados para que o documento meta seja gravado."
+      "noteSuffix": " do Firestore. Os jogadores precisam estar conectados para que o documento meta seja gravado.",
+      "games": "Jogos no total"
     },
     "announcement": {
       "title": "Publicar anúncio",
@@ -891,7 +895,9 @@
       "cleanupDone": "{{total}} salas excluídas (com mais de 24 horas ou encerradas).",
       "cleanupLog": "{{total}} salas",
       "empty": "Nenhuma sala.",
-      "round": "RODADA {{round}}"
+      "round": "RODADA {{round}}",
+      "live": "Ativa",
+      "stale": "Antiga"
     },
     "features": {
       "title": "Chaves de recursos",
@@ -1269,5 +1275,9 @@
       "done": "Boa! Agora vais conseguir encontrá-lo sozinho."
     },
     "repeat": "Prática {{n}}"
+  },
+  "account": {
+    "bannedTitle": "Sua conta foi suspensa",
+    "bannedBody": "Esta conta não pode ser usada por violação das regras. Entre em contato para recorrer."
   }
 }

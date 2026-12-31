@@ -2,7 +2,10 @@
   "app": {
     "offline": "Sei offline — i punteggi vengono salvati su questo dispositivo e sincronizzati quando torni online.",
     "updateReady": "È disponibile una nuova versione.",
-    "updateReload": "Ricarica"
+    "updateReload": "Ricarica",
+    "maintenanceTitle": "Manutenzione breve",
+    "maintenanceBody": "FOXUDOKU è in aggiornamento. Riprova tra poco.",
+    "maintenanceReload": "Riprova"
   },
   "nav": {},
   "common": {
@@ -862,7 +865,8 @@
       "rooms": "STANZE (totali)",
       "activeRooms": "STANZE ATTIVE",
       "notePrefix": "Nota: il numero di giocatori viene letto dalla collezione",
-      "noteSuffix": " in Firestore. I giocatori devono aver effettuato l'accesso perché il loro documento meta venga scritto."
+      "noteSuffix": " in Firestore. I giocatori devono aver effettuato l'accesso perché il loro documento meta venga scritto.",
+      "games": "Partite totali"
     },
     "announcement": {
       "title": "Pubblica un annuncio",
@@ -891,7 +895,9 @@
       "cleanupDone": "{{total}} stanze eliminate (più vecchie di 24 ore o concluse).",
       "cleanupLog": "{{total}} stanze",
       "empty": "Nessuna stanza.",
-      "round": "ROUND {{round}}"
+      "round": "ROUND {{round}}",
+      "live": "Attiva",
+      "stale": "Vecchia"
     },
     "features": {
       "title": "Interruttori funzionalità",
@@ -1269,5 +1275,9 @@
       "done": "Ottimo! Ora saprai trovarlo da solo."
     },
     "repeat": "Esercizio {{n}}"
+  },
+  "account": {
+    "bannedTitle": "Il tuo account è sospeso",
+    "bannedBody": "Questo account non può essere usato per una violazione delle regole. Contattaci per fare ricorso."
   }
 }

@@ -1828,3 +1828,20 @@ kbd {
   .num-btn { height: 54px; }
   .action-btn { height: 54px; }
 }
+
+/* ── Duyuru şeridi + engel/bakım ekranları + oda tazelik etiketi ─────────── */
+.ann-bar {
+  display: flex; align-items: center; gap: 8px;
+  width: calc(100% - 24px); max-width: 520px; margin: 4px auto 2px; padding: 8px 6px 8px 12px;
+  border-radius: 12px; font-size: 13px; font-weight: 700; line-height: 1.35; text-align: left;
+  background: var(--primary-container); color: var(--on-primary-container);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+.ann-ico { flex: none; }
+.ann-text { flex: 1; min-width: 0; word-break: break-word; }
+.ann-x { width: 28px; height: 28px; flex: none; color: inherit; font-size: 16px; }
+.blocked-dialog { max-width: 420px; margin: auto; }
+.blocked-dialog h2 { margin: 0 0 8px; color: var(--error); }
+.blocked-dialog p { margin: 0; color: var(--on-surface-variant); font-size: 14px; line-height: 1.5; }
+.room-live { color: var(--primary); font-weight: 800; }
+.room-old { color: var(--on-surface-variant); font-weight: 700; }

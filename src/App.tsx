@@ -35,6 +35,9 @@ import type { LessonProgress } from './domain/lessons/types'
 import { UpdateBar } from './components/UpdateBar'
 import { consumeFreezes, earnForGame, loadWallet, mergeWallets, saveWallet, type Wallet } from './store/wallet'
 import { buildSyncMessage } from './domain/syncMessage'
+import { cachedConfig, dismissAnnouncement, isAnnouncementDismissed, loadAppConfig } from './store/appConfig'
+import { fetchDirectory, publishDirectory } from './store/directory'
+import { isAdminUser } from './store/admin'
 import { hasSuccessToday, localDayKey } from './domain/streakReminder'
 import { isPushSupported, markPushDisabled, syncPushSubscription } from './store/push'
 import { deleteWidgetSnapshot, clearWidgetToken } from './store/widgetSnapshot'
@@ -68,7 +71,10 @@ export default function App() {
   const [isSyncing, setIsSyncing] = useState(false)
   const [syncMessage, setSyncMessage] = useState<string | null>(null)
   const [wallet, setWallet] = useState<Wallet>(() => loadWallet())
+  const [config, setConfig] = useState(() => cachedConfig())
+  const [annDismissed, setAnnDismissed] = useState(() => isAnnouncementDismissed(cachedConfig().announcement))
   const [showOnboard, setShowOnboard] = useState(() => shouldShowOnboarding())
+  const [banned, setBanned] = useState(false)
   // Günlük giriş ödülü: günde bir kez, onboarding kapandıktan sonra gösterilir.
   const [dailyReward, setDailyReward] = useState<DailyResult | null>(null)
   const dailyDoneRef = useRef<string | null>(null)
@@ -115,6 +121,49 @@ export default function App() {
     }
   }, [])
 
+  // Yönetim paneli yapılandırması: duyuru + özellik anahtarları (açılışta, ön plana dönünce, 60 sn'de bir).
+  useEffect(() => {
+    let alive = true
+    const refresh = () => {
+      void loadAppConfig().then((c) => {
+        if (!alive) return
+        setConfig(c)
+        if (!c.flags.onboardingEnabled) {
+          markOnboarded()
+          setShowOnboard(false)
+        }
+      })
+    }
+    refresh()
+    const onFocus = () => {
+      if (document.visibilityState === 'visible') refresh()
+    }
+    document.addEventListener('visibilitychange', onFocus)
+    window.addEventListener('online', refresh)
+    const id = window.setInterval(refresh, 60_000)
+    return () => {
+      alive = false
+      document.removeEventListener('visibilitychange', onFocus)
+      window.removeEventListener('online', refresh)
+      window.clearInterval(id)
+    }
+  }, [])
+
+  // Hesap yasaklı mı? (yönetim panelinden ban) — dizin belgesinden okunur.
+  useEffect(() => {
+    if (!user) {
+      setBanned(false)
+      return
+    }
+    let alive = true
+    void fetchDirectory(user).then((d) => {
+      if (alive) setBanned(d?.banned === true)
+    })
+    return () => {
+      alive = false
+    }
+  }, [user])
+
   // Bitmiş oyunları giriş varsa buluta yükle + tilki parası kazandır
   const userRef = useRef(user)
   userRef.current = user
@@ -123,11 +172,22 @@ export default function App() {
   walletRef.current = wallet
   const settingsRef = useRef(settings)
   settingsRef.current = settings
+  const dirTimerRef = useRef<number | null>(null)
+  const scheduleDirectoryPublish = useCallback((u: AuthUser) => {
+    if (dirTimerRef.current !== null) window.clearTimeout(dirTimerRef.current)
+    dirTimerRef.current = window.setTimeout(() => {
+      dirTimerRef.current = null
+      void publishDirectory(u)
+    }, 1500)
+  }, [])
   const handleStatSaved = useCallback((s: SavedStat) => {
     const u = userRef.current
-    if (u) void uploadStat(u, s)
+    if (u) {
+      void uploadStat(u, s)
+      scheduleDirectoryPublish(u)
+    }
     setWallet(earnForGame(s.score > 0 && s.badge !== 'Başarısız', s.score))
-  }, [])
+  }, [scheduleDirectoryPublish])
 
   // Dondurma tüketimi tek yerden: oyun mantığı saf hesaplar, burada cüzdana işlenir.
   // Böylece mağaza, seri ekranı ve widget aynı sayıyı görür.
@@ -367,6 +427,7 @@ export default function App() {
       try {
         const res = await syncWithCloud(u, game.stats)
         game.setStats(res.merged)
+        void publishDirectory(u, res.merged)
 
         // Cüzdan + ayarlar: skorlardan ayrı belgelerde tutulur.
         const meta = await syncMeta(u, { wallet: walletRef.current, settings: settingsRef.current })
@@ -486,6 +547,42 @@ export default function App() {
     )
   }
 
+  // Yasaklı hesap: uygulama kullanılamaz, yalnızca çıkış yapılabilir.
+  if (banned && user) {
+    return (
+      <main className="app">
+        <div className="page">
+          <div className="dialog blocked-dialog">
+            <h2>{t('account.bannedTitle')}</h2>
+            <p>{t('account.bannedBody')}</p>
+            <button className="btn" onClick={() => void handleSignOut()}>
+              {t('settings.signOut')}
+            </button>
+          </div>
+        </div>
+      </main>
+    )
+  }
+
+  // Bakım modu: yönetici dışında herkes bilgilendirme ekranını görür.
+  if (config.flags.maintenanceMode && !isAdminUser(user)) {
+    return (
+      <main className="app">
+        <div className="page">
+          <div className="dialog blocked-dialog">
+            <h2>{t('app.maintenanceTitle')}</h2>
+            <p>{t('app.maintenanceBody')}</p>
+            <button className="btn" onClick={() => window.location.reload()}>
+              {t('app.maintenanceReload')}
+            </button>
+          </div>
+        </div>
+      </main>
+    )
+  }
+
+  const announcementText = config.announcement && !annDismissed ? config.announcement : ''
+
   return (
     <main className="app">
       {offline && (
@@ -519,7 +616,7 @@ export default function App() {
       )}
       <div key={nav} className="page-enter">
         {nav === 'game' && (
-          <GameScreen game={game} settings={settings} user={user} coins={wallet.coins} equipped={wallet.equipped} unlockedThemes={{ GOLD: wallet.goldUnlocked, ROSE: wallet.roseUnlocked }} ambient={wallet.ambientSelected} wallet={wallet} onWallet={setWallet} onSettingsChange={handleSettingsChange} onSignIn={handleSignIn} onNav={setNav} />
+          <GameScreen game={game} settings={settings} user={user} coins={wallet.coins} equipped={wallet.equipped} unlockedThemes={{ GOLD: wallet.goldUnlocked, ROSE: wallet.roseUnlocked }} ambient={wallet.ambientSelected} wallet={wallet} onWallet={setWallet} flags={config.flags} announcement={announcementText} onDismissAnnouncement={() => { dismissAnnouncement(config.announcement); setAnnDismissed(true) }} onSettingsChange={handleSettingsChange} onSignIn={handleSignIn} onNav={setNav} />
         )}
         {nav === 'lessons' && (
           <LessonsScreen
@@ -588,6 +685,7 @@ export default function App() {
             streak={game.streak}
             freezes={game.freezes}
             lastSuccessDay={lastSuccessDay}
+            flags={config.flags}
           />
         )}
       </div>

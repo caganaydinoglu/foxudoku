@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import confetti from 'canvas-confetti'
-import { BarChart3, BatteryCharging, Check, Coins, Flame, Gift, GraduationCap, Handshake, Hourglass, LifeBuoy, Medal, Plus, Power, Settings as SettingsIcon, Share2, Shield, ShieldCheck, Star, Swords, Timer, Trophy, Users, Volume2, VolumeX, X, Zap } from 'lucide-react'
+import { BarChart3, BatteryCharging, Check, Coins, Flame, Gift, GraduationCap, Handshake, Hourglass, LifeBuoy, Medal, Megaphone, Plus, Power, Settings as SettingsIcon, Share2, Shield, ShieldCheck, Star, Swords, Timer, Trophy, Users, Volume2, VolumeX, X, Zap } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
 import type { GameApi } from '../game/useSudokuGame'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
@@ -16,6 +16,7 @@ import { StreakReminderBanner } from '../components/StreakReminderBanner'
 import { ActionBar, NumberPad } from '../components/Controls'
 import { FoxLogo } from '../components/FoxLogo'
 import { KeyboardHint } from '../components/KeyboardHint'
+import type { FeatureFlags } from '../store/appConfig'
 import { usePhotoUrl, initialOf } from '../components/usePhotoUrl'
 import type { Equipped } from '../domain/accessories'
 import { GoogleLogo } from '../components/GoogleLogo'
@@ -95,6 +96,9 @@ export function GameScreen({
   ambient = 'rain',
   wallet,
   onWallet,
+  flags,
+  announcement,
+  onDismissAnnouncement,
   onSettingsChange,
   onSignIn,
   onNav,
@@ -109,6 +113,11 @@ export function GameScreen({
   ambient?: AmbientKind
   wallet: Wallet
   onWallet: (w: Wallet) => void
+  /** Yönetim panelinden gelen özellik anahtarları. */
+  flags: FeatureFlags
+  /** Yönetim panelinden yayınlanan duyuru (boşsa gösterilmez). */
+  announcement?: string
+  onDismissAnnouncement?: () => void
   onSettingsChange: (s: AppSettings) => void
   onSignIn: () => void
   onNav: (n: Nav) => void
@@ -426,9 +435,11 @@ export function GameScreen({
           <button className="streak-pill" onClick={() => onNav('streak')} title={t('game.streaksTitle')}>
             <Flame size={16} /> {streak}
           </button>
-          <button className="coin-pill" onClick={() => onNav('shop')} title={t('game.shopTitle')}>
-            <Coins size={15} /> {coins}
-          </button>
+          {flags.shopEnabled && (
+            <button className="coin-pill" onClick={() => onNav('shop')} title={t('game.shopTitle')}>
+              <Coins size={15} /> {coins}
+            </button>
+          )}
           {/* Mobilde Düello + Ortak Çözüm tek menüde (üst panel). Masaüstünde alttaki iki tuş kalır. */}
           <div className="modes-wrap modes-mobile" ref={modesRef}>
             <button
@@ -447,28 +458,32 @@ export function GameScreen({
             </button>
             {modesOpen && (
               <div className="modes-dropdown" role="menu" aria-label={t('game.modes')}>
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    setModesOpen(false)
-                    tactileFeedback(settings.vibrationEnabled, 'tap')
-                    onNav('duel')
-                  }}
-                >
-                  <Swords size={17} /> {t('game.duelButton')}
-                </button>
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    setModesOpen(false)
-                    tactileFeedback(settings.vibrationEnabled, 'tap')
-                    onNav('coop')
-                  }}
-                >
-                  <Handshake size={17} /> {t('game.coopButton')}
-                </button>
+                {flags.duelEnabled && (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setModesOpen(false)
+                      tactileFeedback(settings.vibrationEnabled, 'tap')
+                      onNav('duel')
+                    }}
+                  >
+                    <Swords size={17} /> {t('game.duelButton')}
+                  </button>
+                )}
+                {flags.duelEnabled && (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setModesOpen(false)
+                      tactileFeedback(settings.vibrationEnabled, 'tap')
+                      onNav('coop')
+                    }}
+                  >
+                    <Handshake size={17} /> {t('game.coopButton')}
+                  </button>
+                )}
                 <button
                   type="button"
                   role="menuitem"
@@ -588,6 +603,16 @@ export function GameScreen({
         </div>
       </header>
 
+      {announcement && (
+        <div className="ann-bar" role="status">
+          <Megaphone size={15} className="ann-ico" />
+          <span className="ann-text">{announcement}</span>
+          <button className="icon-btn ann-x" onClick={onDismissAnnouncement} aria-label={t('common.close')} title={t('common.close')}>
+            <X size={16} />
+          </button>
+        </div>
+      )}
+
       <StreakReminderBanner
         settings={settings}
         stats={game.stats}
@@ -698,29 +723,33 @@ export function GameScreen({
               />
               <KeyboardHint />
 
-              {/* DÜELLO girişi — modu kaldırmak istersen bu tuşu silmen yeterli. */}
-              <button
-                className="duel-entry desktop-modes"
-                onClick={() => {
-                  tactileFeedback(settings.vibrationEnabled, 'tap')
-                  onNav('duel')
-                }}
-                title={t('game.duelTitle')}
-              >
-                <Swords size={17} /> {t('game.duelButton')}
-              </button>
+              {/* DÜELLO girişi — yönetim panelinden kapatılabilir. */}
+              {flags.duelEnabled && (
+                <button
+                  className="duel-entry desktop-modes"
+                  onClick={() => {
+                    tactileFeedback(settings.vibrationEnabled, 'tap')
+                    onNav('duel')
+                  }}
+                  title={t('game.duelTitle')}
+                >
+                  <Swords size={17} /> {t('game.duelButton')}
+                </button>
+              )}
 
-              {/* ORTAK ÇÖZÜM girişi — modu kaldırmak istersen bu tuşu silmen yeterli. */}
-              <button
-                className="duel-entry desktop-modes"
-                onClick={() => {
-                  tactileFeedback(settings.vibrationEnabled, 'tap')
-                  onNav('coop')
-                }}
-                title={t('game.coopTitle')}
-              >
-                <Handshake size={17} /> {t('game.coopButton')}
-              </button>
+              {/* ORTAK ÇÖZÜM girişi — Düello anahtarına bağlı. */}
+              {flags.duelEnabled && (
+                <button
+                  className="duel-entry desktop-modes"
+                  onClick={() => {
+                    tactileFeedback(settings.vibrationEnabled, 'tap')
+                    onNav('coop')
+                  }}
+                  title={t('game.coopTitle')}
+                >
+                  <Handshake size={17} /> {t('game.coopButton')}
+                </button>
+              )}
 
               {/* EĞİTMEN — ortak çözümün altında, 50 derslik yol haritası. */}
               <button
@@ -795,9 +824,11 @@ export function GameScreen({
                       {copied ? t('game.copyDone') : t('game.shareScore')}
                     </button>
                   )}
-                  <button className="btn ghost" onClick={() => onNav('stats')}>
-                    <BarChart3 size={16} /> {t('game.stats')}
-                  </button>
+                  {flags.statsEnabled && (
+                    <button className="btn ghost" onClick={() => onNav('stats')}>
+                      <BarChart3 size={16} /> {t('game.stats')}
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

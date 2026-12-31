@@ -50,20 +50,14 @@ export async function clearAnnouncement(): Promise<void> {
   await setDoc(doc(db, 'config', 'app'), { announcement: '', updatedAt: Date.now() }, { merge: true })
 }
 
-export interface FeatureFlags {
-  duelEnabled: boolean
-  shopEnabled: boolean
-  statsEnabled: boolean
-  onboardingEnabled: boolean
-  maintenanceMode: boolean
-}
+import { DEFAULT_FLAGS, type FeatureFlags } from './appConfig'
+export { DEFAULT_FLAGS, type FeatureFlags }
 
-export const DEFAULT_FLAGS: FeatureFlags = {
-  duelEnabled: true,
-  shopEnabled: true,
-  statsEnabled: true,
-  onboardingEnabled: true,
-  maintenanceMode: false,
+/** Bu süreden uzun süredir güncellenmeyen oda "eski" sayılır (aktif değil). */
+export const ROOM_ACTIVE_MS = 10 * 60 * 1000
+
+export function isRoomActive(r: { status: string; updatedAt: number }, now = Date.now()): boolean {
+  return (r.status === 'playing' || r.status === 'waiting') && now - (r.updatedAt || 0) < ROOM_ACTIVE_MS
 }
 
 export async function getFeatureFlags(): Promise<FeatureFlags> {
@@ -158,12 +152,14 @@ export async function listLiveRooms(): Promise<LiveRoom[]> {
   return out
 }
 
-export async function getAggregateStats(): Promise<{ users: number; rooms: number; activeRooms: number }> {
+export async function getAggregateStats(): Promise<{ users: number; games: number; rooms: number; activeRooms: number }> {
   const [users, rooms] = await Promise.all([listUsers(), listLiveRooms()])
+  const now = Date.now()
   return {
     users: users.length,
+    games: users.reduce((t, u) => t + u.gameCount, 0),
     rooms: rooms.length,
-    activeRooms: rooms.filter((r) => r.status === 'playing' || r.status === 'waiting').length,
+    activeRooms: rooms.filter((r) => isRoomActive(r, now)).length,
   }
 }
 

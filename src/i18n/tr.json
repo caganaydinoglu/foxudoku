@@ -2,7 +2,10 @@
   "app": {
     "offline": "Çevrimdışısın — skorlar bu cihazda saklanır, internet gelince senkronlanır.",
     "updateReady": "Yeni sürüm hazır.",
-    "updateReload": "Yenile"
+    "updateReload": "Yenile",
+    "maintenanceTitle": "Kısa bir bakım var",
+    "maintenanceBody": "FOXUDOKU şu anda güncelleniyor. Lütfen birazdan tekrar dene.",
+    "maintenanceReload": "Tekrar dene"
   },
   "nav": {},
   "common": {
@@ -862,7 +865,8 @@
       "rooms": "ODA (toplam)",
       "activeRooms": "AKTİF ODA",
       "notePrefix": "Not: Oyuncu sayısı Firestore'daki",
-      "noteSuffix": " koleksiyonundan okunur. Oyuncuların meta belgesi yazması için giriş yapmış olmaları gerekir."
+      "noteSuffix": " koleksiyonundan okunur. Oyuncuların meta belgesi yazması için giriş yapmış olmaları gerekir.",
+      "games": "Toplam oyun"
     },
     "announcement": {
       "title": "Duyuru Yayınla",
@@ -891,7 +895,9 @@
       "cleanupDone": "{{total}} oda silindi (24 saatten eski veya bitmiş).",
       "cleanupLog": "{{total}} oda",
       "empty": "Oda yok.",
-      "round": "TUR {{round}}"
+      "round": "TUR {{round}}",
+      "live": "Aktif",
+      "stale": "Eski"
     },
     "features": {
       "title": "Özellik Anahtarları",
@@ -1269,5 +1275,9 @@
       "done": "Harika! Bunu artık kendin bulabilirsin."
     },
     "repeat": "Uygulama {{n}}"
+  },
+  "account": {
+    "bannedTitle": "Hesabın askıya alındı",
+    "bannedBody": "Bu hesap kurallar ihlali nedeniyle kullanılamıyor. İtiraz için bizimle iletişime geçebilirsin."
   }
 }

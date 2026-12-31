@@ -2,7 +2,10 @@
   "app": {
     "offline": "You're offline — scores are saved on this device and will sync when you're back online.",
     "updateReady": "A new version is ready.",
-    "updateReload": "Reload"
+    "updateReload": "Reload",
+    "maintenanceTitle": "Short maintenance",
+    "maintenanceBody": "FOXUDOKU is being updated right now. Please try again shortly.",
+    "maintenanceReload": "Try again"
   },
   "nav": {},
   "common": {
@@ -862,7 +865,8 @@
       "rooms": "ROOMS (total)",
       "activeRooms": "ACTIVE ROOMS",
       "notePrefix": "Note: the player count is read from the",
-      "noteSuffix": " collection in Firestore. Players must be signed in for their meta document to be written."
+      "noteSuffix": " collection in Firestore. Players must be signed in for their meta document to be written.",
+      "games": "Total games"
     },
     "announcement": {
       "title": "Publish Announcement",
@@ -891,7 +895,9 @@
       "cleanupDone": "{{total}} rooms deleted (older than 24 hours or finished).",
       "cleanupLog": "{{total}} rooms",
       "empty": "No rooms.",
-      "round": "ROUND {{round}}"
+      "round": "ROUND {{round}}",
+      "live": "Active",
+      "stale": "Stale"
     },
     "features": {
       "title": "Feature Flags",
@@ -1269,5 +1275,9 @@
       "done": "Great! You can spot this on your own now."
     },
     "repeat": "Practice {{n}}"
+  },
+  "account": {
+    "bannedTitle": "Your account is suspended",
+    "bannedBody": "This account cannot be used due to a rule violation. Contact us to appeal."
   }
 }

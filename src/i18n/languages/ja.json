@@ -2,7 +2,10 @@
   "app": {
     "offline": "オフラインです — スコアはこの端末に保存され、オンラインに戻ると同期されます。",
     "updateReady": "新しいバージョンがあります。",
-    "updateReload": "更新"
+    "updateReload": "更新",
+    "maintenanceTitle": "短時間のメンテナンス中",
+    "maintenanceBody": "FOXUDOKU を更新中です。少し経ってからもう一度お試しください。",
+    "maintenanceReload": "再試行"
   },
   "nav": {},
   "common": {
@@ -862,7 +865,8 @@
       "rooms": "ルーム（合計）",
       "activeRooms": "アクティブなルーム",
       "notePrefix": "注：プレイヤー数は Firestore の",
-      "noteSuffix": " コレクションから読み取ります。プレイヤーがメタ情報を書き込むにはログインが必要です。"
+      "noteSuffix": " コレクションから読み取ります。プレイヤーがメタ情報を書き込むにはログインが必要です。",
+      "games": "総ゲーム数"
     },
     "announcement": {
       "title": "お知らせを配信",
@@ -891,7 +895,9 @@
       "cleanupDone": "{{total}} 件のルームを削除しました（24時間以上前または終了済み）。",
       "cleanupLog": "{{total}} 件のルーム",
       "empty": "ルームがありません。",
-      "round": "ラウンド {{round}}"
+      "round": "ラウンド {{round}}",
+      "live": "アクティブ",
+      "stale": "古い"
     },
     "features": {
       "title": "機能フラグ",
@@ -1269,5 +1275,9 @@
       "done": "素晴らしい！もう自分で見つけられますね。"
     },
     "repeat": "練習 {{n}}"
+  },
+  "account": {
+    "bannedTitle": "アカウントが停止されています",
+    "bannedBody": "ルール違反のためこのアカウントは使用できません。異議はお問い合わせください。"
   }
 }

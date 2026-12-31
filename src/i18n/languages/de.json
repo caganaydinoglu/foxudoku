@@ -2,7 +2,10 @@
   "app": {
     "offline": "Du bist offline — Punkte werden auf diesem Gerät gespeichert und synchronisiert, sobald du wieder online bist.",
     "updateReady": "Eine neue Version ist bereit.",
-    "updateReload": "Neu laden"
+    "updateReload": "Neu laden",
+    "maintenanceTitle": "Kurze Wartung",
+    "maintenanceBody": "FOXUDOKU wird gerade aktualisiert. Versuche es gleich noch einmal.",
+    "maintenanceReload": "Erneut versuchen"
   },
   "nav": {},
   "common": {
@@ -862,7 +865,8 @@
       "rooms": "RÄUME (gesamt)",
       "activeRooms": "AKTIVE RÄUME",
       "notePrefix": "Hinweis: Die Spielerzahl wird aus der",
-      "noteSuffix": "-Sammlung in Firestore gelesen. Spieler müssen angemeldet sein, damit ihr Meta-Dokument geschrieben wird."
+      "noteSuffix": "-Sammlung in Firestore gelesen. Spieler müssen angemeldet sein, damit ihr Meta-Dokument geschrieben wird.",
+      "games": "Spiele gesamt"
     },
     "announcement": {
       "title": "Ankündigung veröffentlichen",
@@ -891,7 +895,9 @@
       "cleanupDone": "{{total}} Räume gelöscht (älter als 24 Stunden oder beendet).",
       "cleanupLog": "{{total}} Räume",
       "empty": "Keine Räume.",
-      "round": "RUNDE {{round}}"
+      "round": "RUNDE {{round}}",
+      "live": "Aktiv",
+      "stale": "Veraltet"
     },
     "features": {
       "title": "Feature-Flags",
@@ -1269,5 +1275,9 @@
       "done": "Super! Das findest du jetzt selbst."
     },
     "repeat": "Übung {{n}}"
+  },
+  "account": {
+    "bannedTitle": "Dein Konto wurde gesperrt",
+    "bannedBody": "Dieses Konto kann wegen eines Regelverstoßes nicht genutzt werden. Kontaktiere uns für Einspruch."
   }
 }

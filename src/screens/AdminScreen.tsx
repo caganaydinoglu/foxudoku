@@ -29,6 +29,7 @@ import {
   getFeatureFlags,
   getAnnouncement,
   isAdminUser,
+  isRoomActive,
   listLiveRooms,
   listUsers,
   setAnnouncement,
@@ -74,7 +75,7 @@ export function AdminScreen({
   const [tab, setTab] = useState<'genel' | 'duyuru' | 'oyuncu' | 'odalar' | 'ozellik' | 'kendim' | 'liderlik' | 'log'>('genel')
 
   // Genel istatistikler
-  const [agg, setAgg] = useState<{ users: number; rooms: number; activeRooms: number } | null>(null)
+  const [agg, setAgg] = useState<{ users: number; games: number; rooms: number; activeRooms: number } | null>(null)
   const [aggLoading, setAggLoading] = useState(false)
   const refreshAgg = async () => {
     setAggLoading(true)
@@ -358,11 +359,17 @@ export function AdminScreen({
               <Download size={14} /> {t('admin.exportCsv')}
             </button>
             {agg ? (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, marginTop: 8 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10, marginTop: 8 }}>
                 <div className="duel-scorebox">
                   <div className="duel-label">{t('admin.stats.players')}</div>
                   <div className="duel-bigscore">
                     <b>{agg.users}</b>
+                  </div>
+                </div>
+                <div className="duel-scorebox">
+                  <div className="duel-label">{t('admin.stats.games')}</div>
+                  <div className="duel-bigscore">
+                    <b>{agg.games}</b>
                   </div>
                 </div>
                 <div className="duel-scorebox">
@@ -529,8 +536,11 @@ export function AdminScreen({
                         {r.hostName} vs {r.guestName ?? '—'}
                       </div>
                     </div>
-                    <div style={{ color: 'var(--on-surface-variant)', fontSize: 11 }}>
-                      {r.updatedAt ? new Date(r.updatedAt).toLocaleTimeString(i18n.resolvedLanguage || 'tr') : ''}
+                    <div style={{ textAlign: 'right', fontSize: 11, color: 'var(--on-surface-variant)' }}>
+                      <div className={isRoomActive(r) ? 'room-live' : 'room-old'}>
+                        {isRoomActive(r) ? t('admin.rooms.live') : t('admin.rooms.stale')}
+                      </div>
+                      {r.updatedAt ? new Date(r.updatedAt).toLocaleString(i18n.resolvedLanguage || 'tr') : ''}
                     </div>
                   </div>
                 ))

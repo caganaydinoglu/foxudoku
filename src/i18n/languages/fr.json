@@ -2,7 +2,10 @@
   "app": {
     "offline": "Tu es hors ligne — les scores sont sauvegardés sur cet appareil et seront synchronisés quand tu retrouveras Internet.",
     "updateReady": "Une nouvelle version est prête.",
-    "updateReload": "Recharger"
+    "updateReload": "Recharger",
+    "maintenanceTitle": "Maintenance en cours",
+    "maintenanceBody": "FOXUDOKU est en cours de mise à jour. Réessaie dans un instant.",
+    "maintenanceReload": "Réessayer"
   },
   "nav": {},
   "common": {
@@ -862,7 +865,8 @@
       "rooms": "SALLES (total)",
       "activeRooms": "SALLES ACTIVES",
       "notePrefix": "Remarque : le nombre de joueurs est lu depuis la collection",
-      "noteSuffix": " dans Firestore. Les joueurs doivent être connectés pour que leur document meta soit écrit."
+      "noteSuffix": " dans Firestore. Les joueurs doivent être connectés pour que leur document meta soit écrit.",
+      "games": "Parties au total"
     },
     "announcement": {
       "title": "Publier une annonce",
@@ -891,7 +895,9 @@
       "cleanupDone": "{{total}} salles supprimées (plus de 24 heures ou terminées).",
       "cleanupLog": "{{total}} salles",
       "empty": "Aucune salle.",
-      "round": "MANCHE {{round}}"
+      "round": "MANCHE {{round}}",
+      "live": "Active",
+      "stale": "Ancienne"
     },
     "features": {
       "title": "Indicateurs de fonctionnalités",
@@ -1269,5 +1275,9 @@
       "done": "Bravo ! Tu sauras le repérer seul maintenant."
     },
     "repeat": "Entraînement {{n}}"
+  },
+  "account": {
+    "bannedTitle": "Ton compte est suspendu",
+    "bannedBody": "Ce compte ne peut pas être utilisé suite à une violation des règles. Contacte-nous pour faire appel."
   }
 }

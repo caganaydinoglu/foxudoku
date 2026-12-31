@@ -2,7 +2,10 @@
   "app": {
     "offline": "Jesteś offline — wyniki są zapisywane na tym urządzeniu i zsynchronizują się, gdy wrócisz online.",
     "updateReady": "Nowa wersja jest gotowa.",
-    "updateReload": "Odśwież"
+    "updateReload": "Odśwież",
+    "maintenanceTitle": "Krótka konserwacja",
+    "maintenanceBody": "FOXUDOKU jest aktualizowane. Spróbuj ponownie za chwilę.",
+    "maintenanceReload": "Spróbuj ponownie"
   },
   "nav": {},
   "common": {
@@ -862,7 +865,8 @@
       "rooms": "POKOJE (łącznie)",
       "activeRooms": "AKTYWNE POKOJE",
       "notePrefix": "Uwaga: liczba graczy jest odczytywana z kolekcji",
-      "noteSuffix": " w Firestore. Aby dokument meta gracza został zapisany, gracz musi być zalogowany."
+      "noteSuffix": " w Firestore. Aby dokument meta gracza został zapisany, gracz musi być zalogowany.",
+      "games": "Łącznie gier"
     },
     "announcement": {
       "title": "Opublikuj ogłoszenie",
@@ -891,7 +895,9 @@
       "cleanupDone": "Usunięto {{total}} pokoi (starsze niż 24 godziny lub zakończone).",
       "cleanupLog": "{{total}} pokoi",
       "empty": "Brak pokoi.",
-      "round": "RUNDA {{round}}"
+      "round": "RUNDA {{round}}",
+      "live": "Aktywna",
+      "stale": "Nieaktualna"
     },
     "features": {
       "title": "Przełączniki funkcji",
@@ -1269,5 +1275,9 @@
       "done": "Świetnie! Teraz znajdziesz to sam."
     },
     "repeat": "Trening {{n}}"
+  },
+  "account": {
+    "bannedTitle": "Twoje konto zostało zawieszone",
+    "bannedBody": "To konto nie może być używane z powodu naruszenia zasad. Skontaktuj się, aby odwołać się."
   }
 }

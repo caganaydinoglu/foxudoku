@@ -2,7 +2,10 @@
   "app": {
     "offline": "Je bent offline — scores worden op dit apparaat opgeslagen en gesynchroniseerd zodra je weer online bent.",
     "updateReady": "Een nieuwe versie is klaar.",
-    "updateReload": "Herladen"
+    "updateReload": "Herladen",
+    "maintenanceTitle": "Korte onderhoud",
+    "maintenanceBody": "FOXUDOKU wordt bijgewerkt. Probeer het straks opnieuw.",
+    "maintenanceReload": "Opnieuw proberen"
   },
   "nav": {},
   "common": {
@@ -862,7 +865,8 @@
       "rooms": "KAMERS (totaal)",
       "activeRooms": "ACTIEVE KAMERS",
       "notePrefix": "Let op: het aantal spelers wordt gelezen uit de",
-      "noteSuffix": "-collectie in Firestore. Spelers moeten ingelogd zijn zodat hun metabestand wordt geschreven."
+      "noteSuffix": "-collectie in Firestore. Spelers moeten ingelogd zijn zodat hun metabestand wordt geschreven.",
+      "games": "Totaal spellen"
     },
     "announcement": {
       "title": "Aankondiging plaatsen",
@@ -891,7 +895,9 @@
       "cleanupDone": "{{total}} kamers verwijderd (ouder dan 24 uur of afgelopen).",
       "cleanupLog": "{{total}} kamers",
       "empty": "Geen kamers.",
-      "round": "RONDE {{round}}"
+      "round": "RONDE {{round}}",
+      "live": "Actief",
+      "stale": "Verouderd"
     },
     "features": {
       "title": "Functieschakelaars",
@@ -1269,5 +1275,9 @@
       "done": "Top! Dit vind je nu zelf."
     },
     "repeat": "Oefening {{n}}"
+  },
+  "account": {
+    "bannedTitle": "Je account is geschorst",
+    "bannedBody": "Dit account kan niet worden gebruikt wegens een regel overtreding. Neem contact op voor bezwaar."
   }
 }
