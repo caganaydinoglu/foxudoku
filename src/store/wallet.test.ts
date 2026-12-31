@@ -26,7 +26,7 @@ import {
   setNextUse,
   type Wallet,
 } from './wallet'
-import type { GameStat } from './stats'
+import { todayIndex, type GameStat } from './stats'
 
 const fresh = (p: Partial<Wallet> = {}): Wallet => ({ ...parseWallet({}), ...p })
 
@@ -78,9 +78,15 @@ describe('parseWallet', () => {
   })
 
   it('freezeLog yalnızca nesne ise kopyalanır', () => {
-    expect(parseWallet({ freezeLog: { 5: true } }).freezeLog).toEqual({ 5: true })
-    expect(parseWallet({ freezeLog: 'x' }).freezeLog).toEqual({})
-    expect(parseWallet({ freezeLog: null }).freezeLog).toEqual({})
+    expect(parseWallet({ stockUsed: {}, freezeLog: { 5: true } }).freezeLog).toEqual({ 5: true })
+    expect(parseWallet({ stockUsed: {}, freezeLog: 'x' }).freezeLog).toEqual({})
+    expect(parseWallet({ stockUsed: {}, freezeLog: null }).freezeLog).toEqual({})
+  })
+
+  it('eski cüzdan (stockUsed yok) dondurma kaydını temizler', () => {
+    // Bulut birleşmesi hatası yüzünden biriken güvenilmez kayıt göçte atılır.
+    expect(parseWallet({ freezeLog: { 5: true } }).freezeLog).toEqual({})
+    expect(parseWallet({ freezeLog: { 5: true } }).stockUsed).toEqual({})
   })
 })
 
@@ -142,6 +148,30 @@ describe('mergeWallets (kural: hiçbir kazanım kaybolmaz)', () => {
     const local = fresh({ coins: 850, spent: 150 })
     const remote = fresh({ coins: 1050 })
     expect(mergeWallets(local, remote).coins).toBe(900)
+  })
+
+  it('tüketilen dondurma bulut birleşmesinde geri gelmez', () => {
+    // Bulut: 2 dondurma. Yerel: 1 tanesi harcandı; bulut hâlâ 2 gösteriyor.
+    saveWallet(fresh({ freezes: 2 }))
+    const local = consumeFreezes([200])
+    expect(local.freezes).toBe(1)
+    const remote = fresh({ freezes: 2 })
+    const m = mergeWallets(local, remote)
+    expect(m.freezes).toBe(1)
+    expect(m.stockUsed.freezes).toBe(1)
+  })
+
+  it('tüketilen güçlendirici bulut birleşmesinde geri gelmez', () => {
+    saveWallet(fresh({ shields: 1, useShieldNext: true }))
+    const buffs = consumeBuffs()
+    expect(buffs.mistakeLimit).toBe(4)
+    const local = loadWallet()
+    expect(local.shields).toBe(0)
+    expect(local.stockUsed.shields).toBe(1)
+    const remote = fresh({ shields: 1, useShieldNext: true })
+    const m = mergeWallets(local, remote)
+    expect(m.shields).toBe(0)
+    expect(m.useShieldNext).toBe(false)
   })
 
   it('boş cüzdanla birleşmek cüzdanı değiştirmez', () => {
@@ -374,12 +404,30 @@ describe('resolveStreak (saf hesap)', () => {
     expect(resolveStreak([stat({ badge: 'Başarısız', score: 0 })], fresh()).streak).toBe(0)
   })
 
-  it('kaçırılan günü dondurmayla kapatır ve harcanacak günü bildirir', () => {
+  it('kaçırılan günü dondurmayla kapatır ama seri sayısını artırmaz', () => {
     const stats = [stat({ timestamp: daysAgo(3) }), stat({ timestamp: daysAgo(2) })]
     const info = resolveStreak(stats, fresh({ freezes: 1 }))
-    expect(info.streak).toBe(3)
+    // Sadece gerçekten oynanan 2 gün sayılır; dün dondurmayla köprülenir.
+    expect(info.streak).toBe(2)
     expect(info.freezes).toBe(0)
     expect(info.pendingFreezeDays).toHaveLength(1)
+  })
+
+  it('dondurma yetmezse seri sıfırlanır ve dondurma harcanmaz', () => {
+    const stats = [stat({ timestamp: daysAgo(5) }), stat({ timestamp: daysAgo(4) })]
+    const info = resolveStreak(stats, fresh({ freezes: 1 }))
+    expect(info.streak).toBe(0)
+    expect(info.freezes).toBe(1)
+    expect(info.pendingFreezeDays).toEqual([])
+  })
+
+  it('önceki günlerin dondurma kaydı köprü kurar, sayı artmaz', () => {
+    // 2 gün önce ve bugün oynandı; aradaki dün kayıtlı dondurma ile köprülü.
+    const stats = [stat({ timestamp: daysAgo(2) }), stat()]
+    const wallet = fresh({ freezes: 0, stockUsed: { freezes: 1 }, freezeLog: { [String(todayIndex() - 1)]: true } })
+    const info = resolveStreak(stats, wallet)
+    expect(info.streak).toBe(2)
+    expect(info.freezes).toBe(0)
   })
 
   it('dondurma yoksa kaçırılan günde seri durur', () => {

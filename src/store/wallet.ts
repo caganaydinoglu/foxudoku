@@ -27,6 +27,10 @@ const AMBIENT_OWNED_KEY: Record<AmbientKind, keyof Wallet> = {
   snow: 'ambientSnow',
 }
 
+/** Tüketilebilir stok alanları. */
+export type StockKey = 'freezes' | 'shields' | 'hints' | 'mults' | 'freeHints' | 'openers' | 'timeShields' | 'errorAbsorbs' | 'revives'
+const STOCK_KEYS: StockKey[] = ['freezes', 'shields', 'hints', 'mults', 'freeHints', 'openers', 'timeShields', 'errorAbsorbs', 'revives']
+
 /** Yağmur varsayılan sestir; satın alınmadan da kullanılabilir. */
 export function ownsAmbient(w: Wallet, kind: AmbientKind): boolean {
   if (kind === 'rain') return true
@@ -73,6 +77,11 @@ export interface Wallet {
   ambientSnow: boolean
   /** Oyun sırasında çalınacak ortam sesi (varsayılan: yağmur, ücretsiz). */
   ambientSelected: AmbientKind
+  /**
+   * Bugüne kadar tüketilen stokların toplamı (yalnızca artar). Bulut birleşmesinde
+   * harcanan güçlendirme/dondurmanın geri gelmesini engeller: elde = stok + tüketilen.
+   */
+  stockUsed: Partial<Record<StockKey, number>>
   freezeLog: Record<string, true>
   /** Satın alınmış tilki aksesuarları (id -> true). */
   ownedAccessories: Record<string, true>
@@ -145,6 +154,7 @@ const DEFAULTS: Wallet = {
   ambientLibrary: false,
   ambientSnow: false,
   ambientSelected: 'rain',
+  stockUsed: {},
   freezeLog: {},
   ownedAccessories: {},
   equipped: emptyEquipped(),
@@ -184,15 +194,30 @@ export function parseOwnedAccessories(raw: unknown): Record<string, true> {
   return out
 }
 
+function parseStockUsed(raw: unknown): Partial<Record<StockKey, number>> {
+  const out: Partial<Record<StockKey, number>> = {}
+  if (!raw || typeof raw !== 'object') return out
+  const r = raw as Record<string, unknown>
+  for (const k of STOCK_KEYS) {
+    const n = r[k]
+    if (typeof n === 'number' && Number.isFinite(n) && n > 0) out[k] = Math.floor(n)
+  }
+  return out
+}
+
 // Buluttan gelen ham veriyi güvenli bir Wallet'a çevirir (eksik/bozuk alanlara dayanıklı).
 export function parseWallet(raw: unknown): Wallet {
   const v = (raw ?? {}) as Partial<Wallet>
   const s = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) ? Math.max(0, Math.floor(x)) : 0)
   const b = (x: unknown) => x === true
   const owned = parseOwnedAccessories(v.ownedAccessories)
+  // Eski (stockUsed alanı olmayan) cüzdanlar: dondurma kaydı bulut birleşmesi
+  // hatası yüzünden güvenilmez durumdaydı; göçte temizlenir.
+  const legacy = v.stockUsed === undefined
   const wallet: Wallet = {
     coins: s(v.coins),
     spent: s(v.spent),
+    stockUsed: parseStockUsed(v.stockUsed),
     freezes: s(v.freezes),
     shields: s(v.shields),
     hints: s(v.hints),
@@ -221,7 +246,7 @@ export function parseWallet(raw: unknown): Wallet {
     ambientLibrary: b(v.ambientLibrary),
     ambientSnow: b(v.ambientSnow),
     ambientSelected: 'rain',
-    freezeLog: typeof v.freezeLog === 'object' && v.freezeLog ? { ...(v.freezeLog as Record<string, true>) } : {},
+    freezeLog: !legacy && typeof v.freezeLog === 'object' && v.freezeLog ? { ...(v.freezeLog as Record<string, true>) } : {},
     ownedAccessories: owned,
     equipped: sanitizeEquipped(v.equipped as Partial<Record<AccessorySlot, string | null>> | undefined, owned),
     equippedUpdatedAt: s(v.equippedUpdatedAt),
@@ -250,20 +275,32 @@ export function mergeWallets(a: Wallet, b: Wallet): Wallet {
   const spent = max(a.spent, b.spent)
   const earned = max(a.coins + a.spent, b.coins + b.spent)
   const coins = Math.max(0, earned - spent)
+  // Stoklar için de aynı kural: elde edilen = stok + tüketilen (ikisi de monoton).
+  // Aksi hâlde tüketilen dondurma/güçlendirici eski bulut kopyasından geri geliyordu.
+  const stockUsed: Partial<Record<StockKey, number>> = {}
+  const mergeStock = (key: StockKey, cap: number): number => {
+    const usedA = a.stockUsed?.[key] ?? 0
+    const usedB = b.stockUsed?.[key] ?? 0
+    const used = max(usedA, usedB)
+    if (used > 0) stockUsed[key] = used
+    const earnedStock = max(a[key] + usedA, b[key] + usedB)
+    return Math.min(Math.max(0, earnedStock - used), cap)
+  }
   const ownedAccessories = { ...a.ownedAccessories, ...b.ownedAccessories }
   const newerEquipped = b.equippedUpdatedAt > a.equippedUpdatedAt ? b : a
   const merged: Wallet = {
     coins,
     spent,
-    freezes: Math.min(max(a.freezes, b.freezes), MAX_FREEZES),
-    shields: Math.min(max(a.shields, b.shields), MAX_BUFFS),
-    hints: Math.min(max(a.hints, b.hints), MAX_BUFFS),
-    mults: Math.min(max(a.mults, b.mults), MAX_BUFFS),
-    freeHints: Math.min(max(a.freeHints, b.freeHints), MAX_BUFFS),
-    openers: Math.min(max(a.openers, b.openers), MAX_BUFFS),
-    timeShields: Math.min(max(a.timeShields, b.timeShields), MAX_BUFFS),
-    errorAbsorbs: Math.min(max(a.errorAbsorbs, b.errorAbsorbs), MAX_BUFFS),
-    revives: Math.min(max(a.revives, b.revives), MAX_BUFFS),
+    stockUsed,
+    freezes: mergeStock('freezes', MAX_FREEZES),
+    shields: mergeStock('shields', MAX_BUFFS),
+    hints: mergeStock('hints', MAX_BUFFS),
+    mults: mergeStock('mults', MAX_BUFFS),
+    freeHints: mergeStock('freeHints', MAX_BUFFS),
+    openers: mergeStock('openers', MAX_BUFFS),
+    timeShields: mergeStock('timeShields', MAX_BUFFS),
+    errorAbsorbs: mergeStock('errorAbsorbs', MAX_BUFFS),
+    revives: mergeStock('revives', MAX_BUFFS),
     useShieldNext: a.useShieldNext || b.useShieldNext,
     useHintNext: a.useHintNext || b.useHintNext,
     useMultNext: a.useMultNext || b.useMultNext,
@@ -536,7 +573,9 @@ export function consumeBuffs(consume = true): RoundBuffs {
   let changed = false
   const take = (kind: BuffKind) => {
     if (w[NEXT_KEY[kind]] && w[STOCK_KEY[kind]] > 0) {
-      w[STOCK_KEY[kind]] -= 1
+      const stockKey = STOCK_KEY[kind]
+      w[stockKey] -= 1
+      w.stockUsed = { ...w.stockUsed, [stockKey]: (w.stockUsed?.[stockKey] ?? 0) + 1 }
       w[NEXT_KEY[kind]] = false
       changed = true
       return true
@@ -585,33 +624,44 @@ export function resolveStreak(stats: GameStat[], wallet: Wallet): StreakInfo {
   const days = successfulDays(stats)
   if (days.size === 0) return { streak: 0, freezes: w.freezes, pendingFreezeDays: [] }
   const today = todayIndex()
-  const minDay = Math.min(...days)
-  let d = days.has(today) ? today : today - 1
-  let streak = 0
-  let freezes = w.freezes
   const log = w.freezeLog
+  // Seri yalnızca gerçekten oynanan (başarılı) günlerden sayılır. Dondurulan günler
+  // sayıyı artırmaz; sadece aradaki boşluğu köprüleyip serinin sıfırlanmasını önler.
+  const played = [...days].filter((d) => d <= today).sort((a, b) => b - a)
+  if (played.length === 0) return { streak: 0, freezes: w.freezes, pendingFreezeDays: [] }
+
+  let freezes = w.freezes
   const pending: number[] = []
-  let guard = 0
-  while (d >= minDay && guard < 400) {
-    guard++
-    if (days.has(d)) {
-      streak++
-      d--
-      continue
+
+  // [from..to] aralığındaki oynanmamış günleri kayıtlı/kullanılabilir dondurmalarla
+  // köprülemeye çalışır. Yetmezse hiçbir şey harcamaz ve false döner.
+  const bridge = (from: number, to: number): boolean => {
+    if (from > to) return true
+    const need: number[] = []
+    for (let d = to; d >= from; d--) {
+      if (!log[d]) need.push(d)
     }
-    if (log[d]) {
-      streak++
-      d--
-      continue
-    }
-    if (freezes > 0) {
-      freezes--
-      pending.push(d)
-      streak++
-      d--
-      continue
-    }
-    break
+    if (need.length > freezes) return false
+    freezes -= need.length
+    pending.push(...need)
+    return true
+  }
+
+  const latest = played[0]!
+  // Bugün henüz oynanmadıysa seri dünden devam ediyor sayılır; bugünü kapatmak gerekmez.
+  // En son oynanan günden düne kadar olan boşluk köprülenemiyorsa seri bitmiştir.
+  const anchor = today - 1
+  if (latest < anchor && !bridge(latest + 1, anchor)) {
+    return { streak: 0, freezes: w.freezes, pendingFreezeDays: [] }
+  }
+
+  let streak = 1
+  let prev = latest
+  for (let i = 1; i < played.length; i++) {
+    const d = played[i]!
+    if (!bridge(d + 1, prev - 1)) break
+    streak++
+    prev = d
   }
   return { streak, freezes, pendingFreezeDays: pending }
 }
@@ -625,15 +675,17 @@ export function consumeFreezes(days: number[]): Wallet {
   if (days.length === 0) return w
   const log = { ...w.freezeLog }
   let freezes = w.freezes
+  let used = w.stockUsed?.freezes ?? 0
   let changed = false
   for (const d of days) {
     if (log[d] || freezes <= 0) continue
     freezes--
+    used++
     log[d] = true
     changed = true
   }
   if (!changed) return w
-  const next: Wallet = { ...w, freezes, freezeLog: log }
+  const next: Wallet = { ...w, freezes, freezeLog: log, stockUsed: { ...w.stockUsed, freezes: used } }
   saveWallet(next)
   return next
 }

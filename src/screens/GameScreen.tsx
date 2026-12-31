@@ -586,7 +586,7 @@ export function GameScreen({
 
               {/* EĞİTMEN — ortak çözümün altında, 50 derslik yol haritası. */}
               <button
-                className="duel-entry coach-entry"
+                className="duel-entry desktop-modes"
                 onClick={() => {
                   tactileFeedback(settings.vibrationEnabled, 'tap')
                   onNav('lessons')

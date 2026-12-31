@@ -1069,7 +1069,6 @@
     "title5": "连续天数在增长，狐狸很开心",
     "coinsLabel": "狐狸币",
     "loginStreak": "连续登录 {{days}} 天",
-    "missedSaved": "昨天没来，但你的冰淇淋保住了连续记录（{{days}} 个冰淇淋）。",
     "missedReset": "昨天没来，登录连续记录已重置。今天重新开始。",
     "giftTitle": "第 {{day}} 天礼物",
     "giftCoins": "{{amount}} 狐狸币",

@@ -122,21 +122,27 @@ export function calcCurrentStreak(stats: GameStat[]): number {
   return streak
 }
 
-export function calcMaxStreak(stats: GameStat[]): number {
-  const days = successfulDays(stats)
+export function calcMaxStreak(stats: GameStat[], freezeLog: Record<string, true> = {}): number {
+  // Yalnızca oynanan günler sayılır; dondurmayla köprülenen günler sayıyı artırmaz.
+  const days = successfulDays(stats).sort((a, b) => a - b)
   if (days.length === 0) return 0
   let max = 1
   let cur = 1
-  let prev = days[0]
+  let prev = days[0]!
   for (let i = 1; i < days.length; i++) {
-    if (days[i] === prev - 1) cur++
-    else {
-      if (cur > max) max = cur
-      cur = 1
+    const d = days[i]!
+    let bridged = true
+    for (let g = prev + 1; g < d; g++) {
+      if (!freezeLog[g]) {
+        bridged = false
+        break
+      }
     }
-    prev = days[i]
+    if (bridged) cur++
+    else cur = 1
+    if (cur > max) max = cur
+    prev = d
   }
-  if (cur > max) max = cur
   return max
 }
 

@@ -206,7 +206,7 @@
     "errorAbsorb": "Hata emniyeti: kalan yanlış hakkı",
     "revive": "İkinci şans hakkı",
     "reviveUsed": "kullanıldı",
-    "lessonsButton": "Eğitmen"
+    "lessonsButton": "EĞİTMEN"
   },
   "controls": {
     "undo": "GERİ AL",
@@ -1069,7 +1069,6 @@
     "title5": "Seri büyüyor, tilki mutlu",
     "coinsLabel": "tilki parası",
     "loginStreak": "{{days}} günlük giriş serisi",
-    "missedSaved": "Dün uğramadın ama dondurman seriyi kurtardı ({{days}} dondurma).",
     "missedReset": "Dün uğramadın, giriş serisi sıfırlandı. Bugün yeni bir başlangıç.",
     "giftTitle": "{{day}}. gün hediyesi",
     "giftCoins": "{{amount}} tilki parası",

@@ -206,7 +206,7 @@
     "errorAbsorb": "Error guard: wrong entries left",
     "revive": "Second chance left",
     "reviveUsed": "used",
-    "lessonsButton": "Tutor"
+    "lessonsButton": "TUTOR"
   },
   "controls": {
     "undo": "UNDO",
@@ -1069,7 +1069,6 @@
     "title5": "Your streak is growing, the fox is happy",
     "coinsLabel": "fox coins",
     "loginStreak": "{{days}}-day login streak",
-    "missedSaved": "You skipped yesterday, but your freeze saved the streak ({{days}} freeze).",
     "missedReset": "You skipped yesterday, so the login streak reset. A fresh start today.",
     "giftTitle": "Day {{day}} gift",
     "giftCoins": "{{amount}} fox coins",

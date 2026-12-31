@@ -206,7 +206,7 @@
     "errorAbsorb": "Garde-faute : erreurs restantes",
     "revive": "Secondes chances",
     "reviveUsed": "utilisée",
-    "lessonsButton": "Tuteur"
+    "lessonsButton": "TUTEUR"
   },
   "controls": {
     "undo": "ANNULER",
@@ -1069,7 +1069,6 @@
     "title5": "Ta série grandit, le renard est content",
     "coinsLabel": "pièces de renard",
     "loginStreak": "série de {{days}} jours",
-    "missedSaved": "Tu n’es pas venu hier, mais ta glace a sauvé la série ({{days}} glace).",
     "missedReset": "Tu n’es pas venu hier : la série est réinitialisée. Nouveau départ aujourd’hui.",
     "giftTitle": "Cadeau du jour {{day}}",
     "giftCoins": "{{amount}} pièces de renard",

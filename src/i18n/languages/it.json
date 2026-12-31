@@ -206,7 +206,7 @@
     "errorAbsorb": "Paracolpi: errori rimasti",
     "revive": "Seconde occasioni",
     "reviveUsed": "usata",
-    "lessonsButton": "Tutor"
+    "lessonsButton": "TUTOR"
   },
   "controls": {
     "undo": "ANNULLA",
@@ -1069,7 +1069,6 @@
     "title5": "La serie cresce, la volpe è felice",
     "coinsLabel": "monete volpe",
     "loginStreak": "serie di {{days}} giorni",
-    "missedSaved": "Ieri non sei passato, ma il tuo gelato ha salvato la serie ({{days}} gelato).",
     "missedReset": "Ieri non sei passato: la serie è ripartita da zero. Oggi nuovo inizio.",
     "giftTitle": "Regalo del giorno {{day}}",
     "giftCoins": "{{amount}} monete volpe",

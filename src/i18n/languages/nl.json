@@ -206,7 +206,7 @@
     "errorAbsorb": "Foutvanger: fouten over",
     "revive": "Tweede kansen",
     "reviveUsed": "gebruikt",
-    "lessonsButton": "Coach"
+    "lessonsButton": "COACH"
   },
   "controls": {
     "undo": "ONGEDAAN MAKEN",
@@ -1069,7 +1069,6 @@
     "title5": "Je reeks groeit, de vos is blij",
     "coinsLabel": "vossenmunten",
     "loginStreak": "{{days}} dagen inlogreeks",
-    "missedSaved": "Je was er gisteren niet, maar je ijsje redde de reeks ({{days}} ijsje).",
     "missedReset": "Je was er gisteren niet, dus de reeks is gereset. Vandaag een nieuwe start.",
     "giftTitle": "Cadeau voor dag {{day}}",
     "giftCoins": "{{amount}} vossenmunten",

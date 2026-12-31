@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Coins, Flame, Gift, Snowflake, Sparkles } from 'lucide-react'
+import { Coins, Flame, Gift, Sparkles } from 'lucide-react'
 import { FoxLogo } from './FoxLogo'
 import type { AccessorySlot } from '../domain/accessories'
 import { giftLabel, MILESTONES, type DailyResult } from '../store/dailyLogin'
@@ -47,15 +47,7 @@ export function DailyRewardDialog({
           </div>
         </div>
 
-        {result.missedYesterday && result.freezesUsed > 0 && (
-          <div className="daily-note freeze">
-            <Snowflake size={14} />
-            {t('daily.missedSaved', { days: result.freezesUsed })}
-          </div>
-        )}
-        {result.missedYesterday && result.freezesUsed === 0 && (
-          <div className="daily-note missed">{t('daily.missedReset')}</div>
-        )}
+        {result.missedYesterday && <div className="daily-note missed">{t('daily.missedReset')}</div>}
 
         {result.gift && (
           <div className="daily-gift">

@@ -21,10 +21,20 @@ type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'lessons'
 
 const locale = () => i18n.resolvedLanguage || i18n.language || 'tr'
 
-export function StatsScreen({ stats, streak, onNav }: { stats: GameStat[]; streak?: number; onNav: (n: Nav) => void }) {
+export function StatsScreen({
+  stats,
+  streak,
+  freezeLog,
+  onNav,
+}: {
+  stats: GameStat[]
+  streak?: number
+  freezeLog?: Record<string, true>
+  onNav: (n: Nav) => void
+}) {
   const { t } = useTranslation()
   const total = useMemo(() => stats.reduce((a, s) => a + s.score, 0), [stats])
-  const max = useMemo(() => calcMaxStreak(stats), [stats])
+  const max = useMemo(() => calcMaxStreak(stats, freezeLog), [stats, freezeLog])
   // Başlıktaki seri ile aynı olması için (dondurma hakkı kullanılmışsa o kazanır) dışarıdan gelen değeri tercih ederiz.
   const cur = useMemo(() => streak ?? calcCurrentStreak(stats), [streak, stats])
 

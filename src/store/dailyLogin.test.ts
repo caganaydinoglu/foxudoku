@@ -58,24 +58,22 @@ describe('günlük giriş ödülü', () => {
     const r = claimDailyLogin(loadWallet(), at(0))!
     expect(r.streak).toBe(1)
     expect(r.missedYesterday).toBe(true)
-    expect(r.freezesUsed).toBe(0)
+    expect('freezesUsed' in r).toBe(false)
   })
 
-  it('dün gelinmediyse ve dondurma harcandıysa bunu bildirir (yalnızca bir kez)', () => {
+  it('oyun dondurması günlük giriş serisini etkilemez ve mesaj üretmez', () => {
     const today = todayIndex()
     saveWallet(freshWallet())
-    // 3 gün önce giriş yapılmış; dün gelinmemiş ama dondurma harcanmış.
+    // 3 gün önce giriş yapılmış; dün gelinmemiş; oyun dondurma kaydı var.
     claimDailyLogin(loadWallet(), at(3))
     const w = loadWallet()
     w.freezeLog = { [String(today - 1)]: true }
     saveWallet(w)
     const r = claimDailyLogin(loadWallet(), at(0))!
     expect(r.missedYesterday).toBe(true)
-    expect(r.freezesUsed).toBe(1)
     expect(r.streak).toBe(1)
-    // ertesi gün aynı dondurma tekrar bildirilmez
-    const r2 = claimDailyLogin(loadWallet(), at(-1))!
-    expect(r2.freezesUsed).toBe(0)
+    expect('freezesUsed' in r).toBe(false)
+    expect(loadDailyState().reportedFreezeDays).toEqual([])
   })
 
   it('eşikler: 15/30/60 sabit ve artan', () => {

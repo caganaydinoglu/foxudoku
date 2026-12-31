@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import i18n, { getStoredLang, loadLanguage } from './i18n'
 import { useSudokuGame, type SavedStat } from './game/useSudokuGame'
 import { loadSettings, saveSettings, updateSettings, type AppSettings } from './store/settings'
-import { insertStat, loadStats, type GameStat } from './store/stats'
+import { insertStat, loadStats, todayIndex, type GameStat } from './store/stats'
 import {
   isFirebaseConfigured,
   signInWithGoogle,
@@ -27,7 +27,7 @@ import { DailyRewardDialog } from './components/DailyRewardDialog'
 import { LessonsScreen } from './screens/LessonsScreen'
 import { NetworkNotice } from './components/NetworkNotice'
 import { maybeSwitchToFallback, optToStay, isPrimaryHost } from './store/domainFallback'
-import { claimDailyLogin, mergeDailyIntoLocal, type DailyResult } from './store/dailyLogin'
+import { claimDailyLogin, isoDay, mergeDailyIntoLocal, type DailyResult } from './store/dailyLogin'
 import { pullDailyState, pushDailyState } from './store/dailyCloud'
 import { loadProgress } from './store/lessons'
 import { pullLessons, pushLessons } from './store/lessonsCloud'
@@ -71,7 +71,7 @@ export default function App() {
   const [showOnboard, setShowOnboard] = useState(() => shouldShowOnboarding())
   // Günlük giriş ödülü: günde bir kez, onboarding kapandıktan sonra gösterilir.
   const [dailyReward, setDailyReward] = useState<DailyResult | null>(null)
-  const dailyCheckedRef = useRef<string | null>(null)
+  const dailyDoneRef = useRef<string | null>(null)
   // Kurumsal ağda ana alan adı sağlıksızsa bilgilendirme + otomatik geçiş.
   const [netSwitching, setNetSwitching] = useState(false)
   // Eğitmen ilerlemesi: para kazandırmadığı için giriş yapmamış oyuncu da ilerler;
@@ -203,41 +203,71 @@ export default function App() {
   // oyuncu tarayıcı verisini silerek her gün sınırsız para toplayabilirdi;
   // ayrıca iki alan adı (web.app / firebaseapp.com) iki ayrı cüzdan demek.
   //
-  // Akış: buluttaki durumu çek ve birleştir → bugünün ödülünü al → buluta yaz.
-  // Böylece aynı hesap iki cihazda/alan adında aynı gün ikinci kez alamaz.
-  // Bağımlılık olarak `user` nesnesi DEĞİL, `uid` (ilkel) kullanılır: Auth
-  // katmanı aynı kullanıcı için yeni bir nesne yayınladığında effect yeniden
-  // çalışıp iptal edilirse ödül verilir ama pencere açılmaz (sessiz ödül).
+  // Akış: ödül YERELDE hemen verilir (ağ beklemez); bulut durumu en fazla
+  // 1,2 sn denenir, gelmezse/gecikirse arka planda birleştirilip yazılır.
+  // Böylece engelli/yavaş ağlarda bile popup anında açılır.
+  const claimDailyFor = useCallback(async (uid: string) => {
+    const account = { uid } as AuthUser
+    let timedOut = false
+    const pull = pullDailyState(account).then((r) => {
+      if (timedOut) {
+        mergeDailyIntoLocal(r)
+        void pushDailyState(account)
+      }
+      return r
+    })
+    const remote = await Promise.race([
+      pull,
+      new Promise<null>((resolve) =>
+        window.setTimeout(() => {
+          timedOut = true
+          resolve(null)
+        }, 1200),
+      ),
+    ])
+    if (remote) mergeDailyIntoLocal(remote)
+    const result = claimDailyLogin(loadWallet())
+    if (result) {
+      // Pencere, ödül verildiyse HER ZAMAN gösterilir.
+      setDailyReward(result)
+      setWallet(loadWallet())
+    }
+    void pushDailyState(account)
+  }, [])
+
   const userUid = user?.uid ?? null
   useEffect(() => {
     if (showOnboard || !userUid) return
-    if (dailyCheckedRef.current === userUid) return
-    dailyCheckedRef.current = userUid
-    const account = { uid: userUid } as AuthUser
-    let cancelled = false
-    const timer = window.setTimeout(() => {
-      void (async () => {
-        try {
-          const remote = await pullDailyState(account)
-          if (cancelled) return
-          mergeDailyIntoLocal(remote)
-          const result = claimDailyLogin(loadWallet())
-          if (result) {
-            // Pencere, ödül verildiyse HER ZAMAN gösterilir (iptal edilmez).
-            setDailyReward(result)
-            setWallet(loadWallet())
-          }
-          await pushDailyState(account)
-        } catch {
-          /* ağ yoksa sessizce geç: ödül bir sonraki oturumda alınır */
-        }
-      })()
-    }, 900)
-    return () => {
-      cancelled = true
-      window.clearTimeout(timer)
+    const uid = userUid
+    let alive = true
+    let timer: number | null = null
+    const schedule = () => {
+      if (timer !== null) return
+      timer = window.setTimeout(() => {
+        timer = null
+        if (!alive) return
+        const stamp = `${uid}:${isoDay(todayIndex())}`
+        if (dailyDoneRef.current === stamp) return
+        dailyDoneRef.current = stamp
+        void claimDailyFor(uid)
+      }, 400)
     }
-  }, [showOnboard, userUid])
+    schedule()
+    // Uygulama açıkken (PWA arka planda) gün değişirse / ön plana dönünce tekrar dene.
+    const onWake = () => {
+      if (document.visibilityState === 'visible') schedule()
+    }
+    document.addEventListener('visibilitychange', onWake)
+    window.addEventListener('focus', onWake)
+    const id = window.setInterval(schedule, 30_000)
+    return () => {
+      alive = false
+      if (timer !== null) window.clearTimeout(timer)
+      document.removeEventListener('visibilitychange', onWake)
+      window.removeEventListener('focus', onWake)
+      window.clearInterval(id)
+    }
+  }, [showOnboard, userUid, claimDailyFor])
 
   // ── Eğitmen ilerlemesini buluttan çek ────────────────────────────────────
   useEffect(() => {
@@ -538,7 +568,9 @@ export default function App() {
             <DuelScreen user={user} onSignIn={handleSignIn} onNav={setNav} onDuelStat={handleDuelStat} />
           </Suspense>
         )}
-        {nav === 'stats' && <StatsScreen stats={game.stats} streak={game.streak} onNav={setNav} />}
+        {nav === 'stats' && (
+          <StatsScreen stats={game.stats} streak={game.streak} freezeLog={wallet.freezeLog} onNav={setNav} />
+        )}
         {/* ORTAK ÇÖZÜM (izole modül) — kaldırmak için bu bloğu ve yukarıdaki lazy import'u sil. */}
         {nav === 'coop' && (
           <Suspense

@@ -25,9 +25,6 @@ export const DAILY_COINS = 30
 export const MILESTONES = [15, 30, 60] as const
 export type Milestone = (typeof MILESTONES)[number]
 
-/** Seriyi kaçırdıktan sonra "dün geleydin" bilgisini göstermek için pencere. */
-const FREEZE_LOOKBACK_DAYS = 3
-
 export interface DailyState {
   v: 1
   /** Son ödül alınan yerel gün (YYYY-MM-DD) ya da null. */
@@ -133,13 +130,8 @@ export interface DailyResult {
   gift: Gift | null
   /** Hediyenin ait olduğu eşik (15/30/60). */
   giftDay: Milestone | null
-  /** Dün gelinmedi mi? (seri koptu) */
+  /** Dün gelinmedi mi? (giriş serisi sıfırlandı) */
   missedYesterday: boolean
-  /**
-   * Seri dondurmayla kurtarıldı mı? Dün gelinmediği hâlde dondurma
-   * harcanmışsa true olur ve kaç dondurma olduğu `freezesUsed`ta gelir.
-   */
-  freezesUsed: number
   /** Sonraki hediyeye kaç gün kaldı (yoksa null). */
   nextGiftIn: number | null
 }
@@ -216,17 +208,6 @@ export function claimDailyLogin(wallet: Wallet, now: number = Date.now()): Daily
   const claimedMilestones = missedYesterday ? [] : state.claimedMilestones.slice()
   const hit = MILESTONES.find((m) => streak >= m && !claimedMilestones.includes(m)) ?? null
 
-  // Dondurma bilgisi: son günlerde harcanan ve kullanıcıya henüz söylenmemiş günler.
-  const recent = new Set<number>()
-  for (let i = 0; i <= FREEZE_LOOKBACK_DAYS; i++) recent.add(today - i)
-  const reported = new Set(state.reportedFreezeDays)
-  const freezeDays = Object.keys(wallet.freezeLog ?? {})
-    .map((k) => Number(k))
-    .filter((n) => Number.isInteger(n) && recent.has(n))
-  const freshFreezes = freezeDays.filter((d) => !reported.has(d))
-  // "Dün gelmedin ama dondurma kurtardı" bilgisi yalnızca gösterilecek bir şey varsa.
-  const freezesUsed = missedYesterday ? freshFreezes.length : 0
-
   const nextGiftIn = (() => {
     const next = MILESTONES.find((m) => streak < m)
     return next === undefined ? null : next - streak
@@ -244,7 +225,8 @@ export function claimDailyLogin(wallet: Wallet, now: number = Date.now()): Daily
     lastClaimDay: todayIso,
     streak,
     claimedMilestones,
-    reportedFreezeDays: [...new Set([...state.reportedFreezeDays, ...freezeDays])].slice(-30),
+    // Dondurma oyun serisine aittir, günlük giriş serisine değil; eski alan temizlenir.
+    reportedFreezeDays: [],
   })
 
   return {
@@ -253,7 +235,6 @@ export function claimDailyLogin(wallet: Wallet, now: number = Date.now()): Daily
     gift,
     giftDay: hit,
     missedYesterday,
-    freezesUsed,
     nextGiftIn,
   }
 }

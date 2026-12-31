@@ -206,7 +206,7 @@
     "errorAbsorb": "Fehlerschutz: verbleibende Fehleingaben",
     "revive": "Zweite Chance übrig",
     "reviveUsed": "verbraucht",
-    "lessonsButton": "Trainer"
+    "lessonsButton": "TRAINER"
   },
   "controls": {
     "undo": "RÜCKGÄNGIG",
@@ -1069,7 +1069,6 @@
     "title5": "Deine Serie wächst, der Fuchs freut sich",
     "coinsLabel": "Fuchsmünzen",
     "loginStreak": "{{days}} Tage Login-Serie",
-    "missedSaved": "Gestern warst du nicht da, aber dein Eis hat die Serie gerettet ({{days}} Eis).",
     "missedReset": "Gestern warst du nicht da, die Login-Serie ist zurückgesetzt. Heute neu anfangen.",
     "giftTitle": "Geschenk für Tag {{day}}",
     "giftCoins": "{{amount}} Fuchsmünzen",

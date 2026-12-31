@@ -1069,7 +1069,6 @@
     "title5": "연속 일수가 늘어나서 여우가 행복해",
     "coinsLabel": "여우 코인",
     "loginStreak": "연속 로그인 {{days}}일",
-    "missedSaved": "어제 안 왔지만 아이스크림이 연속 기록을 지켰어요 ({{days}}개).",
     "missedReset": "어제 안 왔으니 연속 로그인이 초기화됐어요. 오늘 새로 시작해요.",
     "giftTitle": "{{day}}일째 선물",
     "giftCoins": "{{amount}} 여우 코인",

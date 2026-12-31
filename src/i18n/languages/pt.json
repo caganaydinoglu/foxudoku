@@ -206,7 +206,7 @@
     "errorAbsorb": "Seguro de erros: erros restantes",
     "revive": "Segundas chances",
     "reviveUsed": "usada",
-    "lessonsButton": "Tutor"
+    "lessonsButton": "TUTOR"
   },
   "controls": {
     "undo": "DESFAZER",
@@ -1069,7 +1069,6 @@
     "title5": "A tua sequência cresce, a raposa está feliz",
     "coinsLabel": "moedas de raposa",
     "loginStreak": "sequência de {{days}} dias",
-    "missedSaved": "Ontem não apareceste, mas o teu gelado salvou a sequência ({{days}} gelado).",
     "missedReset": "Ontem não apareceste, por isso a sequência reiniciou. Hoje é um novo começo.",
     "giftTitle": "Presente do dia {{day}}",
     "giftCoins": "{{amount}} moedas de raposa",

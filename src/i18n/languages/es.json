@@ -206,7 +206,7 @@
     "errorAbsorb": "Seguro de errores: fallos restantes",
     "revive": "Segundas oportunidades",
     "reviveUsed": "usada",
-    "lessonsButton": "Tutor"
+    "lessonsButton": "TUTOR"
   },
   "controls": {
     "undo": "DESHACER",
@@ -1069,7 +1069,6 @@
     "title5": "Tu racha crece, el zorro está feliz",
     "coinsLabel": "monedas de zorro",
     "loginStreak": "racha de {{days}} días",
-    "missedSaved": "Ayer no viniste, pero tu helado salvó la racha ({{days}} helado).",
     "missedReset": "Ayer no viniste, así que la racha se reinició. Hoy empieza de nuevo.",
     "giftTitle": "Regalo del día {{day}}",
     "giftCoins": "{{amount}} monedas de zorro",

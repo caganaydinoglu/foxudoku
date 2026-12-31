@@ -206,7 +206,7 @@
     "errorAbsorb": "Osłona błędów: pozostałe błędne wpisy",
     "revive": "Drugie szanse",
     "reviveUsed": "zużyta",
-    "lessonsButton": "Nauczyciel"
+    "lessonsButton": "NAUCZYCIEL"
   },
   "controls": {
     "undo": "COFNIJ",
@@ -1069,7 +1069,6 @@
     "title5": "Seria rośnie, lisek się cieszy",
     "coinsLabel": "lisie monety",
     "loginStreak": "seria {{days}} dni logowania",
-    "missedSaved": "Wczoraj cię nie było, ale lody uratowały serię ({{days}} lody).",
     "missedReset": "Wczoraj cię nie było, więc seria logowania się zresetowała. Dziś nowy początek.",
     "giftTitle": "Prezent za dzień {{day}}",
     "giftCoins": "{{amount}} lisich monet",
