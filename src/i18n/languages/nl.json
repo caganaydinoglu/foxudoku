@@ -15,7 +15,10 @@
     "share": "Delen",
     "load": "Laden",
     "close": "Sluiten",
-    "ok": "Oké"
+    "ok": "Oké",
+    "settings": "Instellingen",
+    "on": "Aan",
+    "off": "Uit"
   },
   "auth": {
     "signIn": "Inloggen met Google",
@@ -229,7 +232,8 @@
     "metaDifficulty": "MOEILIJKHEID",
     "metaMistakes": "FOUTEN",
     "metaTime": "TIJD",
-    "metaBoard": "BORD"
+    "metaBoard": "BORD",
+    "moreMenu": "Meer"
   },
   "controls": {
     "undo": "ONGEDAAN MAKEN",

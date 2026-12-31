@@ -15,7 +15,10 @@
     "share": "공유",
     "load": "불러오기",
     "close": "닫기",
-    "ok": "확인"
+    "ok": "확인",
+    "settings": "설정",
+    "on": "켜짐",
+    "off": "꺼짐"
   },
   "auth": {
     "signIn": "Google로 로그인",
@@ -229,7 +232,8 @@
     "metaDifficulty": "난이도",
     "metaMistakes": "실수",
     "metaTime": "시간",
-    "metaBoard": "판"
+    "metaBoard": "판",
+    "moreMenu": "더보기"
   },
   "controls": {
     "undo": "되돌리기",

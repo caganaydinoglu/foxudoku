@@ -15,7 +15,10 @@
     "share": "Condividi",
     "load": "Carica",
     "close": "Chiudi",
-    "ok": "OK"
+    "ok": "OK",
+    "settings": "Impostazioni",
+    "on": "Sì",
+    "off": "No"
   },
   "auth": {
     "signIn": "Accedi con Google",
@@ -229,7 +232,8 @@
     "metaDifficulty": "DIFFICOLTÀ",
     "metaMistakes": "ERRORI",
     "metaTime": "TEMPO",
-    "metaBoard": "GRIGLIA"
+    "metaBoard": "GRIGLIA",
+    "moreMenu": "Altro"
   },
   "controls": {
     "undo": "ANNULLA",

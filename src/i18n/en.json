@@ -15,7 +15,10 @@
     "share": "Share",
     "load": "Load",
     "close": "Close",
-    "ok": "OK"
+    "ok": "OK",
+    "settings": "Settings",
+    "on": "On",
+    "off": "Off"
   },
   "auth": {
     "signIn": "Sign in with Google",
@@ -229,7 +232,8 @@
     "metaDifficulty": "DIFFICULTY",
     "metaMistakes": "MISTAKES",
     "metaTime": "TIME",
-    "metaBoard": "BOARD"
+    "metaBoard": "BOARD",
+    "moreMenu": "More"
   },
   "controls": {
     "undo": "UNDO",

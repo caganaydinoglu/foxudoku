@@ -29,6 +29,15 @@
   <img src="docs/screenshots/istatistik.png" alt="FOXUDOKU istatistikler" width="250">
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/masaustu-oyun-koyu.png" alt="FOXUDOKU masaüstü — koyu tema" width="420">
+  &nbsp;
+  <img src="docs/screenshots/masaustu-oyun-acik.png" alt="FOXUDOKU masaüstü — açık tema" width="420">
+</p>
+<p align="center">
+  <img src="docs/screenshots/masaustu-ayarlar.png" alt="FOXUDOKU masaüstü ayarlar" width="760">
+</p>
+
 ## Türkçe
 
 **Tilki temalı, ücretsiz online Sudoku.** 6×6 ve 9×9 tahtalar, kolay/orta/zor zorluk, düello,

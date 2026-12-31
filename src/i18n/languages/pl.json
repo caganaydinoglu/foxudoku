@@ -15,7 +15,10 @@
     "share": "Udostępnij",
     "load": "Wczytaj",
     "close": "Zamknij",
-    "ok": "OK"
+    "ok": "OK",
+    "settings": "Ustawienia",
+    "on": "Wł.",
+    "off": "Wył."
   },
   "auth": {
     "signIn": "Zaloguj się przez Google",
@@ -229,7 +232,8 @@
     "metaDifficulty": "POZIOM",
     "metaMistakes": "BŁĘDY",
     "metaTime": "CZAS",
-    "metaBoard": "PLANSZA"
+    "metaBoard": "PLANSZA",
+    "moreMenu": "Więcej"
   },
   "controls": {
     "undo": "COFNIJ",

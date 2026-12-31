@@ -15,7 +15,10 @@
     "share": "مشاركة",
     "load": "تحميل",
     "close": "إغلاق",
-    "ok": "حسنًا"
+    "ok": "حسنًا",
+    "settings": "الإعدادات",
+    "on": "مفعّل",
+    "off": "متوقف"
   },
   "auth": {
     "signIn": "تسجيل الدخول عبر Google",
@@ -229,7 +232,8 @@
     "metaDifficulty": "الصعوبة",
     "metaMistakes": "الأخطاء",
     "metaTime": "الوقت",
-    "metaBoard": "اللوحة"
+    "metaBoard": "اللوحة",
+    "moreMenu": "المزيد"
   },
   "controls": {
     "undo": "تراجع",

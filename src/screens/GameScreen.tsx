@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import confetti from 'canvas-confetti'
-import { BarChart3, BatteryCharging, Check, Coins, Flame, Gift, GraduationCap, Handshake, Hourglass, LifeBuoy, Medal, Megaphone, Plus, Power, Settings as SettingsIcon, Share2, Shield, ShieldCheck, Star, Swords, Timer, Trophy, Users, Volume2, VolumeX, X, Zap } from 'lucide-react'
+import { BarChart3, BatteryCharging, Check, Coins, EllipsisVertical, Flame, Gift, GraduationCap, Handshake, Hourglass, LifeBuoy, Medal, Megaphone, Plus, Power, Settings as SettingsIcon, Share2, Shield, ShieldCheck, Star, Swords, Timer, Trophy, Users, Volume2, VolumeX, X, Zap } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
 import type { GameApi } from '../game/useSudokuGame'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
@@ -136,6 +136,24 @@ export function GameScreen({
   const ambientPct = Math.round(((ambientVol - 0.02) / (0.35 - 0.02)) * 100)
   const [volOpen, setVolOpen] = useState(false)
   const volRef = useRef<HTMLDivElement | null>(null)
+  // Mobil "daha fazla" menüsü: güçlendiriciler, ortam sesi, ayarlar.
+  const [moreOpen, setMoreOpen] = useState(false)
+  const moreRef = useRef<HTMLDivElement | null>(null)
+  useEffect(() => {
+    if (!moreOpen) return
+    const onPointer = (e: PointerEvent) => {
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) setMoreOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMoreOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [moreOpen])
   useEffect(() => {
     if (!settings.ambientEnabled || roundOver) return
     const handle = startAmbient(ambient, ambientVol)
@@ -522,6 +540,7 @@ export function GameScreen({
               </button>
             </span>
           )}
+          <div className="desk-extra">
           <button
             className="icon-btn"
             style={{ position: 'relative' }}
@@ -587,6 +606,7 @@ export function GameScreen({
               </div>
             )}
           </div>
+          </div>
           <button
             className="icon-btn"
             title={t('game.newGameTitle')}
@@ -597,9 +617,94 @@ export function GameScreen({
           >
             <Plus size={20} />
           </button>
-          <button className="icon-btn" title={t('game.settingsTitle')} onClick={() => onNav('settings')}>
-            <SettingsIcon size={20} />
-          </button>
+          <div className="desk-extra">
+            <button className="icon-btn" title={t('game.settingsTitle')} onClick={() => onNav('settings')}>
+              <SettingsIcon size={20} />
+            </button>
+          </div>
+          {/* Telefonda üst bar sıkışmasın: güçlendiriciler, ses ve ayarlar bu menüde. */}
+          <div className="more-wrap more-mobile" ref={moreRef}>
+            <button
+              type="button"
+              className={moreOpen || armedCount > 0 ? 'icon-btn on' : 'icon-btn'}
+              title={t('game.moreMenu')}
+              aria-label={t('game.moreMenu')}
+              aria-haspopup="menu"
+              aria-expanded={moreOpen}
+              style={{ position: 'relative' }}
+              onClick={() => {
+                tactileFeedback(settings.vibrationEnabled, 'tap')
+                setMoreOpen((v) => !v)
+              }}
+            >
+              <EllipsisVertical size={20} />
+              {armedCount > 0 && <span className="icon-badge">{armedCount}</span>}
+            </button>
+            {moreOpen && (
+              <div className="modes-dropdown more-menu" role="menu" aria-label={t('game.moreMenu')}>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMoreOpen(false)
+                    tactileFeedback(settings.vibrationEnabled, 'tap')
+                    setBoostersOpen(true)
+                  }}
+                >
+                  <BatteryCharging size={17} /> {t('game.boostersTitle')}
+                  {armedCount > 0 && <span className="more-count">{armedCount}</span>}
+                </button>
+                <div className="more-sound">
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="more-sound-row"
+                    onClick={() => {
+                      resumeAmbientAudio()
+                      tactileFeedback(settings.vibrationEnabled, 'tap')
+                      onSettingsChange({ ...settings, ambientEnabled: !settings.ambientEnabled })
+                    }}
+                  >
+                    {settings.ambientEnabled ? <Volume2 size={17} /> : <VolumeX size={17} />} {t('game.ambientTitle')}
+                    <span className={settings.ambientEnabled ? 'more-pill on' : 'more-pill'}>
+                      {settings.ambientEnabled ? t('common.on') : t('common.off')}
+                    </span>
+                  </button>
+                  {settings.ambientEnabled && (
+                    <div className="more-slider-row">
+                      <input
+                        type="range"
+                        className="volume-slider more-slider"
+                        aria-label={t('settings.ambientVolume', { percent: Math.round(ambientVol * 100) })}
+                        min={0.02}
+                        max={0.35}
+                        step={0.01}
+                        value={ambientVol}
+                        onChange={(e) => {
+                          const v = parseFloat(e.target.value)
+                          resumeAmbientAudio()
+                          onSettingsChange({ ...settings, ambientVolume: v, ambientEnabled: true })
+                        }}
+                        style={{ ['--pct' as string]: `${ambientPct}%` }}
+                      />
+                      <span className="more-pct">{Math.round(ambientVol * 100)}%</span>
+                    </div>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMoreOpen(false)
+                    tactileFeedback(settings.vibrationEnabled, 'tap')
+                    onNav('settings')
+                  }}
+                >
+                  <SettingsIcon size={17} /> {t('common.settings')}
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 

@@ -15,7 +15,10 @@
     "share": "Teilen",
     "load": "Laden",
     "close": "Schließen",
-    "ok": "OK"
+    "ok": "OK",
+    "settings": "Einstellungen",
+    "on": "An",
+    "off": "Aus"
   },
   "auth": {
     "signIn": "Mit Google anmelden",
@@ -229,7 +232,8 @@
     "metaDifficulty": "SCHWIERIGKEIT",
     "metaMistakes": "FEHLER",
     "metaTime": "ZEIT",
-    "metaBoard": "BRETT"
+    "metaBoard": "BRETT",
+    "moreMenu": "Mehr"
   },
   "controls": {
     "undo": "RÜCKGÄNGIG",

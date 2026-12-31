@@ -626,24 +626,32 @@ body::before {
   background: var(--primary-container); color: var(--on-primary-container);
   border: 0; border-radius: 999px; padding: 8px 16px; font-weight: 800; cursor: pointer; font-size: 13px;
 }
+/* Telefon: üst çubukta yalnızca seri, para, modlar, avatar, yeni oyun ve "daha fazla"
+   kalır. Güçlendiriciler, ortam sesi ve Ayarlar taşma menüsüne taşınır (yer açılır). */
+@media (max-width: 919px) {
+  .top-actions .desk-extra { display: none; }
+  .more-mobile { display: block; position: relative; }
+}
+@media (min-width: 920px) {
+  .more-mobile { display: none; }
+}
 @media (max-width: 480px) {
   .brand-text { display: none; }
   .topbar { padding: 10px 6px 4px 10px; gap: 4px; }
   .brand { gap: 0; }
   .top-actions { gap: 0; }
-  /* Telefondaki üst çubuk tek satıra sığsın: düğmeler ve rozetler biraz sıkılır. */
-  .icon-btn { width: 34px; height: 34px; font-size: 18px; }
-  .streak-pill, .coin-pill { padding: 5px 7px; font-size: 13px; gap: 3px; border-radius: 10px; }
-  .avatar { width: 30px; height: 30px; }
-  .avatar.google-avatar svg { width: 15px; height: 15px; }
+  .icon-btn { width: 36px; height: 36px; font-size: 18px; }
+  .streak-pill, .coin-pill { padding: 5px 8px; font-size: 13px; gap: 3px; border-radius: 10px; }
+  .avatar { width: 32px; height: 32px; }
+  .avatar.google-avatar svg { width: 16px; height: 16px; }
   /* Telefonda dikey taşmayı önlemek için boşlukları biraz sık. */
   .meta { padding: 6px 12px 8px; }
   .controls { padding-top: 14px; }
 }
-@media (max-width: 370px) {
-  .icon-btn { width: 30px; height: 30px; }
+@media (max-width: 365px) {
+  .icon-btn { width: 32px; height: 32px; }
   .streak-pill, .coin-pill { padding: 4px 6px; font-size: 12px; }
-  .top-actions .avatar { display: none; }
+  .avatar { width: 28px; height: 28px; }
 }
 
 /* Ayarlar: mobilde tek sütun, masaüstünde çift sütun */
@@ -724,6 +732,9 @@ body::before {
   .action-btn:not(:disabled):active { transform: scale(.96); }
   .footer-note { text-align: left; padding: 4px 2px; }
   .page.settings { max-width: 1040px; margin: 0 auto; width: 100%; }
+  /* İki sütunun ilk başlıklarını aynı hizada başlat (DİL ↔ UYGULAMA OLARAK YÜKLE). */
+  .set-col > h3:first-child { margin-top: 0 !important; }
+  .set-col > .center:first-child > h3:first-child { margin-top: 0 !important; }
   .set-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 40px; align-items: start; }
   .settings .center { text-align: left; }
   .settings .color-row { justify-content: flex-start; }
@@ -1845,3 +1856,22 @@ kbd {
 .blocked-dialog p { margin: 0; color: var(--on-surface-variant); font-size: 14px; line-height: 1.5; }
 .room-live { color: var(--primary); font-weight: 800; }
 .room-old { color: var(--on-surface-variant); font-weight: 700; }
+
+/* ── Telefon "daha fazla" menüsü ──────────────────────────────────────────── */
+.more-wrap { position: relative; }
+.more-menu { right: 0; left: auto; min-width: 220px; max-width: calc(100vw - 24px); }
+.more-menu .more-count {
+  margin-left: auto; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+  background: var(--primary); color: var(--on-primary); font-size: 10px; font-weight: 900;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.more-menu .more-sound { padding: 4px 0; border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); margin: 4px 0; }
+.more-menu .more-sound-row { width: 100%; }
+.more-menu .more-pill {
+  margin-left: auto; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+  background: var(--secondary-btn); color: var(--on-surface-variant);
+}
+.more-menu .more-pill.on { background: var(--primary-container); color: var(--on-primary-container); }
+.more-slider-row { display: flex; align-items: center; gap: 10px; padding: 4px 10px 6px 12px; }
+.more-slider { width: auto; flex: 1; height: 28px; }
+.more-pct { font-size: 11px; font-weight: 800; color: var(--primary); min-width: 34px; text-align: right; }

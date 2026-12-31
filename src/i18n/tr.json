@@ -15,7 +15,10 @@
     "share": "Paylaş",
     "load": "Yükle",
     "close": "Kapat",
-    "ok": "Tamam"
+    "ok": "Tamam",
+    "settings": "Ayarlar",
+    "on": "Açık",
+    "off": "Kapalı"
   },
   "auth": {
     "signIn": "Google ile giriş yap",
@@ -229,7 +232,8 @@
     "metaDifficulty": "ZORLUK",
     "metaMistakes": "HATA",
     "metaTime": "SÜRE",
-    "metaBoard": "TAHTA"
+    "metaBoard": "TAHTA",
+    "moreMenu": "Daha fazla"
   },
   "controls": {
     "undo": "GERİ AL",

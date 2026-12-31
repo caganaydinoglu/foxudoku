@@ -15,7 +15,10 @@
     "share": "共有",
     "load": "読み込む",
     "close": "閉じる",
-    "ok": "OK"
+    "ok": "OK",
+    "settings": "設定",
+    "on": "オン",
+    "off": "オフ"
   },
   "auth": {
     "signIn": "Google でログイン",
@@ -229,7 +232,8 @@
     "metaDifficulty": "難易度",
     "metaMistakes": "ミス",
     "metaTime": "時間",
-    "metaBoard": "盤面"
+    "metaBoard": "盤面",
+    "moreMenu": "その他"
   },
   "controls": {
     "undo": "元に戻す",

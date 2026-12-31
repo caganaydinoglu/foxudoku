@@ -15,7 +15,10 @@
     "share": "Compartir",
     "load": "Cargar",
     "close": "Cerrar",
-    "ok": "Vale"
+    "ok": "Vale",
+    "settings": "Ajustes",
+    "on": "Sí",
+    "off": "No"
   },
   "auth": {
     "signIn": "Iniciar sesión con Google",
@@ -229,7 +232,8 @@
     "metaDifficulty": "DIFICULTAD",
     "metaMistakes": "FALLOS",
     "metaTime": "TIEMPO",
-    "metaBoard": "TABLERO"
+    "metaBoard": "TABLERO",
+    "moreMenu": "Más"
   },
   "controls": {
     "undo": "DESHACER",

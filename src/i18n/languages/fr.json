@@ -15,7 +15,10 @@
     "share": "Partager",
     "load": "Charger",
     "close": "Fermer",
-    "ok": "OK"
+    "ok": "OK",
+    "settings": "Paramètres",
+    "on": "Oui",
+    "off": "Non"
   },
   "auth": {
     "signIn": "Se connecter avec Google",
@@ -229,7 +232,8 @@
     "metaDifficulty": "DIFFICULTÉ",
     "metaMistakes": "ERREURS",
     "metaTime": "TEMPS",
-    "metaBoard": "GRILLE"
+    "metaBoard": "GRILLE",
+    "moreMenu": "Plus"
   },
   "controls": {
     "undo": "ANNULER",

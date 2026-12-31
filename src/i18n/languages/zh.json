@@ -15,7 +15,10 @@
     "share": "分享",
     "load": "加载",
     "close": "关闭",
-    "ok": "好的"
+    "ok": "好的",
+    "settings": "设置",
+    "on": "开",
+    "off": "关"
   },
   "auth": {
     "signIn": "使用 Google 登录",
@@ -229,7 +232,8 @@
     "metaDifficulty": "难度",
     "metaMistakes": "错误",
     "metaTime": "时间",
-    "metaBoard": "棋盘"
+    "metaBoard": "棋盘",
+    "moreMenu": "更多"
   },
   "controls": {
     "undo": "撤销",

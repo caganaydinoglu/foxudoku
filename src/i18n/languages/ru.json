@@ -15,7 +15,10 @@
     "share": "Поделиться",
     "load": "Загрузить",
     "close": "Закрыть",
-    "ok": "ОК"
+    "ok": "ОК",
+    "settings": "Настройки",
+    "on": "Вкл.",
+    "off": "Выкл."
   },
   "auth": {
     "signIn": "Войти через Google",
@@ -229,7 +232,8 @@
     "metaDifficulty": "СЛОЖНОСТЬ",
     "metaMistakes": "ОШИБКИ",
     "metaTime": "ВРЕМЯ",
-    "metaBoard": "ДОСКА"
+    "metaBoard": "ДОСКА",
+    "moreMenu": "Ещё"
   },
   "controls": {
     "undo": "ОТМЕНИТЬ",
