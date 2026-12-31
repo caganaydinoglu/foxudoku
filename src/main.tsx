@@ -3,6 +3,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import './i18n'
 import { initPwaUpdate } from './store/pwaUpdate'
 import { importHandoffFromHash } from './store/domainFallback'
@@ -23,7 +24,9 @@ async function boot() {
   document.documentElement.dataset.booted = '1'
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
-      <App />
+      <ErrorBoundary>
+        <App />
+      </ErrorBoundary>
     </StrictMode>,
   )
 }

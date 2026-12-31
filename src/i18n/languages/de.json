@@ -233,7 +233,10 @@
     "freezeUsed": "Streak-Freeze eingesetzt: deine Serie ist sicher ({{count}} Tag).",
     "hintsLabel": "Hinweise: {{hints}}",
     "startWithBoosters": "Neues Spiel starten ({{count}})",
-    "badgeReward": "Du hast +{{coins}} Fuchs-Münzen verdient"
+    "badgeReward": "Du hast +{{coins}} Fuchs-Münzen verdient",
+    "dailyTag": "Tagesrätsel",
+    "dailyButton": "TAGESRÄTSEL",
+    "dailyTitle": "Das heutige Brett – alle spielen dasselbe Rätsel"
   },
   "controls": {
     "undo": "RÜCKGÄNGIG",
@@ -296,7 +299,13 @@
     "kindDraw": "unentschieden",
     "resWin": "S",
     "resLoss": "N",
-    "resDraw": "U"
+    "resDraw": "U",
+    "leaderboardTitle": "WOCHEN-RANGLISTE",
+    "leaderboardRefresh": "Aktualisieren",
+    "leaderboardNote": "Gesamtpunktzahl dieser Woche. Alle mit Google angemeldeten Spieler nehmen teil.",
+    "leaderboardEmpty": "Diese Woche hat noch niemand Punkte gesammelt. Sei der Erste!",
+    "leaderboardYou": "(du)",
+    "leaderboardGames": "{{count}} Spiele"
   },
   "streak": {
     "title": "Serien",

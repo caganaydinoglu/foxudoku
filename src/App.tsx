@@ -31,6 +31,7 @@ import { consumeFreezes, earnForGame, loadWallet, mergeWallets, saveWallet, type
 import { buildSyncMessage } from './domain/syncMessage'
 import { cachedConfig, dismissAnnouncement, isAnnouncementDismissed, loadAppConfig } from './store/appConfig'
 import { fetchDirectory, publishDirectory } from './store/directory'
+import { publishWeeklyScore } from './store/leaderboard'
 import { isAdminUser } from './store/admin'
 import { hasSuccessToday, localDayKey } from './domain/streakReminder'
 import { isPushSupported, markPushDisabled, syncPushSubscription } from './store/push'
@@ -185,6 +186,7 @@ export default function App() {
     dirTimerRef.current = window.setTimeout(() => {
       dirTimerRef.current = null
       void publishDirectory(u)
+      void publishWeeklyScore(u)
     }, 1500)
   }, [])
   const handleStatSaved = useCallback((s: SavedStat) => {
@@ -445,6 +447,7 @@ export default function App() {
         const res = await syncWithCloud(u, game.stats)
         game.setStats(res.merged)
         void publishDirectory(u, res.merged)
+        void publishWeeklyScore(u, res.merged)
 
         // Cüzdan + ayarlar: skorlardan ayrı belgelerde tutulur.
         const meta = await syncMeta(u, { wallet: walletRef.current, settings: settingsRef.current })
@@ -660,7 +663,7 @@ export default function App() {
         )}
         {nav === 'stats' && (
           <Suspense fallback={<div className="loading"><div className="spinner" /></div>}>
-            <StatsScreen stats={game.stats} streak={game.streak} freezeLog={wallet.freezeLog} onNav={setNav} />
+            <StatsScreen stats={game.stats} streak={game.streak} freezeLog={wallet.freezeLog} userUid={user?.uid ?? null} onNav={setNav} />
           </Suspense>
         )}
         {/* ORTAK ÇÖZÜM (izole modül) — kaldırmak için bu bloğu ve yukarıdaki lazy import'u sil. */}

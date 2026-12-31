@@ -233,7 +233,10 @@
     "freezeUsed": "Użyto zamrożenia: seria ocalona ({{count}} dzień).",
     "hintsLabel": "Podpowiedzi: {{hints}}",
     "startWithBoosters": "Rozpocznij nową grę ({{count}})",
-    "badgeReward": "Zdobyłeś +{{coins}} lisich monet"
+    "badgeReward": "Zdobyłeś +{{coins}} lisich monet",
+    "dailyTag": "Wyzwanie dnia",
+    "dailyButton": "WYZWANIE DNIA",
+    "dailyTitle": "Dzisiejsza plansza — wszyscy grają tę samą łamigłówkę"
   },
   "controls": {
     "undo": "COFNIJ",
@@ -296,7 +299,13 @@
     "kindDraw": "remis",
     "resWin": "W",
     "resLoss": "P",
-    "resDraw": "R"
+    "resDraw": "R",
+    "leaderboardTitle": "RANKING TYGODNIA",
+    "leaderboardRefresh": "Odśwież",
+    "leaderboardNote": "Łączny wynik tego tygodnia. Bierze udział każdy zalogowany przez Google.",
+    "leaderboardEmpty": "Nikt w tym tygodniu jeszcze nie zdobył punktów. Bądź pierwszy!",
+    "leaderboardYou": "(ty)",
+    "leaderboardGames": "{{count}} gier"
   },
   "streak": {
     "title": "Serie",

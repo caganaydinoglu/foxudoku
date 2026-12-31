@@ -233,7 +233,10 @@
     "freezeUsed": "Congelador usado: tu racha está a salvo ({{count}} día).",
     "hintsLabel": "Pistas: {{hints}}",
     "startWithBoosters": "Empezar nueva partida ({{count}})",
-    "badgeReward": "Ganaste +{{coins}} monedas de zorro"
+    "badgeReward": "Ganaste +{{coins}} monedas de zorro",
+    "dailyTag": "Reto del día",
+    "dailyButton": "RETO DEL DÍA",
+    "dailyTitle": "El tablero de hoy: todos juegan el mismo sudoku"
   },
   "controls": {
     "undo": "DESHACER",
@@ -296,7 +299,13 @@
     "kindDraw": "empate",
     "resWin": "G",
     "resLoss": "P",
-    "resDraw": "E"
+    "resDraw": "E",
+    "leaderboardTitle": "CLASIFICACIÓN SEMANAL",
+    "leaderboardRefresh": "Actualizar",
+    "leaderboardNote": "Puntuación total de esta semana. Participa todo el que inicie sesión con Google.",
+    "leaderboardEmpty": "Nadie ha puntuado esta semana todavía. ¡Sé el primero!",
+    "leaderboardYou": "(tú)",
+    "leaderboardGames": "{{count}} partidas"
   },
   "streak": {
     "title": "Rachas",

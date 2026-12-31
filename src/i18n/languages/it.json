@@ -233,7 +233,10 @@
     "freezeUsed": "Congelamento usato: la serie è salva ({{count}} giorno).",
     "hintsLabel": "Suggerimenti: {{hints}}",
     "startWithBoosters": "Inizia nuova partita ({{count}})",
-    "badgeReward": "Hai guadagnato +{{coins}} monete volpe"
+    "badgeReward": "Hai guadagnato +{{coins}} monete volpe",
+    "dailyTag": "Sfida del giorno",
+    "dailyButton": "SFIDA DEL GIORNO",
+    "dailyTitle": "La griglia di oggi: tutti giocano lo stesso schema"
   },
   "controls": {
     "undo": "ANNULLA",
@@ -296,7 +299,13 @@
     "kindDraw": "pareggio",
     "resWin": "V",
     "resLoss": "S",
-    "resDraw": "P"
+    "resDraw": "P",
+    "leaderboardTitle": "CLASSIFICA SETTIMANALE",
+    "leaderboardRefresh": "Aggiorna",
+    "leaderboardNote": "Punteggio totale di questa settimana. Partecipa chi accede con Google.",
+    "leaderboardEmpty": "Nessuno ha ancora segnato punti questa settimana. Sii il primo!",
+    "leaderboardYou": "(tu)",
+    "leaderboardGames": "{{count}} partite"
   },
   "streak": {
     "title": "Serie",

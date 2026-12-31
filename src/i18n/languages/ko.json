@@ -233,7 +233,10 @@
     "freezeUsed": "연속 기록 동결 사용: 연속 기록이 지켜졌어요 ({{count}}일).",
     "hintsLabel": "힌트: {{hints}}",
     "startWithBoosters": "새 게임 시작 ({{count}})",
-    "badgeReward": "+{{coins}} 여우 코인을 획득했어요"
+    "badgeReward": "+{{coins}} 여우 코인을 획득했어요",
+    "dailyTag": "오늘의 도전",
+    "dailyButton": "오늘의 도전",
+    "dailyTitle": "오늘의 판 — 모두 같은 퍼즐을 풀어요"
   },
   "controls": {
     "undo": "되돌리기",
@@ -296,7 +299,13 @@
     "kindDraw": "무승부",
     "resWin": "승",
     "resLoss": "패",
-    "resDraw": "무"
+    "resDraw": "무",
+    "leaderboardTitle": "주간 순위",
+    "leaderboardRefresh": "새로 고침",
+    "leaderboardNote": "이번 주 총점이에요. Google로 로그인한 모두가 참여해요.",
+    "leaderboardEmpty": "이번 주에는 아직 점수를 낸 사람이 없어요. 첫 번째가 되어 보세요!",
+    "leaderboardYou": "(나)",
+    "leaderboardGames": "{{count}}게임"
   },
   "streak": {
     "title": "연속 일수",

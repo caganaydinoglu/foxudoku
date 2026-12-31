@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import confetti from 'canvas-confetti'
-import { BarChart3, BatteryCharging, Check, Coins, EllipsisVertical, Flame, Gift, GraduationCap, Handshake, Hourglass, LifeBuoy, Medal, Megaphone, Plus, Power, Settings as SettingsIcon, Share2, Shield, ShieldCheck, Snowflake, Star, Swords, Timer, Trophy, Users, Volume2, VolumeX, X, Zap } from 'lucide-react'
+import { BarChart3, BatteryCharging, CalendarDays, Check, Coins, EllipsisVertical, Flame, Gift, GraduationCap, Handshake, Hourglass, LifeBuoy, Medal, Megaphone, Plus, Power, Settings as SettingsIcon, Share2, Shield, ShieldCheck, Snowflake, Star, Swords, Timer, Trophy, Users, Volume2, VolumeX, X, Zap } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
 import type { GameApi } from '../game/useSudokuGame'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
@@ -10,6 +10,7 @@ import { resumeAmbientAudio, startAmbient, type AmbientKind } from '../store/amb
 import { MAX_BUFFS, claimAchievementRewards, setNextUse, type BuffKind, type Wallet } from '../store/wallet'
 import { achievementReward, evaluateAchievements, loadSeenBadges, saveSeenBadges, type EvaluatedAchievement } from '../store/achievements'
 import { randomFact } from '../store/foxFacts'
+import { dailySetup } from '../domain/daily'
 import type { AuthUser } from '../store/firebase'
 import { BoardView } from '../components/BoardView'
 import { StreakReminderBanner } from '../components/StreakReminderBanner'
@@ -200,6 +201,11 @@ export function GameScreen({
   const toggleBooster = (kind: BuffKind) => {
     tactileFeedback(settings.vibrationEnabled, 'tap')
     onWallet(setNextUse(kind, wallet[BUFF_NEXT[kind]] !== true))
+  }
+  const startDaily = () => {
+    const d = dailySetup()
+    tactileFeedback(settings.vibrationEnabled, 'tap')
+    game.startNewGame({ seed: d.seed, gridSize: d.gridSize, difficulty: d.difficulty, daily: true })
   }
   const [copied, setCopied] = useState(false)
   const [newBadges, setNewBadges] = useState<EvaluatedAchievement[]>([])
@@ -524,6 +530,18 @@ export function GameScreen({
                 >
                   <GraduationCap size={17} /> {t('game.lessonsButton')}
                 </button>
+                {!state?.daily && (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setModesOpen(false)
+                      startDaily()
+                    }}
+                  >
+                    <CalendarDays size={17} /> {t('game.dailyButton')}
+                  </button>
+                )}
               </div>
             )}
           </div>
@@ -746,6 +764,12 @@ export function GameScreen({
         freezes={game.freezes}
       />
 
+      {state?.daily && (
+        <div className="daily-tag-row">
+          <span className="daily-tag"><CalendarDays size={13} /> {t('game.dailyTag')}</span>
+        </div>
+      )}
+
       {loading || !state ? (
         <div className="loading">
           <div className="spinner" />
@@ -892,6 +916,15 @@ export function GameScreen({
               >
                 <GraduationCap size={17} /> {t('game.lessonsButton')}
               </button>
+              {!state.daily && (
+                <button
+                  className="duel-entry desktop-modes"
+                  onClick={startDaily}
+                  title={t('game.dailyTitle')}
+                >
+                  <CalendarDays size={17} /> {t('game.dailyButton')}
+                </button>
+              )}
             </div>
           </div>
 
