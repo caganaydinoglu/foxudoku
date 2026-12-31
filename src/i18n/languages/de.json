@@ -75,18 +75,6 @@
     "signOut": "Abmelden",
     "syncing": "Synchronisiert…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "widgetTitle": "Android Homescreen-Widget",
-    "widgetDesc": "Zeige deine Serie und deinen Wochenfortschritt auf dem Homescreen.",
-    "widgetCode": "Widget-Code",
-    "widgetCopy": "Kopieren",
-    "widgetRefresh": "Jetzt aktualisieren",
-    "widgetUpdated": "Widget-Daten aktualisiert.",
-    "widgetUpdateFailed": "Aktualisierung fehlgeschlagen; prüfe deine Internetverbindung.",
-    "widgetRegenerate": "Code erneuern",
-    "widgetRegenerateConfirm": "Wenn du den Code erneuerst, wird das alte Widget getrennt. Fortfahren?",
-    "widgetRegenerated": "Neuer Code erstellt. Gib den neuen Code in der Widget-App ein.",
-    "widgetHow": "Öffne die FOXUDOKU Widget-App, füge den Code ein und tippe auf Verbinden. Teile den Code nicht.",
-    "widgetSignIn": "Melde dich mit Google an, um deinen Widget-Code zu sehen.",
     "version": "Version {{version}}",
     "appearance": "ERSCHEINUNGSBILD",
     "scanFromPhone": "SCANNE MIT DEINEM HANDY!",
@@ -96,7 +84,6 @@
     "cloudOffDesc": "Für die Anmeldung mit Google ist eine Firebase-Konfiguration nötig. Erstelle eine `.env`-Datei im Projektstamm und trage deine `VITE_FIREBASE_*`-Werte ein (Details im README).",
     "cloudOffHint": "Du kannst auch ohne Konfiguration spielen — dein Fortschritt wird auf diesem Gerät gespeichert.",
     "cloudActive": "Firebase-Cloud-Sync aktiv",
-    "cloudDesc": "Ergebnisse, Fuchs-Münzen, Shop-Käufe und Einstellungen hängen an deinem Konto. Melde dich auf einem anderen Gerät an – alles ist wieder da.",
     "syncBtn": "Synchronisieren",
     "signingIn": "Anmeldung läuft…",
     "signInBtn": "Anmelden",
@@ -185,7 +172,6 @@
     "goldenDice": "Goldener Würfel",
     "freeHint": "Gratis-Hinweis",
     "cellAria": "Zelle {{row}}-{{col}}",
-    "kbKeyboard": "Tastatur:",
     "kbType": "tippen",
     "kbSelect": "auswählen",
     "kbErase": "löschen",
@@ -324,7 +310,9 @@
       "zorluk": "Schwierigkeit",
       "tahta": "Spielfeld",
       "rozet": "Abzeichen",
-      "ozel": "Besonders"
+      "ozel": "Besonders",
+      "mod": "Modi",
+      "egitmen": "Trainer"
     },
     "defs": {
       "first-win": {
@@ -397,19 +385,19 @@
       },
       "single-2900": {
         "name": "Fast perfekt",
-        "desc": "Erziele 2.900+ in einem Spiel"
+        "desc": "Erziele 2.700+ Punkte in einem Spiel"
       },
       "fast-5": {
         "name": "Eilig",
-        "desc": "Beende in unter 5 Minuten"
+        "desc": "Löse ein 9×9-Brett in unter 5 Minuten"
       },
       "fast-3": {
         "name": "Wind",
-        "desc": "Beende in unter 3 Minuten"
+        "desc": "Löse ein 9×9-Brett in unter 3 Minuten"
       },
       "fast-2": {
         "name": "Blitz",
-        "desc": "Beende in unter 2 Minuten"
+        "desc": "Löse ein 9×9-Brett in unter 2 Minuten"
       },
       "mini-90": {
         "name": "Mini-Rakete",
@@ -429,7 +417,7 @@
       },
       "all-hints": {
         "name": "Probiere jeden Weg",
-        "desc": "Gewinne mit allen drei Hinweisen"
+        "desc": "Gewinne mit mindestens 3 Hinweisen"
       },
       "easy-first": {
         "name": "Leicht-Jäger",
@@ -491,18 +479,6 @@
         "name": "Finisher",
         "desc": "Verdiene das Abzeichen „Abgeschlossen“"
       },
-      "b-3": {
-        "name": "Serien-Abzeichen: Wille",
-        "desc": "Verdiene das 3-Tage-Serien-Abzeichen"
-      },
-      "b-7": {
-        "name": "Serien-Abzeichen: Ausdauer",
-        "desc": "Verdiene das 7-Tage-Serien-Abzeichen"
-      },
-      "b-30": {
-        "name": "Serien-Abzeichen: Legende",
-        "desc": "Verdiene das 30-Tage-Serien-Abzeichen"
-      },
       "b-seven": {
         "name": "Siebener-Sammlung",
         "desc": "Sammle 7 verschiedene Spielabzeichen"
@@ -542,6 +518,30 @@
       "hints-100": {
         "name": "Geführte Tour",
         "desc": "Nutze insgesamt 100 Hinweise"
+      },
+      "duel-1": {
+        "name": "Duellant",
+        "desc": "Gewinne ein Duell durch Lösen des Rätsels"
+      },
+      "duel-10": {
+        "name": "Duellmeister",
+        "desc": "Gewinne 10 Duelle durch Lösen"
+      },
+      "coop-1": {
+        "name": "Teamspieler",
+        "desc": "Löse ein Rätsel im Gemeinsam-Modus"
+      },
+      "lesson-1": {
+        "name": "Erste Lektion",
+        "desc": "Schließe deine erste Lektion im Trainer ab"
+      },
+      "lesson-10": {
+        "name": "Wissbegierig",
+        "desc": "Schließe 10 Lektionen im Trainer ab"
+      },
+      "lesson-50": {
+        "name": "Akademie-Absolvent",
+        "desc": "Schließe alle 50 Lektionen im Trainer ab"
       }
     }
   },

@@ -75,18 +75,6 @@
     "signOut": "Se déconnecter",
     "syncing": "Synchronisation…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "widgetTitle": "Widget d'écran d'accueil Android",
-    "widgetDesc": "Affiche ta série et ta progression hebdomadaire sur l'écran d'accueil.",
-    "widgetCode": "Code du widget",
-    "widgetCopy": "Copier",
-    "widgetRefresh": "Mettre à jour",
-    "widgetUpdated": "Données du widget mises à jour.",
-    "widgetUpdateFailed": "Mise à jour impossible ; vérifie ta connexion Internet.",
-    "widgetRegenerate": "Renouveler le code",
-    "widgetRegenerateConfirm": "Renouveler le code déconnecte l'ancien widget. Continuer ?",
-    "widgetRegenerated": "Nouveau code créé. Saisis le nouveau code dans l'app widget.",
-    "widgetHow": "Ouvre l'app FOXUDOKU Widget, colle le code et appuie sur Connecter. Ne partage pas le code.",
-    "widgetSignIn": "Connecte-toi avec Google pour voir le code du widget.",
     "version": "Version {{version}}",
     "appearance": "APPARENCE",
     "scanFromPhone": "SCANNE DEPUIS TON TÉLÉPHONE !",
@@ -96,7 +84,6 @@
     "cloudOffDesc": "La connexion avec Google nécessite une configuration Firebase. Crée un fichier `.env` à la racine du projet et ajoute tes valeurs `VITE_FIREBASE_*` (détails dans le README).",
     "cloudOffHint": "Tu peux jouer même sans configuration — ta progression est enregistrée sur cet appareil.",
     "cloudActive": "Synchronisation cloud Firebase active",
-    "cloudDesc": "Tes scores, pièces de renard, achats en boutique et réglages sont liés à ton compte. Connecte-toi sur un autre appareil : tout revient.",
     "syncBtn": "Synchroniser",
     "signingIn": "Connexion…",
     "signInBtn": "Se connecter",
@@ -185,7 +172,6 @@
     "goldenDice": "Dé doré",
     "freeHint": "Indice gratuit",
     "cellAria": "cellule {{row}}-{{col}}",
-    "kbKeyboard": "Clavier :",
     "kbType": "saisir",
     "kbSelect": "sélectionner",
     "kbErase": "effacer",
@@ -324,7 +310,9 @@
       "zorluk": "Difficulté",
       "tahta": "Grille",
       "rozet": "Badges",
-      "ozel": "Spécial"
+      "ozel": "Spécial",
+      "mod": "Modes",
+      "egitmen": "Tuteur"
     },
     "defs": {
       "first-win": {
@@ -397,19 +385,19 @@
       },
       "single-2900": {
         "name": "Presque parfait",
-        "desc": "Marque 2 900+ points en une seule partie"
+        "desc": "Obtiens 2 700+ points en une partie"
       },
       "fast-5": {
         "name": "Rapide",
-        "desc": "Termine en moins de 5 minutes"
+        "desc": "Termine une grille 9×9 en moins de 5 minutes"
       },
       "fast-3": {
         "name": "Vent",
-        "desc": "Termine en moins de 3 minutes"
+        "desc": "Termine une grille 9×9 en moins de 3 minutes"
       },
       "fast-2": {
         "name": "Éclair",
-        "desc": "Termine en moins de 2 minutes"
+        "desc": "Termine une grille 9×9 en moins de 2 minutes"
       },
       "mini-90": {
         "name": "Petite fusée",
@@ -429,7 +417,7 @@
       },
       "all-hints": {
         "name": "Tous les chemins",
-        "desc": "Gagne en utilisant les trois indices"
+        "desc": "Gagne en utilisant au moins 3 indices"
       },
       "easy-first": {
         "name": "Chasseur de facile",
@@ -491,18 +479,6 @@
         "name": "Finisseur",
         "desc": "Obtiens le badge « Terminé »"
       },
-      "b-3": {
-        "name": "Badge série : Volonté",
-        "desc": "Obtiens le badge de la série de 3 jours"
-      },
-      "b-7": {
-        "name": "Badge série : Persévérance",
-        "desc": "Obtiens le badge de la série de 7 jours"
-      },
-      "b-30": {
-        "name": "Badge série : Légende",
-        "desc": "Obtiens le badge de la série de 30 jours"
-      },
       "b-seven": {
         "name": "Collection de sept",
         "desc": "Réunis 7 badges de jeu différents"
@@ -542,6 +518,30 @@
       "hints-100": {
         "name": "Visite guidée",
         "desc": "Utilise 100 indices au total"
+      },
+      "duel-1": {
+        "name": "Duelliste",
+        "desc": "Gagne un duel en résolvant la grille"
+      },
+      "duel-10": {
+        "name": "Maître du duel",
+        "desc": "Gagne 10 duels en résolvant"
+      },
+      "coop-1": {
+        "name": "Esprit d'équipe",
+        "desc": "Termine une grille en mode coopératif"
+      },
+      "lesson-1": {
+        "name": "Première leçon",
+        "desc": "Termine ta première leçon dans Tuteur"
+      },
+      "lesson-10": {
+        "name": "Curieux",
+        "desc": "Termine 10 leçons dans Tuteur"
+      },
+      "lesson-50": {
+        "name": "Diplômé de l'académie",
+        "desc": "Termine les 50 leçons de Tuteur"
       }
     }
   },

@@ -26,7 +26,7 @@ import {
 import { clearMove, sendCursor, sendHintMove, sendMove, sendWrongMove } from './coopRoom'
 
 /** Arkadaşıma imleç gönderme aralığı (ms) */
-const CURSOR_MS = 250
+const CURSOR_MS = 500
 
 export interface UseCoopGameOptions {
   room: CoopRoom | null

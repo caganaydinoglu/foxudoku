@@ -79,7 +79,7 @@ export function StatsScreen({
 
             <DuelCard stats={stats} />
 
-            <BadgeTeaser stats={stats} onNav={onNav} />
+            <BadgeTeaser stats={stats} freezeLog={freezeLog} onNav={onNav} />
 
             <ActivityHeatmap stats={stats} />
 
@@ -342,9 +342,9 @@ function ActivityHeatmap({ stats }: { stats: GameStat[] }) {
   )
 }
 
-function BadgeTeaser({ stats, onNav }: { stats: GameStat[]; onNav: (n: 'game' | 'streak' | 'stats' | 'settings' | 'badges') => void }) {
+function BadgeTeaser({ stats, freezeLog, onNav }: { stats: GameStat[]; freezeLog?: Record<string, true>; onNav: (n: 'game' | 'streak' | 'stats' | 'settings' | 'badges') => void }) {
   const { t } = useTranslation()
-  const unlocked = evaluateAchievements(stats).filter((e) => e.unlocked).length
+  const unlocked = evaluateAchievements(stats, { freezeLog }).filter((e) => e.unlocked).length
   return (
     <button className="stat-card badge-teaser" onClick={() => onNav('badges')}>
       <span className="badge-ico cat-rozet">

@@ -75,18 +75,6 @@
     "signOut": "Wyloguj się",
     "syncing": "Synchronizowanie…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "widgetTitle": "Widget ekranu głównego Androida",
-    "widgetDesc": "Pokazuj serię i postęp tygodnia na ekranie głównym.",
-    "widgetCode": "Kod widgetu",
-    "widgetCopy": "Kopiuj",
-    "widgetRefresh": "Zaktualizuj teraz",
-    "widgetUpdated": "Dane widgetu zaktualizowane.",
-    "widgetUpdateFailed": "Nie udało się zaktualizować; sprawdź połączenie z internetem.",
-    "widgetRegenerate": "Odnów kod",
-    "widgetRegenerateConfirm": "Odnowienie kodu odłączy stary widget. Kontynuować?",
-    "widgetRegenerated": "Utworzono nowy kod. Wpisz nowy kod w aplikacji widgetu.",
-    "widgetHow": "Otwórz aplikację FOXUDOKU Widget, wklej kod i dotknij Połącz. Nie udostępniaj kodu.",
-    "widgetSignIn": "Zaloguj się przez Google, aby zobaczyć kod widgetu.",
     "version": "Wersja {{version}}",
     "appearance": "WYGLĄD",
     "scanFromPhone": "ZESKANUJ Z TELEFONU!",
@@ -96,7 +84,6 @@
     "cloudOffDesc": "Logowanie przez Google wymaga konfiguracji Firebase. Utwórz plik `.env` w katalogu głównym projektu i dodaj wartości `VITE_FIREBASE_*` (szczegóły w README).",
     "cloudOffHint": "Możesz grać także bez konfiguracji — postęp zapisuje się na tym urządzeniu.",
     "cloudActive": "Synchronizacja z Firebase Cloud aktywna",
-    "cloudDesc": "Wyniki, lisiowe monety, zakupy w sklepie i ustawienia są przypisane do konta. Zaloguj się na innym urządzeniu, a wszystko wróci.",
     "syncBtn": "Synchronizuj",
     "signingIn": "Logowanie…",
     "signInBtn": "Zaloguj się",
@@ -185,7 +172,6 @@
     "goldenDice": "Złota kość",
     "freeHint": "Darmowa podpowiedź",
     "cellAria": "pole {{row}}-{{col}}",
-    "kbKeyboard": "Klawiatura:",
     "kbType": "wpisz",
     "kbSelect": "wybierz",
     "kbErase": "usuń",
@@ -324,7 +310,9 @@
       "zorluk": "Poziom trudności",
       "tahta": "Plansza",
       "rozet": "Odznaki",
-      "ozel": "Specjalne"
+      "ozel": "Specjalne",
+      "mod": "Tryby",
+      "egitmen": "Nauczyciel"
     },
     "defs": {
       "first-win": {
@@ -397,19 +385,19 @@
       },
       "single-2900": {
         "name": "Prawie idealnie",
-        "desc": "Zdobądź 2900+ punktów w jednej grze"
+        "desc": "Zdobądź 2 700+ punktów w jednej grze"
       },
       "fast-5": {
         "name": "Szybki",
-        "desc": "Skończ w mniej niż 5 minut"
+        "desc": "Ukończ planszę 9×9 w mniej niż 5 minut"
       },
       "fast-3": {
         "name": "Wiatr",
-        "desc": "Skończ w mniej niż 3 minuty"
+        "desc": "Ukończ planszę 9×9 w mniej niż 3 minut"
       },
       "fast-2": {
         "name": "Błyskawica",
-        "desc": "Skończ w mniej niż 2 minuty"
+        "desc": "Ukończ planszę 9×9 w mniej niż 2 minut"
       },
       "mini-90": {
         "name": "Mała rakieta",
@@ -429,7 +417,7 @@
       },
       "all-hints": {
         "name": "Wypróbuj wszystko",
-        "desc": "Wygraj, używając wszystkich trzech podpowiedzi"
+        "desc": "Wygraj, używając co najmniej 3 podpowiedzi"
       },
       "easy-first": {
         "name": "Łowca łatwizny",
@@ -491,18 +479,6 @@
         "name": "Finalista",
         "desc": "Zdobądź odznakę „Ukończono”"
       },
-      "b-3": {
-        "name": "Odznaka serii: silna wola",
-        "desc": "Zdobądź odznakę 3-dniowej serii"
-      },
-      "b-7": {
-        "name": "Odznaka serii: wytrwałość",
-        "desc": "Zdobądź odznakę 7-dniowej serii"
-      },
-      "b-30": {
-        "name": "Odznaka serii: legenda",
-        "desc": "Zdobądź odznakę 30-dniowej serii"
-      },
       "b-seven": {
         "name": "Kolekcja siedmiu",
         "desc": "Zbierz 7 różnych odznak gry"
@@ -542,6 +518,30 @@
       "hints-100": {
         "name": "Z przewodnikiem",
         "desc": "Użyj łącznie 100 podpowiedzi"
+      },
+      "duel-1": {
+        "name": "Pojedynkowicz",
+        "desc": "Wygraj pojedynek, rozwiązując łamigłówkę"
+      },
+      "duel-10": {
+        "name": "Mistrz pojedynków",
+        "desc": "Wygraj 10 pojedynków, rozwiązując"
+      },
+      "coop-1": {
+        "name": "Gracz zespołowy",
+        "desc": "Ukończ łamigłówkę we wspólnym trybie"
+      },
+      "lesson-1": {
+        "name": "Pierwsza lekcja",
+        "desc": "Ukończ pierwszą lekcję u Nauczyciela"
+      },
+      "lesson-10": {
+        "name": "Ciekawski",
+        "desc": "Ukończ 10 lekcji u Nauczyciela"
+      },
+      "lesson-50": {
+        "name": "Absolwent akademii",
+        "desc": "Ukończ wszystkie 50 lekcji u Nauczyciela"
       }
     }
   },

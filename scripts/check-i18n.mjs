@@ -4,9 +4,9 @@
 // Eksik / fazladan / boş anahtarlar ve kaybolan {{değişken}}ler raporlanır.
 //
 // Kullanım: node scripts/check-i18n.mjs   (npm run i18n:check)
-import { readFileSync, readdirSync, existsSync } from 'node:fs'
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { dirname, join } from 'node:path'
+import { dirname, join, relative } from 'node:path'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const i18nDir = join(here, '..', 'src', 'i18n')
@@ -86,10 +86,46 @@ for (const { code, path } of targets) {
   problems += errs
 }
 
+// ── Kod taraması: t('anahtar') çağrılarında kullanılan anahtarlar sözlükte var mı? ──
+// (şablon dizgileri t(`a.${b}`) statik olarak çözülemez; onlar atlanır)
+const srcRoot = join(here, '..', 'src')
+const codeFiles = []
+function walk(dir) {
+  for (const name of readdirSync(dir)) {
+    if (name === 'i18n' || name === 'node_modules') continue
+    const full = join(dir, name)
+    if (statSync(full).isDirectory()) walk(full)
+    else if (/\.(ts|tsx)$/.test(name)) codeFiles.push(full)
+  }
+}
+walk(srcRoot)
+const used = new Map() // anahtar -> ilk görüldüğü dosya
+const re = /\bt\(\s*['"]([A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)+)['"]/g
+for (const file of codeFiles) {
+  const text = readFileSync(file, 'utf8')
+  for (const m of text.matchAll(re)) {
+    if (!used.has(m[1])) used.set(m[1], relative(join(here, '..'), file))
+  }
+}
+const missingInCode = [...used.entries()].filter(([k]) => !sourceSet.has(k))
+if (missingInCode.length) {
+  console.log('')
+  for (const [k, f] of missingInCode) console.log(`! kodda kullanılan anahtar sözlükte yok: ${k} (${f})`)
+  problems += missingInCode.length
+}
+
+// Kullanılmayan anahtarlar (şablonla üretilenler yanlış pozitif olabilir; bilgi amaçlı).
+const filesWithCode = codeFiles.map((f) => readFileSync(f, 'utf8')).join('\n')
+const unused = [...sourceSet].filter((k) => !used.has(k) && !filesWithCode.includes(k))
+if (unused.length) {
+  console.log(`\nBilgi: ${unused.length} anahtar kodda birebir görünmüyor (şablonla üretiliyor olabilir):`)
+  console.log('    ' + unused.slice(0, 30).join(', ') + (unused.length > 30 ? ' …' : ''))
+}
+
 console.log('')
 if (problems > 0) {
   console.error(`✗ ${problems} sorun bulundu.`)
   process.exit(1)
 } else {
-  console.log('✓ Tüm diller kaynak anahtar yapısıyla uyumlu.')
+  console.log('✓ Tüm diller kaynak anahtar yapısıyla uyumlu; kodda kullanılan tüm anahtarlar tanımlı.')
 }

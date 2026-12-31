@@ -75,18 +75,6 @@
     "signOut": "Esci",
     "syncing": "Sincronizzazione…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "widgetTitle": "Widget per la schermata Home di Android",
-    "widgetDesc": "Mostra la tua serie e i progressi settimanali nella schermata Home.",
-    "widgetCode": "Codice widget",
-    "widgetCopy": "Copia",
-    "widgetRefresh": "Aggiorna ora",
-    "widgetUpdated": "Dati del widget aggiornati.",
-    "widgetUpdateFailed": "Impossibile aggiornare; controlla la connessione internet.",
-    "widgetRegenerate": "Rinnova codice",
-    "widgetRegenerateConfirm": "Rinnovando il codice, il vecchio widget verrà scollegato. Continuare?",
-    "widgetRegenerated": "Nuovo codice creato. Inserisci il nuovo codice nell'app widget.",
-    "widgetHow": "Apri l'app FOXUDOKU Widget, incolla il codice e tocca Connetti. Non condividere il codice.",
-    "widgetSignIn": "Accedi con Google per vedere il codice del widget.",
     "version": "Versione {{version}}",
     "appearance": "ASPETTO",
     "scanFromPhone": "SCANSIONA DAL TUO TELEFONO!",
@@ -96,7 +84,6 @@
     "cloudOffDesc": "Per accedere con Google serve la configurazione di Firebase. Crea un file `.env` nella radice del progetto e aggiungi i valori `VITE_FIREBASE_*` (dettagli nel README).",
     "cloudOffHint": "Puoi giocare anche senza configurazione — i progressi vengono salvati su questo dispositivo.",
     "cloudActive": "Sincronizzazione cloud Firebase attiva",
-    "cloudDesc": "Punteggi, monete della volpe, acquisti nel negozio e impostazioni sono legati al tuo account. Accedi da un altro dispositivo e tornano tutti.",
     "syncBtn": "Sincronizza",
     "signingIn": "Accesso in corso…",
     "signInBtn": "Accedi",
@@ -185,7 +172,6 @@
     "goldenDice": "Dado dorato",
     "freeHint": "Suggerimento gratuito",
     "cellAria": "cella {{row}}-{{col}}",
-    "kbKeyboard": "Tastiera:",
     "kbType": "digita",
     "kbSelect": "seleziona",
     "kbErase": "cancella",
@@ -324,7 +310,9 @@
       "zorluk": "Difficoltà",
       "tahta": "Griglia",
       "rozet": "Badge",
-      "ozel": "Speciale"
+      "ozel": "Speciale",
+      "mod": "Modalità",
+      "egitmen": "Tutor"
     },
     "defs": {
       "first-win": {
@@ -397,19 +385,19 @@
       },
       "single-2900": {
         "name": "Quasi perfetto",
-        "desc": "Ottieni 2.900+ punti in una sola partita"
+        "desc": "Ottieni 2.700+ punti in una partita"
       },
       "fast-5": {
         "name": "Velocista",
-        "desc": "Finisci in meno di 5 minuti"
+        "desc": "Completa una griglia 9×9 in meno di 5 minuti"
       },
       "fast-3": {
         "name": "Vento",
-        "desc": "Finisci in meno di 3 minuti"
+        "desc": "Completa una griglia 9×9 in meno di 3 minuti"
       },
       "fast-2": {
         "name": "Fulmine",
-        "desc": "Finisci in meno di 2 minuti"
+        "desc": "Completa una griglia 9×9 in meno di 2 minuti"
       },
       "mini-90": {
         "name": "Piccolo razzo",
@@ -429,7 +417,7 @@
       },
       "all-hints": {
         "name": "Prova ogni via",
-        "desc": "Vinci usando tutti e tre i suggerimenti"
+        "desc": "Vinci usando almeno 3 suggerimenti"
       },
       "easy-first": {
         "name": "Cacciatore di facile",
@@ -491,18 +479,6 @@
         "name": "Finalizzatore",
         "desc": "Ottieni il badge «Completato»"
       },
-      "b-3": {
-        "name": "Badge serie: Volontà",
-        "desc": "Ottieni il badge della serie di 3 giorni"
-      },
-      "b-7": {
-        "name": "Badge serie: Perseveranza",
-        "desc": "Ottieni il badge della serie di 7 giorni"
-      },
-      "b-30": {
-        "name": "Badge serie: Leggenda",
-        "desc": "Ottieni il badge della serie di 30 giorni"
-      },
       "b-seven": {
         "name": "Collezione di sette",
         "desc": "Raccogli 7 badge di gioco diversi"
@@ -542,6 +518,30 @@
       "hints-100": {
         "name": "Visita guidata",
         "desc": "Usa 100 suggerimenti in totale"
+      },
+      "duel-1": {
+        "name": "Duellante",
+        "desc": "Vinci un duello risolvendo lo schema"
+      },
+      "duel-10": {
+        "name": "Maestro di duello",
+        "desc": "Vinci 10 duelli risolvendo"
+      },
+      "coop-1": {
+        "name": "Giocatore di squadra",
+        "desc": "Completa uno schema in cooperativa"
+      },
+      "lesson-1": {
+        "name": "Prima lezione",
+        "desc": "Completa la tua prima lezione in Tutor"
+      },
+      "lesson-10": {
+        "name": "Curioso",
+        "desc": "Completa 10 lezioni in Tutor"
+      },
+      "lesson-50": {
+        "name": "Diplomato dell'accademia",
+        "desc": "Completa tutte le 50 lezioni di Tutor"
       }
     }
   },

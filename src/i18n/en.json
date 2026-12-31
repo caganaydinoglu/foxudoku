@@ -75,18 +75,6 @@
     "signOut": "Sign out",
     "syncing": "Syncing…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "widgetTitle": "Android home screen widget",
-    "widgetDesc": "Show your streak and weekly progress on your home screen.",
-    "widgetCode": "Widget code",
-    "widgetCopy": "Copy",
-    "widgetRefresh": "Update now",
-    "widgetUpdated": "Widget data updated.",
-    "widgetUpdateFailed": "Couldn't update; check your internet connection.",
-    "widgetRegenerate": "Renew code",
-    "widgetRegenerateConfirm": "Renewing the code disconnects the old widget. Continue?",
-    "widgetRegenerated": "New code created. Enter the new code in the widget app.",
-    "widgetHow": "Open the FOXUDOKU Widget app, paste the code, and tap Connect. Don't share the code.",
-    "widgetSignIn": "Sign in with Google to see your widget code.",
     "version": "Version {{version}}",
     "appearance": "APPEARANCE",
     "scanFromPhone": "SCAN FROM YOUR PHONE!",
@@ -96,7 +84,6 @@
     "cloudOffDesc": "Signing in with Google requires Firebase configuration. Create a `.env` file at the project root and add your `VITE_FIREBASE_*` values (details in the README).",
     "cloudOffHint": "You can still play without configuration — your progress is saved on this device.",
     "cloudActive": "Firebase Cloud Sync Active",
-    "cloudDesc": "Your scores, fox coins, shop purchases and settings are tied to your account. Sign in on another device and they all come back.",
     "syncBtn": "Sync now",
     "signingIn": "Signing in…",
     "signInBtn": "Sign in",
@@ -185,7 +172,6 @@
     "goldenDice": "Golden die",
     "freeHint": "Free hint",
     "cellAria": "cell {{row}}-{{col}}",
-    "kbKeyboard": "Keyboard:",
     "kbType": "type",
     "kbSelect": "select",
     "kbErase": "erase",
@@ -324,7 +310,9 @@
       "zorluk": "Difficulty",
       "tahta": "Board",
       "rozet": "Badges",
-      "ozel": "Special"
+      "ozel": "Special",
+      "mod": "Modes",
+      "egitmen": "Tutor"
     },
     "defs": {
       "first-win": {
@@ -397,19 +385,19 @@
       },
       "single-2900": {
         "name": "Nearly Perfect",
-        "desc": "Score 2,900+ in a single game"
+        "desc": "Score 2,700+ in a single game"
       },
       "fast-5": {
         "name": "Speedy",
-        "desc": "Finish in under 5 minutes"
+        "desc": "Finish a 9×9 board in under 5 minutes"
       },
       "fast-3": {
         "name": "Wind",
-        "desc": "Finish in under 3 minutes"
+        "desc": "Finish a 9×9 board in under 3 minutes"
       },
       "fast-2": {
         "name": "Lightning",
-        "desc": "Finish in under 2 minutes"
+        "desc": "Finish a 9×9 board in under 2 minutes"
       },
       "mini-90": {
         "name": "Tiny Rocket",
@@ -429,7 +417,7 @@
       },
       "all-hints": {
         "name": "Try Every Way",
-        "desc": "Win using all three hints"
+        "desc": "Win using at least 3 hints"
       },
       "easy-first": {
         "name": "Easy Hunter",
@@ -491,18 +479,6 @@
         "name": "Finisher",
         "desc": "Earn the “Completed” badge"
       },
-      "b-3": {
-        "name": "Streak Badge: Willpower",
-        "desc": "Earn the 3-day streak badge"
-      },
-      "b-7": {
-        "name": "Streak Badge: Persistence",
-        "desc": "Earn the 7-day streak badge"
-      },
-      "b-30": {
-        "name": "Streak Badge: Legend",
-        "desc": "Earn the 30-day streak badge"
-      },
       "b-seven": {
         "name": "Seven Collection",
         "desc": "Collect 7 different game badges"
@@ -542,6 +518,30 @@
       "hints-100": {
         "name": "Guided Tour",
         "desc": "Use 100 hints in total"
+      },
+      "duel-1": {
+        "name": "Duelist",
+        "desc": "Win a duel by solving the puzzle"
+      },
+      "duel-10": {
+        "name": "Duel Master",
+        "desc": "Win 10 duels by solving"
+      },
+      "coop-1": {
+        "name": "Team Player",
+        "desc": "Complete a puzzle in co-op"
+      },
+      "lesson-1": {
+        "name": "First Lesson",
+        "desc": "Complete your first lesson in Tutor"
+      },
+      "lesson-10": {
+        "name": "Curious Mind",
+        "desc": "Complete 10 lessons in Tutor"
+      },
+      "lesson-50": {
+        "name": "Academy Graduate",
+        "desc": "Finish all 50 lessons in Tutor"
       }
     }
   },

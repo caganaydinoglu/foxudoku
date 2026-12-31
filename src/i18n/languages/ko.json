@@ -75,18 +75,6 @@
     "signOut": "로그아웃",
     "syncing": "동기화 중…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "widgetTitle": "Android 홈 화면 위젯",
-    "widgetDesc": "연속 기록과 주간 진행 상황을 홈 화면에 표시하세요.",
-    "widgetCode": "위젯 코드",
-    "widgetCopy": "복사",
-    "widgetRefresh": "지금 업데이트",
-    "widgetUpdated": "위젯 데이터가 업데이트되었습니다.",
-    "widgetUpdateFailed": "업데이트할 수 없습니다. 인터넷 연결을 확인하세요.",
-    "widgetRegenerate": "코드 갱신",
-    "widgetRegenerateConfirm": "코드를 갱신하면 이전 위젯 연결이 해제됩니다. 계속할까요?",
-    "widgetRegenerated": "새 코드가 생성되었습니다. 위젯 앱에 새 코드를 입력하세요.",
-    "widgetHow": "FOXUDOKU Widget 앱을 열고 코드를 붙여넣은 후 연결을 누르세요. 코드를 공유하지 마세요.",
-    "widgetSignIn": "위젯 코드를 보려면 Google로 로그인하세요.",
     "version": "버전 {{version}}",
     "appearance": "화면",
     "scanFromPhone": "휴대폰으로 스캔!",
@@ -96,7 +84,6 @@
     "cloudOffDesc": "Google 로그인에는 Firebase 설정이 필요해요. 프로젝트 루트에 `.env` 파일을 만들고 `VITE_FIREBASE_*` 값을 입력하세요 (자세한 내용은 README).",
     "cloudOffHint": "설정이 없어도 플레이할 수 있어요 — 진행 상황은 이 기기에 저장돼요.",
     "cloudActive": "Firebase 클라우드 동기화 활성화",
-    "cloudDesc": "점수, 여우 코인, 상점 구매, 설정이 계정에 연결됩니다. 다른 기기에서 로그인하면 모두 되돌아옵니다.",
     "syncBtn": "동기화",
     "signingIn": "로그인 중…",
     "signInBtn": "로그인",
@@ -185,7 +172,6 @@
     "goldenDice": "황금 주사위",
     "freeHint": "무료 힌트",
     "cellAria": "칸 {{row}}-{{col}}",
-    "kbKeyboard": "키보드:",
     "kbType": "입력",
     "kbSelect": "선택",
     "kbErase": "지우기",
@@ -324,7 +310,9 @@
       "zorluk": "난이도",
       "tahta": "보드",
       "rozet": "배지",
-      "ozel": "특별"
+      "ozel": "특별",
+      "mod": "모드",
+      "egitmen": "코치"
     },
     "defs": {
       "first-win": {
@@ -397,19 +385,19 @@
       },
       "single-2900": {
         "name": "거의 완벽",
-        "desc": "한 게임에서 2,900점 이상 획득"
+        "desc": "한 판에서 2700점 이상 획득"
       },
       "fast-5": {
         "name": "성급한 사람",
-        "desc": "5분 이내에 완성"
+        "desc": "9×9 판을 5분 안에 완성"
       },
       "fast-3": {
         "name": "바람",
-        "desc": "3분 이내에 완성"
+        "desc": "9×9 판을 3분 안에 완성"
       },
       "fast-2": {
         "name": "번개",
-        "desc": "2분 이내에 완성"
+        "desc": "9×9 판을 2분 안에 완성"
       },
       "mini-90": {
         "name": "꼬마 로켓",
@@ -429,7 +417,7 @@
       },
       "all-hints": {
         "name": "모든 방법을",
-        "desc": "힌트 3개를 모두 쓰고 승리"
+        "desc": "힌트를 3개 이상 사용하고 승리"
       },
       "easy-first": {
         "name": "쉬움 사냥꾼",
@@ -491,18 +479,6 @@
         "name": "피니셔",
         "desc": "“완료” 배지 획득"
       },
-      "b-3": {
-        "name": "연속 배지: 의지",
-        "desc": "3일 연속 배지 획득"
-      },
-      "b-7": {
-        "name": "연속 배지: 끈기",
-        "desc": "7일 연속 배지 획득"
-      },
-      "b-30": {
-        "name": "연속 배지: 전설",
-        "desc": "30일 연속 배지 획득"
-      },
       "b-seven": {
         "name": "일곱 개 컬렉션",
         "desc": "서로 다른 게임 배지 7개 모으기"
@@ -542,6 +518,30 @@
       "hints-100": {
         "name": "가이드 투어",
         "desc": "누적 힌트 100번 사용"
+      },
+      "duel-1": {
+        "name": "결투가",
+        "desc": "퍼즐을 풀어 결투에서 승리"
+      },
+      "duel-10": {
+        "name": "결투 마스터",
+        "desc": "퍼즐을 풀어 결투에서 10승"
+      },
+      "coop-1": {
+        "name": "팀 플레이어",
+        "desc": "협동 모드에서 퍼즐 완성"
+      },
+      "lesson-1": {
+        "name": "첫 레슨",
+        "desc": "코치에서 첫 레슨 완료"
+      },
+      "lesson-10": {
+        "name": "호기심 많은",
+        "desc": "코치에서 레슨 10개 완료"
+      },
+      "lesson-50": {
+        "name": "아카데미 졸업생",
+        "desc": "코치의 레슨 50개 모두 완료"
       }
     }
   },

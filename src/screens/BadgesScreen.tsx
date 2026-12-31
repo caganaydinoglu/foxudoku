@@ -8,13 +8,15 @@ import {
   type CategoryKey,
 } from '../store/achievements'
 import type { GameStat } from '../store/stats'
+import { loadWallet } from '../store/wallet'
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'lessons'
 
 export function BadgesScreen({ stats, onNav }: { stats: GameStat[]; onNav: (n: Nav) => void }) {
   const [cat, setCat] = useState<CategoryKey | 'all'>('all')
   const { t } = useTranslation()
-  const evaluated = useMemo(() => evaluateAchievements(stats), [stats])
+  // Seri rozetleri dondurmayla köprülenen günleri de saysın.
+  const evaluated = useMemo(() => evaluateAchievements(stats, { freezeLog: loadWallet().freezeLog }), [stats])
   const unlockedCount = evaluated.filter((e) => e.unlocked).length
   const shown = cat === 'all' ? evaluated : evaluated.filter((e) => e.def.category === cat)
 

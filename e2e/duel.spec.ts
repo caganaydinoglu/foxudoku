@@ -1,6 +1,10 @@
 import { test, expect, type Browser } from './helpers'
 import { HOST, GUEST, signIn } from './helpers'
 
+// Canlı Firebase'e karşı iki test hesabıyla oynar. Test hesabı parolaları yoksa atla
+// (parolalar repoda tutulmaz; E2E_HOST_PASSWORD / E2E_GUEST_PASSWORD ortam değişkeniyle verilir).
+test.skip(!HOST.password || !GUEST.password, 'Çok oyunculu E2E için test hesabı parolaları tanımlı değil')
+
 async function twoContexts(browser: Browser) {
   const init = (p: any) => p.addInitScript(() => {
     localStorage.setItem('foxudoku-onboarded-v1', '1')

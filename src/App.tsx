@@ -40,7 +40,6 @@ import { fetchDirectory, publishDirectory } from './store/directory'
 import { isAdminUser } from './store/admin'
 import { hasSuccessToday, localDayKey } from './domain/streakReminder'
 import { isPushSupported, markPushDisabled, syncPushSubscription } from './store/push'
-import { deleteWidgetSnapshot, clearWidgetToken } from './store/widgetSnapshot'
 // Düellonun veri tipi (sadece tip: tembel paketi yüklemez).
 import type { DuelStatPayload } from './duel/DuelScreen'
 // Ortak çözümün veri tipi (sadece tip: tembel paketi yüklemez).
@@ -504,10 +503,6 @@ export default function App() {
   }, [doSync])
 
   const handleSignOut = useCallback(async () => {
-    // Eski hesabın herkese açık widget anlık görüntüsü ve token'ı temizlenir.
-    // Böylece aynı cihazda başka hesaba geçildiğinde çakışma olmaz.
-    await deleteWidgetSnapshot()
-    clearWidgetToken()
     await signOutUser()
     setUser(null)
     setSyncMessage(i18n.t('sync.signedOut'))

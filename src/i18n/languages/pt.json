@@ -75,18 +75,6 @@
     "signOut": "Sair",
     "syncing": "Sincronizando…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "widgetTitle": "Widget da tela inicial do Android",
-    "widgetDesc": "Mostre sua sequência e o progresso semanal na tela inicial.",
-    "widgetCode": "Código do widget",
-    "widgetCopy": "Copiar",
-    "widgetRefresh": "Atualizar agora",
-    "widgetUpdated": "Dados do widget atualizados.",
-    "widgetUpdateFailed": "Não foi possível atualizar; verifique sua conexão com a internet.",
-    "widgetRegenerate": "Renovar código",
-    "widgetRegenerateConfirm": "Renovar o código desconecta o widget antigo. Continuar?",
-    "widgetRegenerated": "Novo código criado. Insira o novo código no app do widget.",
-    "widgetHow": "Abra o app FOXUDOKU Widget, cole o código e toque em Conectar. Não compartilhe o código.",
-    "widgetSignIn": "Entre com o Google para ver o código do widget.",
     "version": "Versão {{version}}",
     "appearance": "APARÊNCIA",
     "scanFromPhone": "ESCANEIE PELO SEU CELULAR!",
@@ -96,7 +84,6 @@
     "cloudOffDesc": "Para entrar com o Google é preciso configurar o Firebase. Crie um arquivo `.env` na raiz do projeto e adicione seus valores `VITE_FIREBASE_*` (detalhes no README).",
     "cloudOffHint": "Você pode jogar sem configuração — seu progresso fica salvo neste dispositivo.",
     "cloudActive": "Sincronização com o Firebase Cloud ativa",
-    "cloudDesc": "As pontuações, moedas da raposa, compras na loja e definições estão ligadas à tua conta. Inicia sessão noutro dispositivo e voltam todas.",
     "syncBtn": "Sincronizar",
     "signingIn": "Entrando…",
     "signInBtn": "Iniciar sessão",
@@ -185,7 +172,6 @@
     "goldenDice": "Dado dourado",
     "freeHint": "Dica grátis",
     "cellAria": "célula {{row}}-{{col}}",
-    "kbKeyboard": "Teclado:",
     "kbType": "digitar",
     "kbSelect": "selecionar",
     "kbErase": "apagar",
@@ -324,7 +310,9 @@
       "zorluk": "Dificuldade",
       "tahta": "Tabuleiro",
       "rozet": "Conquistas",
-      "ozel": "Especiais"
+      "ozel": "Especiais",
+      "mod": "Modos",
+      "egitmen": "Tutor"
     },
     "defs": {
       "first-win": {
@@ -397,19 +385,19 @@
       },
       "single-2900": {
         "name": "Quase perfeito",
-        "desc": "Faça 2.900 pontos ou mais em um jogo"
+        "desc": "Faça 2.700+ pontos em uma partida"
       },
       "fast-5": {
         "name": "Apressado",
-        "desc": "Termine em menos de 5 minutos"
+        "desc": "Termine um tabuleiro 9×9 em menos de 5 minutos"
       },
       "fast-3": {
         "name": "Vento",
-        "desc": "Termine em menos de 3 minutos"
+        "desc": "Termine um tabuleiro 9×9 em menos de 3 minutos"
       },
       "fast-2": {
         "name": "Raio",
-        "desc": "Termine em menos de 2 minutos"
+        "desc": "Termine um tabuleiro 9×9 em menos de 2 minutos"
       },
       "mini-90": {
         "name": "Foguete pequeno",
@@ -429,7 +417,7 @@
       },
       "all-hints": {
         "name": "Tente todos os caminhos",
-        "desc": "Vença usando as três dicas"
+        "desc": "Vença usando pelo menos 3 dicas"
       },
       "easy-first": {
         "name": "Caçador de fáceis",
@@ -491,18 +479,6 @@
         "name": "Finalizador",
         "desc": "Ganhe a conquista “Concluído”"
       },
-      "b-3": {
-        "name": "Conquista de sequência: vontade",
-        "desc": "Ganhe a conquista de sequência de 3 dias"
-      },
-      "b-7": {
-        "name": "Conquista de sequência: persistência",
-        "desc": "Ganhe a conquista de sequência de 7 dias"
-      },
-      "b-30": {
-        "name": "Conquista de sequência: lenda",
-        "desc": "Ganhe a conquista de sequência de 30 dias"
-      },
       "b-seven": {
         "name": "Coleção de sete",
         "desc": "Junte 7 conquistas de jogo diferentes"
@@ -542,6 +518,30 @@
       "hints-100": {
         "name": "Visita guiada",
         "desc": "Use 100 dicas no total"
+      },
+      "duel-1": {
+        "name": "Duelista",
+        "desc": "Vença um duelo resolvendo o sudoku"
+      },
+      "duel-10": {
+        "name": "Mestre do duelo",
+        "desc": "Vença 10 duelos resolvendo"
+      },
+      "coop-1": {
+        "name": "Jogador de equipe",
+        "desc": "Complete um sudoku no modo conjunto"
+      },
+      "lesson-1": {
+        "name": "Primeira lição",
+        "desc": "Complete sua primeira lição no Tutor"
+      },
+      "lesson-10": {
+        "name": "Curioso",
+        "desc": "Complete 10 lições no Tutor"
+      },
+      "lesson-50": {
+        "name": "Formado na academia",
+        "desc": "Conclua as 50 lições do Tutor"
       }
     }
   },

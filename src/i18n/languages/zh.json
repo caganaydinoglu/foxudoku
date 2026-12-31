@@ -75,18 +75,6 @@
     "signOut": "退出登录",
     "syncing": "同步中…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "widgetTitle": "Android 主屏幕小部件",
-    "widgetDesc": "在主屏幕上显示你的连续记录和每周进度。",
-    "widgetCode": "小部件代码",
-    "widgetCopy": "复制",
-    "widgetRefresh": "立即更新",
-    "widgetUpdated": "小部件数据已更新。",
-    "widgetUpdateFailed": "更新失败，请检查网络连接。",
-    "widgetRegenerate": "更新代码",
-    "widgetRegenerateConfirm": "更新代码会断开旧小部件。是否继续？",
-    "widgetRegenerated": "已生成新代码。请在小部件应用中输入新代码。",
-    "widgetHow": "打开 FOXUDOKU Widget 应用，粘贴代码并点击连接。请勿分享代码。",
-    "widgetSignIn": "请先用 Google 登录以查看小部件代码。",
     "version": "版本 {{version}}",
     "appearance": "外观",
     "scanFromPhone": "用手机扫码！",
@@ -96,7 +84,6 @@
     "cloudOffDesc": "使用 Google 登录需要先配置 Firebase。请在项目根目录创建 `.env` 文件并写入 `VITE_FIREBASE_*` 的值（详情见 README）。",
     "cloudOffHint": "即使不配置也可以游玩 — 进度会保存在本设备上。",
     "cloudActive": "Firebase 云端同步已启用",
-    "cloudDesc": "分数、狐狸币、商店购买和设置都绑定在账号上。换个设备登录，全部都会回来。",
     "syncBtn": "同步",
     "signingIn": "登录中…",
     "signInBtn": "登录",
@@ -185,7 +172,6 @@
     "goldenDice": "黄金骰子",
     "freeHint": "免费提示",
     "cellAria": "单元格 {{row}}-{{col}}",
-    "kbKeyboard": "键盘：",
     "kbType": "输入",
     "kbSelect": "选择",
     "kbErase": "擦除",
@@ -324,7 +310,9 @@
       "zorluk": "难度",
       "tahta": "棋盘",
       "rozet": "徽章",
-      "ozel": "特殊"
+      "ozel": "特殊",
+      "mod": "模式",
+      "egitmen": "导师"
     },
     "defs": {
       "first-win": {
@@ -397,19 +385,19 @@
       },
       "single-2900": {
         "name": "近乎完美",
-        "desc": "单局得分 2,900 以上"
+        "desc": "单局获得 2700+ 分"
       },
       "fast-5": {
         "name": "麻利",
-        "desc": "5 分钟内完成"
+        "desc": "在 5 分钟内完成 9×9 棋盘"
       },
       "fast-3": {
         "name": "疾风",
-        "desc": "3 分钟内完成"
+        "desc": "在 3 分钟内完成 9×9 棋盘"
       },
       "fast-2": {
         "name": "闪电",
-        "desc": "2 分钟内完成"
+        "desc": "在 2 分钟内完成 9×9 棋盘"
       },
       "mini-90": {
         "name": "小火箭",
@@ -429,7 +417,7 @@
       },
       "all-hints": {
         "name": "用尽办法",
-        "desc": "把 3 次提示全部用完后获胜"
+        "desc": "至少使用 3 次提示并获胜"
       },
       "easy-first": {
         "name": "简单猎手",
@@ -491,18 +479,6 @@
         "name": "完成者",
         "desc": "获得“已完成”徽章"
       },
-      "b-3": {
-        "name": "连续徽章：意志",
-        "desc": "获得 3 天连续徽章"
-      },
-      "b-7": {
-        "name": "连续徽章：坚持",
-        "desc": "获得 7 天连续徽章"
-      },
-      "b-30": {
-        "name": "连续徽章：传奇",
-        "desc": "获得 30 天连续徽章"
-      },
       "b-seven": {
         "name": "七枚收藏",
         "desc": "收集 7 种不同的游戏徽章"
@@ -542,6 +518,30 @@
       "hints-100": {
         "name": "引导之旅",
         "desc": "累计使用 100 次提示"
+      },
+      "duel-1": {
+        "name": "决斗者",
+        "desc": "解出谜题赢得一场决斗"
+      },
+      "duel-10": {
+        "name": "决斗大师",
+        "desc": "解出谜题赢得 10 场决斗"
+      },
+      "coop-1": {
+        "name": "团队玩家",
+        "desc": "在合作模式中完成一道数独"
+      },
+      "lesson-1": {
+        "name": "第一课",
+        "desc": "在导师中完成第一课"
+      },
+      "lesson-10": {
+        "name": "好奇宝宝",
+        "desc": "在导师中完成 10 课"
+      },
+      "lesson-50": {
+        "name": "学院毕业",
+        "desc": "完成导师中的全部 50 课"
       }
     }
   },

@@ -41,7 +41,7 @@
 ## Türkçe
 
 **Tilki temalı, ücretsiz online Sudoku.** 6×6 ve 9×9 tahtalar, kolay/orta/zor zorluk, düello,
-ortak çözüm, 50 derslik Sudoku Akademisi, günlük seri, 54 başarım, mağaza ve 14 dil.
+ortak çözüm, 50 derslik Sudoku Akademisi, günlük seri, 57 başarım, mağaza ve 14 dil.
 
 ### Oynanış
 
@@ -74,7 +74,7 @@ ortak çözüm, 50 derslik Sudoku Akademisi, günlük seri, 54 başarım, mağaz
   karanlık / sistem (varsayılan AMOLED siyah + tilki turuncusu), 14 dil (Arapça RTL dahil).
 - **Cihazlar:** Google ile girişte oyun geçmişi, cüzdan, ayarlar ve ders ilerlemesi cihazlar
   arasında eşitlenir. Telefona kurulabilir (PWA); solo oyun çevrimdışı da çalışır.
-- **Ekstralar:** Günlük seri ve dondurma, 54 başarım (9 kategori), oyun geçmişi ve
+- **Ekstralar:** Günlük seri ve dondurma, 57 başarım (11 kategori), oyun geçmişi ve
   istatistikler, akşam seri hatırlatıcısı (Web Push), 8 ortam sesi, ilk açılış tanıtımı.
 
 ### Telif ve kullanım
@@ -88,7 +88,7 @@ ajanlarla kullanma yasaktır. Ayrıntılar: [`LICENSE`](LICENSE) ve [`NOTICE.md`
 ## English
 
 **A fox-themed, free online Sudoku.** 6×6 and 9×9 boards, easy/medium/hard difficulty,
-duel, co-op, a 50-lesson Sudoku Academy, daily streaks, 54 achievements, a shop and 14
+duel, co-op, a 50-lesson Sudoku Academy, daily streaks, 57 achievements, a shop and 14
 languages.
 
 ### Gameplay
@@ -124,7 +124,7 @@ languages.
   (Arabic RTL included).
 - **Devices:** With Google sign-in, game history, wallet, settings and lesson progress sync
   across devices. Installable PWA; solo play works offline.
-- **Extras:** Daily streak with freezes, 54 achievements (9 categories), game history and
+- **Extras:** Daily streak with freezes, 57 achievements (11 categories), game history and
   stats, evening streak reminders (Web Push), 8 ambient sounds, first-run onboarding.
 
 ### Copyright and use

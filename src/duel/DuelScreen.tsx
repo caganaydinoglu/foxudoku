@@ -80,7 +80,7 @@ const REQUEST_TTL = 60_000
 /** Geri sayımın toplam süresi (3-2-1) */
 const COUNTDOWN_MS = 2400
 /** Rakibe ilerleme gönderme aralığı (ms) — canlı hissettirir ama yazı fırtınası yapmaz */
-const PROGRESS_MS = 450
+const PROGRESS_MS = 1000
 /** Kalp atışı aralığı (ms) */
 const HEARTBEAT_MS = 5000
 

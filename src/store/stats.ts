@@ -146,8 +146,9 @@ export function calcMaxStreak(stats: GameStat[], freezeLog: Record<string, true>
   return max
 }
 
-// Kazanma sonrası streak rozeti (Android ile aynı)
-export function streakBadgeOverride(pastStats: GameStat[]): string | null {
+// Kazanma sonrası streak rozeti (Android ile aynı).
+// Dondurmayla köprülenen günler seriyi koparmaz (üstteki seri sayacıyla aynı mantık).
+export function streakBadgeOverride(pastStats: GameStat[], freezeLog: Record<string, true> = {}): string | null {
   const days = pastStats.map((s) => dayIndex(s.timestamp))
   const today = todayIndex()
   let streak = 1
@@ -155,10 +156,17 @@ export function streakBadgeOverride(pastStats: GameStat[]): string | null {
   const uniq = [...new Set(days)].sort((a, b) => b - a)
   for (const d of uniq) {
     if (d === today) continue
-    if (d === prev - 1) {
-      streak++
-      prev = d
-    } else break
+    if (d >= prev) continue
+    let bridged = true
+    for (let g = d + 1; g < prev; g++) {
+      if (!freezeLog[g]) {
+        bridged = false
+        break
+      }
+    }
+    if (!bridged) break
+    streak++
+    prev = d
   }
   if (streak === 3) return '3 Günlük Seri İradeli'
   if (streak === 7) return '7 Günlük Seri Azimli'

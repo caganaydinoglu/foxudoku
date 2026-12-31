@@ -259,7 +259,7 @@ export function GameScreen({
       if (state.gameWon) celebrate(THEME_HEX[settings.themeColor])
       // Yeni kazanılan rozetler
       const seen = loadSeenBadges()
-      const fresh = evaluateAchievements(game.stats).filter((e) => e.unlocked && !seen.has(e.def.id))
+      const fresh = evaluateAchievements(game.stats, { freezeLog: wallet.freezeLog }).filter((e) => e.unlocked && !seen.has(e.def.id))
       if (fresh.length > 0) {
         setNewBadges(fresh)
         saveSeenBadges(new Set([...seen, ...fresh.map((f) => f.def.id)]))

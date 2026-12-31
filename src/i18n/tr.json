@@ -75,18 +75,6 @@
     "signOut": "Çıkış yap",
     "syncing": "Senkronlanıyor…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "widgetTitle": "Android ana ekran widget'ı",
-    "widgetDesc": "Serini ve haftalık ilerlemeni ana ekranda göster.",
-    "widgetCode": "Widget kodu",
-    "widgetCopy": "Kopyala",
-    "widgetRefresh": "Şimdi güncelle",
-    "widgetUpdated": "Widget verisi güncellendi.",
-    "widgetUpdateFailed": "Güncellenemedi; internet bağlantını kontrol et.",
-    "widgetRegenerate": "Kodu yenile",
-    "widgetRegenerateConfirm": "Kodu yenilersen eski widget bağlantısı kesilir. Devam edilsin mi?",
-    "widgetRegenerated": "Yeni kod oluşturuldu. Widget uygulamasına yeni kodu gir.",
-    "widgetHow": "FOXUDOKU Widget uygulamasını aç, kodu yapıştır ve Bağlan'a bas. Kodu kimseyle paylaşma.",
-    "widgetSignIn": "Widget kodunu görmek için önce Google ile giriş yap.",
     "version": "Sürüm {{version}}",
     "appearance": "GÖRÜNÜM",
     "scanFromPhone": "TELEFONUNDAN TARAT!",
@@ -96,7 +84,6 @@
     "cloudOffDesc": "Google ile giriş için Firebase yapılandırması gerekli. Proje köküne `.env` dosyası oluşturup `VITE_FIREBASE_*` değerlerini yaz (ayrıntı README’de).",
     "cloudOffHint": "Yapılandırma olmadan da oynayabilirsin — ilerleme bu cihazda saklanır.",
     "cloudActive": "Firebase Bulut Senkronizasyonu Aktif",
-    "cloudDesc": "Skorların, tilki paran, mağazadan aldıkların ve ayarların hesabına bağlı. Başka bir cihazda girince hepsi geri gelir.",
     "syncBtn": "Senkronize Et",
     "signingIn": "Giriş yapılıyor…",
     "signInBtn": "Oturum Aç",
@@ -185,7 +172,6 @@
     "goldenDice": "Altın zar",
     "freeHint": "Bedava ipucu",
     "cellAria": "hücre {{row}}-{{col}}",
-    "kbKeyboard": "Klavye:",
     "kbType": "yaz",
     "kbSelect": "seç",
     "kbErase": "sil",
@@ -324,7 +310,9 @@
       "zorluk": "Zorluk",
       "tahta": "Tahta",
       "rozet": "Rozetler",
-      "ozel": "Özel"
+      "ozel": "Özel",
+      "mod": "Modlar",
+      "egitmen": "Eğitmen"
     },
     "defs": {
       "first-win": {
@@ -397,19 +385,19 @@
       },
       "single-2900": {
         "name": "Neredeyse Mükemmel",
-        "desc": "Tek oyunda 2.900+ puan al"
+        "desc": "Tek oyunda 2.700+ puan al"
       },
       "fast-5": {
         "name": "Aceleci",
-        "desc": "5 dakikanın altında bitir"
+        "desc": "9×9 tahtayı 5 dakikanın altında bitir"
       },
       "fast-3": {
         "name": "Rüzgar",
-        "desc": "3 dakikanın altında bitir"
+        "desc": "9×9 tahtayı 3 dakikanın altında bitir"
       },
       "fast-2": {
         "name": "Şimşek",
-        "desc": "2 dakikanın altında bitir"
+        "desc": "9×9 tahtayı 2 dakikanın altında bitir"
       },
       "mini-90": {
         "name": "Minik Roket",
@@ -429,7 +417,7 @@
       },
       "all-hints": {
         "name": "Her Yolu Dene",
-        "desc": "3 ipucunun üçünü de kullanıp kazan"
+        "desc": "En az 3 ipucu kullanıp kazan"
       },
       "easy-first": {
         "name": "Kolay Avcısı",
@@ -491,18 +479,6 @@
         "name": "Bitirici",
         "desc": "“Tamamlandı” rozetini kazan"
       },
-      "b-3": {
-        "name": "Seri Rozeti: İrade",
-        "desc": "3 günlük seri rozetini kazan"
-      },
-      "b-7": {
-        "name": "Seri Rozeti: Azim",
-        "desc": "7 günlük seri rozetini kazan"
-      },
-      "b-30": {
-        "name": "Seri Rozeti: Efsane",
-        "desc": "30 günlük seri rozetini kazan"
-      },
       "b-seven": {
         "name": "Yedili Koleksiyon",
         "desc": "7 farklı oyun rozeti topla"
@@ -542,6 +518,30 @@
       "hints-100": {
         "name": "Rehberli Tur",
         "desc": "Toplam 100 ipucu kullan"
+      },
+      "duel-1": {
+        "name": "Düellocu",
+        "desc": "Bir düelloyu çözerek kazan"
+      },
+      "duel-10": {
+        "name": "Düello Ustası",
+        "desc": "10 düelloyu çözerek kazan"
+      },
+      "coop-1": {
+        "name": "Takım Oyuncusu",
+        "desc": "Ortak çözümde bir bulmacayı tamamla"
+      },
+      "lesson-1": {
+        "name": "İlk Ders",
+        "desc": "Eğitmen’de ilk dersini tamamla"
+      },
+      "lesson-10": {
+        "name": "Meraklı",
+        "desc": "Eğitmen’de 10 ders tamamla"
+      },
+      "lesson-50": {
+        "name": "Akademi Mezunu",
+        "desc": "Eğitmen’deki 50 dersin tümünü bitir"
       }
     }
   },

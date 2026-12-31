@@ -75,18 +75,6 @@
     "signOut": "Uitloggen",
     "syncing": "Synchroniseren…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "widgetTitle": "Android-startschermwidget",
-    "widgetDesc": "Toon je reeks en weekvoortgang op je startscherm.",
-    "widgetCode": "Widgetcode",
-    "widgetCopy": "Kopiëren",
-    "widgetRefresh": "Nu bijwerken",
-    "widgetUpdated": "Widgetgegevens bijgewerkt.",
-    "widgetUpdateFailed": "Bijwerken mislukt; controleer je internetverbinding.",
-    "widgetRegenerate": "Code vernieuwen",
-    "widgetRegenerateConfirm": "Als je de code vernieuwt, wordt de oude widget losgekoppeld. Doorgaan?",
-    "widgetRegenerated": "Nieuwe code gemaakt. Voer de nieuwe code in de widget-app in.",
-    "widgetHow": "Open de FOXUDOKU Widget-app, plak de code en tik op Verbinden. Deel de code niet.",
-    "widgetSignIn": "Log in met Google om je widgetcode te zien.",
     "version": "Versie {{version}}",
     "appearance": "UITERLIJK",
     "scanFromPhone": "SCAN MET JE TELEFOON!",
@@ -96,7 +84,6 @@
     "cloudOffDesc": "Voor inloggen met Google is een Firebase-configuratie nodig. Maak een `.env`-bestand in de projectmap en vul je `VITE_FIREBASE_*`-waarden in (details in de README).",
     "cloudOffHint": "Je kunt ook zonder configuratie spelen — je voortgang wordt op dit apparaat opgeslagen.",
     "cloudActive": "Firebase-cloudsynchronisatie actief",
-    "cloudDesc": "Je scores, vosmuntjes, shopaankopen en instellingen hangen aan je account. Log in op een ander apparaat en alles staat er weer.",
     "syncBtn": "Synchroniseren",
     "signingIn": "Inloggen…",
     "signInBtn": "Inloggen",
@@ -185,7 +172,6 @@
     "goldenDice": "Gouden dobbelsteen",
     "freeHint": "Gratis hint",
     "cellAria": "cel {{row}}-{{col}}",
-    "kbKeyboard": "Toetsenbord:",
     "kbType": "typen",
     "kbSelect": "selecteren",
     "kbErase": "wissen",
@@ -324,7 +310,9 @@
       "zorluk": "Moeilijkheid",
       "tahta": "Bord",
       "rozet": "Badges",
-      "ozel": "Speciaal"
+      "ozel": "Speciaal",
+      "mod": "Modi",
+      "egitmen": "Coach"
     },
     "defs": {
       "first-win": {
@@ -397,19 +385,19 @@
       },
       "single-2900": {
         "name": "Bijna perfect",
-        "desc": "Scoor 2.900+ in één spel"
+        "desc": "Haal 2.700+ punten in één spel"
       },
       "fast-5": {
         "name": "Haastig",
-        "desc": "Finish in minder dan 5 minuten"
+        "desc": "Voltooi een 9×9-bord in minder dan 5 minuten"
       },
       "fast-3": {
         "name": "Wind",
-        "desc": "Finish in minder dan 3 minuten"
+        "desc": "Voltooi een 9×9-bord in minder dan 3 minuten"
       },
       "fast-2": {
         "name": "Bliksem",
-        "desc": "Finish in minder dan 2 minuten"
+        "desc": "Voltooi een 9×9-bord in minder dan 2 minuten"
       },
       "mini-90": {
         "name": "Miniraket",
@@ -429,7 +417,7 @@
       },
       "all-hints": {
         "name": "Probeer elke weg",
-        "desc": "Win met alle drie de hints"
+        "desc": "Win met minstens 3 hints"
       },
       "easy-first": {
         "name": "Makkelijk-jager",
@@ -491,18 +479,6 @@
         "name": "Afmaker",
         "desc": "Verdien de badge „Voltooid“"
       },
-      "b-3": {
-        "name": "Reeksbadge: Wilskracht",
-        "desc": "Verdien de badge voor een reeks van 3 dagen"
-      },
-      "b-7": {
-        "name": "Reeksbadge: Doorzettingsvermogen",
-        "desc": "Verdien de badge voor een reeks van 7 dagen"
-      },
-      "b-30": {
-        "name": "Reeksbadge: Legende",
-        "desc": "Verdien de badge voor een reeks van 30 dagen"
-      },
       "b-seven": {
         "name": "Zevensverzameling",
         "desc": "Verzamel 7 verschillende spelbadges"
@@ -542,6 +518,30 @@
       "hints-100": {
         "name": "Rondleiding",
         "desc": "Gebruik in totaal 100 hints"
+      },
+      "duel-1": {
+        "name": "Duellist",
+        "desc": "Win een duel door de puzzel op te lossen"
+      },
+      "duel-10": {
+        "name": "Duelmeester",
+        "desc": "Win 10 duels door op te lossen"
+      },
+      "coop-1": {
+        "name": "Teamspeler",
+        "desc": "Voltooi een puzzel in samenwerkingsmodus"
+      },
+      "lesson-1": {
+        "name": "Eerste les",
+        "desc": "Voltooi je eerste les in Coach"
+      },
+      "lesson-10": {
+        "name": "Nieuwsgierig",
+        "desc": "Voltooi 10 lessen in Coach"
+      },
+      "lesson-50": {
+        "name": "Academie-afgestudeerde",
+        "desc": "Rond alle 50 lessen in Coach af"
       }
     }
   },

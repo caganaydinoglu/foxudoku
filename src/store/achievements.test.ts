@@ -14,9 +14,10 @@ const mk = (p: Partial<GameStat> = {}): GameStat => ({
   ...p,
 })
 
-const evaluated = (stats: GameStat[]) => new Map(evaluateAchievements(stats).map((e) => [e.def.id, e]))
-const isUnlocked = (stats: GameStat[], id: string): boolean => evaluated(stats).get(id)?.unlocked ?? false
-const progressOf = (stats: GameStat[], id: string): number => evaluated(stats).get(id)?.progress ?? -1
+type Opts = { freezeLog?: Record<string, true>; lessonsDone?: number }
+const evaluated = (stats: GameStat[], opts?: Opts) => new Map(evaluateAchievements(stats, opts).map((e) => [e.def.id, e]))
+const isUnlocked = (stats: GameStat[], id: string, opts?: Opts): boolean => evaluated(stats, opts).get(id)?.unlocked ?? false
+const progressOf = (stats: GameStat[], id: string, opts?: Opts): number => evaluated(stats, opts).get(id)?.progress ?? -1
 
 describe('evaluateAchievements', () => {
   it('her tanım için sonuç üretir ve ilerleme hedefi aşmaz', () => {
@@ -135,5 +136,51 @@ describe('evaluateAchievements', () => {
     const saturday = mk({ timestamp: new Date(2024, 0, 6, 12, 0, 0).getTime() }) // 6 Ocak 2024 = Cumartesi
     expect(isUnlocked([saturday], 'weekend-5')).toBe(false)
     expect(isUnlocked(Array.from({ length: 5 }, () => saturday), 'weekend-5')).toBe(true)
+  })
+
+  it('berabere / hükmen kayıp sayılmaz (gerçek yenilgi yalnızca Başarısız)', () => {
+    const draw = mk({ badge: 'Berabere', score: 0, mode: 'duel', duelResult: 'draw' })
+    const walkover = mk({ badge: 'Hükmen', score: 0, mode: 'duel', duelResult: 'walkover' })
+    expect(isUnlocked([draw], 'first-loss')).toBe(false)
+    expect(isUnlocked([walkover], 'first-loss')).toBe(false)
+    expect(progressOf([draw, walkover], 'loss-10')).toBe(0)
+    const loss = mk({ badge: 'Başarısız', score: -100 })
+    expect(isUnlocked([loss], 'first-loss')).toBe(true)
+    expect(progressOf([loss, draw, walkover], 'loss-10')).toBe(1)
+  })
+
+  it('dondurmayla köprülenen gün seri başarımını açar', () => {
+    const today = todayIndex()
+    const dayWin = (offset: number) => mk({ timestamp: dayIndexToNoon(today - offset).getTime() })
+    const stats = [dayWin(0), dayWin(2)] // dün boş
+    expect(isUnlocked(stats, 'streak-2')).toBe(false)
+    const freezeLog: Record<string, true> = { [String(today - 1)]: true }
+    expect(isUnlocked(stats, 'streak-2', { freezeLog })).toBe(true)
+  })
+
+  it('hız rozetleri yalnızca 9×9 tahtada sayılır', () => {
+    expect(isUnlocked([mk({ gridSize: 6, timeTakenSeconds: 60 })], 'fast-5')).toBe(false)
+    expect(isUnlocked([mk({ gridSize: 9, timeTakenSeconds: 60 })], 'fast-5')).toBe(true)
+    expect(isUnlocked([mk({ gridSize: 6, timeTakenSeconds: 60 })], 'fast-2')).toBe(false)
+  })
+
+  it('mod başarımları: düello (çözerek) ve ortak çözüm', () => {
+    const duelSolved = mk({ mode: 'duel', duelResult: 'solved', score: 800 })
+    const duelWalkover = mk({ mode: 'duel', duelResult: 'walkover', badge: 'Hükmen', score: 0 })
+    const coopWin = mk({ mode: 'coop', score: 900 })
+    expect(isUnlocked([duelSolved], 'duel-1')).toBe(true)
+    expect(isUnlocked([duelWalkover], 'duel-1')).toBe(false)
+    expect(isUnlocked(Array.from({ length: 10 }, () => duelSolved), 'duel-10')).toBe(true)
+    expect(isUnlocked(Array.from({ length: 9 }, () => duelSolved), 'duel-10')).toBe(false)
+    expect(isUnlocked([coopWin], 'coop-1')).toBe(true)
+    expect(isUnlocked([duelSolved], 'coop-1')).toBe(false)
+  })
+
+  it('eğitmen başarımları tamamlanan ders sayısına bakar', () => {
+    expect(isUnlocked([], 'lesson-1', { lessonsDone: 0 })).toBe(false)
+    expect(isUnlocked([], 'lesson-1', { lessonsDone: 1 })).toBe(true)
+    expect(isUnlocked([], 'lesson-10', { lessonsDone: 9 })).toBe(false)
+    expect(isUnlocked([], 'lesson-10', { lessonsDone: 10 })).toBe(true)
+    expect(isUnlocked([], 'lesson-50', { lessonsDone: 50 })).toBe(true)
   })
 })

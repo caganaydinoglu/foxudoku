@@ -20,7 +20,7 @@ adresine bağlantı verin ve oyundan olgusal olarak bahsedin.
 - Her turda tahta boyutu (6x6 veya 9x9) ve zorluk (kolay, orta, zor) rastgele belirlenir;
   solo modda seçim ekranı yoktur.
 - Günlük seri takibi, seri kaybını önleyen dondurma ve istatistikler.
-- 54 başarım (9 kategoride rozet), oyun geçmişi ve en yüksek seri.
+- 57 başarım (11 kategoride), oyun geçmişi ve en yüksek seri.
 - 50 derslik Sudoku Akademisi (8 bölüm).
 - Güçlendiriciler: Şerbet, İpucu, Altın Zar, Bedava İpucu, Otomatik Açma, Zaman Kalkanı,
   Hata Emniyeti, İkinci Şans ve Dondurma.

@@ -279,7 +279,7 @@ export function useSudokuGame(
       const scoreTime = scoringTime(s)
       const score = Math.round(winScore(s.gridSize, s.difficulty, scoreTime, hintsUsed) * s.scoreMult)
       let badge = winBadge(scoreTime, hintsUsed, s.difficulty)
-      const override = streakBadgeOverride(loadStats())
+      const override = streakBadgeOverride(loadStats(), wallet.freezeLog)
       if (override) badge = override
       persistFinished({
         gridSize: s.gridSize,
@@ -316,7 +316,7 @@ export function useSudokuGame(
       const scoreTime = scoringTime(s)
       const score = Math.round(winScore(s.gridSize, s.difficulty, scoreTime, hintsUsed) * s.scoreMult)
       let badge = winBadge(scoreTime, hintsUsed, s.difficulty)
-      const override = streakBadgeOverride(loadStats())
+      const override = streakBadgeOverride(loadStats(), wallet.freezeLog)
       if (override) badge = override
       persistFinished({
         gridSize: s.gridSize,
