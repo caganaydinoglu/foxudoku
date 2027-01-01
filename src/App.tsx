@@ -27,7 +27,7 @@ import { pullLessons, pushLessons } from './store/lessonsCloud'
 import type { LessonProgress } from './domain/lessons/types'
 import { UpdateBar } from './components/UpdateBar'
 import { lazyScreen } from './components/lazyScreen'
-import { useDialogA11y } from './components/a11y'
+import { useBackHandler, useDialogA11y } from './components/a11y'
 import { consumeFreezes, earnForGame, loadWallet, mergeWallets, saveWallet, type Wallet } from './store/wallet'
 import { buildSyncMessage, type SyncMessageInput } from './domain/syncMessage'
 import { cachedConfig, dismissAnnouncement, isAnnouncementDismissed, loadAppConfig } from './store/appConfig'
@@ -117,6 +117,7 @@ export default function App() {
   // İlk açılışta geçiş animasyonu yok ('none'); sonraki her ekran değişiminde yön verilir.
   const [navDir, setNavDir] = useState<'forward' | 'back' | 'none'>('none')
   // Ekran değiştirmenin tek yolu: yönü hesaplar, geçiş animasyonunu seçer.
+  // (Tarayıcı geçmişine bekçi girdisini aşağıdaki useBackHandler ekler.)
   const navigate = useCallback((next: Nav) => {
     const cur = navRef.current
     if (cur === next) return
@@ -124,6 +125,14 @@ export default function App() {
     navRef.current = next
     setNav(next)
   }, [])
+
+  // Donanım/yazılım geri tuşu: oyun dışındaki her ekranda (mağaza, ayarlar,
+  // istatistik, düello, ortak çözüm, eğitmen…) geri tuşu ana ekrana döner.
+  // Ana ekrandayken bekçi yoktur: geri tuşu normal davranır (çıkış / sekme gerisi).
+  useBackHandler(() => {
+    const cur = navRef.current
+    navigate(NAV_PARENT[cur] ?? 'game')
+  }, nav !== 'game' && nav !== 'duel' && nav !== 'coop' && nav !== 'lessons')
   // Ekran paketlerini boşta önden yükle (ilk geçişte çark görünmesin).
   useEffect(() => {
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500))

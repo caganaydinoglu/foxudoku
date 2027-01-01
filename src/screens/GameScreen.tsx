@@ -155,14 +155,9 @@ export function GameScreen({
     const onPointer = (e: PointerEvent) => {
       if (moreRef.current && !moreRef.current.contains(e.target as Node)) setMoreOpen(false)
     }
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMoreOpen(false)
-    }
     document.addEventListener('pointerdown', onPointer)
-    document.addEventListener('keydown', onKey)
     return () => {
       document.removeEventListener('pointerdown', onPointer)
-      document.removeEventListener('keydown', onKey)
     }
   }, [moreOpen])
   useEffect(() => {
@@ -182,14 +177,9 @@ export function GameScreen({
     const onPointer = (e: PointerEvent) => {
       if (volRef.current && !volRef.current.contains(e.target as Node)) setVolOpen(false)
     }
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setVolOpen(false)
-    }
     document.addEventListener('pointerdown', onPointer)
-    document.addEventListener('keydown', onKey)
     return () => {
       document.removeEventListener('pointerdown', onPointer)
-      document.removeEventListener('keydown', onKey)
     }
   }, [volOpen])
   // Safari/iOS ses bağlamı ilk kullanıcı hareketine kadar askıda kalabilir.
@@ -242,18 +232,16 @@ export function GameScreen({
     const onPointer = (e: PointerEvent) => {
       if (modesRef.current && !modesRef.current.contains(e.target as Node)) setModesOpen(false)
     }
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setModesOpen(false)
-    }
     document.addEventListener('pointerdown', onPointer)
-    document.addEventListener('keydown', onKey)
     return () => {
       document.removeEventListener('pointerdown', onPointer)
-      document.removeEventListener('keydown', onKey)
     }
   }, [modesOpen])
 
-  // Escape: açık diyalogları kapatır (iOS alışkanlığı). Oyuncu kaybettirmez.
+  // Escape + Android geri tuşu: açık menü/diyalogları kapatır (oyuncu kaybettirmez).
+  useEscapeKey(() => setMoreOpen(false), moreOpen)
+  useEscapeKey(() => setVolOpen(false), volOpen)
+  useEscapeKey(() => setModesOpen(false), modesOpen)
   useEscapeKey(() => setBoostersOpen(false), boostersOpen)
   useEscapeKey(() => {
     setNewBadges([])

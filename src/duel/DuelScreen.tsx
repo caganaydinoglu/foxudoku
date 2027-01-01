@@ -23,6 +23,7 @@ import { formatTime, winBadge, type Difficulty } from '../domain/sudoku'
 import { DIFFS, RANDOM, SIZES, pickDiff, pickSize, type DiffChoice, type SizeChoice } from '../domain/roomSetup'
 import { tactileFeedback } from '../store/feedback'
 import { loadSettings } from '../store/settings'
+import { useBackHandler } from '../components/a11y'
 import { markTurnRecorded, wasTurnRecorded } from '../store/recordedTurns'
 import { clearHosting, markHosting } from '../store/roomHostMark'
 import type { DuelResultKind } from '../store/stats'
@@ -493,6 +494,12 @@ export default function DuelScreen({
     if (c && wasHost) clearHosting('duel', c)
     if (c && wasHost && waiting) void deleteRoom(c)
   }, [code, room?.status])
+
+  // Android geri tuşu: odadaysa önce odadan çıkar (lobiye), değilse ana ekrana döner.
+  useBackHandler(() => {
+    if (code) doLeave()
+    else onNav('game')
+  }, true)
 
   // Rövans: istek gönder → karşı taraf kabul ederse aynı odada yeni tur.
   const doRequestRematch = useCallback(() => {

@@ -28,6 +28,7 @@ import { isGone, isOnline, HEARTBEAT_MS } from '../domain/roomCode'
 import { pickDiff, pickSize, type DiffChoice, type SizeChoice } from '../domain/roomSetup'
 import { tactileFeedback } from '../store/feedback'
 import { loadSettings } from '../store/settings'
+import { useBackHandler } from '../components/a11y'
 import { markTurnRecorded, wasTurnRecorded } from '../store/recordedTurns'
 import { clearHosting, markHosting } from '../store/roomHostMark'
 import { BoardView } from '../components/BoardView'
@@ -326,6 +327,12 @@ export default function CoopScreen({
     if (c && wasHost) clearHosting('coop', c)
     if (c && wasHost && waiting) void deleteCoopRoom(c)
   }, [code, room?.status])
+
+  // Android geri tuşu: odadaysa önce odadan çıkar (lobiye), değilse ana ekrana döner.
+  useBackHandler(() => {
+    if (code) doLeave()
+    else onNav('game')
+  }, true)
 
   const copyCode = useCallback(async () => {
     if (!room) return

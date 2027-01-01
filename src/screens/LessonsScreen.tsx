@@ -4,6 +4,7 @@ import { ArrowLeft, GraduationCap, Lock, Star } from 'lucide-react'
 import { FoxLogo } from '../components/FoxLogo'
 import { LESSONS } from '../domain/lessons/positions'
 import { completeLesson, completedCount, loadProgress, starTotals } from '../store/lessons'
+import { useBackHandler } from '../components/a11y'
 import type { LessonProgress } from '../domain/lessons/types'
 import { LessonPlayer } from './LessonPlayer'
 
@@ -30,6 +31,11 @@ export function LessonsScreen({
 }) {
   const { t } = useTranslation()
   const [playing, setPlaying] = useState<number | null>(null)
+  // Android geri tuşu: ders oynatıcıdayken önce ders listesine döner.
+  useBackHandler(() => {
+    if (playing !== null) setPlaying(null)
+    else onNav('game')
+  }, true)
   const [notice, setNotice] = useState<string | null>(null)
 
   const chapters = useMemo(() => {

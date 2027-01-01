@@ -69,12 +69,64 @@ export function useDialogA11y(): void {
 // kapatır, onaylamaz.
 const escStack: Array<() => void> = []
 
-function onEscKey(e: KeyboardEvent): void {
-  if (e.key !== 'Escape' || e.defaultPrevented) return
-  const top = escStack[escStack.length - 1]
-  if (!top) return
-  e.preventDefault()
-  top()
+/**
+ * Telefonun donanım/yazılım GERİ tuşu (Android) ve tarayıcının geri gitmesi
+ * için katman yığını — Escape ile aynı mantık: en son açılan katman kapanır,
+ * hiç katman yoksa tarayıcı normal geri gider (uygulamadan çıkabilir).
+ *
+ * Android'de bir TWA içinde geri tuşu = tarayıcı geçmişinde bir adım geri.
+ * Uygulama tek sayfa (tek geçmiş girdisi) olduğundan eskiden ilk basışta
+ * doğrudan uygulamadan atıyordu. Katman açıldığında (diyalog, menü, ders,
+ * oda) geçmişe bir "bekçi" girdisi eklenir; geri tuşu önce o girdiyi tüketip
+ * katmanı kapatır, sonraki basış uygulamadan çıkar.
+ */
+const backStack: Array<() => void> = []
+let backGuard = false
+
+function onPopState(): void {
+  if (!backGuard) return
+  // Bekçi girdisi geri tuşuyla tüketildi → en üstteki katmanı kapat.
+  backGuard = false
+  const top = backStack[backStack.length - 1]
+  if (top) top()
+  // Hâlâ açık katman varsa (ör. Ayarlar → Legal'den geri: Ayarlar'da kalınır)
+  // yeni bir bekçi ekle; sonraki geri basışı da uygulamadan çıkmasın.
+  if (backStack.length > 0) armBackGuard()
+}
+
+function armBackGuard(): void {
+  if (backGuard) return
+  try {
+    window.history.pushState({ __foxudokuBack: true }, '')
+    backGuard = true
+  } catch {
+    /* geçmiş API'si kapalıysa yalnızca Esc çalışır */
+  }
+}
+
+function disarmBackGuard(): void {
+  if (!backGuard) return
+  backGuard = false
+  try {
+    window.history.back()
+  } catch {
+    /* yoksay */
+  }
+}
+
+let listenersOn = false
+
+function syncListeners(): void {
+  const need = escStack.length > 0 || backStack.length > 0
+  if (need && !listenersOn) {
+    window.addEventListener('keydown', onEscKey)
+    window.addEventListener('popstate', onPopState)
+    listenersOn = true
+  } else if (!need && listenersOn) {
+    window.removeEventListener('keydown', onEscKey)
+    window.removeEventListener('popstate', onPopState)
+    listenersOn = false
+  }
 }
 
 export function useEscapeKey(onEscape: () => void, active = true): void {
@@ -84,11 +136,47 @@ export function useEscapeKey(onEscape: () => void, active = true): void {
     if (!active) return
     const handler = () => ref.current()
     escStack.push(handler)
-    if (escStack.length === 1) window.addEventListener('keydown', onEscKey)
+    backStack.push(handler)
+    syncListeners()
+    armBackGuard()
     return () => {
       const i = escStack.lastIndexOf(handler)
       if (i >= 0) escStack.splice(i, 1)
-      if (escStack.length === 0) window.removeEventListener('keydown', onEscKey)
+      const j = backStack.lastIndexOf(handler)
+      if (j >= 0) backStack.splice(j, 1)
+      if (backStack.length === 0) disarmBackGuard()
+      syncListeners()
+    }
+  }, [active])
+}
+
+function onEscKey(e: KeyboardEvent): void {
+  if (e.key !== 'Escape' || e.defaultPrevented) return
+  const top = escStack[escStack.length - 1]
+  if (!top) return
+  e.preventDefault()
+  top()
+}
+
+/**
+ * Ekran (rota) katmanı için geri tuşu: açıkken geçmişe bekçi girdisi ekler,
+ * kullanıcı geri tuşuna basınca `onBack` çağrılır (ör. oda → lobi).
+ * `useEscapeKey` ile aynı yığını paylaşır: açık bir diyalog varsa önce o kapanır.
+ */
+export function useBackHandler(onBack: () => void, active = true): void {
+  const ref = useRef(onBack)
+  ref.current = onBack
+  useEffect(() => {
+    if (!active) return
+    const handler = () => ref.current()
+    backStack.push(handler)
+    syncListeners()
+    armBackGuard()
+    return () => {
+      const j = backStack.lastIndexOf(handler)
+      if (j >= 0) backStack.splice(j, 1)
+      if (backStack.length === 0) disarmBackGuard()
+      syncListeners()
     }
   }, [active])
 }
