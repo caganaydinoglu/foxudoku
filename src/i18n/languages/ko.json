@@ -175,7 +175,7 @@
     "foxTapTitle": "탭해서 정보 보기",
     "foxInfo": "여우 정보",
     "foxSays": "여우의 한마디",
-    "streaksTitle": "연속 일수",
+    "streaksTitle": "게임 연속 일수",
     "shopTitle": "상점",
     "myAccount": "내 계정",
     "googleSignIn": "Google로 로그인",
@@ -202,7 +202,7 @@
     "scoreLabel": "점수",
     "newGame": "새 게임",
     "stats": "통계",
-    "streak": "연속 일수",
+    "streak": "게임 연속 일수",
     "newBadgeTitle": "새 업적!",
     "unlockSuccess": "계속",
     "allBadges": "모든 업적 →",
@@ -304,8 +304,8 @@
     "resDraw": "무"
   },
   "streak": {
-    "title": "연속 일수",
-    "currentStreak": "현재 연속 일수",
+    "title": "게임 연속 일수",
+    "currentStreak": "현재 게임 연속 일수",
     "howItWorks": "연속 일수는 어떻게 되나요?",
     "howItWorksDetail": "하루에 퍼즐을 하나 이상 성공하면 연속 기록이 1 늘어나요. 하루를 쉬면 연속 기록 동결이 자동으로 사용되어 연속 기록이 보호돼요(동결된 날은 증가에 포함되지 않음). 동결은 상점에서 살 수 있어요(최대 2개).",
     "days": "{{count}}일",

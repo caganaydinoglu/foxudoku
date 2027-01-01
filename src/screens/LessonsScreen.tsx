@@ -68,12 +68,14 @@ export function LessonsScreen({
         total={LESSONS.length}
         onClose={() => setPlaying(null)}
         onComplete={(stars) => {
+          // Bölüm bitişini kayıttan ÖNCE ölç: completeLesson yazdıktan sonra
+          // okunursa "önce de bitmiş miydi" her zaman evet çıkar ve kutlama hiç görünmez.
+          const chapterItems = LESSONS.filter((l) => l.chapter === lesson.chapter)
+          const wasChapterDone = chapterItems.every((l) => loadProgress().results[l.id]?.done)
           // Yıldızlar yalnızca yükselirse yazılır; tekrar oynamak eskiyi bozmaz.
           const next = completeLesson(lesson.id, stars)
           onProgress(next)
-          const chapterItems = LESSONS.filter((l) => l.chapter === lesson.chapter)
           const chapterDone = chapterItems.every((l) => next.results[l.id]?.done)
-          const wasChapterDone = chapterItems.every((l) => loadProgress().results[l.id]?.done)
           const hasNext = playing + 1 < LESSONS.length
           if (chapterDone && !wasChapterDone) {
             setNotice(t('lessons.chapterDone', { name: t(`lessons.chapter.${lesson.chapter}`) }))

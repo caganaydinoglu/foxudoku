@@ -175,7 +175,7 @@
     "foxTapTitle": "Dotknij, aby poznać ciekawostkę",
     "foxInfo": "Ciekawostka o lisie",
     "foxSays": "Lis mówi",
-    "streaksTitle": "Seria",
+    "streaksTitle": "Seria gry",
     "shopTitle": "Sklep",
     "myAccount": "Moje konto",
     "googleSignIn": "Zaloguj się przez Google",
@@ -202,7 +202,7 @@
     "scoreLabel": "Wynik",
     "newGame": "Nowa gra",
     "stats": "Statystyki",
-    "streak": "Seria",
+    "streak": "Seria gry",
     "newBadgeTitle": "Nowe osiągnięcie!",
     "unlockSuccess": "Dalej",
     "allBadges": "Wszystkie osiągnięcia →",
@@ -304,8 +304,8 @@
     "resDraw": "R"
   },
   "streak": {
-    "title": "Serie",
-    "currentStreak": "Twoja aktualna seria",
+    "title": "Seria gry",
+    "currentStreak": "Twoja aktualna seria gry",
     "howItWorks": "Jak działa seria?",
     "howItWorksDetail": "Rozwiązanie co najmniej jednej łamigłówki dziennie dodaje 1 do serii. Jeśli opuścisz dzień, automatycznie zużyte zostanie zamrożenie i seria zostanie zachowana; zamrożony dzień nie zwiększa serii. Kup zamrożenia w sklepie (maks. 2).",
     "days": "{{count}} dni",

@@ -72,6 +72,14 @@ export function useSudokuGame(
   const [loading, setLoading] = useState(true)
   const [stats, setStats] = useState<GameStat[]>(() => loadStats())
   const timerRef = useRef<number | null>(null)
+  // Duvar saati tabanlı süre: sekme arka plana atılınca setInterval yavaşlasa ya
+  // da askıya alınsa bile geçen süre gerçek zamandır (düello/ortak çözümle aynı).
+  // Saat, oyuncu tahtaya ilk dokunduğunda başlar; oyun ekranından çıkınca duraklar.
+  // Böylece onboarding / günlük ödül / mağaza gibi ekranlarda süre yanmaz.
+  const elapsedBaseMsRef = useRef(0)
+  const runningSinceRef = useRef<number | null>(null)
+  const clockEngagedRef = useRef(false)
+  const roundOverRef = useRef(false)
   const gameIdRef = useRef(0)
   const savedRef = useRef(onStatSaved)
   savedRef.current = onStatSaved
@@ -89,18 +97,57 @@ export function useSudokuGame(
     freezesUsedRef.current(pendingFreezeKey.split(',').map(Number))
   }, [pendingFreezeKey])
 
-  const stopTimer = () => {
+  const clearTick = () => {
     if (timerRef.current !== null) {
       window.clearInterval(timerRef.current)
       timerRef.current = null
     }
   }
 
-  const startTimer = useCallback(() => {
-    stopTimer()
+  const elapsedNowMs = () =>
+    elapsedBaseMsRef.current + (runningSinceRef.current !== null ? Date.now() - runningSinceRef.current : 0)
+  const elapsedNowSec = () => Math.floor(elapsedNowMs() / 1000)
+
+  /** Saati durdurur ve geçen süreyi biriktirir (tekrar çağrılması zararsız). */
+  const stopTimer = () => {
+    if (runningSinceRef.current !== null) {
+      elapsedBaseMsRef.current += Date.now() - runningSinceRef.current
+      runningSinceRef.current = null
+    }
+    clearTick()
+  }
+
+  const startTicking = () => {
+    clearTick()
     timerRef.current = window.setInterval(() => {
-      setState((s) => (s && !s.gameWon && !s.gameLost ? { ...s, timeElapsed: s.timeElapsed + 1 } : s))
-    }, 1000)
+      setState((s) =>
+        s && !s.gameWon && !s.gameLost && runningSinceRef.current !== null
+          ? { ...s, timeElapsed: elapsedNowSec() }
+          : s,
+      )
+    }, 200)
+  }
+
+  /** İlk oyuncu etkileşiminde saati başlatır (tur bitmişse veya zaten çalışıyorsa dokunmaz). */
+  const engageClock = () => {
+    if (roundOverRef.current || runningSinceRef.current !== null) return
+    clockEngagedRef.current = true
+    runningSinceRef.current = Date.now()
+    startTicking()
+  }
+
+  /** Oyun ekranına dönünce: saat daha önce başladıysa kaldığı yerden devam eder. */
+  const resumeClock = useCallback(() => {
+    if (roundOverRef.current || !clockEngagedRef.current || runningSinceRef.current !== null) return
+    runningSinceRef.current = Date.now()
+    startTicking()
+  }, [])
+
+  /** Oyun ekranından çıkınca saati duraklatır. */
+  const pauseClock = useCallback(() => {
+    if (runningSinceRef.current === null) return
+    stopTimer()
+    setState((s) => (s && !s.gameWon && !s.gameLost ? { ...s, timeElapsed: elapsedNowSec() } : s))
   }, [])
 
   // Android'deki gibi: her yeni oyun rastgele boyut + rastgele zorluk
@@ -110,6 +157,10 @@ export function useSudokuGame(
     const consumeArmed = options?.consumeArmed !== false
     setLoading(true)
     stopTimer()
+    elapsedBaseMsRef.current = 0
+    runningSinceRef.current = null
+    clockEngagedRef.current = false
+    roundOverRef.current = false
     // Üretim bir kare donmasın diye bir sonraki tick'te yap
     window.setTimeout(() => {
       const size = randomSize()
@@ -162,9 +213,9 @@ export function useSudokuGame(
         history: [],
       })
       setLoading(false)
-      startTimer()
+      // Saat burada başlamaz: oyuncunun tahtaya ilk dokunuşunu bekler.
     }, 30)
-  }, [startTimer])
+  }, [])
 
   useEffect(() => {
     startNewGame({ consumeArmed: false })
@@ -173,6 +224,7 @@ export function useSudokuGame(
   }, [])
 
   const selectCell = useCallback((r: number, c: number) => {
+    engageClock()
     setState((s) => (s && !s.gameWon && !s.gameLost ? { ...s, selectedRow: r, selectedCol: c, errorRow: -1, errorCol: -1 } : s))
   }, [])
 
@@ -205,6 +257,7 @@ export function useSudokuGame(
   }
 
   const inputNumber = useCallback((num: number) => {
+    engageClock()
     setState((s) => {
       if (!s || s.gameWon || s.gameLost || s.selectedRow < 0) return s
       if (s.board[s.selectedRow][s.selectedCol].isFixed) return s
@@ -239,12 +292,14 @@ export function useSudokuGame(
             }
           }
           const penalty = loseScore(s.gridSize, s.difficulty)
+          const elapsed = elapsedNowSec()
           const lost: PlayingState = {
             ...s,
             board: next,
             errorRow: s.selectedRow,
             errorCol: s.selectedCol,
             mistakes,
+            timeElapsed: elapsed,
             gameLost: true,
             score: penalty,
             badge: 'Başarısız',
@@ -252,11 +307,12 @@ export function useSudokuGame(
           persistFinished({
             gridSize: s.gridSize,
             difficulty: s.difficulty,
-            timeTakenSeconds: s.timeElapsed,
+            timeTakenSeconds: elapsed,
             hintsUsed: s.hintsTotal - s.hintsRemaining,
             score: penalty,
             badge: 'Başarısız',
           })
+          roundOverRef.current = true
           stopTimer()
           return lost
         }
@@ -276,7 +332,8 @@ export function useSudokuGame(
         return { ...s, board: next, errorRow: -1, errorCol: -1, history: [...s.history, cloneGrid(s.board)] }
       }
       const hintsUsed = s.hintsTotal - s.hintsRemaining
-      const scoreTime = scoringTime(s)
+      const elapsed = elapsedNowSec()
+      const scoreTime = scoringTime({ timeElapsed: elapsed, timeShield: s.timeShield })
       const score = Math.round(winScore(s.gridSize, s.difficulty, scoreTime, hintsUsed) * s.scoreMult)
       let badge = winBadge(scoreTime, hintsUsed, s.difficulty)
       const override = streakBadgeOverride(loadStats(), wallet.freezeLog)
@@ -284,18 +341,20 @@ export function useSudokuGame(
       persistFinished({
         gridSize: s.gridSize,
         difficulty: s.difficulty,
-        timeTakenSeconds: s.timeElapsed,
+        timeTakenSeconds: elapsed,
         hintsUsed,
         score,
         badge,
       })
+      roundOverRef.current = true
       stopTimer()
-      return { ...s, board: next, errorRow: -1, errorCol: -1, history: [...s.history, cloneGrid(s.board)], gameWon: true, score, badge }
+      return { ...s, board: next, errorRow: -1, errorCol: -1, history: [...s.history, cloneGrid(s.board)], timeElapsed: elapsed, gameWon: true, score, badge }
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const useHint = useCallback(() => {
+    engageClock()
     setState((s) => {
       if (!s || s.gameWon || s.gameLost || s.selectedRow < 0) return s
       if (s.hintsRemaining <= 0 && s.freeHints <= 0) return s
@@ -313,7 +372,8 @@ export function useSudokuGame(
         return { ...s, board: next, hintsRemaining, freeHints, errorRow: -1, errorCol: -1, history: [...s.history, cloneGrid(s.board)] }
       }
       const hintsUsed = s.hintsTotal - hintsRemaining
-      const scoreTime = scoringTime(s)
+      const elapsed = elapsedNowSec()
+      const scoreTime = scoringTime({ timeElapsed: elapsed, timeShield: s.timeShield })
       const score = Math.round(winScore(s.gridSize, s.difficulty, scoreTime, hintsUsed) * s.scoreMult)
       let badge = winBadge(scoreTime, hintsUsed, s.difficulty)
       const override = streakBadgeOverride(loadStats(), wallet.freezeLog)
@@ -321,20 +381,21 @@ export function useSudokuGame(
       persistFinished({
         gridSize: s.gridSize,
         difficulty: s.difficulty,
-        timeTakenSeconds: s.timeElapsed,
+        timeTakenSeconds: elapsed,
         hintsUsed,
         score,
         badge,
       })
+      roundOverRef.current = true
       stopTimer()
-      return { ...s, board: next, hintsRemaining, freeHints, gameWon: true, score, badge, history: [...s.history, cloneGrid(s.board)] }
+      return { ...s, board: next, hintsRemaining, freeHints, timeElapsed: elapsed, gameWon: true, score, badge, history: [...s.history, cloneGrid(s.board)] }
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const refreshStats = useCallback(() => setStats(loadStats()), [])
 
-  return { state, loading, stats, streak, freezes, refreshStats, setStats, selectCell, undo, erase, inputNumber, useHint, startNewGame }
+  return { state, loading, stats, streak, freezes, refreshStats, setStats, selectCell, undo, erase, inputNumber, useHint, startNewGame, pauseClock, resumeClock }
 }
 
 export type GameApi = ReturnType<typeof useSudokuGame>

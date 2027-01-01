@@ -28,6 +28,8 @@ import { isGone, isOnline, HEARTBEAT_MS } from '../domain/roomCode'
 import { pickDiff, pickSize, type DiffChoice, type SizeChoice } from '../domain/roomSetup'
 import { tactileFeedback } from '../store/feedback'
 import { loadSettings } from '../store/settings'
+import { markTurnRecorded, wasTurnRecorded } from '../store/recordedTurns'
+import { clearHosting, markHosting } from '../store/roomHostMark'
 import { BoardView } from '../components/BoardView'
 import { ActionBar, NumberPad } from '../components/Controls'
 import { celebrate } from '../components/celebrate'
@@ -122,8 +124,6 @@ export default function CoopScreen({
   const autoJoinRef = useRef(false)
   const finishWriteRef = useRef<string | null>(null)
   const celebratedRef = useRef(false)
-  /** Geçmişe yazılan bulmacalar: "kod-tohum" — aynı bulmaca iki kez yazılmaz. */
-  const recordedRef = useRef<Set<string>>(new Set())
   const statRef = useRef(onCoopStat)
   statRef.current = onCoopStat
 
@@ -240,8 +240,8 @@ export default function CoopScreen({
     if (!room || !user || !mySide) return
     if (room.status !== 'finished' || !room.outcome) return
     const key = `${room.code}-${room.seed}`
-    if (recordedRef.current.has(key)) return
-    recordedRef.current.add(key)
+    if (wasTurnRecorded(key)) return
+    markTurnRecorded(key)
     const solved = room.outcome === 'won'
     const hintsUsed = Math.max(0, COOP_HINTS - room.hintsLeft)
     statRef.current?.({
@@ -275,6 +275,7 @@ export default function CoopScreen({
     setError(null)
     try {
       const c = await createCoopRoom(user, { gridSize: pickSize(mySize), difficulty: pickDiff(myDiff) })
+      markHosting('coop', c)
       setCode(c)
     } catch (e) {
       setError(errMsg(e, t('errors.generic')))
@@ -322,6 +323,7 @@ export default function CoopScreen({
     setError(null)
     setCopied(false)
     finishWriteRef.current = null
+    if (c && wasHost) clearHosting('coop', c)
     if (c && wasHost && waiting) void deleteCoopRoom(c)
   }, [code, room?.status])
 

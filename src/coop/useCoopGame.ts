@@ -68,27 +68,52 @@ export function useCoopGame({ room, mySide, onError }: UseCoopGameOptions) {
 
   // Süre başlangıcı: oyunun başladığını CANLI gördüysem kendi saatimden başlat
   // (iki cihazın saati farklı olsa da süre eşit başlar). Odaya sonradan (devam
-  // ederken) girdiysem odadaki startedAt kullanılır.
+  // ederken / yenilemeden sonra) girdiysem odadaki startedAt SUNUCU saatidir;
+  // cihazın kendi saatine çevirmek için yerel-sunucu farkı (skew) eklenir.
+  // skew, kendi kalp atışımızın sunucu damgası snapshot'a düşünce ölçülür.
   const seenStatusRef = useRef<{ seed: number; status: string } | null>(null)
+  const witnessedStartRef = useRef<{ seed: number; start: number } | null>(null)
+  const [skew, setSkew] = useState(0)
+
+  // Kalp atışı sunucu damgası: bu cihazın saati sunucudan ne kadar ileri/geri?
+  const mySeen = mySide === 'host' ? room?.host?.seen : mySide === 'guest' ? room?.guest?.seen : undefined
+  useEffect(() => {
+    if (!mySeen || mySeen < 1e12) return
+    const measured = Date.now() - mySeen
+    // Mantıksız (24 saatten büyük) farkı yoksay; küçük dalgalanmalarda state'i oynatma.
+    if (Math.abs(measured) > 24 * 3600 * 1000) return
+    setSkew((prev) => (Math.abs(prev - measured) > 500 ? measured : prev))
+  }, [mySeen])
+
   useEffect(() => {
     if (!room) {
       seenStatusRef.current = null
+      witnessedStartRef.current = null
       setLocalStart(0)
       return
     }
     const prev = seenStatusRef.current
     seenStatusRef.current = { seed: room.seed, status: room.status }
     if (room.status !== 'playing') {
+      witnessedStartRef.current = null
       setLocalStart(0)
       return
     }
-    const witnessed = !!prev && prev.seed === room.seed && prev.status !== 'playing'
-    const start = witnessed || room.startedAt <= 0 ? Date.now() : room.startedAt
-    setLocalStart(start)
+    const transitioned = !!prev && prev.seed === room.seed && prev.status !== 'playing'
+    if (transitioned) witnessedStartRef.current = { seed: room.seed, start: Date.now() }
+    const witnessed = witnessedStartRef.current?.seed === room.seed
+    if (witnessed) {
+      // Canlı gören cihaz: başlangıç anı sabittir, skew değişince sıfırlanmaz.
+      setLocalStart(witnessedStartRef.current!.start)
+    } else {
+      // Sonradan gelen cihaz: sunucu başlangıcını kendi saatine çevir.
+      const serverStart = room.startedAt + skew
+      setLocalStart(room.startedAt <= 0 ? Date.now() : serverStart)
+    }
     setNow(Date.now())
     const id = window.setInterval(() => setNow(Date.now()), 500)
     return () => window.clearInterval(id)
-  }, [room?.status, room?.seed]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [room?.status, room?.seed, room?.startedAt, skew]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Çakışma: aynı hücreye ikimiz de yazdıysak (son yazan kazanır) kısa uyarı.
   useEffect(() => {

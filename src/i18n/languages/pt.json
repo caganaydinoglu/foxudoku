@@ -175,7 +175,7 @@
     "foxTapTitle": "Toque para descobrir uma curiosidade",
     "foxInfo": "Curiosidade da raposa",
     "foxSays": "A raposa diz",
-    "streaksTitle": "Sequência",
+    "streaksTitle": "Sequência de jogo",
     "shopTitle": "Loja",
     "myAccount": "Minha conta",
     "googleSignIn": "Entrar com Google",
@@ -202,7 +202,7 @@
     "scoreLabel": "Pontuação",
     "newGame": "Novo jogo",
     "stats": "Estatísticas",
-    "streak": "Sequência",
+    "streak": "Sequência de jogo",
     "newBadgeTitle": "Nova conquista!",
     "unlockSuccess": "Continuar",
     "allBadges": "Todas as conquistas →",
@@ -304,8 +304,8 @@
     "resDraw": "E"
   },
   "streak": {
-    "title": "Sequências",
-    "currentStreak": "Sua sequência atual",
+    "title": "Sequência de jogo",
+    "currentStreak": "Sua sequência de jogo atual",
     "howItWorks": "Como funciona a sequência?",
     "howItWorksDetail": "Resolver pelo menos um sudoku com sucesso por dia soma 1 à sua sequência. Se você não jogar um dia, um congelamento é usado automaticamente e a sequência é protegida; o dia congelado não soma. Compre congelamentos na loja (máx. 2).",
     "days": "{{count}} dias",

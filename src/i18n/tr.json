@@ -175,7 +175,7 @@
     "foxTapTitle": "Bilgi için dokun",
     "foxInfo": "Tilki bilgisi",
     "foxSays": "Tilki diyor ki",
-    "streaksTitle": "Seri",
+    "streaksTitle": "Oyun Serisi",
     "shopTitle": "Mağaza",
     "myAccount": "Hesabım",
     "googleSignIn": "Google ile giriş yap",
@@ -202,7 +202,7 @@
     "scoreLabel": "Puan",
     "newGame": "Yeni Oyun",
     "stats": "İstatistikler",
-    "streak": "Seri",
+    "streak": "Oyun serisi",
     "newBadgeTitle": "Yeni başarım!",
     "unlockSuccess": "Devam",
     "allBadges": "Tüm başarımlar →",
@@ -304,8 +304,8 @@
     "resDraw": "B"
   },
   "streak": {
-    "title": "Seriler",
-    "currentStreak": "Mevcut Seriniz",
+    "title": "Oyun Serisi",
+    "currentStreak": "Mevcut oyun seriniz",
     "howItWorks": "Seri Nasıl Çalışır?",
     "howItWorksDetail": "Her gün en az bir başarılı bulmaca çözünce serin 1 artar. Bir gün oynamazsan sahip olduğun dondurmalardan biri otomatik harcanır ve serin korunur; dondurulan gün seriyi artırmaz. Dondurma mağazadan alınır (en fazla 2 adet).",
     "days": "{{count}} Gün",

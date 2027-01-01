@@ -58,7 +58,7 @@ ortak çözüm, 50 derslik Sudoku Akademisi, günlük seri, 57 başarım, mağaz
 - **Düello:** Google hesabıyla giriş yapılır. Oda kodu veya bağlantıyla aynı bulmacada
   yarışılır; oda kuran oyuncu boyut/zorluk seçebilir ya da rastgele bırakabilir. İki taraf
   hazır olunca 3-2-1 geri sayımıyla başlar. İlk doğru bitiren kazanır; üç hata kaybettirir;
-  rakip 30 saniye sessiz kalırsa hükmen kazanılır. Aynı odada birden çok tur ve rövanş
+  rakip 90 saniye sessiz kalırsa hükmen kazanılır. Aynı odada birden çok tur ve rövanş
   (60 saniye istek süresi) vardır; rakip ilerlemesi ve hata sayısı canlı görünür. Düello
   sonuçları geçmişe ve ayrı Düello Karnesi'ne işlenir. Çözerek kazanılan tur puan ve seri
   kazandırır; hükmen galibiyet puan/seri vermez.
@@ -106,7 +106,7 @@ languages.
   `1–9`, arrow keys, `Backspace` (erase), `U` (undo), `H` (hint).
 - **Duel:** Sign in with Google. Create or join a room by code or link and race on the same
   puzzle; the room host may choose size/difficulty or leave it random. Both players start
-  after a 3-2-1 countdown. The first correct finish wins; three mistakes lose; 30 seconds of
+  after a 3-2-1 countdown. The first correct finish wins; three mistakes lose; 90 seconds of
   silence awards a forfeit. Multiple rounds and rematches (60-second request timeout) work
   in the same room; opponent progress and mistake count update live. Duel results are
   recorded in game history and the separate Duel Record. A solved win earns points and

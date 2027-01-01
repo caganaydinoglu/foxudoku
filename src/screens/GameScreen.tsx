@@ -111,7 +111,13 @@ export function GameScreen({
   onSignIn: () => void
   onNav: (n: Nav) => void
 }) {
-  const { state, loading, streak } = game
+  const { state, loading, streak, pauseClock, resumeClock } = game
+  // Süre sayacı yalnızca oyun ekranındayken işler: mağaza/ayarlar gibi başka
+  // ekranlara geçince duraklar, dönünce (tur başlamışsa) kaldığı yerden devam eder.
+  useEffect(() => {
+    resumeClock()
+    return () => pauseClock()
+  }, [resumeClock, pauseClock])
   // Profil fotoğrafı engelli ağlarda yüklenmeyebilir: baş harfe düşeriz.
   const avatar = usePhotoUrl(user?.photoUrl, user?.uid)
   const { t } = useTranslation()

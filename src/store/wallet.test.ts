@@ -203,9 +203,10 @@ describe('earnForGame', () => {
     expect(earnForGame(true, 1250).coins).toBe(10 + 12)
   })
 
-  it('kaybedince 2 para verir', () => {
+  it('kaybedince para vermez (modlar arasında tutarlı, çiftçilik kapalı)', () => {
     saveWallet(fresh({ coins: 5 }))
-    expect(earnForGame(false, 0).coins).toBe(7)
+    expect(earnForGame(false, 0).coins).toBe(5)
+    expect(earnForGame(false, 1200).coins).toBe(5)
   })
 })
 

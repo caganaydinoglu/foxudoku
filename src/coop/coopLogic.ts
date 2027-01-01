@@ -262,6 +262,29 @@ function num(raw: unknown, fallback = 0): number {
   return typeof raw === 'number' && Number.isFinite(raw) ? raw : fallback
 }
 
+/**
+ * Sunucu zaman damgası alanı (serverTimestamp) için sayı: istemcide Firestore
+ * Timestamp nesnesi ({toMillis} / {seconds,nanoseconds}) olarak gelir. Henüz
+ * çözülmemiş yerel bekleyen yazmada null olabilir → 0 (bilinmiyor).
+ */
+function tsNum(raw: unknown, fallback = 0): number {
+  if (typeof raw === 'number' && Number.isFinite(raw)) return raw
+  if (raw && typeof raw === 'object') {
+    const t = raw as { toMillis?: () => number; seconds?: number; nanoseconds?: number }
+    if (typeof t.toMillis === 'function') {
+      try {
+        const ms = t.toMillis()
+        if (Number.isFinite(ms)) return ms
+      } catch {
+        /* düş */
+      }
+    } else if (typeof t.seconds === 'number') {
+      return t.seconds * 1000 + Math.floor((t.nanoseconds ?? 0) / 1e6)
+    }
+  }
+  return fallback
+}
+
 function fromPlayer(raw: unknown): CoopPlayer | null {
   if (!raw || typeof raw !== 'object') return null
   const v = raw as Record<string, unknown>
@@ -270,7 +293,7 @@ function fromPlayer(raw: unknown): CoopPlayer | null {
     uid: v.uid,
     name: typeof v.name === 'string' && v.name ? v.name : 'Oyuncu',
     photo: typeof v.photo === 'string' ? v.photo : null,
-    seen: num(v.seen),
+    seen: tsNum(v.seen),
     color: typeof v.color === 'string' && v.color ? v.color : COOP_COLORS.host,
   }
 }
@@ -318,7 +341,7 @@ export function parseCoopRoom(data: unknown, code: string): CoopRoom | null {
     seed: num(v.seed),
     gridSize,
     difficulty: (v.difficulty === 'KOLAY' || v.difficulty === 'ZOR' ? v.difficulty : 'ORTA') as Difficulty,
-    startedAt: num(v.startedAt),
+    startedAt: tsNum(v.startedAt),
     moves: fromMoves(v.moves, gridSize),
     mistakes: Math.max(0, num(v.mistakes)),
     hintsLeft: Math.min(COOP_HINTS, Math.max(0, num(v.hintsLeft, COOP_HINTS))),

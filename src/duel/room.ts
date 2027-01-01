@@ -19,6 +19,7 @@ import {
   type RoomMeta,
 } from '../domain/roomCode'
 import i18n from '../i18n'
+import { isHosting } from '../store/roomHostMark'
 
 // Oda kodu / varlık / paylaşım yardımcıları ortak dosyada (src/domain/roomCode.ts);
 // ortak çözüm modülü de aynılarını kullanır. Buradan yeniden dışa verilir.
@@ -238,9 +239,11 @@ export async function joinRoom(user: AuthUser, code: string): Promise<DuelRoom> 
   const room = parseRoom(snap.data(), code)
   if (!room) throw new Error(i18n.t('errors.duelRoomUnreadable'))
   if (room.host.uid === user.uid) {
-    // Tarayıcı tek bir Google oturumunu sekmeler arasında paylaşır; iki sekmede iki
-    // hesap açılsa bile ikisi de son giren hesabı görür. Bu durumda misafir hiç
-    // yazılmaz ve oyun asla başlamaz — sessizce beklemek yerine açıkça söylüyoruz.
+    // Sayfa yenilendiğinde sahip kendi odasına dönebilir (bu sekmede kurduğuna dair
+    // işaret vardır). Tarayıcı tek Google oturumunu sekmeler/cihazlar arasında
+    // paylaştığı için BAŞKA bir cihaz/sekme aynı hesapla gelirse host'a benzeyip
+    // ikinci oyuncu olarak yazılamaz; sessizce bekletmek yerine açıkça söylüyoruz.
+    if (isHosting('duel', code)) return room
     throw new Error(i18n.t('duel.sameAccount'))
   }
   if (room.guest && room.guest.uid !== user.uid) throw new Error(i18n.t('errors.duelRoomFull'))
@@ -437,7 +440,7 @@ function deriveReason(room: DuelRoom, winner: 'host' | 'guest'): DuelReason {
  * - İki taraf da bitirdiyse: çözen kaybedeni yener; ikisi de çözdüyse sunucu
  *   saat damgası erken olan kazanır (saat kaymasından etkilenmez).
  * - Tek taraf bitirdiyse: çözdüyse kazanır; 3 hata yaptıysa rakibi kazanır.
- * - Hiç bitiren yoksa: rakibi 30 sn'dir sessizse hükmen kazanır.
+ * - Hiç bitiren yoksa: rakibi WALKOVER_MS (90 sn) sessizse hükmen kazanır.
  */
 export function decideWinner(room: DuelRoom, now = Date.now()): DuelOutcome {
   const recorded = room.results[String(room.round)]

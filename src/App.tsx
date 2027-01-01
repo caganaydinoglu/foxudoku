@@ -31,6 +31,7 @@ import { consumeFreezes, earnForGame, loadWallet, mergeWallets, saveWallet, type
 import { buildSyncMessage, type SyncMessageInput } from './domain/syncMessage'
 import { cachedConfig, dismissAnnouncement, isAnnouncementDismissed, loadAppConfig } from './store/appConfig'
 import { fetchDirectory, publishDirectory } from './store/directory'
+import { clearAccountLocalData } from './store/accountScope'
 import { isAdminUser } from './store/admin'
 import { hasSuccessToday, localDayKey } from './domain/streakReminder'
 import { isPushSupported, markPushDisabled, syncPushSubscription } from './store/push'
@@ -80,6 +81,8 @@ export default function App() {
   // Günlük giriş ödülü: günde bir kez, onboarding kapandıktan sonra gösterilir.
   const [dailyReward, setDailyReward] = useState<DailyResult | null>(null)
   const dailyDoneRef = useRef<string | null>(null)
+  const autoSyncedRef = useRef(false)
+  const lastUidRef = useRef<string | null>(null)
   // Kurumsal ağda ana alan adı sağlıksızsa bilgilendirme + otomatik geçiş.
   const [netSwitching, setNetSwitching] = useState(false)
   // Eğitmen ilerlemesi: para kazandırmadığı için giriş yapmamış oyuncu da ilerler;
@@ -215,6 +218,19 @@ export default function App() {
 
   const game = useSudokuGame(wallet, handleFreezesUsed, handleStatSaved)
 
+  // Hesap değişince / oturum kapanınca hesaba bağlı yerel verileri sıfırlar.
+  // (Ayarlar, dil ve onboarding cihaz tercihi olduğu için korunur.)
+  const resetAccountData = useCallback(() => {
+    clearAccountLocalData()
+    game.setStats([])
+    setWallet(loadWallet())
+    setLessonProgress(loadProgress())
+    setDailyReward(null)
+    dailyDoneRef.current = null
+    lessonsSyncedRef.current = null
+    autoSyncedRef.current = false
+  }, [game])
+
   // Düello turu bitince: oyun geçmişine yaz, giriş varsa buluta yükle,
   // yalnızca bulmacayı gerçekten çözdüyse tilki parası ver.
   const gameSetStats = game.setStats
@@ -273,7 +289,17 @@ export default function App() {
     return () => mq.removeEventListener('change', h)
   }, [])
 
-  useEffect(() => subscribeAuth(setUser), [])
+  // Oturum durumunu izle. Hesap değiştiyse (A → B) ya da oturum kapandıysa önceki
+  // hesabın yerel verileri temizlenir; aksi hâlde B'nin bulutuna A'nın ilerlemesi karışır.
+  useEffect(() => {
+    return subscribeAuth((u) => {
+      const prev = lastUidRef.current
+      const next = u?.uid ?? null
+      if (prev && prev !== next) resetAccountData()
+      lastUidRef.current = next
+      setUser(u)
+    })
+  }, [resetAccountData])
 
   // ── Günlük giriş ödülü (yalnızca Google ile giriş yapmış oyuncular) ─────
   //
@@ -496,18 +522,27 @@ export default function App() {
   }, [doSync])
 
   const handleSignOut = useCallback(async () => {
+    // Çıkıştan önce son bir senkron denemesi: son oyunlar/para buluta yazılsın.
+    // (Çevrimdışıysa hata yutulur; yerel veri yine temizlenir.)
+    if (user) {
+      try {
+        await doSync(user)
+      } catch {
+        /* yoksay */
+      }
+    }
     await signOutUser()
-    setUser(null)
     setSyncResult(null)
     setSyncMessage(i18n.t('sync.signedOut'))
-  }, [])
+    resetAccountData()
+    setUser(null)
+  }, [user, doSync, resetAccountData])
 
   const handleSyncNow = useCallback(() => {
     if (user) void doSync(user)
   }, [user, doSync])
 
   // Oturum zaten açıksa (yeniden ziyarette) verileri kendiliğinden çek.
-  const autoSyncedRef = useRef(false)
   useEffect(() => {
     if (!user || autoSyncedRef.current) return
     autoSyncedRef.current = true

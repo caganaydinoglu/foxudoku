@@ -138,7 +138,10 @@ export function openChest(rng: () => number = Math.random): ChestOpenResult | nu
     if (granted.added > 0) {
       reward = { kind: 'buff', id: b.id, amount: granted.added }
     } else {
-      const coins = buffValue(b.id) * b.amount
+      // Stok doluysa paraya çevrilir; ancak nakit karşılığı asla sandık fiyatını
+      // aşmaz. Aksi hâlde (ör. tüm stoklar doluyken İkinci Şans = 300 coin) her
+      // açılışta kâr garantili olurdu — sandık kumbara olmalı, kazanç kapısı değil.
+      const coins = Math.min(buffValue(b.id) * b.amount, CHEST_PRICE)
       next.coins += coins
       reward = { kind: 'coins', amount: coins }
     }

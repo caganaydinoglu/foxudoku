@@ -175,7 +175,7 @@
     "foxTapTitle": "Tap to reveal a fact",
     "foxInfo": "Fox fact",
     "foxSays": "The fox says",
-    "streaksTitle": "Streak",
+    "streaksTitle": "Game Streak",
     "shopTitle": "Shop",
     "myAccount": "My account",
     "googleSignIn": "Sign in with Google",
@@ -202,7 +202,7 @@
     "scoreLabel": "Score",
     "newGame": "New Game",
     "stats": "Stats",
-    "streak": "Streak",
+    "streak": "Game streak",
     "newBadgeTitle": "New achievement!",
     "unlockSuccess": "Continue",
     "allBadges": "All achievements →",
@@ -304,8 +304,8 @@
     "resDraw": "D"
   },
   "streak": {
-    "title": "Streaks",
-    "currentStreak": "Your Current Streak",
+    "title": "Game Streak",
+    "currentStreak": "Your current game streak",
     "howItWorks": "How Does the Streak Work?",
     "howItWorksDetail": "Solving at least one puzzle successfully each day adds 1 to your streak. If you miss a day, one of your streak freezes is used automatically and your streak is protected; a frozen day does not add to the streak. Buy freezes in the shop (up to 2).",
     "days": "{{count}} days",

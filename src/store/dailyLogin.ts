@@ -198,6 +198,12 @@ export function claimDailyLogin(wallet: Wallet, now: number = Date.now()): Daily
   const today = todayIndex(now)
   const todayIso = isoDay(today)
   if (state.lastClaimDay === todayIso) return null
+  // Saat ileri alınıp ödül alındıktan sonra geri alınırsa son ödül günü "gelecekte"
+  // kalır; bu durumda bugünkü tarih farklı görünse de yeniden ödül verilmez.
+  // (Bulut senkronu girişli kullanıcıda zaten en büyük günü tutar; bu, hesapsız
+  // kullanıcı için saat hilesini kapatır. Seyahat/ saat dilimi değişimi de en fazla
+  // o günü atlatır, sonrası normale döner.)
+  if (state.lastClaimDay !== null && state.lastClaimDay > todayIso) return null
 
   const yesterdayIso = isoDay(today - 1)
   // Seri yalnızca dün de gelindiyse sürer. (Dün gelinmediyse sıfırdan başlar;

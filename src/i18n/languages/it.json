@@ -175,7 +175,7 @@
     "foxTapTitle": "Tocca per scoprire un fatto",
     "foxInfo": "Curiosità sulla volpe",
     "foxSays": "La volpe dice",
-    "streaksTitle": "Serie",
+    "streaksTitle": "Serie di gioco",
     "shopTitle": "Negozio",
     "myAccount": "Il mio account",
     "googleSignIn": "Accedi con Google",
@@ -202,7 +202,7 @@
     "scoreLabel": "Punteggio",
     "newGame": "Nuova partita",
     "stats": "Statistiche",
-    "streak": "Serie",
+    "streak": "Serie di gioco",
     "newBadgeTitle": "Nuovo obiettivo!",
     "unlockSuccess": "Continua",
     "allBadges": "Tutti gli obiettivi →",
@@ -304,8 +304,8 @@
     "resDraw": "P"
   },
   "streak": {
-    "title": "Serie",
-    "currentStreak": "La tua serie attuale",
+    "title": "Serie di gioco",
+    "currentStreak": "La tua serie di gioco attuale",
     "howItWorks": "Come funziona la serie?",
     "howItWorksDetail": "Risolvere almeno uno schema al giorno aggiunge 1 alla serie. Se salti un giorno, un congelamento viene usato automaticamente e la serie è protetta; il giorno congelato non conta. Compra i congelamenti nel negozio (max 2).",
     "days": "{{count}} giorni",

@@ -166,6 +166,7 @@ beforeEach(() => {
   // Testler arasında "açık oda" oturum kaydı taşınmasın (ekran onu geri açar).
   try {
     sessionStorage.clear()
+    localStorage.removeItem('foxudoku-recorded-turns-v1')
   } catch {
     /* yoksay */
   }

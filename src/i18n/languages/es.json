@@ -175,7 +175,7 @@
     "foxTapTitle": "Toca para descubrir un dato",
     "foxInfo": "Dato del zorro",
     "foxSays": "El zorro dice",
-    "streaksTitle": "Racha",
+    "streaksTitle": "Racha de juego",
     "shopTitle": "Tienda",
     "myAccount": "Mi cuenta",
     "googleSignIn": "Iniciar sesión con Google",
@@ -202,7 +202,7 @@
     "scoreLabel": "Puntuación",
     "newGame": "Nueva partida",
     "stats": "Estadísticas",
-    "streak": "Racha",
+    "streak": "Racha de juego",
     "newBadgeTitle": "¡Nuevo logro!",
     "unlockSuccess": "Continuar",
     "allBadges": "Todos los logros →",
@@ -304,8 +304,8 @@
     "resDraw": "E"
   },
   "streak": {
-    "title": "Rachas",
-    "currentStreak": "Tu racha actual",
+    "title": "Racha de juego",
+    "currentStreak": "Tu racha de juego actual",
     "howItWorks": "¿Cómo funciona la racha?",
     "howItWorksDetail": "Resolver al menos un sudoku con éxito cada día suma 1 a tu racha. Si un día no juegas, se usa automáticamente uno de tus congeladores y tu racha se mantiene; el día congelado no suma a la racha. Compra congeladores en la tienda (máx. 2).",
     "days": "{{count}} días",

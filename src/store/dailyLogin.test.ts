@@ -162,4 +162,22 @@ describe('günlük giriş ödülü', () => {
     localStorage.setItem('foxudoku-daily-v1', '{bozuk')
     expect(loadDailyState().streak).toBe(0)
   })
+
+  it('saat ileri alınıp ödül alındıkça sonra geri alınınca yeniden ödül vermez', () => {
+    const now = new Date(2026, 5, 10, 12, 0, 0).getTime()
+    expect(claimDailyLogin(freshWallet(), now)?.coins).toBe(30)
+    // Saat 5 gün ileri: ödül alınır (son ödül günü 15 Haziran olur)
+    const future = new Date(2026, 5, 15, 12, 0, 0).getTime()
+    expect(claimDailyLogin(loadWallet(), future)?.coins).toBe(30)
+    // Saat geri alındı: aynı "gelecek" gün ve gerideki günler ödül vermez
+    expect(claimDailyLogin(loadWallet(), future)).toBeNull()
+    expect(claimDailyLogin(loadWallet(), now)).toBeNull()
+    // Gerçek zaman o güne gelince o gün de zaten alınmış sayılır
+    expect(claimDailyLogin(loadWallet(), future)).toBeNull()
+    // Ertesi gün seri kaldığı yerden sürer
+    const nextDay = new Date(2026, 5, 16, 12, 0, 0).getTime()
+    const res = claimDailyLogin(loadWallet(), nextDay)
+    expect(res?.coins).toBe(30)
+    expect(res?.missedYesterday).toBe(false)
+  })
 })

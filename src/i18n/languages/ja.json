@@ -175,7 +175,7 @@
     "foxTapTitle": "タップで豆知識",
     "foxInfo": "キツネの豆知識",
     "foxSays": "キツネのひとこと",
-    "streaksTitle": "連続日数",
+    "streaksTitle": "ゲーム連続日数",
     "shopTitle": "ショップ",
     "myAccount": "マイアカウント",
     "googleSignIn": "Google でログイン",
@@ -202,7 +202,7 @@
     "scoreLabel": "スコア",
     "newGame": "新しいゲーム",
     "stats": "統計",
-    "streak": "連続日数",
+    "streak": "ゲーム連続日数",
     "newBadgeTitle": "新しい実績！",
     "unlockSuccess": "続ける",
     "allBadges": "すべての実績 →",
@@ -304,8 +304,8 @@
     "resDraw": "分"
   },
   "streak": {
-    "title": "連続日数",
-    "currentStreak": "現在の連続日数",
+    "title": "ゲーム連続日数",
+    "currentStreak": "現在のゲーム連続日数",
     "howItWorks": "連続日数の仕組み",
     "howItWorksDetail": "毎日1問でもパズルを成功させると連続記録が1増えます。1日休むとストリークフリーズが自動で使われ、連続記録が守られます（フリーズした日は記録に加算されません）。フリーズはショップで購入できます（最大2個）。",
     "days": "{{count}} 日",

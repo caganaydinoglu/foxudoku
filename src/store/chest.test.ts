@@ -46,4 +46,20 @@ describe('Efsane Sandığı', () => {
     const r = openChest(seq([0.1, 0.1]))
     expect(r!.reward.kind).toBe('coins')
   })
+
+  it('stok doluyken en pahalı güçlendirici bile sandık fiyatından fazla para vermez', () => {
+    const owned = Object.fromEntries(CHEST_COSMETICS.map((c) => [c.id, true]))
+    saveWallet(
+      parseWallet({
+        coins: 1000,
+        ownedAccessories: owned,
+        chestsOpened: 5,
+        shields: 3, hints: 3, mults: 3, freeHints: 3, openers: 3, timeShields: 3, errorAbsorbs: 3, revives: 3,
+      }),
+    )
+    // rng: 0.6 → nakit değil güçlendirici havuzu; 0.99 → İkinci Şans (stok dolu)
+    const r = openChest(seq([0.6, 0.99]))
+    expect(r!.reward).toEqual({ kind: 'coins', amount: CHEST_PRICE })
+    expect(loadWallet().coins).toBe(1000) // 250 ödedi, 250 geri aldı: kâr yok
+  })
 })

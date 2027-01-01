@@ -23,6 +23,8 @@ import { formatTime, winBadge, type Difficulty } from '../domain/sudoku'
 import { DIFFS, RANDOM, SIZES, pickDiff, pickSize, type DiffChoice, type SizeChoice } from '../domain/roomSetup'
 import { tactileFeedback } from '../store/feedback'
 import { loadSettings } from '../store/settings'
+import { markTurnRecorded, wasTurnRecorded } from '../store/recordedTurns'
+import { clearHosting, markHosting } from '../store/roomHostMark'
 import type { DuelResultKind } from '../store/stats'
 import { BoardView } from '../components/BoardView'
 import { ActionBar, NumberPad } from '../components/Controls'
@@ -141,8 +143,6 @@ export default function DuelScreen({
   const autoJoinRef = useRef(false)
   const progressRef = useRef({ at: 0, filled: -1, mistakes: -1 })
   const celebratedRef = useRef(false)
-  /** Geçmişe yazılan turlar: "kod-tur" — aynı tur iki kez yazılmaz. */
-  const recordedRoundsRef = useRef<Set<string>>(new Set())
   const statRef = useRef(onDuelStat)
   statRef.current = onDuelStat
 
@@ -346,8 +346,8 @@ export default function DuelScreen({
   useEffect(() => {
     if (!room || !user || !mySide || !result.final || result.winner === null) return
     const key = `${room.code}-${room.round}`
-    if (recordedRoundsRef.current.has(key)) return
-    recordedRoundsRef.current.add(key)
+    if (wasTurnRecorded(key)) return
+    markTurnRecorded(key)
 
     const myFinishData = mySide === 'host' ? room.hostFinish : room.guestFinish
     const timeSeconds = myFinishData?.timeSeconds ?? gsRef.current?.timeElapsed ?? 0
@@ -440,6 +440,7 @@ export default function DuelScreen({
     setError(null)
     try {
       const c = await createRoom(user, { gridSize: pickSize(mySize), difficulty: pickDiff(myDiff) })
+      markHosting('duel', c)
       setCode(c)
     } catch (e) {
       setError(errMsg(e, t('errors.generic')))
@@ -489,6 +490,7 @@ export default function DuelScreen({
     countedRoundRef.current = null
     setCountdown(null)
     progressRef.current = { at: 0, filled: -1, mistakes: -1 }
+    if (c && wasHost) clearHosting('duel', c)
     if (c && wasHost && waiting) void deleteRoom(c)
   }, [code, room?.status])
 

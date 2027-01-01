@@ -14,6 +14,7 @@ import { getFirestoreDb } from '../store/firebase'
 import type { Difficulty } from '../domain/sudoku'
 import { makeShareLink, randomCode, randomSeed, readCodeFromUrl, type RoomMeta } from '../domain/roomCode'
 import i18n from '../i18n'
+import { isHosting } from '../store/roomHostMark'
 import {
   COOP_COLORS,
   COOP_HINTS,
@@ -99,7 +100,12 @@ export async function joinCoopRoom(user: AuthUser, code: string): Promise<CoopRo
   if (!snap.exists()) throw new Error(i18n.t('errors.coopRoomNotFound'))
   const room = parseCoopRoom(snap.data(), code)
   if (!room) throw new Error(i18n.t('errors.notCoopRoom'))
-  if (room.host.uid === user.uid) return room
+  if (room.host.uid === user.uid) {
+    // Yenileyen sahip kendi odasına döner; aynı hesapla gelen ikinci cihaz/sekme
+    // host sayılıp sonsuza kadar "bekleniyor"da kalmaz, açık hata alır.
+    if (isHosting('coop', code)) return room
+    throw new Error(i18n.t('duel.sameAccount'))
+  }
   if (room.guest && room.guest.uid !== user.uid) throw new Error(i18n.t('errors.coopRoomFull'))
   if (!room.guest) {
     const guest = toPlayer(user, 'guest')
@@ -144,10 +150,11 @@ export function watchCoopRoom(
 
 /** İki oyuncu da hazır olunca oyunu başlat (ortak süre bu andan işler). */
 export async function startCoopGame(code: string): Promise<void> {
-  const { db, doc, updateDoc } = await fs()
+  const { db, doc, updateDoc, serverTimestamp } = await fs()
   await updateDoc(doc(db, 'rooms', code), {
     status: 'playing',
-    startedAt: Date.now(),
+    // Sunucu zamanı: cihazların kendi saatleri farklı olsa da aynı ana işaret eder.
+    startedAt: serverTimestamp(),
     updatedAt: Date.now(),
   })
 }
@@ -221,11 +228,11 @@ export async function finishCoopRoom(code: string, c: CoopConclusion): Promise<v
 
 /** Aynı odada yeni bulmaca (yeni tohum, temiz tahta) — iki taraf da devam eder. */
 export async function restartCoopRoom(code: string): Promise<void> {
-  const { db, doc, updateDoc } = await fs()
+  const { db, doc, updateDoc, serverTimestamp } = await fs()
   await updateDoc(doc(db, 'rooms', code), {
     status: 'playing',
     seed: randomSeed(),
-    startedAt: Date.now(),
+    startedAt: serverTimestamp(),
     moves: {},
     mistakes: 0,
     hintsLeft: COOP_HINTS,
@@ -251,8 +258,11 @@ export async function sendCursor(code: string, side: CoopSide, r: number, c: num
 /** Kalp atışı: odada olduğumu belli et. */
 export async function sendCoopHeartbeat(code: string, side: CoopSide): Promise<void> {
   try {
-    const { db, doc, updateDoc } = await fs()
-    await updateDoc(doc(db, 'rooms', code), { [`${side}.seen`]: Date.now() })
+    const { db, doc, updateDoc, serverTimestamp } = await fs()
+    // `seen` sunucu zamanıyla yazılır: bu cihaz kendi kalp atışının sunucuya
+    // yazıldığı anı okuyup yerel saatiyle sunucu saati arasındaki farkı ölçer
+    // (bkz. useCoopGame süre hesabı). Ek yazma maliyeti yok.
+    await updateDoc(doc(db, 'rooms', code), { [`${side}.seen`]: serverTimestamp() })
   } catch {
     /* yoksay */
   }

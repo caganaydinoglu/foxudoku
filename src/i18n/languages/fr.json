@@ -175,7 +175,7 @@
     "foxTapTitle": "Touche pour un fait",
     "foxInfo": "Info renard",
     "foxSays": "Le renard dit",
-    "streaksTitle": "Série",
+    "streaksTitle": "Série de jeu",
     "shopTitle": "Boutique",
     "myAccount": "Mon compte",
     "googleSignIn": "Se connecter avec Google",
@@ -202,7 +202,7 @@
     "scoreLabel": "Score",
     "newGame": "Nouvelle partie",
     "stats": "Statistiques",
-    "streak": "Série",
+    "streak": "Série de jeu",
     "newBadgeTitle": "Nouveau succès !",
     "unlockSuccess": "Continuer",
     "allBadges": "Tous les succès →",
@@ -304,8 +304,8 @@
     "resDraw": "N"
   },
   "streak": {
-    "title": "Séries",
-    "currentStreak": "Ta série actuelle",
+    "title": "Série de jeu",
+    "currentStreak": "Ta série de jeu actuelle",
     "howItWorks": "Comment fonctionne la série ?",
     "howItWorksDetail": "Réussir au moins une grille par jour ajoute 1 à ta série. Si tu manques un jour, un gel est utilisé automatiquement et ta série est protégée ; un jour gelé ne compte pas dans la série. Achète des gels dans la boutique (max. 2).",
     "days": "{{count}} jours",

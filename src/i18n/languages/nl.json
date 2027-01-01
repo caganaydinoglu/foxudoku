@@ -175,7 +175,7 @@
     "foxTapTitle": "Tik voor een weetje",
     "foxInfo": "Vossenweetje",
     "foxSays": "De vos zegt",
-    "streaksTitle": "Reeks",
+    "streaksTitle": "Spelserie",
     "shopTitle": "Winkel",
     "myAccount": "Mijn account",
     "googleSignIn": "Inloggen met Google",
@@ -202,7 +202,7 @@
     "scoreLabel": "Score",
     "newGame": "Nieuw spel",
     "stats": "Statistieken",
-    "streak": "Reeks",
+    "streak": "Spelserie",
     "newBadgeTitle": "Nieuwe prestatie!",
     "unlockSuccess": "Doorgaan",
     "allBadges": "Alle prestaties →",
@@ -304,8 +304,8 @@
     "resDraw": "G"
   },
   "streak": {
-    "title": "Reeksen",
-    "currentStreak": "Je huidige reeks",
+    "title": "Spelserie",
+    "currentStreak": "Je huidige spelserie",
     "howItWorks": "Hoe werkt de reeks?",
     "howItWorksDetail": "Elke dag minstens één puzzel succesvol oplossen geeft +1 op je reeks. Mis je een dag, dan wordt automatisch een freeze gebruikt en blijft je reeks behouden; een bevroren dag telt niet mee. Koop freezes in de winkel (max. 2).",
     "days": "{{count}} dagen",

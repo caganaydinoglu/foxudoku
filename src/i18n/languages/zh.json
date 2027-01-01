@@ -175,7 +175,7 @@
     "foxTapTitle": "点一下看小知识",
     "foxInfo": "狐狸小知识",
     "foxSays": "狐狸说",
-    "streaksTitle": "连续天数",
+    "streaksTitle": "游戏连续天数",
     "shopTitle": "商店",
     "myAccount": "我的账号",
     "googleSignIn": "使用 Google 登录",
@@ -202,7 +202,7 @@
     "scoreLabel": "分数",
     "newGame": "新游戏",
     "stats": "统计",
-    "streak": "连续天数",
+    "streak": "游戏连续天数",
     "newBadgeTitle": "新成就！",
     "unlockSuccess": "继续",
     "allBadges": "全部成就 →",
@@ -304,8 +304,8 @@
     "resDraw": "平"
   },
   "streak": {
-    "title": "连续天数",
-    "currentStreak": "当前连续天数",
+    "title": "游戏连续天数",
+    "currentStreak": "当前游戏连续天数",
     "howItWorks": "连续天数怎么算？",
     "howItWorksDetail": "每天成功完成至少一道数独，连胜天数 +1。如果某天没玩，会自动消耗一个连胜冻结来保住连胜；被冻结的那天不会增加连胜。可在商店购买冻结道具（最多 2 个）。",
     "days": "{{count}} 天",

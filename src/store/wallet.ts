@@ -357,10 +357,13 @@ export function mergeWallets(a: Wallet, b: Wallet): Wallet {
   return merged
 }
 
-// Oyun bitiminde para kazandır (skora dokunmaz)
+// Oyun bitiminde para kazandır (skora dokunmaz).
+// Yalnızca ÇÖZEREK kazanılan oyun para verir (10 + skor/100). Kayıp, beraberlik
+// ve hükmen sonuçlar 0'dır: solo ile düello/ortak çözüm aynı kuralı paylaşır ve
+// hızlı kaybedip para biriktirme (çiftçilik) kapalıdır.
 export function earnForGame(won: boolean, score: number): Wallet {
   const w = loadWallet()
-  w.coins += won ? 10 + Math.floor(score / 100) : 2
+  if (won) w.coins += 10 + Math.floor(score / 100)
   saveWallet(w)
   return w
 }
