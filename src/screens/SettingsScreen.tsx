@@ -724,7 +724,7 @@ function InstallSection() {
         {/* Android APK (GitHub Releases): Play Store dışı doğrudan kurulum */}
         <a
           className="btn ghost install-apk"
-          href="https://github.com/caganaydinoglu/foxudoku/releases/latest/download/FOXUDOKU.apk"
+          href="https://github.com/caganaydinoglu/foxudoku/releases/latest/download/FOXUDOKU.apk?download=1"
           target="_blank"
           rel="noopener noreferrer"
           style={{ marginTop: 12, textDecoration: 'none', boxSizing: 'border-box' }}
