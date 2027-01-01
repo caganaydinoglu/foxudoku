@@ -688,7 +688,8 @@
       "outfits": "Outfits",
       "boosters": "Boosters",
       "themes": "Thema’s",
-      "ambience": "Geluiden"
+      "ambience": "Geluiden",
+      "chest": "Kist"
     },
     "rarity": {
       "common": "Gewoon",
@@ -703,7 +704,22 @@
     "boostersHint": "Een gekochte booster wordt automatisch aangevinkt voor je volgende spel.",
     "ambientHint": "Het gekozen geluid speelt op de achtergrond tijdens een spel. Druk op Beluisteren om te testen.",
     "useInGame": "In spel gebruiken",
-    "activeInGame": "In gebruik"
+    "activeInGame": "In gebruik",
+    "chestTitle": "Legendarische kist",
+    "chestDesc": "Als je vosjesmunten zich opstapelen, geef ze hier uit: elke kist geeft munten, boosters of een legendarische cosmetic die niet in de winkel ligt.",
+    "chestPrizeCoins": "Munten",
+    "chestPrizeBuffs": "Boosterpakket",
+    "chestPrizeCosmetic": "Exclusieve cosmetic",
+    "chestOpen": "Kist openen · {{price}} munten",
+    "chestOpened": "Tot nu toe geopend: {{count}}",
+    "chestNeed": "Je hebt {{price}} munten nodig voor een kist. Verdien ze door te spelen of met de dagelijkse login.",
+    "chestResultTitle": "Je hebt gekregen!",
+    "chestGotCoins": "+{{amount}} vosjesmunten",
+    "chestGotBuff": "{{name}} ×{{count}}",
+    "chestGotCosmetic": "Legendarische cosmetic: {{name}}!",
+    "chestNice": "Mooi!",
+    "chestCollection": "Kist-exclusieven",
+    "chestOnly": "Uit kist"
   },
   "errors": {
     "generic": "Er ging iets mis.",
@@ -1036,6 +1052,26 @@
     "auraFlame": {
       "name": "Vlammen-aura",
       "desc": "Een warme vuurring achter je vos."
+    },
+    "hatStar": {
+      "name": "Sterrenkroon",
+      "desc": "Sterren die boven je hoofd schijnen — alleen uit de Legendarische kist."
+    },
+    "hatGoldenFox": {
+      "name": "Gouden vossen kroon",
+      "desc": "Het zeldzaamste stuk van de kist: een gouden vossenkroon."
+    },
+    "auraStardust": {
+      "name": "Sterrenstof",
+      "desc": "Sterrenstof dat om je heen fonkelt — uit de Legendarische kist."
+    },
+    "auraGalaxy": {
+      "name": "Galaxy-halo",
+      "desc": "Een klein sterrenstelsel dat achter je draait — uit de Legendarische kist."
+    },
+    "auraGolden": {
+      "name": "Gouden halo",
+      "desc": "De mooiste prijs van de Legendarische kist: een zuiver gouden halo."
     }
   },
   "legal": {

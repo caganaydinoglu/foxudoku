@@ -688,7 +688,8 @@
       "outfits": "Vestiti",
       "boosters": "Potenziamenti",
       "themes": "Temi",
-      "ambience": "Suoni"
+      "ambience": "Suoni",
+      "chest": "Forziere"
     },
     "rarity": {
       "common": "Comune",
@@ -703,7 +704,22 @@
     "boostersHint": "Il potenziamento acquistato viene selezionato automaticamente per la prossima partita.",
     "ambientHint": "Il suono scelto va in sottofondo durante la partita. Premi Ascolta per provarlo.",
     "useInGame": "Usa in partita",
-    "activeInGame": "In uso"
+    "activeInGame": "In uso",
+    "chestTitle": "Forziere leggendario",
+    "chestDesc": "Se le monete volpe si accumulano, spendile qui: ogni forziere dà monete, potenziamenti o un cosmetico leggendario non venduto in negozio.",
+    "chestPrizeCoins": "Monete",
+    "chestPrizeBuffs": "Pacchetto di potenziamenti",
+    "chestPrizeCosmetic": "Cosmetico esclusivo",
+    "chestOpen": "Apri forziere · {{price}} monete",
+    "chestOpened": "Aperti finora: {{count}}",
+    "chestNeed": "Servono {{price}} monete per un forziere. Guadagnale giocando o con l’accesso giornaliero.",
+    "chestResultTitle": "Hai trovato!",
+    "chestGotCoins": "+{{amount}} monete volpe",
+    "chestGotBuff": "{{name}} ×{{count}}",
+    "chestGotCosmetic": "Cosmetico leggendario: {{name}}!",
+    "chestNice": "Ottimo!",
+    "chestCollection": "Esclusive del forziere",
+    "chestOnly": "Dal forziere"
   },
   "errors": {
     "generic": "Qualcosa è andato storto.",
@@ -1036,6 +1052,26 @@
     "auraFlame": {
       "name": "Aura di fiamme",
       "desc": "Un caldo anello di fuoco dietro la tua volpe."
+    },
+    "hatStar": {
+      "name": "Corona stellata",
+      "desc": "Stelle che brillano sopra la testa: solo dal Forziere leggendario."
+    },
+    "hatGoldenFox": {
+      "name": "Corona della volpe d’oro",
+      "desc": "Il pezzo più raro del forziere: una corona di volpe dorata."
+    },
+    "auraStardust": {
+      "name": "Polvere di stelle",
+      "desc": "Polvere di stelle che brilla intorno a te — dal Forziere leggendario."
+    },
+    "auraGalaxy": {
+      "name": "Aureola galattica",
+      "desc": "Una piccola galassia che gira dietro di te — dal Forziere leggendario."
+    },
+    "auraGolden": {
+      "name": "Aureola dorata",
+      "desc": "Il premio più luminoso del Forziere leggendario: un’aureola d’oro puro."
     }
   },
   "legal": {

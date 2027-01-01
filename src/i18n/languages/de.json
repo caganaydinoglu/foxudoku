@@ -688,7 +688,8 @@
       "outfits": "Kleidung",
       "boosters": "Booster",
       "themes": "Designs",
-      "ambience": "Klänge"
+      "ambience": "Klänge",
+      "chest": "Truhe"
     },
     "rarity": {
       "common": "Gewöhnlich",
@@ -703,7 +704,22 @@
     "boostersHint": "Ein gekaufter Booster wird automatisch für das nächste Spiel vorgemerkt.",
     "ambientHint": "Der gewählte Sound läuft im Spiel im Hintergrund. Mit „Anhören“ kannst du reinhören.",
     "useInGame": "Im Spiel nutzen",
-    "activeInGame": "Wird genutzt"
+    "activeInGame": "Wird genutzt",
+    "chestTitle": "Legendäre Truhe",
+    "chestDesc": "Wenn sich deine Fuchs-Münzen anhäufen, gib sie hier aus: Jede Truhe bringt Münzen, Booster oder ein legendäres Kosmetikteil, das es im Shop nicht gibt.",
+    "chestPrizeCoins": "Münzen",
+    "chestPrizeBuffs": "Booster-Paket",
+    "chestPrizeCosmetic": "Exklusives Kosmetikteil",
+    "chestOpen": "Truhe öffnen · {{price}} Münzen",
+    "chestOpened": "Bisher geöffnet: {{count}}",
+    "chestNeed": "Du brauchst {{price}} Münzen für eine Truhe. Verdiene sie durch Spielen oder den täglichen Login.",
+    "chestResultTitle": "Das ist drin!",
+    "chestGotCoins": "+{{amount}} Fuchs-Münzen",
+    "chestGotBuff": "{{name}} ×{{count}}",
+    "chestGotCosmetic": "Legendäres Kosmetikteil: {{name}}!",
+    "chestNice": "Super!",
+    "chestCollection": "Truhen-Spezialteile",
+    "chestOnly": "Aus Truhe"
   },
   "errors": {
     "generic": "Etwas ist schiefgelaufen.",
@@ -1036,6 +1052,26 @@
     "auraFlame": {
       "name": "Flammen-Aura",
       "desc": "Ein warmer Feuerring hinter deinem Fuchs."
+    },
+    "hatStar": {
+      "name": "Sternenkrone",
+      "desc": "Sterne, die über deinem Kopf leuchten – nur aus der Legendären Truhe."
+    },
+    "hatGoldenFox": {
+      "name": "Goldfuchs-Krone",
+      "desc": "Das seltenste Stück der Truhe: eine goldene Fuchskrone."
+    },
+    "auraStardust": {
+      "name": "Sternenstaub",
+      "desc": "Sternenstaub, der um dich herum funkelt – aus der Legendären Truhe."
+    },
+    "auraGalaxy": {
+      "name": "Galaxie-Hof",
+      "desc": "Eine kleine Galaxie, die hinter dir kreist – aus der Legendären Truhe."
+    },
+    "auraGolden": {
+      "name": "Goldener Hof",
+      "desc": "Der glanzvollste Preis der Legendären Truhe: ein reiner goldener Hof."
     }
   },
   "legal": {

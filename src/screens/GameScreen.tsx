@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import confetti from 'canvas-confetti'
 import { BarChart3, BatteryCharging, Check, Coins, EllipsisVertical, Flame, Gift, GraduationCap, Handshake, Hourglass, LifeBuoy, Medal, Megaphone, Plus, Power, Settings as SettingsIcon, Share2, Shield, ShieldCheck, Snowflake, Star, Swords, Timer, Trophy, Users, Volume2, VolumeX, X, Zap } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
 import type { GameApi } from '../game/useSudokuGame'
@@ -16,6 +15,7 @@ import { StreakReminderBanner } from '../components/StreakReminderBanner'
 import { ActionBar, NumberPad } from '../components/Controls'
 import { FoxLogo } from '../components/FoxLogo'
 import { KeyboardHint } from '../components/KeyboardHint'
+import { celebrate } from '../components/celebrate'
 import type { FeatureFlags } from '../store/appConfig'
 import { usePhotoUrl, initialOf } from '../components/usePhotoUrl'
 import type { Equipped } from '../domain/accessories'
@@ -69,22 +69,6 @@ function isTypingTarget(el: EventTarget | null): boolean {
   return el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable
 }
 
-function celebrate(color: string) {
-  try {
-    const colors = [color, '#ffffff']
-    void confetti({ particleCount: 130, spread: 80, origin: { y: 0.6 }, colors })
-    window.setTimeout(
-      () => void confetti({ particleCount: 60, angle: 60, spread: 60, origin: { x: 0, y: 0.7 }, colors }),
-      250,
-    )
-    window.setTimeout(
-      () => void confetti({ particleCount: 60, angle: 120, spread: 60, origin: { x: 1, y: 0.7 }, colors }),
-      400,
-    )
-  } catch {
-    /* yoksay */
-  }
-}
 
 export function GameScreen({
   game,

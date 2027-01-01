@@ -688,7 +688,8 @@
       "outfits": "着せ替え",
       "boosters": "ブースト",
       "themes": "テーマ",
-      "ambience": "サウンド"
+      "ambience": "サウンド",
+      "chest": "宝箱"
     },
     "rarity": {
       "common": "ノーマル",
@@ -703,7 +704,22 @@
     "boostersHint": "購入したブースターは次のゲーム用に自動でチェックされます。",
     "ambientHint": "選んだサウンドはプレイ中に背景で流れます。「試聴」で確認できます。",
     "useInGame": "ゲームで使う",
-    "activeInGame": "使用中"
+    "activeInGame": "使用中",
+    "chestTitle": "レジェンド宝箱",
+    "chestDesc": "キツネコインが貯まったらここで使いましょう。開けるたびにコイン、ブースター、ショップでは買えないレジェンド級のコスメが手に入ります。",
+    "chestPrizeCoins": "コイン",
+    "chestPrizeBuffs": "ブースターパック",
+    "chestPrizeCosmetic": "限定コスメ",
+    "chestOpen": "宝箱を開ける · {{price}}コイン",
+    "chestOpened": "これまでに開けた数：{{count}}",
+    "chestNeed": "宝箱には{{price}}コインが必要です。プレイや毎日のログインで貯めましょう。",
+    "chestResultTitle": "出てきたのは！",
+    "chestGotCoins": "+{{amount}} キツネコイン",
+    "chestGotBuff": "{{name}} ×{{count}}",
+    "chestGotCosmetic": "レジェンドコスメ：{{name}}！",
+    "chestNice": "やった！",
+    "chestCollection": "宝箱限定",
+    "chestOnly": "宝箱から"
   },
   "errors": {
     "generic": "問題が発生しました。",
@@ -1036,6 +1052,26 @@
     "auraFlame": {
       "name": "炎のオーラ",
       "desc": "キツネの後ろに暖かな炎の輪。"
+    },
+    "hatStar": {
+      "name": "スタークラウン",
+      "desc": "頭の上で輝く星 — レジェンド宝箱限定。"
+    },
+    "hatGoldenFox": {
+      "name": "ゴールデンフォックス クラウン",
+      "desc": "宝箱で最もレアな一品：ゴールデンフォックス クラウン。"
+    },
+    "auraStardust": {
+      "name": "スターダスト",
+      "desc": "周りできらめく星のかけら — レジェンド宝箱限定。"
+    },
+    "auraGalaxy": {
+      "name": "ギャラクシーヘイロー",
+      "desc": "後ろで回る小さな銀河 — レジェンド宝箱限定。"
+    },
+    "auraGolden": {
+      "name": "ゴールデンヘイロー",
+      "desc": "レジェンド宝箱で一番輝く賞品：純金のヘイロー。"
     }
   },
   "legal": {

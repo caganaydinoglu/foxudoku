@@ -688,7 +688,8 @@
       "outfits": "Outfits",
       "boosters": "Boosters",
       "themes": "Themes",
-      "ambience": "Sounds"
+      "ambience": "Sounds",
+      "chest": "Chest"
     },
     "rarity": {
       "common": "Common",
@@ -703,7 +704,22 @@
     "boostersHint": "A booster you buy is automatically armed for your next game.",
     "ambientHint": "The selected sound plays in the background during a game. Press Listen to preview it.",
     "useInGame": "Use in game",
-    "activeInGame": "In use"
+    "activeInGame": "In use",
+    "chestTitle": "Legendary Chest",
+    "chestDesc": "If your fox coins pile up, spend them here: every chest gives coins, boosters or a legendary cosmetic not sold in the shop.",
+    "chestPrizeCoins": "Coin payout",
+    "chestPrizeBuffs": "Booster pack",
+    "chestPrizeCosmetic": "Exclusive cosmetic",
+    "chestOpen": "Open chest · {{price}} coins",
+    "chestOpened": "Opened so far: {{count}}",
+    "chestNeed": "You need {{price}} coins for a chest. Earn them by playing or with the daily login.",
+    "chestResultTitle": "You got!",
+    "chestGotCoins": "+{{amount}} fox coins",
+    "chestGotBuff": "{{name}} ×{{count}}",
+    "chestGotCosmetic": "Legendary cosmetic: {{name}}!",
+    "chestNice": "Nice!",
+    "chestCollection": "Chest exclusives",
+    "chestOnly": "From chest"
   },
   "errors": {
     "generic": "Something went wrong.",
@@ -1036,6 +1052,26 @@
     "auraFlame": {
       "name": "Flame Aura",
       "desc": "A warm ring of fire behind your fox."
+    },
+    "hatStar": {
+      "name": "Star Crown",
+      "desc": "Stars shining above your head — only from the Legendary Chest."
+    },
+    "hatGoldenFox": {
+      "name": "Golden Fox Crown",
+      "desc": "The rarest piece of the chest: a golden fox crown."
+    },
+    "auraStardust": {
+      "name": "Stardust",
+      "desc": "Stardust glittering around you — from the Legendary Chest."
+    },
+    "auraGalaxy": {
+      "name": "Galaxy Halo",
+      "desc": "A tiny galaxy spinning behind you — from the Legendary Chest."
+    },
+    "auraGolden": {
+      "name": "Golden Halo",
+      "desc": "The brightest prize of the Legendary Chest: a pure golden halo."
     }
   },
   "legal": {

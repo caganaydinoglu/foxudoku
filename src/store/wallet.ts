@@ -3,7 +3,8 @@
 import type { GameStat } from './stats'
 import { dayIndex, todayIndex } from './stats'
 import {
-  ACCESSORY_IDS,
+  WEARABLE_IDS,
+  CHEST_COSMETIC_IDS,
   accessoryById,
   emptyEquipped,
   sanitizeEquipped,
@@ -91,6 +92,8 @@ export interface Wallet {
   equippedUpdatedAt: number
   /** Parası bir kez ödenmiş başarımlar (aynı başarım için ödül iki kez verilmez). */
   grantedAchievements: Record<string, true>
+  /** Açılan Efsane Sandığı sayısı (ilk sandıklarda kozmetik garantisi için). */
+  chestsOpened: number
 }
 
 export const FREEZE_PRICE = 150
@@ -162,6 +165,7 @@ const DEFAULTS: Wallet = {
   equipped: emptyEquipped(),
   equippedUpdatedAt: 0,
   grantedAchievements: {},
+  chestsOpened: 0,
 }
 
 export function loadWallet(): Wallet {
@@ -190,7 +194,7 @@ export function saveWallet(w: Wallet) {
 export function parseOwnedAccessories(raw: unknown): Record<string, true> {
   const out: Record<string, true> = {}
   if (raw && typeof raw === 'object') {
-    for (const id of ACCESSORY_IDS) {
+    for (const id of WEARABLE_IDS) {
       if ((raw as Record<string, unknown>)[id] === true) out[id] = true
     }
   }
@@ -257,6 +261,7 @@ export function parseWallet(raw: unknown): Wallet {
       v.grantedAchievements && typeof v.grantedAchievements === 'object'
         ? Object.fromEntries(Object.entries(v.grantedAchievements).filter(([, x]) => x === true)) as Record<string, true>
         : {},
+    chestsOpened: s(v.chestsOpened),
   }
   // Seçili ses yalnızca gerçekten sahip olunan bir ses olabilir.
   const selected = v.ambientSelected
@@ -333,6 +338,7 @@ export function mergeWallets(a: Wallet, b: Wallet): Wallet {
     equipped: sanitizeEquipped(newerEquipped.equipped, ownedAccessories),
     equippedUpdatedAt: newerEquipped.equippedUpdatedAt,
     grantedAchievements: { ...a.grantedAchievements, ...b.grantedAchievements },
+    chestsOpened: Math.max(a.chestsOpened ?? 0, b.chestsOpened ?? 0),
   }
   // Stoğu kalmayan "sonraki oyunda kullan" bayrağını temizle
   if (merged.shields === 0) merged.useShieldNext = false
@@ -390,7 +396,7 @@ export function grantBuff(kind: BuffKind, amount = 1): Wallet {
 /** Hediye olarak aksesuar verir (satın alınmış sayılır, giydirilmez). */
 export function grantAccessory(id: string): Wallet {
   const w = loadWallet()
-  const acc = accessoryById(id)
+  const acc = accessoryById(id) ?? (CHEST_COSMETIC_IDS.includes(id) ? { id, slot: 'aura' as const, price: 0 } : undefined)
   if (!acc || w.ownedAccessories[id]) return w
   w.ownedAccessories = { ...w.ownedAccessories, [id]: true }
   saveWallet(w)

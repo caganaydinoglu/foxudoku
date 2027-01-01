@@ -688,7 +688,8 @@
       "outfits": "Trajes",
       "boosters": "Melhorias",
       "themes": "Temas",
-      "ambience": "Sons"
+      "ambience": "Sons",
+      "chest": "Baú"
     },
     "rarity": {
       "common": "Comum",
@@ -703,7 +704,22 @@
     "boostersHint": "O impulsionador comprado é marcado automaticamente para o próximo jogo.",
     "ambientHint": "O som escolhido toca ao fundo durante o jogo. Pressione Ouvir para testar.",
     "useInGame": "Usar no jogo",
-    "activeInGame": "Em uso"
+    "activeInGame": "Em uso",
+    "chestTitle": "Baú lendário",
+    "chestDesc": "Se suas moedas de raposa acumulam, gaste-as aqui: cada baú dá moedas, impulsionadores ou um cosmético lendário que não é vendido na loja.",
+    "chestPrizeCoins": "Moedas",
+    "chestPrizeBuffs": "Pacote de impulsionadores",
+    "chestPrizeCosmetic": "Cosmético exclusivo",
+    "chestOpen": "Abrir baú · {{price}} moedas",
+    "chestOpened": "Abertos até agora: {{count}}",
+    "chestNeed": "Você precisa de {{price}} moedas para um baú. Ganhe jogando ou com o login diário.",
+    "chestResultTitle": "Você ganhou!",
+    "chestGotCoins": "+{{amount}} moedas de raposa",
+    "chestGotBuff": "{{name}} ×{{count}}",
+    "chestGotCosmetic": "Cosmético lendário: {{name}}!",
+    "chestNice": "Legal!",
+    "chestCollection": "Exclusivos do baú",
+    "chestOnly": "Do baú"
   },
   "errors": {
     "generic": "Algo deu errado.",
@@ -1036,6 +1052,26 @@
     "auraFlame": {
       "name": "Aura de chamas",
       "desc": "Um anel de fogo quente atrás da tua raposa."
+    },
+    "hatStar": {
+      "name": "Coroa estelar",
+      "desc": "Estrelas brilhando sobre sua cabeça — só no Baú lendário."
+    },
+    "hatGoldenFox": {
+      "name": "Coroa da raposa dourada",
+      "desc": "A peça mais rara do baú: uma coroa de raposa dourada."
+    },
+    "auraStardust": {
+      "name": "Poeira de estrelas",
+      "desc": "Poeira de estrelas brilhando ao seu redor — do Baú lendário."
+    },
+    "auraGalaxy": {
+      "name": "Halo galáctico",
+      "desc": "Uma pequena galáxia girando atrás de você — do Baú lendário."
+    },
+    "auraGolden": {
+      "name": "Halo dourado",
+      "desc": "O prêmio mais brilhante do Baú lendário: um halo de ouro puro."
     }
   },
   "legal": {

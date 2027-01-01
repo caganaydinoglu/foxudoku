@@ -230,6 +230,70 @@ export function AccessoryArt({ id }: { id: string }) {
         </g>
       )
 
+    // ── Efsane Sandığı kozmetikleri (mağazada satılmaz) ───────────────────
+    case 'hatStar':
+      return (
+        <g>
+          <path d="M 38,42 Q 42,26 50,18 Q 58,26 62,42 Z" fill="#3B2F6B" opacity="0" />
+          <Sparkle cx={50} cy={16} s={9} fill="#FFE066" />
+          <Sparkle cx={36} cy={26} s={5} fill="#FFE9A3" />
+          <Sparkle cx={64} cy={26} s={5} fill="#FFE9A3" />
+          <circle cx="50" cy="16" r="2.4" fill="#FFF6CC" />
+        </g>
+      )
+    case 'hatGoldenFox':
+      return (
+        <g>
+          <path d="M 34,40 L 30,20 L 42,32 L 50,14 L 58,32 L 70,20 L 66,40 Z" fill="#FFD54A" stroke="#D9A32B" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M 36,37 L 34,25 L 43,33 Z" fill="#FFF1B8" opacity="0.9" />
+          <path d="M 64,37 L 66,25 L 57,33 Z" fill="#FFF1B8" opacity="0.9" />
+          <circle cx="50" cy="24" r="3" fill="#FF8C00" stroke="#FFF1B8" strokeWidth="1" />
+          <path d="M 33,40 Q 50,47 67,40 L 66,45 Q 50,52 34,45 Z" fill="#F4C542" stroke="#D9A32B" strokeWidth="1.2" />
+        </g>
+      )
+    case 'auraStardust':
+      return (
+        <g>
+          <circle cx="50" cy="52" r="46" fill="#C9B8FF" opacity="0.14" />
+          <circle cx="50" cy="52" r="45" fill="none" stroke="#C9B8FF" strokeWidth="1.2" opacity="0.6" strokeDasharray="1 5" />
+          <Sparkle cx={12} cy={28} s={4.5} fill="#E6DCFF" />
+          <Sparkle cx={88} cy={22} s={3.6} fill="#FFFFFF" />
+          <Sparkle cx={18} cy={78} s={3.2} fill="#FFFFFF" />
+          <Sparkle cx={82} cy={80} s={4.2} fill="#E6DCFF" />
+          <Sparkle cx={50} cy={4} s={4} fill="#FFFFFF" />
+          <circle cx="30" cy="18" r="1.6" fill="#FFFFFF" opacity="0.9" />
+          <circle cx="70" cy="12" r="1.4" fill="#FFFFFF" opacity="0.85" />
+        </g>
+      )
+    case 'auraGalaxy':
+      return (
+        <g>
+          <circle cx="50" cy="52" r="46" fill="#5B3FD1" opacity="0.18" />
+          <circle cx="50" cy="52" r="36" fill="#2A1B6B" opacity="0.22" />
+          <circle cx="50" cy="52" r="45" fill="none" stroke="#9C86FF" strokeWidth="1.4" opacity="0.65" />
+          <Sparkle cx={16} cy={30} s={4} fill="#FFE066" />
+          <Sparkle cx={84} cy={34} s={3.2} fill="#FFFFFF" />
+          <Sparkle cx={22} cy={76} s={3.6} fill="#9C86FF" />
+          <Sparkle cx={78} cy={74} s={4.4} fill="#FFE066" />
+          <Sparkle cx={50} cy={5} s={3} fill="#FFFFFF" />
+          <circle cx="38" cy="14" r="1.8" fill="#FFFFFF" />
+          <circle cx="66" cy="86" r="1.6" fill="#FFFFFF" />
+        </g>
+      )
+    case 'auraGolden':
+      return (
+        <g>
+          <circle cx="50" cy="52" r="47" fill="#FFC83D" opacity="0.2" />
+          <circle cx="50" cy="52" r="46" fill="none" stroke="#FFD54A" strokeWidth="2.2" opacity="0.9" />
+          <circle cx="50" cy="52" r="40" fill="none" stroke="#FFF1B8" strokeWidth="1" opacity="0.7" />
+          <Sparkle cx={14} cy={26} s={5} fill="#FFF1B8" />
+          <Sparkle cx={86} cy={28} s={4.4} fill="#FFE066" />
+          <Sparkle cx={20} cy={80} s={4} fill="#FFE066" />
+          <Sparkle cx={80} cy={78} s={5} fill="#FFF1B8" />
+          <Sparkle cx={50} cy={4} s={4} fill="#FFFFFF" />
+        </g>
+      )
+
     // ── Öğretmen kıyafetleri (yalnızca eğitmen derslerinde kullanılır;
     //    mağaza kataloğunda YOK, satın alınamaz) ────────────────────────────
     case 'hatMortarboard':

@@ -688,7 +688,8 @@
       "outfits": "Giydirme",
       "boosters": "Güçlendirici",
       "themes": "Temalar",
-      "ambience": "Sesler"
+      "ambience": "Sesler",
+      "chest": "Sandık"
     },
     "rarity": {
       "common": "Yaygın",
@@ -703,7 +704,22 @@
     "boostersHint": "Satın aldığın güçlendirici sonraki oyun için otomatik işaretlenir.",
     "ambientHint": "Seçtiğin ses oyun sırasında arkada çalar. Hemen dinlemek için Dinle'ye bas.",
     "useInGame": "Oyunda kullan",
-    "activeInGame": "Kullanılıyor"
+    "activeInGame": "Kullanılıyor",
+    "chestTitle": "Efsane Sandığı",
+    "chestDesc": "Tilki paran biriktiyse burada harcanır: her açılışta nakit, güçlendirici veya mağazada satılmayan efsanevi bir kozmetik çıkar.",
+    "chestPrizeCoins": "Nakit para",
+    "chestPrizeBuffs": "Güçlendirici paketi",
+    "chestPrizeCosmetic": "Özel kozmetik",
+    "chestOpen": "Sandığı aç · {{price}} coin",
+    "chestOpened": "Şimdiye kadar açılan: {{count}}",
+    "chestNeed": "Sandık için {{price}} coin gerekiyor. Oyun oynayarak veya günlük girişle biriktirebilirsin.",
+    "chestResultTitle": "Sandıktan çıkan!",
+    "chestGotCoins": "+{{amount}} tilki parası",
+    "chestGotBuff": "{{name}} ×{{count}}",
+    "chestGotCosmetic": "Efsanevi kozmetik: {{name}}!",
+    "chestNice": "Harika!",
+    "chestCollection": "Sandık özel parçaları",
+    "chestOnly": "Sandıktan"
   },
   "errors": {
     "generic": "Bir şeyler ters gitti.",
@@ -1036,6 +1052,26 @@
     "auraFlame": {
       "name": "Alev Halkası",
       "desc": "Arkasında sıcak bir alev halkası."
+    },
+    "hatStar": {
+      "name": "Yıldız Tacı",
+      "desc": "Başının üstünde parlayan yıldızlar — yalnızca Efsane Sandığı’ndan çıkar."
+    },
+    "hatGoldenFox": {
+      "name": "Altın Tilki Tacı",
+      "desc": "Sandığın en nadir parçası: altın tilki tacı."
+    },
+    "auraStardust": {
+      "name": "Yıldız Tozu",
+      "desc": "Etrafında parıldayan yıldız tozu — Efsane Sandığı’ndan."
+    },
+    "auraGalaxy": {
+      "name": "Galaksi Halesi",
+      "desc": "Ardında dönen küçük bir galaksi — Efsane Sandığı’ndan."
+    },
+    "auraGolden": {
+      "name": "Altın Hale",
+      "desc": "Efsane Sandığı’nın en parlak ödülü: saf altın hale."
     }
   },
   "legal": {

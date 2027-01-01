@@ -688,7 +688,8 @@
       "outfits": "꾸미기",
       "boosters": "부스터",
       "themes": "테마",
-      "ambience": "사운드"
+      "ambience": "사운드",
+      "chest": "상자"
     },
     "rarity": {
       "common": "일반",
@@ -703,7 +704,22 @@
     "boostersHint": "구매한 부스터는 다음 게임용으로 자동 체크돼요.",
     "ambientHint": "선택한 소리는 게임 중 배경에서 재생돼요. '듣기'를 눌러 미리 들어 보세요.",
     "useInGame": "게임에서 사용",
-    "activeInGame": "사용 중"
+    "activeInGame": "사용 중",
+    "chestTitle": "전설 상자",
+    "chestDesc": "여우 코인이 쌓였다면 여기서 쓰세요. 열 때마다 코인, 부스터 또는 상점에서 팔지 않는 전설급 꾸미기 아이템이 나와요.",
+    "chestPrizeCoins": "코인",
+    "chestPrizeBuffs": "부스터 꾸러미",
+    "chestPrizeCosmetic": "전용 꾸미기",
+    "chestOpen": "상자 열기 · {{price}} 코인",
+    "chestOpened": "지금까지 연 상자: {{count}}",
+    "chestNeed": "상자 하나에 {{price}} 코인이 필요해요. 게임을 하거나 매일 로그인해서 모으세요.",
+    "chestResultTitle": "나온 아이템!",
+    "chestGotCoins": "+{{amount}} 여우 코인",
+    "chestGotBuff": "{{name}} ×{{count}}",
+    "chestGotCosmetic": "전설 꾸미기: {{name}}!",
+    "chestNice": "좋아요!",
+    "chestCollection": "상자 전용",
+    "chestOnly": "상자에서"
   },
   "errors": {
     "generic": "문제가 발생했어요.",
@@ -1036,6 +1052,26 @@
     "auraFlame": {
       "name": "불꽃 오라",
       "desc": "여우 뒤로 따뜻한 불꽃 고리가."
+    },
+    "hatStar": {
+      "name": "별 왕관",
+      "desc": "머리 위에 빛나는 별 — 전설 상자에서만."
+    },
+    "hatGoldenFox": {
+      "name": "황금 여우 왕관",
+      "desc": "상자에서 가장 희귀한 아이템: 황금 여우 왕관."
+    },
+    "auraStardust": {
+      "name": "별가루",
+      "desc": "주위에 반짝이는 별가루 — 전설 상자에서만."
+    },
+    "auraGalaxy": {
+      "name": "은하 후광",
+      "desc": "뒤에서 도는 작은 은하 — 전설 상자에서만."
+    },
+    "auraGolden": {
+      "name": "황금 후광",
+      "desc": "전설 상자에서 가장 빛나는 보상: 순금 후광."
     }
   },
   "legal": {

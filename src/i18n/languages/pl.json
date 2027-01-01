@@ -688,7 +688,8 @@
       "outfits": "Stroje",
       "boosters": "Ulepszenia",
       "themes": "Motywy",
-      "ambience": "Dźwięki"
+      "ambience": "Dźwięki",
+      "chest": "Skrzynia"
     },
     "rarity": {
       "common": "Zwykły",
@@ -703,7 +704,22 @@
     "boostersHint": "Kupiony wzmacniacz jest automatycznie zaznaczany na następną grę.",
     "ambientHint": "Wybrany dźwięk gra w tle podczas gry. Naciśnij Posłuchaj, aby go sprawdzić.",
     "useInGame": "Użyj w grze",
-    "activeInGame": "W użyciu"
+    "activeInGame": "W użyciu",
+    "chestTitle": "Legendarna skrzynia",
+    "chestDesc": "Jeśli lisie monety się nazbierają, wydaj je tutaj: każda skrzynia daje monety, wzmacniacze lub legendarny gadżet, którego nie ma w sklepie.",
+    "chestPrizeCoins": "Monety",
+    "chestPrizeBuffs": "Paczka wzmacniaczy",
+    "chestPrizeCosmetic": "Ekskluzywny gadżet",
+    "chestOpen": "Otwórz skrzynię · {{price}} monet",
+    "chestOpened": "Otwarte do tej pory: {{count}}",
+    "chestNeed": "Potrzebujesz {{price}} monet na skrzynię. Zdobądź je grając lub z codziennym logowaniem.",
+    "chestResultTitle": "Trafiło ci się!",
+    "chestGotCoins": "+{{amount}} lisich monet",
+    "chestGotBuff": "{{name}} ×{{count}}",
+    "chestGotCosmetic": "Legendarny gadżet: {{name}}!",
+    "chestNice": "Super!",
+    "chestCollection": "Skrzyniowe ekskluzywy",
+    "chestOnly": "Ze skrzyni"
   },
   "errors": {
     "generic": "Coś poszło nie tak.",
@@ -1036,6 +1052,26 @@
     "auraFlame": {
       "name": "Aura ognia",
       "desc": "Ciepły pierścień ognia za twoim liskiem."
+    },
+    "hatStar": {
+      "name": "Gwiezdna korona",
+      "desc": "Gwiazdy świecące nad głową — tylko z Legendarnej skrzyni."
+    },
+    "hatGoldenFox": {
+      "name": "Korona złotego lisa",
+      "desc": "Najrzadszy element skrzyni: złota korona lisa."
+    },
+    "auraStardust": {
+      "name": "Gwiezdny pył",
+      "desc": "Gwiezdny pył migoczący wokół ciebie — z Legendarnej skrzyni."
+    },
+    "auraGalaxy": {
+      "name": "Galaktyczna aureola",
+      "desc": "Mała galaktyka wirująca za tobą — z Legendarnej skrzyni."
+    },
+    "auraGolden": {
+      "name": "Złota aureola",
+      "desc": "Najjaśniejsza nagroda Legendarnej skrzyni: czysto złota aureola."
     }
   },
   "legal": {

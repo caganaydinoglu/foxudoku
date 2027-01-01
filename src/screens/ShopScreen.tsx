@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, BookOpen, CloudLightning, CloudRain, Coffee, Coins, Eye, Flame, Gift, Hourglass, Lightbulb, LifeBuoy, Palette, Play, Shield, ShieldCheck, Shirt, Snowflake, BatteryCharging, Square, Trees, Volume2, Waves, Zap } from "lucide-react"
+import { ArrowLeft, BookOpen, CloudLightning, CloudRain, Coffee, Coins, Eye, Flame, Gift, Hourglass, Lightbulb, LifeBuoy, Package, Palette, Play, Shield, ShieldCheck, Shirt, Snowflake, Sparkles, BatteryCharging, Square, Trees, Volume2, Waves, Zap } from "lucide-react"
 import {
   FREEHINT_PRICE,
   FREEZE_PRICE,
@@ -43,10 +43,12 @@ import {
 } from '../domain/accessories'
 import { FoxLogo } from '../components/FoxLogo'
 import { resumeAmbientAudio, startAmbient, type AmbientHandle } from '../store/ambient'
+import { CHEST_COSMETICS, CHEST_PRICE, openChest, type ChestReward } from '../store/chest'
+import { CHEST_COSMETIC_IDS, accessoryById } from '../domain/accessories'
 import type { AppSettings } from '../store/settings'
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'lessons'
-type ShopTab = 'outfits' | 'boosters' | 'themes' | 'ambience'
+type ShopTab = 'outfits' | 'boosters' | 'themes' | 'ambience' | 'chest'
 
 /** Satın alma sonrası otomatik "sonraki oyunda kullan" işaretlenecek tüketilebilirler. */
 const BUFF_OF_ITEM: Partial<Record<ShopItem, BuffKind>> = {
@@ -64,6 +66,7 @@ const TABS: { id: ShopTab; icon: React.ReactNode }[] = [
   { id: 'boosters', icon: <BatteryCharging size={16} /> },
   { id: 'themes', icon: <Palette size={16} /> },
   { id: 'ambience', icon: <Volume2 size={16} /> },
+  { id: 'chest', icon: <Package size={16} /> },
 ]
 
 export function ShopScreen({
@@ -82,6 +85,7 @@ export function ShopScreen({
   const [msg, setMsg] = useState<string | null>(null)
   const [tab, setTab] = useState<ShopTab>('outfits')
   const [preview, setPreview] = useState<AmbientKind | null>(null)
+  const [chestResult, setChestResult] = useState<ChestReward | null>(null)
   const previewRef = useRef<AmbientHandle | null>(null)
   const { t } = useTranslation()
   const settingsRef = useRef(settings)
@@ -208,6 +212,15 @@ export function ShopScreen({
     setMsg(!wasOwned && ownsAccessory(after, acc.id) ? t('shop.bought', { name: t(`accessories.${acc.id}.name`) }) : t('shop.insufficient'))
   }
 
+  const openOneChest = () => {
+    if (wallet.coins < CHEST_PRICE) return
+    const res = openChest()
+    if (!res) return
+    onWallet(res.wallet)
+    setChestResult(res.reward)
+    setMsg(null)
+  }
+
   const wearAcc = (acc: Accessory) => {
     const worn = wallet.equipped[acc.slot] === acc.id
     onWallet(setEquipped(acc.slot, worn ? null : acc.id))
@@ -318,6 +331,48 @@ export function ShopScreen({
                 </section>
               )
             })}
+            <section className="slot-section">
+              <div className="slot-head">
+                <span>{t('shop.chestCollection')}</span>
+                <span className="slot-count">{CHEST_COSMETICS.filter((c) => ownsAccessory(wallet, c.id)).length}/{CHEST_COSMETICS.length}</span>
+              </div>
+              {CHEST_COSMETICS.map((c) => {
+                const owned = ownsAccessory(wallet, c.id)
+                const worn = wallet.equipped[c.slot] === c.id
+                const acc = accessoryById(c.id)
+                return (
+                  <div className={worn ? 'card shop-row accessory-row worn' : 'card shop-row accessory-row'} key={c.id}>
+                    <div className="accessory-thumb">
+                      <FoxLogo size={46} equipped={{ [c.slot]: c.id }} />
+                    </div>
+                    <div className="accessory-main">
+                      <div className="accessory-name">
+                        <b>{t(`accessories.${c.id}.name`)}</b>
+                        {worn ? (
+                          <span className="owned-pill">{t('shop.equippedTag')}</span>
+                        ) : (
+                          <span className="rarity rarity-epic">{t('shop.rarity.epic')}</span>
+                        )}
+                      </div>
+                      <span className="accessory-desc">{t(`accessories.${c.id}.desc`)}</span>
+                    </div>
+                    {owned ? (
+                      <button
+                        className={worn ? 'buy-btn worn' : 'buy-btn'}
+                        onClick={() => onWallet(setEquipped(c.slot, worn ? null : c.id))}
+                      >
+                        {worn ? t('shop.unequip') : t('shop.equip')}
+                      </button>
+                    ) : (
+                      <button className="buy-btn" disabled onClick={() => undefined}>
+                        {t('shop.chestOnly')}
+                      </button>
+                    )}
+                    {acc ? null : null}
+                  </div>
+                )
+              })}
+            </section>
           </>
         )}
 
@@ -505,7 +560,53 @@ export function ShopScreen({
             })}
           </>
         )}
+
+        {tab === 'chest' && (
+          <>
+            <div className="chest-card">
+              <div className="chest-glow" aria-hidden />
+              <div className="chest-box">🎁</div>
+              <div className="chest-title">{t('shop.chestTitle')}</div>
+              <p className="chest-desc">{t('shop.chestDesc')}</p>
+              <div className="chest-prizes">
+                <span>🪙 {t('shop.chestPrizeCoins')}</span>
+                <span>⚡ {t('shop.chestPrizeBuffs')}</span>
+                <span>✨ {t('shop.chestPrizeCosmetic')}</span>
+              </div>
+              <button
+                className="btn chest-btn"
+                disabled={wallet.coins < CHEST_PRICE}
+                onClick={openOneChest}
+              >
+                <Coins size={16} /> {t('shop.chestOpen', { price: CHEST_PRICE })}
+              </button>
+              <div className="chest-count">{t('shop.chestOpened', { count: wallet.chestsOpened ?? 0 })}</div>
+            </div>
+            {wallet.coins < CHEST_PRICE && (
+              <p className="shop-hint">{t('shop.chestNeed', { price: CHEST_PRICE })}</p>
+            )}
+          </>
+        )}
       </div>
+
+      {chestResult && (
+        <div className="overlay" onClick={(e) => { if (e.target === e.currentTarget) setChestResult(null) }}>
+          <div className="dialog chest-result" role="dialog" aria-modal="true">
+            <div className="chest-result-box">🎁</div>
+            <h2>{t('shop.chestResultTitle')}</h2>
+            {chestResult.kind === 'coins' && (
+              <div className="chest-result-item"><Coins size={22} /> {t('shop.chestGotCoins', { amount: chestResult.amount })}</div>
+            )}
+            {chestResult.kind === 'buff' && (
+              <div className="chest-result-item"><Sparkles size={22} /> {t('shop.chestGotBuff', { name: t(`shop.items.${chestResult.id}.name`), count: chestResult.amount })}</div>
+            )}
+            {chestResult.kind === 'cosmetic' && (
+              <div className="chest-result-item chest-epic"><Sparkles size={22} /> {t('shop.chestGotCosmetic', { name: t(`accessories.${chestResult.id}.name`) })}</div>
+            )}
+            <button className="btn" onClick={() => setChestResult(null)}>{t('shop.chestNice')}</button>
+          </div>
+        </div>
+      )}
     </>
   )
 }

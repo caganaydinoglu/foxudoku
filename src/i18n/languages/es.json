@@ -688,7 +688,8 @@
       "outfits": "Vestuario",
       "boosters": "Mejoras",
       "themes": "Temas",
-      "ambience": "Sonidos"
+      "ambience": "Sonidos",
+      "chest": "Cofre"
     },
     "rarity": {
       "common": "Común",
@@ -703,7 +704,22 @@
     "boostersHint": "La mejora que compras se marca automáticamente para tu próxima partida.",
     "ambientHint": "El sonido elegido suena de fondo durante la partida. Pulsa Escuchar para probarlo.",
     "useInGame": "Usar en la partida",
-    "activeInGame": "En uso"
+    "activeInGame": "En uso",
+    "chestTitle": "Cofre legendario",
+    "chestDesc": "Si tus monedas de zorro se acumulan, gástalas aquí: cada cofre da monedas, mejoras o un cosmético legendario que no se vende en la tienda.",
+    "chestPrizeCoins": "Monedas",
+    "chestPrizeBuffs": "Paquete de mejoras",
+    "chestPrizeCosmetic": "Cosmético exclusivo",
+    "chestOpen": "Abrir cofre · {{price}} monedas",
+    "chestOpened": "Abiertos hasta ahora: {{count}}",
+    "chestNeed": "Necesitas {{price}} monedas para un cofre. Consíguelas jugando o con el inicio de sesión diario.",
+    "chestResultTitle": "¡Te ha tocado!",
+    "chestGotCoins": "+{{amount}} monedas de zorro",
+    "chestGotBuff": "{{name}} ×{{count}}",
+    "chestGotCosmetic": "¡Cosmético legendario: {{name}}!",
+    "chestNice": "¡Genial!",
+    "chestCollection": "Exclusivos del cofre",
+    "chestOnly": "Del cofre"
   },
   "errors": {
     "generic": "Algo salió mal.",
@@ -1036,6 +1052,26 @@
     "auraFlame": {
       "name": "Aura de llamas",
       "desc": "Un cálido anillo de fuego detrás de tu zorro."
+    },
+    "hatStar": {
+      "name": "Corona estelar",
+      "desc": "Estrellas que brillan sobre tu cabeza: solo del Cofre legendario."
+    },
+    "hatGoldenFox": {
+      "name": "Corona del zorro dorado",
+      "desc": "La pieza más rara del cofre: una corona de zorro dorada."
+    },
+    "auraStardust": {
+      "name": "Polvo de estrellas",
+      "desc": "Polvo de estrellas brillando a tu alrededor: del Cofre legendario."
+    },
+    "auraGalaxy": {
+      "name": "Halo galáctico",
+      "desc": "Una pequeña galaxia girando detrás de ti: del Cofre legendario."
+    },
+    "auraGolden": {
+      "name": "Halo dorado",
+      "desc": "El premio más brillante del Cofre legendario: un halo de oro puro."
     }
   },
   "legal": {

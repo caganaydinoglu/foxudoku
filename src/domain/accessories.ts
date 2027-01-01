@@ -55,6 +55,18 @@ export const ACCESSORIES: Accessory[] = [
 
 export const ACCESSORY_IDS: string[] = ACCESSORIES.map((a) => a.id)
 
+/** Sandıktan çıkan kalıcı kozmetikler (mağazada satılmaz; giydirmede görünür). */
+export const CHEST_COSMETICS: { id: string; slot: AccessorySlot }[] = [
+  { id: 'hatStar', slot: 'hat' },
+  { id: 'hatGoldenFox', slot: 'hat' },
+  { id: 'auraStardust', slot: 'aura' },
+  { id: 'auraGalaxy', slot: 'aura' },
+  { id: 'auraGolden', slot: 'aura' },
+]
+export const CHEST_COSMETIC_IDS: string[] = CHEST_COSMETICS.map((c) => c.id)
+/** Cüzdanda giyilebilir tüm id'ler (mağaza + sandık). */
+export const WEARABLE_IDS: string[] = [...ACCESSORY_IDS, ...CHEST_COSMETIC_IDS]
+
 /** Fiyat → nadirlik: 150 altı yaygın, 300 altı nadir, üstü efsanevi. */
 export function rarityOf(price: number): Rarity {
   if (price >= 300) return 'epic'

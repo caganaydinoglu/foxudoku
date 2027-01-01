@@ -688,7 +688,8 @@
       "outfits": "Tenues",
       "boosters": "Bonus",
       "themes": "Thèmes",
-      "ambience": "Sons"
+      "ambience": "Sons",
+      "chest": "Coffre"
     },
     "rarity": {
       "common": "Commun",
@@ -703,7 +704,22 @@
     "boostersHint": "Un bonus acheté est automatiquement coché pour ta prochaine partie.",
     "ambientHint": "Le son choisi joue en arrière-plan pendant une partie. Appuie sur Écouter pour l'essayer.",
     "useInGame": "Utiliser en jeu",
-    "activeInGame": "Utilisé"
+    "activeInGame": "Utilisé",
+    "chestTitle": "Coffre légendaire",
+    "chestDesc": "Si tes pièces de renard s’accumulent, dépense-les ici : chaque coffre donne des pièces, des bonus ou un cosmétique légendaire introuvable en boutique.",
+    "chestPrizeCoins": "Pièces",
+    "chestPrizeBuffs": "Lot de bonus",
+    "chestPrizeCosmetic": "Cosmétique exclusif",
+    "chestOpen": "Ouvrir le coffre · {{price}} pièces",
+    "chestOpened": "Ouverts jusqu’ici : {{count}}",
+    "chestNeed": "Il te faut {{price}} pièces pour un coffre. Gagne-les en jouant ou avec la connexion quotidienne.",
+    "chestResultTitle": "Tu as obtenu !",
+    "chestGotCoins": "+{{amount}} pièces de renard",
+    "chestGotBuff": "{{name}} ×{{count}}",
+    "chestGotCosmetic": "Cosmétique légendaire : {{name}} !",
+    "chestNice": "Super !",
+    "chestCollection": "Exclusivités du coffre",
+    "chestOnly": "Du coffre"
   },
   "errors": {
     "generic": "Quelque chose s'est mal passé.",
@@ -1036,6 +1052,26 @@
     "auraFlame": {
       "name": "Aura de flammes",
       "desc": "Un chaud anneau de feu derrière ton renard."
+    },
+    "hatStar": {
+      "name": "Couronne étoilée",
+      "desc": "Des étoiles qui brillent au-dessus de ta tête — uniquement dans le Coffre légendaire."
+    },
+    "hatGoldenFox": {
+      "name": "Couronne du renard doré",
+      "desc": "La pièce la plus rare du coffre : une couronne de renard dorée."
+    },
+    "auraStardust": {
+      "name": "Poussière d’étoiles",
+      "desc": "Poussière d’étoiles scintillant autour de toi — du Coffre légendaire."
+    },
+    "auraGalaxy": {
+      "name": "Halo galactique",
+      "desc": "Une petite galaxie qui tourne derrière toi — du Coffre légendaire."
+    },
+    "auraGolden": {
+      "name": "Halo doré",
+      "desc": "Le plus beau prix du Coffre légendaire : un halo d’or pur."
     }
   },
   "legal": {

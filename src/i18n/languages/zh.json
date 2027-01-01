@@ -688,7 +688,8 @@
       "outfits": "装扮",
       "boosters": "道具",
       "themes": "主题",
-      "ambience": "音效"
+      "ambience": "音效",
+      "chest": "宝箱"
     },
     "rarity": {
       "common": "普通",
@@ -703,7 +704,22 @@
     "boostersHint": "购买的增强道具会自动为下一局勾选。",
     "ambientHint": "所选声音会在游戏时作为背景音播放。按「试听」即可预览。",
     "useInGame": "在游戏中使用",
-    "activeInGame": "使用中"
+    "activeInGame": "使用中",
+    "chestTitle": "传奇宝箱",
+    "chestDesc": "狐狸币攒多了就在这里花：每次开箱可得金币、增强道具或商店买不到的传说级装扮。",
+    "chestPrizeCoins": "金币",
+    "chestPrizeBuffs": "增强道具包",
+    "chestPrizeCosmetic": "专属装扮",
+    "chestOpen": "打开宝箱 · {{price}} 金币",
+    "chestOpened": "已开启：{{count}} 个",
+    "chestNeed": "开宝箱需要 {{price}} 金币。可以通过游戏或每日登录获得。",
+    "chestResultTitle": "你开出了！",
+    "chestGotCoins": "+{{amount}} 狐狸币",
+    "chestGotBuff": "{{name}} ×{{count}}",
+    "chestGotCosmetic": "传说级装扮：{{name}}！",
+    "chestNice": "太棒了！",
+    "chestCollection": "宝箱专属",
+    "chestOnly": "来自宝箱"
   },
   "errors": {
     "generic": "出了点问题。",
@@ -1036,6 +1052,26 @@
     "auraFlame": {
       "name": "火焰光环",
       "desc": "狐狸身后温暖的火环。"
+    },
+    "hatStar": {
+      "name": "星星王冠",
+      "desc": "头顶闪耀的星星——仅出自传奇宝箱。"
+    },
+    "hatGoldenFox": {
+      "name": "金狐王冠",
+      "desc": "宝箱中最稀有的物品：金狐王冠。"
+    },
+    "auraStardust": {
+      "name": "星尘",
+      "desc": "在你周围闪烁的星尘——出自传奇宝箱。"
+    },
+    "auraGalaxy": {
+      "name": "星系光环",
+      "desc": "在你身后旋转的小星系——出自传奇宝箱。"
+    },
+    "auraGolden": {
+      "name": "金色光环",
+      "desc": "传奇宝箱最耀眼的奖品：纯金光环。"
     }
   },
   "legal": {
