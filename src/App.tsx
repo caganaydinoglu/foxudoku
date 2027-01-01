@@ -260,23 +260,28 @@ export default function App() {
   }, [])
 
   const game = useSudokuGame(wallet, handleFreezesUsed, handleStatSaved)
+  // setStats useState'ten gelen KARARLI bir fonksiyondur; `game` nesnesi ise her
+  // render'da yeniden üretilir. Aşağıdaki callback yalnızca kararlı fonksiyona
+  // bağlanmalı — `game`'e bağlanırsa kimliği her render'da değişir, subscribeAuth
+  // effect'i her render'da yeniden abone olur ve girişli kullanıcıda sonsuz
+  // döngüye girer (abone ol → yeni kullanıcı nesnesiyle setUser → render → ...).
+  const gameSetStats = game.setStats
 
   // Hesap değişince / oturum kapanınca hesaba bağlı yerel verileri sıfırlar.
   // (Ayarlar, dil ve onboarding cihaz tercihi olduğu için korunur.)
   const resetAccountData = useCallback(() => {
     clearAccountLocalData()
-    game.setStats([])
+    gameSetStats([])
     setWallet(loadWallet())
     setLessonProgress(loadProgress())
     setDailyReward(null)
     dailyDoneRef.current = null
     lessonsSyncedRef.current = null
     autoSyncedRef.current = false
-  }, [game])
+  }, [gameSetStats])
 
   // Düello turu bitince: oyun geçmişine yaz, giriş varsa buluta yükle,
   // yalnızca bulmacayı gerçekten çözdüyse tilki parası ver.
-  const gameSetStats = game.setStats
   const handleDuelStat = useCallback(
     (p: DuelStatPayload) => {
       const timestamp = Date.now()
@@ -340,7 +345,12 @@ export default function App() {
       const next = u?.uid ?? null
       if (prev && prev !== next) resetAccountData()
       lastUidRef.current = next
-      setUser(u)
+      // Aynı hesap bilgisi tekrar geldiyse (ör. tazeleme) gereksiz render etme.
+      setUser((old) =>
+        old && u && old.uid === u.uid && old.displayName === u.displayName && old.email === u.email && old.photoUrl === u.photoUrl
+          ? old
+          : u,
+      )
     })
   }, [resetAccountData])
 
