@@ -174,6 +174,33 @@ describe('mergeWallets (kural: hiçbir kazanım kaybolmaz)', () => {
     expect(m.useShieldNext).toBe(false)
   })
 
+  it('harcanan güçlendirici bayrağı buluttaki eski kopyadan geri gelmez', () => {
+    saveWallet(fresh({ shields: 2 }))
+    setNextUse('shield', true)
+    expect(consumeBuffs().mistakeLimit).toBe(4)
+    const local = loadWallet()
+    expect(local.shields).toBe(1)
+    expect(local.useShieldNext).toBe(false)
+    // Bulut: bayrağı hâlâ açık gösteren eski kopya (stok da dolu)
+    const remote = fresh({ shields: 2, useShieldNext: true })
+    const m = mergeWallets(local, remote)
+    expect(m.shields).toBe(1)
+    expect(m.useShieldNext).toBe(false)
+    // Birleşmiş cüzdanla sonraki oyun: kullanıcı yeniden açmadı, kalkan harcanmaz
+    saveWallet(m)
+    expect(consumeBuffs().mistakeLimit).toBe(3)
+  })
+
+  it('bayrak başka cihazda daha yeni açıldıysa korunur', () => {
+    const local = fresh({ shields: 1, useShieldNext: false, armedUpdatedAt: 1 })
+    const remote = fresh({ shields: 1, useShieldNext: true, armedUpdatedAt: 2 })
+    expect(mergeWallets(local, remote).useShieldNext).toBe(true)
+    // damgalar eşitse (eski sürüm) OR davranışı sürer
+    const oldLocal = fresh({ shields: 1, useShieldNext: false })
+    const oldRemote = fresh({ shields: 1, useShieldNext: true })
+    expect(mergeWallets(oldLocal, oldRemote).useShieldNext).toBe(true)
+  })
+
   it('boş cüzdanla birleşmek cüzdanı değiştirmez', () => {
     const a = fresh({ coins: 250, shields: 2, goldUnlocked: true, freezeLog: { 3: true } })
     expect(mergeWallets(a, fresh())).toEqual(a)

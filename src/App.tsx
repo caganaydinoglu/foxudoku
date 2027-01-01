@@ -532,14 +532,25 @@ export default function App() {
         saveWallet(mergedWallet)
         setWallet(mergedWallet)
 
+        // Buluttaki ayarlar bu cihazdakinden yeniyse onu UYGULA. (Önceden yalnızca
+        // "alındı" mesajı gösteriliyor, ayarlar hiç uygulanmıyordu.) Burada
+        // updateSettings değil setSettings kullanılıyor: yerel "değişti" damgası
+        // ilerlemez, sunucudaki sürüm kaynak olmaya devam eder.
+        if (meta.settingsAdopted && meta.settings && JSON.stringify(meta.settings) !== JSON.stringify(settingsRef.current)) {
+          setSettings(meta.settings)
+        }
+
         // Kısa, dürüst mesaj: sayaç gürültüsü ve jargon yok (bkz. domain/syncMessage.ts).
         // Sonucu sakla: dil değişince mesaj yalnızca GERÇEK bir senkron sonucu varsa yenilenir.
+        // walletAdopted: bulutta zaten bir cüzdan belgesi var mıydı (yoksa bu ilk
+        // yedeklemedir). Önceden yanlışlıkla settingsAdopted'a bağlıydı; ayarlar
+        // alınmadıkça false kalıp her senkronda "İlerlemen buluta yedeklendi." diyordu.
         const summary = {
           uploaded: res.uploaded,
           downloaded: res.downloaded,
           walletChanged: meta.walletChanged,
           settingsAdopted: meta.settingsAdopted,
-          walletAdopted: meta.settingsAdopted,
+          walletAdopted: meta.walletAdopted,
         }
         setSyncResult(summary)
         setSyncMessage(buildSyncMessage((key, options) => i18n.t(key, options), summary))

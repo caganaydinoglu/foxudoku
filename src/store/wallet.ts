@@ -90,6 +90,13 @@ export interface Wallet {
   equipped: Equipped
   /** Giysinin son değiştiği an; bulut birleştirmesinde "son değiştiren kazanır". */
   equippedUpdatedAt: number
+  /**
+   * Güçlendirici "sonraki oyunda kullan" bayraklarının son değiştiği an.
+   * Bulut birleştirmesinde "son değiştiren kazanır": bayrak harcanınca (false)
+   * buluttaki eski `true` kopya geri gelemez ve istemeden ikinci bir güçlendirici
+   * harcanmaz. (Aynı damgadaysa — eski sürümler — bayraklar OR ile birleşir.)
+   */
+  armedUpdatedAt: number
   /** Parası bir kez ödenmiş başarımlar (aynı başarım için ödül iki kez verilmez). */
   grantedAchievements: Record<string, true>
   /** Açılan Efsane Sandığı sayısı (ilk sandıklarda kozmetik garantisi için). */
@@ -164,6 +171,7 @@ const DEFAULTS: Wallet = {
   ownedAccessories: {},
   equipped: emptyEquipped(),
   equippedUpdatedAt: 0,
+  armedUpdatedAt: 0,
   grantedAchievements: {},
   chestsOpened: 0,
 }
@@ -257,6 +265,7 @@ export function parseWallet(raw: unknown): Wallet {
     ownedAccessories: owned,
     equipped: sanitizeEquipped(v.equipped as Partial<Record<AccessorySlot, string | null>> | undefined, owned),
     equippedUpdatedAt: s(v.equippedUpdatedAt),
+    armedUpdatedAt: s(v.armedUpdatedAt),
     grantedAchievements:
       v.grantedAchievements && typeof v.grantedAchievements === 'object'
         ? Object.fromEntries(Object.entries(v.grantedAchievements).filter(([, x]) => x === true)) as Record<string, true>
@@ -300,6 +309,11 @@ export function mergeWallets(a: Wallet, b: Wallet): Wallet {
   }
   const ownedAccessories = { ...a.ownedAccessories, ...b.ownedAccessories }
   const newerEquipped = b.equippedUpdatedAt > a.equippedUpdatedAt ? b : a
+  // Silahlanma bayrakları: damgası yeni olan kazanır; damgalar eşitse (eski
+  // sürüm cüzdanları) geriye dönük uyum için OR.
+  const armedSource = b.armedUpdatedAt > a.armedUpdatedAt ? b : b.armedUpdatedAt < a.armedUpdatedAt ? a : null
+  const armed = (key: 'useShieldNext' | 'useHintNext' | 'useMultNext' | 'useFreeHintNext' | 'useOpenerNext' | 'useTimeShieldNext' | 'useErrorAbsorbNext' | 'useReviveNext'): boolean =>
+    armedSource ? armedSource[key] : a[key] || b[key]
   const merged: Wallet = {
     coins,
     spent,
@@ -313,14 +327,14 @@ export function mergeWallets(a: Wallet, b: Wallet): Wallet {
     timeShields: mergeStock('timeShields', MAX_BUFFS),
     errorAbsorbs: mergeStock('errorAbsorbs', MAX_BUFFS),
     revives: mergeStock('revives', MAX_BUFFS),
-    useShieldNext: a.useShieldNext || b.useShieldNext,
-    useHintNext: a.useHintNext || b.useHintNext,
-    useMultNext: a.useMultNext || b.useMultNext,
-    useFreeHintNext: a.useFreeHintNext || b.useFreeHintNext,
-    useOpenerNext: a.useOpenerNext || b.useOpenerNext,
-    useTimeShieldNext: a.useTimeShieldNext || b.useTimeShieldNext,
-    useErrorAbsorbNext: a.useErrorAbsorbNext || b.useErrorAbsorbNext,
-    useReviveNext: a.useReviveNext || b.useReviveNext,
+    useShieldNext: armed('useShieldNext'),
+    useHintNext: armed('useHintNext'),
+    useMultNext: armed('useMultNext'),
+    useFreeHintNext: armed('useFreeHintNext'),
+    useOpenerNext: armed('useOpenerNext'),
+    useTimeShieldNext: armed('useTimeShieldNext'),
+    useErrorAbsorbNext: armed('useErrorAbsorbNext'),
+    useReviveNext: armed('useReviveNext'),
     goldUnlocked: a.goldUnlocked || b.goldUnlocked,
     roseUnlocked: a.roseUnlocked || b.roseUnlocked,
     ambientRain: a.ambientRain || b.ambientRain,
@@ -337,6 +351,7 @@ export function mergeWallets(a: Wallet, b: Wallet): Wallet {
     ownedAccessories,
     equipped: sanitizeEquipped(newerEquipped.equipped, ownedAccessories),
     equippedUpdatedAt: newerEquipped.equippedUpdatedAt,
+    armedUpdatedAt: armedSource ? armedSource.armedUpdatedAt : Math.max(a.armedUpdatedAt, b.armedUpdatedAt),
     grantedAchievements: { ...a.grantedAchievements, ...b.grantedAchievements },
     chestsOpened: Math.max(a.chestsOpened ?? 0, b.chestsOpened ?? 0),
   }
@@ -550,6 +565,7 @@ const STOCK_KEY: Record<BuffKind, 'shields' | 'hints' | 'mults' | 'freeHints' | 
 export function setNextUse(kind: BuffKind, value: boolean): Wallet {
   const w = loadWallet()
   w[NEXT_KEY[kind]] = value && w[STOCK_KEY[kind]] > 0
+  w.armedUpdatedAt = Date.now()
   saveWallet(w)
   return w
 }
@@ -594,6 +610,8 @@ export function consumeBuffs(consume = true): RoundBuffs {
       w[stockKey] -= 1
       w.stockUsed = { ...w.stockUsed, [stockKey]: (w.stockUsed?.[stockKey] ?? 0) + 1 }
       w[NEXT_KEY[kind]] = false
+      // Bayrağın kapandığı an: buluttaki eski `true` kopya birleşmede geri gelmesin.
+      w.armedUpdatedAt = Date.now()
       changed = true
       return true
     }
