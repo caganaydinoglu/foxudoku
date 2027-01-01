@@ -1,5 +1,8 @@
 # FOXUDOKU 🦊
 
+[![Download APK](https://img.shields.io/github/v/release/caganaydinoglu/foxudoku?label=download&color=FF8C00&logo=android&logoColor=white)](https://github.com/caganaydinoglu/foxudoku/releases/latest/download/FOXUDOKU.apk?download=1)
+[![License: All rights reserved](https://img.shields.io/badge/License-All%20rights%20reserved-555)](LICENSE)
+
 > **© 2026 Çağan Aydınoğlu — Tüm hakları saklıdır / All rights reserved.**
 > Bu depo yalnızca görüntüleme içindir; **açık kaynak değildir**. Kopyalama, klonlama,
 > fork, port etme, yeniden üretme, dağıtma ve yapay zekâ eğitimi/otomatik ajan kullanımı
@@ -14,6 +17,9 @@
 
 <p align="center">
   <a href="https://foxudoku.web.app"><strong>FOXUDOKU oyna / Play FOXUDOKU →</strong></a>
+</p>
+<p align="center">
+  📱 Android APK (Play Store dışı doğrudan kurulum) · <a href="https://github.com/caganaydinoglu/foxudoku/releases/latest/download/FOXUDOKU.apk?download=1"><b>FOXUDOKU.apk indir / Download APK →</b></a>
 </p>
 
 <p align="center">
