@@ -85,6 +85,24 @@ const PREFETCH_SCREENS: Array<() => void> = [
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel' | 'coop' | 'admin' | 'legal' | 'lessons'
 
+/**
+ * Ekran hiyerarşisi: her ekranın "ebeveyni" (geri dönünce gidilen yer).
+ * Sayfa geçiş animasyonunun yönünü belirler — iOS'taki gibi: alt ekrana
+ * giderken yeni sayfa soldan (RTL'de sağdan) içeri kayar, geri dönerken tersi.
+ */
+const NAV_PARENT: Partial<Record<Nav, Nav>> = {
+  settings: 'game',
+  shop: 'game',
+  stats: 'game',
+  streak: 'game',
+  badges: 'game',
+  lessons: 'game',
+  duel: 'game',
+  coop: 'game',
+  legal: 'settings',
+  admin: 'settings',
+}
+
 export default function App() {
   const { t } = useTranslation()
   useDialogA11y()
@@ -95,6 +113,17 @@ export default function App() {
     if (params.has('oda')) return 'duel'
     return 'game'
   })
+  const navRef = useRef(nav)
+  // İlk açılışta geçiş animasyonu yok ('none'); sonraki her ekran değişiminde yön verilir.
+  const [navDir, setNavDir] = useState<'forward' | 'back' | 'none'>('none')
+  // Ekran değiştirmenin tek yolu: yönü hesaplar, geçiş animasyonunu seçer.
+  const navigate = useCallback((next: Nav) => {
+    const cur = navRef.current
+    if (cur === next) return
+    setNavDir(NAV_PARENT[cur] === next ? 'back' : 'forward')
+    navRef.current = next
+    setNav(next)
+  }, [])
   // Ekran paketlerini boşta önden yükle (ilk geçişte çark görünmesin).
   useEffect(() => {
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500))
@@ -159,6 +188,20 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [nav])
+
+  // ⌘, / Ctrl+, → Ayarlar (macOS'te her uygulamada alışılmış kısayol).
+  // Onboarding açıkken çalışmaz; yazı alanlarında da sayfa kısayolu engellemez.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== ',' || e.shiftKey || e.altKey) return
+      if (!(e.metaKey || e.ctrlKey)) return
+      if (showOnboard) return
+      e.preventDefault()
+      navigate('settings')
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [navigate, showOnboard])
 
   // Dil değişince <html lang> ve yön (RTL/LTR) güncellenir.
   useEffect(() => {
@@ -567,7 +610,7 @@ export default function App() {
   const handleSignIn = useCallback(async () => {
     if (!isFirebaseConfigured) {
       setSyncMessage(i18n.t('sync.notConfigured'))
-      setNav('settings')
+      navigate('settings')
       return
     }
     setIsSyncing(true)
@@ -583,7 +626,7 @@ export default function App() {
     } finally {
       setIsSyncing(false)
     }
-  }, [doSync])
+  }, [doSync, navigate])
 
   const handleSignOut = useCallback(async () => {
     // Çıkıştan önce son bir senkron denemesi: son oyunlar/para buluta yazılsın.
@@ -704,23 +747,23 @@ export default function App() {
           onClose={() => setDailyReward(null)}
         />
       )}
-      <div key={nav} className="page-enter">
+      <div key={nav} className="page-enter" data-dir={navDir}>
         {nav === 'game' && (
-          <GameScreen game={game} settings={settings} user={user} coins={wallet.coins} equipped={wallet.equipped} unlockedThemes={{ GOLD: wallet.goldUnlocked, ROSE: wallet.roseUnlocked }} ambient={wallet.ambientSelected} wallet={wallet} onWallet={setWallet} flags={config.flags} announcement={announcementText} onDismissAnnouncement={() => { dismissAnnouncement(config.announcement); setAnnDismissed(true) }} freezeNotice={freezeNotice} onDismissFreezeNotice={() => setFreezeNotice(null)} onSettingsChange={handleSettingsChange} onSignIn={handleSignIn} onNav={setNav} />
+          <GameScreen game={game} settings={settings} user={user} coins={wallet.coins} equipped={wallet.equipped} unlockedThemes={{ GOLD: wallet.goldUnlocked, ROSE: wallet.roseUnlocked }} ambient={wallet.ambientSelected} wallet={wallet} onWallet={setWallet} flags={config.flags} announcement={announcementText} onDismissAnnouncement={() => { dismissAnnouncement(config.announcement); setAnnDismissed(true) }} freezeNotice={freezeNotice} onDismissFreezeNotice={() => setFreezeNotice(null)} onSettingsChange={handleSettingsChange} onSignIn={handleSignIn} onNav={navigate} />
         )}
         {nav === 'lessons' && (
           <Suspense fallback={<div className="loading"><div className="spinner" /></div>}>
             <LessonsScreen
               progress={lessonProgress}
               onProgress={handleLessonProgress}
-              onNav={setNav}
+              onNav={navigate}
               signedIn={!!user}
             />
           </Suspense>
         )}
         {nav === 'streak' && (
           <Suspense fallback={<div className="loading"><div className="spinner" /></div>}>
-            <StreakScreen streak={game.streak} freezes={game.freezes} coins={wallet.coins} onNav={setNav} />
+            <StreakScreen streak={game.streak} freezes={game.freezes} coins={wallet.coins} onNav={navigate} />
           </Suspense>
         )}
         {/* DÜELLO (izole modül) — kaldırmak için bu bloğu ve yukarıdaki lazy import'u sil. */}
@@ -732,12 +775,12 @@ export default function App() {
               </div>
             }
           >
-            <DuelScreen user={user} onSignIn={handleSignIn} onNav={setNav} onDuelStat={handleDuelStat} />
+            <DuelScreen user={user} onSignIn={handleSignIn} onNav={navigate} onDuelStat={handleDuelStat} />
           </Suspense>
         )}
         {nav === 'stats' && (
           <Suspense fallback={<div className="loading"><div className="spinner" /></div>}>
-            <StatsScreen stats={game.stats} streak={game.streak} freezeLog={wallet.freezeLog} onNav={setNav} />
+            <StatsScreen stats={game.stats} streak={game.streak} freezeLog={wallet.freezeLog} onNav={navigate} />
           </Suspense>
         )}
         {/* ORTAK ÇÖZÜM (izole modül) — kaldırmak için bu bloğu ve yukarıdaki lazy import'u sil. */}
@@ -749,27 +792,27 @@ export default function App() {
               </div>
             }
           >
-            <CoopScreen user={user} onSignIn={handleSignIn} onNav={setNav} onCoopStat={handleCoopStat} />
+            <CoopScreen user={user} onSignIn={handleSignIn} onNav={navigate} onCoopStat={handleCoopStat} />
           </Suspense>
         )}
       {nav === 'badges' && (
         <Suspense fallback={<div className="loading"><div className="spinner" /></div>}>
-          <BadgesScreen stats={game.stats} onNav={setNav} />
+          <BadgesScreen stats={game.stats} onNav={navigate} />
         </Suspense>
       )}
       {nav === 'shop' && (
         <Suspense fallback={<div className="loading"><div className="spinner" /></div>}>
-          <ShopScreen wallet={wallet} onWallet={setWallet} onNav={setNav} settings={settings} onSettingsChange={handleSettingsChange} />
+          <ShopScreen wallet={wallet} onWallet={setWallet} onNav={navigate} settings={settings} onSettingsChange={handleSettingsChange} />
         </Suspense>
       )}
         {nav === 'admin' && (
           <Suspense fallback={<div className="loading"><div className="spinner" /></div>}>
-            <AdminScreen user={user} wallet={wallet} onWallet={setWallet} onNav={setNav} />
+            <AdminScreen user={user} wallet={wallet} onWallet={setWallet} onNav={navigate} />
           </Suspense>
         )}
         {nav === 'legal' && (
           <Suspense fallback={<div className="loading"><div className="spinner" /></div>}>
-            <LegalScreen onNav={setNav} />
+            <LegalScreen onNav={navigate} />
           </Suspense>
         )}
         {nav === 'settings' && (
@@ -784,7 +827,7 @@ export default function App() {
             onSignIn={handleSignIn}
             onSignOut={handleSignOut}
             onSyncNow={handleSyncNow}
-            onNav={setNav}
+            onNav={navigate}
             onCleared={() => {
               game.refreshStats()
               game.setStats(loadStats())

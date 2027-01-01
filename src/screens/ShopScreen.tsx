@@ -42,6 +42,7 @@ import {
   type Accessory,
 } from '../domain/accessories'
 import { FoxLogo } from '../components/FoxLogo'
+import { useEscapeKey } from '../components/a11y'
 import { resumeAmbientAudio, startAmbient, type AmbientHandle } from '../store/ambient'
 import { CHEST_COSMETICS, CHEST_PRICE, openChest, type ChestReward } from '../store/chest'
 import { CHEST_COSMETIC_IDS, accessoryById } from '../domain/accessories'
@@ -86,6 +87,7 @@ export function ShopScreen({
   const [tab, setTab] = useState<ShopTab>('outfits')
   const [preview, setPreview] = useState<AmbientKind | null>(null)
   const [chestResult, setChestResult] = useState<ChestReward | null>(null)
+  useEscapeKey(() => setChestResult(null), chestResult !== null)
   const previewRef = useRef<AmbientHandle | null>(null)
   const { t } = useTranslation()
   const settingsRef = useRef(settings)

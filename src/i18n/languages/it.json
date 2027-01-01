@@ -191,6 +191,7 @@
     "kbSelect": "seleziona",
     "kbErase": "cancella",
     "kbUndo": "annulla",
+    "kbRedo": "annulla / ripeti",
     "kbHint": "suggerimento",
     "duelButton": "DUELLO",
     "duelTitle": "Duello",

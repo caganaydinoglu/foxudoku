@@ -191,6 +191,7 @@
     "kbSelect": "seleccionar",
     "kbErase": "borrar",
     "kbUndo": "deshacer",
+    "kbRedo": "deshacer / rehacer",
     "kbHint": "pista",
     "duelButton": "DUELO",
     "duelTitle": "Duelo",

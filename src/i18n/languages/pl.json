@@ -191,6 +191,7 @@
     "kbSelect": "wybierz",
     "kbErase": "usuń",
     "kbUndo": "cofnij",
+    "kbRedo": "cofnij / ponów",
     "kbHint": "podpowiedź",
     "duelButton": "POJEDYNEK",
     "duelTitle": "Pojedynek",

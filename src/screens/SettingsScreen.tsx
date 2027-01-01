@@ -11,6 +11,7 @@ import { GoogleLogo } from '../components/GoogleLogo'
 import { usePhotoUrl, initialOf, isDefaultAvatar, clearPhotoCache } from '../components/usePhotoUrl'
 import { clearStats } from '../store/stats'
 import { exportBackup, importBackup } from '../store/backup'
+import { useEscapeKey } from '../components/a11y'
 import type { FeatureFlags } from '../store/appConfig'
 import { snapReminderTime } from '../domain/streakReminder'
 import {
@@ -90,6 +91,9 @@ export function SettingsScreen({
   const [photoState, setPhotoState] = useState<'idle' | 'checking' | 'ok' | 'none' | 'error'>('idle')
   const [backupMsg, setBackupMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [backupPrompt, setBackupPrompt] = useState<'export' | 'import' | null>(null)
+  // Esc: açık diyalogları kapatır (onaylamaz — güvenli taraf).
+  useEscapeKey(() => setBackupPrompt(null), backupPrompt !== null)
+  useEscapeKey(() => setShowDelete(false), showDelete)
   const backupInputRef = useRef<HTMLInputElement | null>(null)
   const [pushMsg, setPushMsg] = useState<string | null>(null)
   const [pushBusy, setPushBusy] = useState(false)

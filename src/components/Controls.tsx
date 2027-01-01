@@ -8,14 +8,14 @@ function NumberPadInner({ size, onNumber }: { size: number; onNumber: (n: number
       <div className="pad2">
         <div className="pad-row">
           {[1, 2, 3, 4, 5].map((n) => (
-            <button key={n} className="num-btn" onClick={() => onNumber(n)}>
+            <button key={n} className="num-btn" data-n={n} onClick={() => onNumber(n)}>
               {n}
             </button>
           ))}
         </div>
         <div className="pad-row">
           {[6, 7, 8, 9].map((n) => (
-            <button key={n} className="num-btn" onClick={() => onNumber(n)}>
+            <button key={n} className="num-btn" data-n={n} onClick={() => onNumber(n)}>
               {n}
             </button>
           ))}
@@ -28,7 +28,7 @@ function NumberPadInner({ size, onNumber }: { size: number; onNumber: (n: number
     <div className="pad2">
       <div className="pad-row">
         {[1, 2, 3, 4, 5, 6].map((n) => (
-          <button key={n} className="num-btn" onClick={() => onNumber(n)}>
+          <button key={n} className="num-btn" data-n={n} onClick={() => onNumber(n)}>
             {n}
           </button>
         ))}
@@ -60,15 +60,15 @@ function ActionBarInner({
   const { t } = useTranslation()
   return (
     <div className="action-row">
-      <button className="action-btn" disabled={!canUndo} onClick={onUndo}>
+      <button className="action-btn" data-act="undo" disabled={!canUndo} onClick={onUndo}>
         <Undo2 size={22} />
         {t('controls.undo')}
       </button>
-      <button className="action-btn" disabled={!canErase} onClick={onErase}>
+      <button className="action-btn" data-act="erase" disabled={!canErase} onClick={onErase}>
         <Eraser size={22} />
         {t('controls.erase')}
       </button>
-      <button className="action-btn primary" disabled={hints <= 0 && freeHints <= 0} onClick={onHint}>
+      <button className="action-btn primary" data-act="hint" disabled={hints <= 0 && freeHints <= 0} onClick={onHint}>
         <span className="dots">
           {Array.from({ length: hintsTotal }, (_, i) => (
             <span key={i} className={i < hints ? 'dot on' : 'dot'} />

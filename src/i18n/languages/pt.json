@@ -191,6 +191,7 @@
     "kbSelect": "selecionar",
     "kbErase": "apagar",
     "kbUndo": "desfazer",
+    "kbRedo": "desfazer / refazer",
     "kbHint": "dica",
     "duelButton": "DUELO",
     "duelTitle": "Duelo",

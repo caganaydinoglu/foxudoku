@@ -1,7 +1,7 @@
 // Diyaloglar için erişilebilirlik: odak tuzağı (Tab döngüsü) + açılışta ilk odağa taşıma.
 // Tüm `.overlay` diyaloglarını (oyun sonu, günlük ödül, güçlendirici paneli, silme onayı…)
 // tek bir küresel dinleyiciyle kapsar; bileşenlere ref eklemek gerekmez.
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 
 function focusables(root: Element): HTMLElement[] {
   const sel = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -59,4 +59,36 @@ export function useDialogA11y(): void {
       observer.disconnect()
     }
   }, [])
+}
+
+
+// ── Escape: açık diyalogları kapatma ────────────────────────────────────────
+// Her diyalog kendi kapatma işini (onClose) bu kancaya verir. Birden çok katman
+// açıksa yalnızca EN SON açılan (üstteki) kapanır — iOS'taki gibi tek adımda.
+// Yıkıcı bir işlem (ör. "sil" onayı) için Escape her zaman güvenli tarafta kalır:
+// kapatır, onaylamaz.
+const escStack: Array<() => void> = []
+
+function onEscKey(e: KeyboardEvent): void {
+  if (e.key !== 'Escape' || e.defaultPrevented) return
+  const top = escStack[escStack.length - 1]
+  if (!top) return
+  e.preventDefault()
+  top()
+}
+
+export function useEscapeKey(onEscape: () => void, active = true): void {
+  const ref = useRef(onEscape)
+  ref.current = onEscape
+  useEffect(() => {
+    if (!active) return
+    const handler = () => ref.current()
+    escStack.push(handler)
+    if (escStack.length === 1) window.addEventListener('keydown', onEscKey)
+    return () => {
+      const i = escStack.lastIndexOf(handler)
+      if (i >= 0) escStack.splice(i, 1)
+      if (escStack.length === 0) window.removeEventListener('keydown', onEscKey)
+    }
+  }, [active])
 }

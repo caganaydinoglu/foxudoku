@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Flame, LayoutGrid, Lightbulb } from 'lucide-react'
 import { FoxLogo } from './FoxLogo'
+import { useEscapeKey } from './a11y'
 
 const KEY = 'foxudoku-onboarded-v1'
 
@@ -37,6 +38,8 @@ const STEPS = [
 export function Onboarding({ onDone }: { onDone: () => void }) {
   const [step, setStep] = useState(0)
   const { t } = useTranslation()
+  // Esc = "Geç" (onboarding hiçbir zaman zorunlu değil).
+  useEscapeKey(onDone)
   const last = step === STEPS.length - 1
   const stepKey = STEPS[step].key
 

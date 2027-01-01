@@ -18,6 +18,7 @@ import { KeyboardHint } from '../components/KeyboardHint'
 import { celebrate } from '../components/celebrate'
 import type { FeatureFlags } from '../store/appConfig'
 import { usePhotoUrl, initialOf } from '../components/usePhotoUrl'
+import { useEscapeKey } from '../components/a11y'
 import type { Equipped } from '../domain/accessories'
 import { GoogleLogo } from '../components/GoogleLogo'
 import { difficultyLabel, isFailedRating, ratingLabel } from '../i18n/labels'
@@ -67,6 +68,21 @@ function activeBoostersOf(s: NonNullable<GameApi['state']>): BuffKind[] {
 function isTypingTarget(el: EventTarget | null): boolean {
   if (!(el instanceof HTMLElement)) return false
   return el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable
+}
+
+/**
+ * Fiziksel klavyeyle yapılan işlemi ekrandaki karşılığında kısaca "bastırır"
+ * (Apple tarzı tuş geri bildirimi: sayı tuşuna klavyeden basınca ekrandaki
+ * tuş da hafifçe ezilip yaylanır). DOM'a doğrudan sınıf ekler; re-render yok.
+ */
+function pulseControl(selector: string): void {
+  const el = document.querySelector<HTMLElement>(selector)
+  if (!el) return
+  el.classList.remove('key-pulse')
+  // Animasyonu yeniden başlatmak için tarayıcının yerleşimi hesaplamasını bekle.
+  void el.offsetWidth
+  el.classList.add('key-pulse')
+  window.setTimeout(() => el.classList.remove('key-pulse'), 220)
 }
 
 
@@ -237,6 +253,13 @@ export function GameScreen({
     }
   }, [modesOpen])
 
+  // Escape: açık diyalogları kapatır (iOS alışkanlığı). Oyuncu kaybettirmez.
+  useEscapeKey(() => setBoostersOpen(false), boostersOpen)
+  useEscapeKey(() => {
+    setNewBadges([])
+    setBadgeCoins(0)
+  }, newBadges.length > 0)
+
   // Oyun bitiminde tek seferlik geri bildirim (timer her saniye render eder, ref ile korunur)
   useEffect(() => {
     if (!state || (!state.gameWon && !state.gameLost)) {
@@ -265,22 +288,43 @@ export function GameScreen({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state, settings.vibrationEnabled, settings.themeColor])
 
-  // Klavye: sayılar, oklar, sil, geri al, ipucu
+  // Klavye: sayılar, oklar, sil, geri al, ipucu + standart düzenleme kısayolları
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if (!state || state.gameWon || state.gameLost) return
+      // ⌘Z / Ctrl+Z → geri al, ⇧⌘Z / Ctrl+Y → yinele (macOS'teki standart düzenleme kısayolları).
+      const mod = e.metaKey || e.ctrlKey
+      if (mod && !e.altKey && e.key.toLowerCase() === 'z') {
+        e.preventDefault()
+        pulseControl('.action-btn[data-act="undo"]')
+        if (e.shiftKey) game.redo()
+        else game.undo()
+        return
+      }
+      if (mod && !e.altKey && e.key.toLowerCase() === 'y') {
+        e.preventDefault()
+        pulseControl('.action-btn[data-act="undo"]')
+        game.redo()
+        return
+      }
+      // Diğer değiştirici kombinasyonları (⌘1, ⌘R, ⌥… ) oyuna yazılmasın.
+      if (e.metaKey || e.ctrlKey || e.altKey) return
       if (e.key >= '1' && e.key <= '9') {
         const n = Number(e.key)
         if (n <= state.gridSize) {
+          pulseControl(`.num-btn[data-n="${n}"]`)
           tactileFeedback(settings.vibrationEnabled, 'tap')
           game.inputNumber(n)
         }
       } else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') {
+        pulseControl('.action-btn[data-act="erase"]')
         tactileFeedback(settings.vibrationEnabled, 'tap')
         game.erase()
       } else if (e.key === 'u' || e.key === 'U') {
+        pulseControl('.action-btn[data-act="undo"]')
         game.undo()
       } else if (e.key === 'h' || e.key === 'H') {
+        pulseControl('.action-btn[data-act="hint"]')
         game.useHint()
       } else if (e.key.startsWith('Arrow')) {
         e.preventDefault()

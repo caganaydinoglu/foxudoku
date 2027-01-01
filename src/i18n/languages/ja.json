@@ -191,6 +191,7 @@
     "kbSelect": "選択",
     "kbErase": "消去",
     "kbUndo": "元に戻す",
+    "kbRedo": "元に戻す / やり直す",
     "kbHint": "ヒント",
     "duelButton": "デュエル",
     "duelTitle": "デュエル",

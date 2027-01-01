@@ -2,6 +2,7 @@
 // Gerçek güvenlik sunucu tarafında (firestore.rules -> isAdmin()); bu ekran dekoratif
 // bir şifre kapısı + "yöneticiye özel" uyarısı ile sarılmıştır.
 import { useEffect, useState } from 'react'
+import { useEscapeKey } from '../components/a11y'
 import { useTranslation } from 'react-i18next'
 import {
   Activity,
@@ -170,6 +171,7 @@ export function AdminScreen({
 
   // Oyuncu detay modalı
   const [detailUser, setDetailUser] = useState<AdminUserSummary | null>(null)
+  useEscapeKey(() => setDetailUser(null), detailUser !== null)
   const [detailGameCount, setDetailGameCount] = useState<number | null>(null)
   const [detailLoading, setDetailLoading] = useState(false)
   const openDetail = async (u: AdminUserSummary) => {

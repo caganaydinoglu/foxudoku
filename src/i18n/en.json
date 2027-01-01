@@ -191,6 +191,7 @@
     "kbSelect": "select",
     "kbErase": "erase",
     "kbUndo": "undo",
+    "kbRedo": "undo / redo",
     "kbHint": "hint",
     "duelButton": "DUEL",
     "duelTitle": "Duel",

@@ -191,6 +191,7 @@
     "kbSelect": "sélectionner",
     "kbErase": "effacer",
     "kbUndo": "annuler",
+    "kbRedo": "annuler / rétablir",
     "kbHint": "indice",
     "duelButton": "DUEL",
     "duelTitle": "Duel",

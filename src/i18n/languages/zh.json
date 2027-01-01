@@ -191,6 +191,7 @@
     "kbSelect": "选择",
     "kbErase": "擦除",
     "kbUndo": "撤销",
+    "kbRedo": "撤销 / 重做",
     "kbHint": "提示",
     "duelButton": "对决",
     "duelTitle": "对决",

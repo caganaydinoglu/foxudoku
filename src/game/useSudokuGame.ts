@@ -45,6 +45,8 @@ export interface PlayingState {
   errorRow: number
   errorCol: number
   history: SudokuCell[][][]
+  /** Geri alınan hamleler (⇧⌘Z / Ctrl+Y ile yeniden uygulanır). */
+  future: SudokuCell[][][]
 }
 
 /** Buluta yüklenecek bitmiş oyun kaydı (local id'siz). */
@@ -219,6 +221,7 @@ export function useSudokuGame(
         errorRow: -1,
         errorCol: -1,
         history: [],
+        future: [],
       })
       setLoading(false)
       // Saat burada başlamaz: oyuncunun tahtaya ilk dokunuşunu bekler.
@@ -240,7 +243,31 @@ export function useSudokuGame(
     setState((s) => {
       if (!s || s.gameWon || s.gameLost || s.history.length === 0) return s
       const prev = s.history[s.history.length - 1]
-      return { ...s, board: cloneGrid(prev), history: s.history.slice(0, -1), errorRow: -1, errorCol: -1 }
+      return {
+        ...s,
+        board: cloneGrid(prev),
+        history: s.history.slice(0, -1),
+        // Geri alınan tahta "yinele" yığınına gider.
+        future: [...s.future, cloneGrid(s.board)],
+        errorRow: -1,
+        errorCol: -1,
+      }
+    })
+  }, [])
+
+  /** Geri alınan son hamleyi yeniden uygular (⇧⌘Z / Ctrl+Y). */
+  const redo = useCallback(() => {
+    setState((s) => {
+      if (!s || s.gameWon || s.gameLost || s.future.length === 0) return s
+      const next = s.future[s.future.length - 1]
+      return {
+        ...s,
+        board: cloneGrid(next),
+        history: [...s.history, cloneGrid(s.board)],
+        future: s.future.slice(0, -1),
+        errorRow: -1,
+        errorCol: -1,
+      }
     })
   }, [])
 
@@ -250,7 +277,7 @@ export function useSudokuGame(
       if (s.board[s.selectedRow][s.selectedCol].isFixed) return s
       const next = cloneGrid(s.board)
       next[s.selectedRow][s.selectedCol].value = 0
-      return { ...s, board: next, history: [...s.history, cloneGrid(s.board)], errorRow: -1, errorCol: -1 }
+      return { ...s, board: next, history: [...s.history, cloneGrid(s.board)], future: [], errorRow: -1, errorCol: -1 }
     })
   }, [])
 
@@ -281,7 +308,7 @@ export function useSudokuGame(
             errorAbsorb: s.errorAbsorb - 1,
             errorRow: s.selectedRow,
             errorCol: s.selectedCol,
-            history: [...s.history, cloneGrid(s.board)],
+            history: [...s.history, cloneGrid(s.board)], future: [],
           }
         }
         const mistakes = s.mistakes + 1
@@ -296,7 +323,7 @@ export function useSudokuGame(
               reviveUsed: true,
               errorRow: s.selectedRow,
               errorCol: s.selectedCol,
-              history: [...s.history, cloneGrid(s.board)],
+              history: [...s.history, cloneGrid(s.board)], future: [],
             }
           }
           const penalty = loseScore(s.gridSize, s.difficulty)
@@ -330,7 +357,7 @@ export function useSudokuGame(
           errorRow: s.selectedRow,
           errorCol: s.selectedCol,
           mistakes,
-          history: [...s.history, cloneGrid(s.board)],
+          history: [...s.history, cloneGrid(s.board)], future: [],
         }
       }
       const next = cloneGrid(s.board)
@@ -356,7 +383,7 @@ export function useSudokuGame(
       })
       roundOverRef.current = true
       stopTimer()
-      return { ...s, board: next, errorRow: -1, errorCol: -1, history: [...s.history, cloneGrid(s.board)], timeElapsed: elapsed, gameWon: true, score, badge }
+      return { ...s, board: next, errorRow: -1, errorCol: -1, history: [...s.history, cloneGrid(s.board)], future: [], timeElapsed: elapsed, gameWon: true, score, badge }
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -403,7 +430,7 @@ export function useSudokuGame(
 
   const refreshStats = useCallback(() => setStats(loadStats()), [])
 
-  return { state, loading, stats, streak, freezes, refreshStats, setStats, selectCell, undo, erase, inputNumber, useHint, startNewGame, pauseClock, resumeClock }
+  return { state, loading, stats, streak, freezes, refreshStats, setStats, selectCell, undo, redo, erase, inputNumber, useHint, startNewGame, pauseClock, resumeClock }
 }
 
 export type GameApi = ReturnType<typeof useSudokuGame>

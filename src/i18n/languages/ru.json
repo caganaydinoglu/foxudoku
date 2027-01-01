@@ -191,6 +191,7 @@
     "kbSelect": "выбор",
     "kbErase": "удалить",
     "kbUndo": "отменить",
+    "kbRedo": "отменить / повторить",
     "kbHint": "подсказка",
     "duelButton": "ДУЭЛЬ",
     "duelTitle": "Дуэль",

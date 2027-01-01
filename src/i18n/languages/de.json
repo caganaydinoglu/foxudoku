@@ -191,6 +191,7 @@
     "kbSelect": "auswählen",
     "kbErase": "löschen",
     "kbUndo": "rückgängig",
+    "kbRedo": "rückgängig / wiederholen",
     "kbHint": "Hinweis",
     "duelButton": "DUELL",
     "duelTitle": "Duell",

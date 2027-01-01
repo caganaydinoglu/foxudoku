@@ -24,6 +24,7 @@
 import { useState } from 'react'
 import { FlaskConical } from 'lucide-react'
 import { signInWithEmailPassword } from '../store/firebase'
+import { useEscapeKey } from './a11y'
 
 /** Firebase Auth hata kodlarını Türkçe, anlaşılır mesaja çevirir. */
 function errorText(e: unknown): string {
@@ -39,6 +40,7 @@ function errorText(e: unknown): string {
 }
 
 export function TestLoginDialog({ onClose }: { onClose: () => void }) {
+  useEscapeKey(onClose)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)

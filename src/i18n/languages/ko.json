@@ -191,6 +191,7 @@
     "kbSelect": "선택",
     "kbErase": "지우기",
     "kbUndo": "되돌리기",
+    "kbRedo": "실행 취소 / 다시 실행",
     "kbHint": "힌트",
     "duelButton": "대결",
     "duelTitle": "대결",

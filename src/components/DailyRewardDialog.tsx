@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Coins, Flame, Gift, Sparkles } from 'lucide-react'
 import { FoxLogo } from './FoxLogo'
+import { useEscapeKey } from './a11y'
 import type { AccessorySlot } from '../domain/accessories'
 import { giftLabel, type DailyResult } from '../store/dailyLogin'
 
@@ -20,6 +21,7 @@ export function DailyRewardDialog({
   onClose: () => void
 }) {
   const { t } = useTranslation()
+  useEscapeKey(onClose)
   const gift = result.gift ? giftLabel(result.gift) : null
   const giftText = gift ? String(t(gift.key, gift.params as never)) : null
 

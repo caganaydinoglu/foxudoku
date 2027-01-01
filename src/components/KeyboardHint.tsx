@@ -54,6 +54,13 @@ export function KeyboardHint() {
             </div>
             <div className="kb-item">
               <span className="kb-keys">
+                <kbd>⌘Z</kbd>
+                <kbd>⇧⌘Z</kbd>
+              </span>
+              <span>{t('game.kbRedo')}</span>
+            </div>
+            <div className="kb-item">
+              <span className="kb-keys">
                 <kbd>H</kbd>
               </span>
               <span>{t('game.kbHint')}</span>
