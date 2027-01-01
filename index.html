@@ -168,16 +168,23 @@
       }
     </script>
     <style>
-      /* İlk boyama: JS yüklenene kadar aynı koyu temada sade bir tanıtım gösterilir. */
-      html, body { margin: 0; background: #0a0a0a; color: #e8e8e8; }
-      #seo-intro {
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        max-width: 620px; margin: 0 auto; padding: 56px 24px; line-height: 1.6;
+      /* İlk boyama: JS yüklenene kadar koyu zeminde FOXUDOKU logosu gösterilir (açılış ekranı).
+         Tanıtım metni (SEO) DOM'da kalır ama görsel olarak gizlenir (ekran okuyucu/arama motoru okur). */
+      html, body { margin: 0; background: #000; color: #e8e8e8; }
+      #app-splash {
+        position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 14px; background: #000; z-index: 9999;
       }
-      #seo-intro h1 { font-size: 28px; margin: 0 0 8px; color: #ff8c00; letter-spacing: .5px; }
-      #seo-intro p { margin: 0 0 14px; color: #b8b8b8; }
-      #seo-intro ul { margin: 0; padding-left: 20px; color: #b8b8b8; }
-      #seo-intro li { margin-bottom: 6px; }
+      #app-splash img { width: 112px; height: 112px; border-radius: 26px; display: block;
+        box-shadow: 0 10px 32px rgba(0, 0, 0, .5); animation: splash-pop .45s ease-out; }
+      #app-splash span { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 15px; font-weight: 900; letter-spacing: 4px; color: #ff8c00; }
+      @keyframes splash-pop { from { transform: scale(.86); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { #app-splash img { animation: none; } }
+      #seo-intro {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+        clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+      }
     </style>
   </head>
   <body>
@@ -187,6 +194,10 @@
       anlayabilmesini sağlar. Uygulama açılınca bu blok kaldırılır.
     -->
     <div id="root">
+      <div id="app-splash" aria-hidden="true">
+        <img src="/icon-192.png" alt="" width="112" height="112" />
+        <span>FOXUDOKU</span>
+      </div>
       <div id="seo-intro">
         <h1>FOXUDOKU — Ücretsiz Online Sudoku</h1>
         <p>
