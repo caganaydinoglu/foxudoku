@@ -165,7 +165,9 @@
     "backupPromptSignIn": "用 Google 登录",
     "backupPromptAnywayExport": "仍然导出",
     "backupPromptAnywayImport": "仍然导入",
-    "ambientVolume": "音量：{{percent}}%"
+    "ambientVolume": "音量：{{percent}}%",
+    "installApk": "下载 Android APK（GitHub）",
+    "installApkNote": "从 Play 商店之外安装；首次安装时 Android 会询问是否允许未知来源。"
   },
   "game": {
     "title": "FOXUDOKU",

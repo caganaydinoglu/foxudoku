@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cagan.foxudoku",
+      "sha256_cert_fingerprints": [
+        "EF:EB:1A:CD:29:A4:70:90:10:55:97:A2:02:6B:69:44:0E:8F:DE:73:AF:D8:F3:2E:D7:D3:4D:4A:25:FB:7A:0A"
+      ]
+    }
+  }
+]

@@ -165,7 +165,9 @@
     "backupPromptSignIn": "تسجيل الدخول عبر Google",
     "backupPromptAnywayExport": "تصدير على أي حال",
     "backupPromptAnywayImport": "استيراد على أي حال",
-    "ambientVolume": "مستوى الصوت: {{percent}}%"
+    "ambientVolume": "مستوى الصوت: {{percent}}%",
+    "installApk": "تنزيل APK لأندرويد (GitHub)",
+    "installApkNote": "يُثبَّت خارج متجر Play؛ في أول مرة يطلب أندرويد السماح بالمصادر غير المعروفة."
   },
   "game": {
     "title": "FOXUDOKU",

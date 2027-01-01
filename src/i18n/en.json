@@ -165,7 +165,9 @@
     "backupPromptSignIn": "Sign in with Google",
     "backupPromptAnywayExport": "Export anyway",
     "backupPromptAnywayImport": "Import anyway",
-    "ambientVolume": "Volume: {{percent}}%"
+    "ambientVolume": "Volume: {{percent}}%",
+    "installApk": "Download Android APK (GitHub)",
+    "installApkNote": "Installed outside the Play Store; on first install Android asks to allow unknown sources."
   },
   "game": {
     "title": "FOXUDOKU",

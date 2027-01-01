@@ -165,7 +165,9 @@
     "backupPromptSignIn": "Войти через Google",
     "backupPromptAnywayExport": "Всё равно экспортировать",
     "backupPromptAnywayImport": "Всё равно импортировать",
-    "ambientVolume": "Громкость: {{percent}}%"
+    "ambientVolume": "Громкость: {{percent}}%",
+    "installApk": "Скачать Android APK (GitHub)",
+    "installApkNote": "Устанавливается не через Play Store; при первой установке Android попросит разрешить неизвестные источники."
   },
   "game": {
     "title": "FOXUDOKU",

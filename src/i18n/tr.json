@@ -165,7 +165,9 @@
     "backupPromptSignIn": "Google ile giriş yap",
     "backupPromptAnywayExport": "Yine de dışa aktar",
     "backupPromptAnywayImport": "Yine de içe aktar",
-    "ambientVolume": "Ses seviyesi: %{{percent}}"
+    "ambientVolume": "Ses seviyesi: %{{percent}}",
+    "installApk": "Android APK indir (GitHub)",
+    "installApkNote": "Play Store dışından kurulur; Android ilk kurulumda “bilinmeyen kaynaklara izin ver” diye sorar."
   },
   "game": {
     "title": "FOXUDOKU",

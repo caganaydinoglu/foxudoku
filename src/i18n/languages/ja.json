@@ -165,7 +165,9 @@
     "backupPromptSignIn": "Googleでログイン",
     "backupPromptAnywayExport": "それでもエクスポート",
     "backupPromptAnywayImport": "それでもインポート",
-    "ambientVolume": "音量：{{percent}}%"
+    "ambientVolume": "音量：{{percent}}%",
+    "installApk": "Android用APKをダウンロード（GitHub）",
+    "installApkNote": "Playストア外からインストールします。初回はAndroidが「提供元不明のアプリ」の許可を求めます。"
   },
   "game": {
     "title": "FOXUDOKU",

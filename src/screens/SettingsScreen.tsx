@@ -721,6 +721,19 @@ function InstallSection() {
             {t('settings.installMac')}
           </p>
         )}
+        {/* Android APK (GitHub Releases): Play Store dışı doğrudan kurulum */}
+        <a
+          className="btn ghost install-apk"
+          href="https://github.com/caganaydinoglu/foxudoku/releases/latest/download/FOXUDOKU.apk"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ marginTop: 12, textDecoration: 'none', boxSizing: 'border-box' }}
+        >
+          <Download size={18} /> {t('settings.installApk')}
+        </a>
+        <p style={{ margin: '6px 0 0', fontSize: 11.5, color: 'var(--on-surface-variant)' }}>
+          {t('settings.installApkNote')}
+        </p>
       </div>
     </div>
   )
