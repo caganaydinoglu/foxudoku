@@ -62,6 +62,7 @@ export function LessonsScreen({
     const lesson = LESSONS[playing]!
     return (
       <LessonPlayer
+        key={lesson.id}
         lesson={lesson}
         index={playing}
         total={LESSONS.length}
