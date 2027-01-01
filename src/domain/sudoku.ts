@@ -146,38 +146,90 @@ function toValues(grid: SudokuCell[][], size: number): number[][] {
 }
 
 export function countSolutions(grid: SudokuCell[][], size: number, limit: number): number {
-  const g = toValues(grid, size)
+  // Bit maskeli + MRV (en az adaylı hücre önce) geri izleme.
+  // Eski sürüm ilk boş hücreden başlayıp her adayda tüm satır/sütun/kutuyu
+  // tarıyordu; 9×9 ZOR bulmacada tek bir çözüm sayımı saniyeye yaklaşabiliyor,
+  // "Yeni Oyun"da ana iş parçacığını kilitliyordu. Bu sürüm aynı sonucu
+  // mikrosaniyeler içinde verir.
   const { boxWidth, boxHeight } = boxDims(size)
-  let count = 0
-  const valid = (row: number, col: number, num: number): boolean => {
-    for (let c = 0; c < size; c++) if (g[row][c] === num) return false
-    for (let r = 0; r < size; r++) if (g[r][col] === num) return false
-    const sr = Math.floor(row / boxHeight) * boxHeight
-    const sc = Math.floor(col / boxWidth) * boxWidth
-    for (let r = sr; r < sr + boxHeight; r++) {
-      for (let c = sc; c < sc + boxWidth; c++) if (g[r][c] === num) return false
+  const boxesPerRow = Math.floor(size / boxWidth)
+  const cells = size * size
+  const vals = new Int8Array(cells)
+  const rowMask = new Int32Array(size)
+  const colMask = new Int32Array(size)
+  const boxMask = new Int32Array(size)
+  const boxOf = new Int32Array(cells)
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      const i = r * size + c
+      const b = Math.floor(r / boxHeight) * boxesPerRow + Math.floor(c / boxWidth)
+      boxOf[i] = b
+      const v = grid[r][c].value
+      if (v < 1 || v > size) continue
+      const m = 1 << (v - 1)
+      // Başlangıç tahtası çelişkiliyse hiç çözüm yok.
+      if ((rowMask[r] & m) !== 0 || (colMask[c] & m) !== 0 || (boxMask[b] & m) !== 0) return 0
+      rowMask[r] |= m
+      colMask[c] |= m
+      boxMask[b] |= m
+      vals[i] = v
     }
-    return true
   }
+
+  const full = (1 << size) - 1
+  const popcount = (x: number): number => {
+    let n = 0
+    while (x !== 0) {
+      x &= x - 1
+      n++
+    }
+    return n
+  }
+  let count = 0
+
   const solve = (): boolean => {
-    for (let row = 0; row < size; row++) {
-      for (let col = 0; col < size; col++) {
-        if (g[row][col] === 0) {
-          for (let num = 1; num <= size; num++) {
-            if (valid(row, col, num)) {
-              g[row][col] = num
-              if (solve()) return true
-              g[row][col] = 0
-              if (count >= limit) return true
-            }
-          }
-          return false
-        }
+    // En dar hücreyi seç (MRV): dallanma patlamasını önler.
+    let best = -1
+    let bestMask = 0
+    let bestCount = size + 1
+    for (let i = 0; i < cells; i++) {
+      if (vals[i] !== 0) continue
+      const r = (i / size) | 0
+      const c = i % size
+      const mask = full & ~(rowMask[r]! | colMask[c]! | boxMask[boxOf[i]!]!)
+      if (mask === 0) return false
+      const n = popcount(mask)
+      if (n < bestCount) {
+        bestCount = n
+        best = i
+        bestMask = mask
+        if (n === 1) break
       }
     }
-    count++
-    return count >= limit
+    if (best < 0) {
+      count++
+      return count >= limit
+    }
+    const r = (best / size) | 0
+    const c = best % size
+    const b = boxOf[best]!
+    let m = bestMask
+    while (m !== 0) {
+      const low = m & -m
+      m ^= low
+      vals[best] = 32 - Math.clz32(low)
+      rowMask[r] |= low
+      colMask[c] |= low
+      boxMask[b] |= low
+      if (solve()) return true
+      rowMask[r] ^= low
+      colMask[c] ^= low
+      boxMask[b] ^= low
+      vals[best] = 0
+    }
+    return false
   }
+
   solve()
   return count
 }

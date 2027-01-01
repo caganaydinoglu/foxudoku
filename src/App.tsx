@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './index.css'
 import { useTranslation } from 'react-i18next'
 import i18n, { getStoredLang, loadLanguage } from './i18n'
@@ -26,6 +26,7 @@ import { loadProgress } from './store/lessons'
 import { pullLessons, pushLessons } from './store/lessonsCloud'
 import type { LessonProgress } from './domain/lessons/types'
 import { UpdateBar } from './components/UpdateBar'
+import { lazyScreen } from './components/lazyScreen'
 import { useDialogA11y } from './components/a11y'
 import { consumeFreezes, earnForGame, loadWallet, mergeWallets, saveWallet, type Wallet } from './store/wallet'
 import { buildSyncMessage, type SyncMessageInput } from './domain/syncMessage'
@@ -42,18 +43,45 @@ import type { CoopStatPayload } from './coop/CoopScreen'
 
 // DÜELLO: ayrı paket olarak (anasayfayı yavaşlatmasın, kaldırması kolay olsun).
 // Modu kaldırmak için bu satırı + aşağıdaki 'duel' rotasını sil.
-const SettingsScreen = lazy(() => import('./screens/SettingsScreen').then((m) => ({ default: m.SettingsScreen })))
-const StatsScreen = lazy(() => import('./screens/StatsScreen').then((m) => ({ default: m.StatsScreen })))
-const StreakScreen = lazy(() => import('./screens/StreakScreen').then((m) => ({ default: m.StreakScreen })))
-const BadgesScreen = lazy(() => import('./screens/BadgesScreen').then((m) => ({ default: m.BadgesScreen })))
-const ShopScreen = lazy(() => import('./screens/ShopScreen').then((m) => ({ default: m.ShopScreen })))
-const AdminScreen = lazy(() => import('./screens/AdminScreen').then((m) => ({ default: m.AdminScreen })))
-const LessonsScreen = lazy(() => import('./screens/LessonsScreen').then((m) => ({ default: m.LessonsScreen })))
-const DuelScreen = lazy(() => import('./duel/DuelScreen'))
+const loadSettingsScreen = () => import('./screens/SettingsScreen')
+const loadStatsScreen = () => import('./screens/StatsScreen')
+const loadStreakScreen = () => import('./screens/StreakScreen')
+const loadBadgesScreen = () => import('./screens/BadgesScreen')
+const loadShopScreen = () => import('./screens/ShopScreen')
+const loadAdminScreen = () => import('./screens/AdminScreen')
+const loadLessonsScreen = () => import('./screens/LessonsScreen')
+const loadDuelScreen = () => import('./duel/DuelScreen')
+const loadCoopScreen = () => import('./coop/CoopScreen')
+const loadLegalScreen = () => import('./screens/LegalScreen')
+const loadNotFoundScreen = () => import('./screens/NotFoundScreen')
+
+const SettingsScreen = lazyScreen(() => loadSettingsScreen().then((m) => m.SettingsScreen))
+const StatsScreen = lazyScreen(() => loadStatsScreen().then((m) => m.StatsScreen))
+const StreakScreen = lazyScreen(() => loadStreakScreen().then((m) => m.StreakScreen))
+const BadgesScreen = lazyScreen(() => loadBadgesScreen().then((m) => m.BadgesScreen))
+const ShopScreen = lazyScreen(() => loadShopScreen().then((m) => m.ShopScreen))
+const AdminScreen = lazyScreen(() => loadAdminScreen().then((m) => m.AdminScreen))
+const LessonsScreen = lazyScreen(() => loadLessonsScreen().then((m) => m.LessonsScreen))
+const DuelScreen = lazyScreen(() => loadDuelScreen().then((m) => m.default))
 // ORTAK ÇÖZÜM: ayrı paket (kaldırmak için bu satırı + aşağıdaki 'coop' rotasını sil).
-const CoopScreen = lazy(() => import('./coop/CoopScreen'))
-const LegalScreen = lazy(() => import('./screens/LegalScreen').then((m) => ({ default: m.LegalScreen })))
-const NotFoundScreen = lazy(() => import('./screens/NotFoundScreen').then((m) => ({ default: m.NotFoundScreen })))
+const CoopScreen = lazyScreen(() => loadCoopScreen().then((m) => m.default))
+const LegalScreen = lazyScreen(() => loadLegalScreen().then((m) => m.LegalScreen))
+const NotFoundScreen = lazyScreen(() => loadNotFoundScreen().then((m) => m.NotFoundScreen))
+
+// Sayfa geçişleri ilk açılışta "yükleniyor" çarkı göstermesin diye ekran
+// paketleri boşta (tarayıcı boşken) önden indirilir. Hata olsa da zararsız:
+// asıl yükleme ekrana girildiğinde yeniden denenir.
+const PREFETCH_SCREENS: Array<() => void> = [
+  ShopScreen.preload,
+  SettingsScreen.preload,
+  StatsScreen.preload,
+  StreakScreen.preload,
+  BadgesScreen.preload,
+  LessonsScreen.preload,
+  DuelScreen.preload,
+  CoopScreen.preload,
+  LegalScreen.preload,
+]
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel' | 'coop' | 'admin' | 'legal' | 'lessons'
 
@@ -67,6 +95,21 @@ export default function App() {
     if (params.has('oda')) return 'duel'
     return 'game'
   })
+  // Ekran paketlerini boşta önden yükle (ilk geçişte çark görünmesin).
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500))
+    const id = idle(() => {
+      let i = 0
+      const next = () => {
+        const preload = PREFETCH_SCREENS[i++]
+        if (!preload) return
+        preload()
+        window.setTimeout(next, 120)
+      }
+      next()
+    })
+    return () => (window.cancelIdleCallback ?? window.clearTimeout)(id)
+  }, [])
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings())
   const [sysDark, setSysDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches)
   const [user, setUser] = useState<AuthUser | null>(null)

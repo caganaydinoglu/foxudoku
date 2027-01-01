@@ -99,7 +99,7 @@ export function useSudokuGame(
 
   const clearTick = () => {
     if (timerRef.current !== null) {
-      window.clearInterval(timerRef.current)
+      window.clearTimeout(timerRef.current)
       timerRef.current = null
     }
   }
@@ -117,15 +117,23 @@ export function useSudokuGame(
     clearTick()
   }
 
+  // Sayaç görünümü yalnızca saniye değişince güncellenir; bir sonraki tam saniye
+  // sınırına hizalanır. (Her 200ms'de bir tüm ekranı yeniden çizmek gereksizdi;
+  // geçen süre her zaman duvar saatinden okunur, tik sıklığı doğruluğu etkilemez.)
   const startTicking = () => {
     clearTick()
-    timerRef.current = window.setInterval(() => {
+    const tick = () => {
       setState((s) =>
         s && !s.gameWon && !s.gameLost && runningSinceRef.current !== null
           ? { ...s, timeElapsed: elapsedNowSec() }
           : s,
       )
-    }, 200)
+      if (runningSinceRef.current !== null) {
+        const toNextSecond = 1000 - (elapsedNowMs() % 1000)
+        timerRef.current = window.setTimeout(tick, toNextSecond)
+      }
+    }
+    timerRef.current = window.setTimeout(tick, 1000 - (elapsedNowMs() % 1000))
   }
 
   /** İlk oyuncu etkileşiminde saati başlatır (tur bitmişse veya zaten çalışıyorsa dokunmaz). */

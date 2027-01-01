@@ -7,6 +7,17 @@ import { ErrorBoundary } from './components/ErrorBoundary'
 import './i18n'
 import { initPwaUpdate } from './store/pwaUpdate'
 import { importHandoffFromHash } from './store/domainFallback'
+import { reloadForStaleChunk } from './components/lazyScreen'
+
+// Yeni sürüm yayınlandıktan sonra eski sekmede bir kod parçası (chunk) istenirse
+// sunucuda artık bulunmayabilir (dosya adı hash'lidir). Vite bu durumda
+// `vite:preloadError` yayar; kullanıcıyı çarkta/çökme ekranında bırakmak yerine
+// sayfayı bir kez otomatik tazeleriz (taze index.html yeni parça adlarını getirir).
+window.addEventListener('vite:preloadError', () => {
+  // preventDefault ETMİYORUZ: hata çağırana normal şekilde dönsün (çağıran da
+  // kendi try/catch'iyle toparlanabilsin). Sayfa zaten tazelenmek üzere.
+  reloadForStaleChunk()
+})
 
 // Yeni sürüm bekletildiğinde App'in "Yenile" şeridini gösterebilmesi için
 // service worker kaydını React'ten önce başlat.

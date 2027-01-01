@@ -32,7 +32,17 @@ export function useDialogA11y(): void {
     document.addEventListener('keydown', onKey, true)
 
     let lastFocused = new WeakSet<Element>()
-    const observer = new MutationObserver(() => {
+    const observer = new MutationObserver((records) => {
+      // Sayaç tikleri metin düğümü değiştirir; her metin değişiminde .overlay taraması
+      // yapıp zorunlu yerleşim (getClientRects) hesaplamak boşunaydı. Yalnızca
+      // gerçekten bir öge eklenip silindiğinde diyalog arayalım.
+      let elementChanged = false
+      for (const rec of records) {
+        for (const n of rec.addedNodes) if (n.nodeType === 1) { elementChanged = true; break }
+        if (!elementChanged) for (const n of rec.removedNodes) if (n.nodeType === 1) { elementChanged = true; break }
+        if (elementChanged) break
+      }
+      if (!elementChanged) return
       const overlay = topOverlay()
       if (!overlay || lastFocused.has(overlay)) return
       lastFocused.add(overlay)
