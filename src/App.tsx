@@ -28,7 +28,7 @@ import type { LessonProgress } from './domain/lessons/types'
 import { UpdateBar } from './components/UpdateBar'
 import { useDialogA11y } from './components/a11y'
 import { consumeFreezes, earnForGame, loadWallet, mergeWallets, saveWallet, type Wallet } from './store/wallet'
-import { buildSyncMessage } from './domain/syncMessage'
+import { buildSyncMessage, type SyncMessageInput } from './domain/syncMessage'
 import { cachedConfig, dismissAnnouncement, isAnnouncementDismissed, loadAppConfig } from './store/appConfig'
 import { fetchDirectory, publishDirectory } from './store/directory'
 import { isAdminUser } from './store/admin'
@@ -71,6 +71,7 @@ export default function App() {
   const [user, setUser] = useState<AuthUser | null>(null)
   const [isSyncing, setIsSyncing] = useState(false)
   const [syncMessage, setSyncMessage] = useState<string | null>(null)
+  const [syncResult, setSyncResult] = useState<SyncMessageInput | null>(null)
   const [wallet, setWallet] = useState<Wallet>(() => loadWallet())
   const [config, setConfig] = useState(() => cachedConfig())
   const [annDismissed, setAnnDismissed] = useState(() => isAnnouncementDismissed(cachedConfig().announcement))
@@ -439,8 +440,6 @@ export default function App() {
   const doSync = useCallback(
     async (u: AuthUser) => {
       setIsSyncing(true)
-      // Sync veri bilgisini kaydet (language değişince mesajı yenilebilmek için)
-      setSyncWalletAdopted(meta => meta ?? false) // placeholder, aslında setSyncMessage içinde güncellenecek
       try {
         const res = await syncWithCloud(u, game.stats)
         game.setStats(res.merged)
@@ -453,27 +452,18 @@ export default function App() {
         const mergedWallet = mergeWallets(loadWallet(), meta.wallet)
         saveWallet(mergedWallet)
         setWallet(mergedWallet)
-        const walletAdopted = meta.settingsAdopted
 
         // Kısa, dürüst mesaj: sayaç gürültüsü ve jargon yok (bkz. domain/syncMessage.ts).
-        setSyncMessage(
-          buildSyncMessage(
-            (key, options) => i18n.t(key, options),
-            {
-              uploaded: res.uploaded,
-              downloaded: res.downloaded,
-              walletChanged: meta.walletChanged,
-              settingsAdopted: meta.settingsAdopted,
-              walletAdopted: walletAdopted,
-            },
-          ),
-        )
-        // Language değişince bu verilerle mesajı yenilemek için kaydet
-        setSyncWalletAdopted(walletAdopted)
-        setSyncUploaded(res.uploaded)
-        setSyncDownloaded(res.downloaded)
-        setSyncWalletChanged(meta.walletChanged)
-        setSyncSettingsAdopted(meta.settingsAdopted)
+        // Sonucu sakla: dil değişince mesaj yalnızca GERÇEK bir senkron sonucu varsa yenilenir.
+        const summary = {
+          uploaded: res.uploaded,
+          downloaded: res.downloaded,
+          walletChanged: meta.walletChanged,
+          settingsAdopted: meta.settingsAdopted,
+          walletAdopted: meta.settingsAdopted,
+        }
+        setSyncResult(summary)
+        setSyncMessage(buildSyncMessage((key, options) => i18n.t(key, options), summary))
       } catch (e) {
         setSyncMessage(e instanceof Error ? e.message : i18n.t('sync.error'))
       } finally {
@@ -491,6 +481,7 @@ export default function App() {
       return
     }
     setIsSyncing(true)
+    setSyncResult(null)
     setSyncMessage(i18n.t('sync.signingIn'))
     try {
       const u = await signInWithGoogle()
@@ -507,6 +498,7 @@ export default function App() {
   const handleSignOut = useCallback(async () => {
     await signOutUser()
     setUser(null)
+    setSyncResult(null)
     setSyncMessage(i18n.t('sync.signedOut'))
   }, [])
 
@@ -522,27 +514,13 @@ export default function App() {
     void doSync(user)
   }, [user, doSync])
 
-  // Senkron mesajını language değiştiğinde yenile
-  const [syncWalletAdopted, setSyncWalletAdopted] = useState(false)
-  const [syncUploaded, setSyncUploaded] = useState(0)
-  const [syncDownloaded, setSyncDownloaded] = useState(0)
-  const [syncWalletChanged, setSyncWalletChanged] = useState(false)
-  const [syncSettingsAdopted, setSyncSettingsAdopted] = useState(false)
+  // Senkron mesajını language değiştiğinde yenile — YALNIZCA gerçek bir senkron
+  // sonucu varsa. (Aksi hâlde sıfır verilerle "İlerlemen buluta yedeklendi" gibi
+  // yanıltıcı bir mesaj üretiliyor, giriş yapmamış kullanıcıya bile gösteriliyordu.)
   useEffect(() => {
-    if (!i18n.language) return
-    // Sync verileri yukarıdaki doSync içinden alınır; language değişince mesajı yenile.
-    const msg = buildSyncMessage(
-      (key, options) => i18n.t(key, options),
-      {
-        uploaded: syncUploaded,
-        downloaded: syncDownloaded,
-        walletChanged: syncWalletChanged,
-        settingsAdopted: syncSettingsAdopted,
-        walletAdopted: syncWalletAdopted,
-      },
-    )
-    setSyncMessage(msg)
-  }, [i18n.language, syncUploaded, syncDownloaded, syncWalletChanged, syncSettingsAdopted, syncWalletAdopted])
+    if (!i18n.language || !syncResult) return
+    setSyncMessage(buildSyncMessage((key, options) => i18n.t(key, options), syncResult))
+  }, [i18n.language, syncResult])
 
   // Kullanıcı ayarı değiştirdiğinde damgayı ilerlet (buluta yazılacak sürüm bu olur).
   const handleSettingsChange = useCallback((s: AppSettings) => {
