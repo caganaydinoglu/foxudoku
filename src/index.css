@@ -2007,3 +2007,12 @@ kbd {
   55% { transform: scale(1.04); }
   100% { transform: scale(1); }
 }
+
+/* Masaüstü (≥920px): sayfa geçişleri mobildeki gibi akıcı ama biraz daha süzülsün.
+   Geniş ekranda küçük bir kayma çok çabuk bittiği için hem süre hem mesafe artar;
+   diyalog ve yaylanmalar aynı kalır. */
+@media (min-width: 920px) {
+  :root { --page-shift: 36px; }
+  .page-enter[data-dir='forward'] { animation-duration: .56s; }
+  .page-enter[data-dir='back'] { animation-duration: .48s; }
+}
