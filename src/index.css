@@ -2016,3 +2016,8 @@ kbd {
   .page-enter[data-dir='forward'] { animation-duration: .56s; }
   .page-enter[data-dir='back'] { animation-duration: .48s; }
 }
+
+/* Ayarlar → Neden FOXUDOKU? kartı */
+.why-card { display: flex; flex-direction: column; gap: 12px; }
+.why-item b { display: block; color: var(--primary); font-size: 13px; margin-bottom: 2px; }
+.why-item span { display: block; font-size: 13px; line-height: 1.45; color: var(--on-surface-variant); }

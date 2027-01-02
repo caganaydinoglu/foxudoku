@@ -478,6 +478,19 @@ export function SettingsScreen({
         >
           {t('settings.deleteProgress')}
         </button>
+
+        {/* Neden FOXUDOKU? — klasik sudokudan farkları kısa maddelerle */}
+        <div className="center">
+          <h3 style={{ margin: '8px 0' }}>{t('settings.whyTitle')}</h3>
+          <div className="card why-card" style={{ textAlign: 'left' }}>
+            {(['1', '2', '3', '4', '5'] as const).map((n) => (
+              <div className="why-item" key={n}>
+                <b className="hl">{t(`settings.why${n}Title`)}</b>
+                <span>{t(`settings.why${n}Desc`)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
           </div>
           <div className="set-col">
         <div className="center">
